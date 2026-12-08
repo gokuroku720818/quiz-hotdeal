@@ -23,7 +23,8 @@
   "mini_app_url": "https://pickle.com/m/_G-Pumc3VAo73l52GLpLgQ",
   "disclosure": "쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.",
   "quizzes": [],
-  "hotdeals": []
+  "hotdeals": [],
+  "manual_deals": []
 }
 ```
 
@@ -34,7 +35,8 @@
 | `mini_app_url` | 정답·핫딜 링크를 확인하는 미니앱 주소 |
 | `disclosure` | 쿠팡 파트너스 고지 문구 |
 | `quizzes[]` | `id`, `app`, `kind`(toss/cash), `hot`, `time`, `title`, `prizePool` |
-| `hotdeals[]` | `id`, `tag`, `title`, `discount`, `price`, `originPrice`, `note` |
+| `hotdeals[]` | `id`, `title`, `discount`, `price`, `summary` |
+| `manual_deals[]` | 자동화 불가 알짜 수동 딜 요약 목록 (있을 때만 포함) |
 
 제외 필드(공개 피드에 넣지 않음): `quizzes[].answer`, `quizzes[].hint`, `quizzes[].pathGuide`, `hotdeals[].url`
 
