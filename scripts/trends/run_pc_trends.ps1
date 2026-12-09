@@ -1,72 +1,126 @@
-﻿# Windows PC 매시 정각 실시간 인기검색어 TOP 10 수집·발행 스크립트
-$ErrorActionPreference = "Stop"
+﻿# Windows PC 매시 정각 실시간 인기검색어 TOP 10 수집·발행 스크립트 (Self-Healing)
+# 주의: PowerShell 5.1에서 $ErrorActionPreference="Stop"은 git의 stderr warning에도
+# NativeCommandError로 즉사하므로 Continue로 두고 모든 외부 명령은 $LASTEXITCODE로 판정한다.
+$ErrorActionPreference = "Continue"
+$env:SUPPRESS_HANDLE_INHERITANCE_WARNING = "1"
 
 $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 Set-Location $RepoRoot
+$LogFile = Join-Path $PSScriptRoot "pc_run.log"
 
-# 이전 실행에서 REBASE가 남아 있다면 즉시 복구
+function Write-RunLog([string]$Message) {
+    $Ts = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+    $Line = "[$Ts] $Message"
+    Add-Content -Path $LogFile -Value $Line -Encoding UTF8
+    # 로그 파일 비대화 방지 (최근 200줄만 유지)
+    try {
+        $All = Get-Content -Path $LogFile -ErrorAction SilentlyContinue
+        if ($All.Count -gt 250) {
+            $All | Select-Object -Last 200 | Set-Content -Path $LogFile -Encoding UTF8
+        }
+    } catch {}
+    Write-Output $Line
+}
+
+# 1. 이전 실행에서 REBASE가 남아 있다면 즉시 복구
 $RebaseMerge = Join-Path $RepoRoot ".git\rebase-merge"
 $RebaseApply = Join-Path $RepoRoot ".git\rebase-apply"
 if ((Test-Path $RebaseMerge) -or (Test-Path $RebaseApply)) {
-    git rebase --abort 2>$null
+    Write-RunLog "Detected leftover rebase; aborting."
+    git rebase --abort 2>&1 | Out-Null
 }
 
-# main 브랜치에서만 자동 푸시
-$CurrentBranch = (git rev-parse --abbrev-ref HEAD).Trim()
+# 2. main 브랜치 확인
+$CurrentBranch = (git rev-parse --abbrev-ref HEAD 2>&1 | Out-String).Trim()
 if ($LASTEXITCODE -ne 0 -or $CurrentBranch -ne "main") {
-    Write-Error "Expected branch 'main', got '$CurrentBranch'"
+    Write-RunLog "ERROR: Expected branch 'main', got '$CurrentBranch'"
     exit 1
 }
 
-# 최신 원격 상태 동기화 (충돌 시 즉시 abort하여 저장소 고착 방지)
-git -c http.sslBackend=openssl pull --rebase origin main
+# 3. 이전 실행 실패로 trends.json / trends_history.json만 dirty·staged 상태라면 자동 정리
+git reset HEAD -- trends.json trends_history.json 2>&1 | Out-Null
+git checkout -- trends.json trends_history.json 2>&1 | Out-Null
+
+# 4. 원격 최신 상태 동기화 (trends 산출물 외 작업 중 파일이 없을 때)
+$FetchOut = git -c http.sslBackend=openssl fetch origin main 2>&1 | Out-String
 if ($LASTEXITCODE -ne 0) {
-    git rebase --abort 2>$null
-    Write-Error "git pull --rebase failed"
+    Write-RunLog "ERROR: git fetch failed: $($FetchOut.Trim())"
     exit 1
 }
 
-# 4축 풀 수집 + Gemini Flash 클러스터링 + TOP 10 생성
-python -m scripts.trends.pipeline --mode pc --output trends.json --history trends_history.json
+$DirtyOther = (git status --porcelain --untracked-files=no 2>&1 | Out-String).Trim()
+if ($DirtyOther) {
+    Write-RunLog "ERROR: Unexpected dirty tracked files: $DirtyOther"
+    exit 1
+}
+
+$PullOut = git -c http.sslBackend=openssl pull --rebase origin main 2>&1 | Out-String
 if ($LASTEXITCODE -ne 0) {
-    Write-Error "trends pipeline failed with exit code $LASTEXITCODE"
+    git rebase --abort 2>&1 | Out-Null
+    Write-RunLog "ERROR: git pull --rebase failed: $($PullOut.Trim())"
+    exit 1
+}
+
+# 5. 4축 풀 수집 + Gemini Flash 클러스터링 + TOP 10 생성
+$PipeOut = python -m scripts.trends.pipeline --mode pc --output trends.json --history trends_history.json 2>&1 | Out-String
+if ($LASTEXITCODE -ne 0) {
+    Write-RunLog "ERROR: pipeline failed (code $LASTEXITCODE): $($PipeOut.Trim())"
     exit $LASTEXITCODE
 }
+Write-RunLog "Pipeline OK: $($PipeOut.Trim())"
 
-# 변경 있을 때만 커밋·푸시
-git diff --quiet -- trends.json trends_history.json
+# 6. 변경 있을 때만 커밋·푸시
+git diff --quiet -- trends.json trends_history.json 2>&1 | Out-Null
 if ($LASTEXITCODE -eq 0) {
-    Write-Output "No trends changes to commit."
+    Write-RunLog "No trends changes to commit."
     exit 0
 }
 
-git add trends.json trends_history.json
-if ($LASTEXITCODE -ne 0) { exit 1 }
+git -c core.safecrlf=false add trends.json trends_history.json 2>&1 | Out-Null
+if ($LASTEXITCODE -ne 0) {
+    Write-RunLog "ERROR: git add failed"
+    exit 1
+}
 
 $Stamp = Get-Date -Format "yyyy-MM-dd HH:mm"
-git commit -m "chore(trends): update realtime top10 ($Stamp KST, pc)"
-if ($LASTEXITCODE -ne 0) { exit 1 }
-
-git -c http.sslBackend=openssl push origin main
+$CommitOut = git commit -m "chore(trends): update realtime top10 ($Stamp KST, pc)" 2>&1 | Out-String
 if ($LASTEXITCODE -ne 0) {
-    # Actions와 동시 경합 시: 로컬 커밋을 되돌리고 원격 최신 위에 방금 만든 파일을 안전하게 재적용
+    Write-RunLog "ERROR: git commit failed: $($CommitOut.Trim())"
+    exit 1
+}
+
+$PushOut = git -c http.sslBackend=openssl push origin main 2>&1 | Out-String
+if ($LASTEXITCODE -ne 0) {
+    Write-RunLog "WARN: initial push conflicted; retrying on latest origin/main"
     $TmpTrends = Join-Path $env:TEMP "quiz_hotdeal_trends_backup.json"
     $TmpHist = Join-Path $env:TEMP "quiz_hotdeal_history_backup.json"
     Copy-Item -Path "trends.json" -Destination $TmpTrends -Force
     Copy-Item -Path "trends_history.json" -Destination $TmpHist -Force
 
-    git reset --hard origin/main
-    git -c http.sslBackend=openssl pull --ff-only origin main
-    if ($LASTEXITCODE -ne 0) { exit 1 }
+    git -c http.sslBackend=openssl fetch origin main 2>&1 | Out-Null
+    git reset --hard origin/main 2>&1 | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        Write-RunLog "ERROR: git reset --hard origin/main failed"
+        exit 1
+    }
 
     Copy-Item -Path $TmpTrends -Destination "trends.json" -Force
     Copy-Item -Path $TmpHist -Destination "trends_history.json" -Force
     Remove-Item -Force -ErrorAction SilentlyContinue $TmpTrends, $TmpHist
 
-    git add trends.json trends_history.json
-    git commit -m "chore(trends): update realtime top10 ($Stamp KST, pc)"
-    if ($LASTEXITCODE -ne 0) { exit 1 }
+    git -c core.safecrlf=false add trends.json trends_history.json 2>&1 | Out-Null
+    git commit -m "chore(trends): update realtime top10 ($Stamp KST, pc)" 2>&1 | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        Write-RunLog "ERROR: retry commit failed"
+        exit 1
+    }
 
-    git -c http.sslBackend=openssl push origin main
-    if ($LASTEXITCODE -ne 0) { exit 1 }
+    $RetryPush = git -c http.sslBackend=openssl push origin main 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) {
+        Write-RunLog "ERROR: retry push failed: $($RetryPush.Trim())"
+        exit 1
+    }
 }
+
+Write-RunLog "SUCCESS: pushed realtime top10 ($Stamp KST)"
+exit 0
