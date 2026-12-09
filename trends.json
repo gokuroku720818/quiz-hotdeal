@@ -1,16 +1,15 @@
 {
   "version": 2,
-  "updated_at": "2026-12-09T22:00:11+09:00",
+  "updated_at": "2026-12-10T07:42:03+09:00",
   "runner": "pc_local",
   "clustering_mode": "gemini_flash",
-  "collected_count": 219,
+  "collected_count": 193,
   "sources_ok": [
     "google_trends",
     "nate_issue",
     "signal_bz",
     "clien_ppomppu",
     "dcinside",
-    "fmkorea",
     "theqoo",
     "google_news_kr",
     "korean_rss",
@@ -18,15 +17,16 @@
     "x_trends_kr"
   ],
   "sources_failed": [
+    "fmkorea",
     "youtube_kr"
   ],
   "items": [
     {
-      "keyword": "한준호 의혹",
-      "canonical_key": "한준호",
-      "summary": "초등생 덧셈 오답 논란과 지인 회사 법인카드 사용 의혹 등을 받는 한준호 의원에 대한 인사청문회와 공방이 이어지고 있습니다.",
+      "keyword": "한준호 의혹 논란",
+      "canonical_key": "hanjunho",
+      "summary": "법인카드 사용 의혹 및 주식 보유 논란에 휩싸인 한준호 후보자를 둘러싸고 정치권의 공방이 이어지고 있다.",
       "category": "이슈",
-      "score": 81.99,
+      "score": 97.7,
       "burst_label": "NEW",
       "axes": [
         "portal",
@@ -39,76 +39,132 @@
         "뉴스"
       ],
       "source_count": 6,
-      "mention_count": 7,
+      "mention_count": 14,
       "representative_news": {
-        "title": "멘사인데 “6+86은 91?”…초등생 덧셈 틀린 한준호, 과거 영상 재조명",
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1BaTJuUTJQUHRwSGtnemlTMm5XVlVYLVllVFNpaEJLUUtxMkJ3SkR4eWxRNTRXcDc5dUdFczVZY2p0cGViclp3LWFISnI0TkV4Z0k3OEdR?oc=5",
-        "source": "매일경제"
+        "title": "경찰, 한준호 '지인회사 법카 사용 의혹' 영등포서에 배당",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA3c1lVUEdNVkZZcXYzcTVuYUtWUGdnSTAzR3hhRThvRGZKam1Fb245YVhpUFA2czVGX0xqdklOSGZSMGU5OUNrZHRSYjZGZ2l4MHpKSEVBOEFNdzhOMWRZMGNucjVrR3lRdTNKYzN3SXI1VU9zUnVz0gF3QVVfeXFMUHBVZlRSQkFfWUpyYXlYeG1zaUJGRmJQVDY3eVVHSlQ4Q2RNY0podkVjUEI4eGdmMjdrTGFJc3hsUUI5R2pDc253UkFwWkUzaXRVT3UtSnh4eHlUdV9GU3BwVjNDdVZ0TVRIWWI3RVllWHp6TnNMYUU?oc=5",
+        "source": "MBC 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%9D%98%ED%98%B9",
-      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%9D%98%ED%98%B9",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%9D%98%ED%98%B9%20%EB%85%BC%EB%9E%80",
+      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%9D%98%ED%98%B9%20%EB%85%BC%EB%9E%80",
       "rank": 1,
       "rank_change": "NEW"
     },
     {
-      "keyword": "조희대 탄핵안",
-      "canonical_key": "조희대탄핵",
-      "summary": "국회 본회의에 조희대 대법원장 탄핵안이 보고되면서 여야 간 고성과 삿대질이 오가는 등 정국이 급랭하고 있습니다.",
-      "category": "이슈",
-      "score": 78.57,
-      "burst_label": "급상승",
+      "keyword": "미 연준 기준금리 인상",
+      "canonical_key": "usinterestrate",
+      "summary": "미국 연방준비제도가 기준금리를 0.25%포인트 인상하고 내년 추가 인상을 시사하면서 글로벌 증시가 출렁였다.",
+      "category": "경제",
+      "score": 81.99,
+      "burst_label": "NEW",
       "axes": [
         "portal",
-        "news"
+        "news",
+        "social"
       ],
       "axis_labels": [
         "포털",
+        "뉴스",
+        "소셜"
+      ],
+      "source_count": 6,
+      "mention_count": 7,
+      "representative_news": {
+        "title": "[속보] 미국 연준, 기준금리 4.00~4.25%로 0.25%p 인상‥내년 두 차례 추가 인상 시사",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBkWDdwcGpHQ0lMWmhyWnc0S0VPQVctZkJVendrMk02Qkk5RFBUUjJuZXNnZFZrQW5FZzRBbkphbUpHYkZrTnNuSnVrLTFPd3dveXQxMUF6WmVReFdPbnVHa014clJoMkRveWNSS2ltM0prVnpu0gF0QVVfeXFMUHl1TEZVWUxuTWRkMFl3ajVaTWpXUDdrVlVpR0wtaGdtY0hNbC10MUVDakxFUXlZaGYwdFRVV2lUbmhwanBMakRkQURHeExCUlEyWmljUDJndFpUVkhJUElMZnRoSHJVWjlIamhoU3BBRW9ZMUw?oc=5",
+        "source": "MBC 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%20%EC%97%B0%EC%A4%80%20%EA%B8%B0%EC%A4%80%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81",
+      "google_url": "https://www.google.com/search?q=%EB%AF%B8%20%EC%97%B0%EC%A4%80%20%EA%B8%B0%EC%A4%80%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81",
+      "rank": 2,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "조희대 대법원장 탄핵",
+      "canonical_key": "choheedaetanhak",
+      "summary": "야권이 추진하는 조희대 대법원장 탄핵안 표결을 앞두고 여야가 국회에서 격렬하게 대립하며 정국이 급랭하고 있다.",
+      "category": "이슈",
+      "score": 63.05,
+      "burst_label": "NEW",
+      "axes": [
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "커뮤니티",
         "뉴스"
       ],
       "source_count": 4,
-      "mention_count": 12,
+      "mention_count": 9,
       "representative_news": {
         "title": "민주 “당당하게 조희대 탄핵 개시”…국힘, 탁상 내리치며 격렬 반발",
         "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBYZzdWTk0tbXZycHlWZDFfTmZqaXlraTFIM1F3U3BPOHU1MFNNcWxPMEJXd0ZOaFdlZDgxRnNYY2VlTUVWRktfZ0FxeG1NM0NwSFFUdk5jUFpKT2Jia09Pejk2eEJubDFCYzVTMjFZYU55TjJl?oc=5",
         "source": "한겨레"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%EC%95%88",
-      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%EC%95%88",
-      "rank": 2,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "철도노조 총파업",
-      "canonical_key": "철도파업",
-      "summary": "철도 노사가 총파업을 하루 앞두고 본교섭을 재개했으나 막판 줄다리기가 이어지며 물류 및 교통 차질 우려가 커지고 있습니다.",
-      "category": "이슈",
-      "score": 53.85,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 5,
-      "mention_count": 5,
-      "representative_news": {
-        "title": "[속보]‘총파업 D-1’ 철도 노사, 본교섭 재개…막판 줄다리기",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAyTzNJZnZ1LTNpNHpQMUpwcHNVanlUNFhLLXl1OEtUSGhaalpvT2NFTGt1OHBSNjdlMEp4TTlqNDdXYUxySGJVekx1dVluZk13cUxFaWJra1h6QQ?oc=5",
-        "source": "경향신문"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%B2%A0%EB%8F%84%EB%85%B8%EC%A1%B0%20%EC%B4%9D%ED%8C%8C%EC%97%85",
-      "google_url": "https://www.google.com/search?q=%EC%B2%A0%EB%8F%84%EB%85%B8%EC%A1%B0%20%EC%B4%9D%ED%8C%8C%EC%97%85",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
+      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
       "rank": 3,
       "rank_change": "NEW"
     },
     {
-      "keyword": "승강 PO 1차전",
-      "canonical_key": "승강플레이오프",
-      "summary": "프로축구 K리그 승강 플레이오프 1차전에서 서울 이랜드와 광주FC가 팽팽한 공방 끝에 1대1 무승부를 기록했습니다.",
-      "category": "스포츠",
+      "keyword": "일본 치과 총격 사건",
+      "canonical_key": "japanpresentshooting",
+      "summary": "일본 히로시마의 한 치과에서 총격 사건이 발생해 2명이 숨졌으며, 용의자로 80대 한국인 남성이 체포됐다.",
+      "category": "이슈",
+      "score": 53.85,
+      "burst_label": "NEW",
+      "axes": [
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "커뮤니티",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 5,
+      "representative_news": {
+        "title": "日 히로시마 치과서 총격으로 2명 사망…용의자는 85세 한국인 남성",
+        "url": "https://n.news.naver.com/article/014/0005616928?ntype=RANKING",
+        "source": "네이버 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%BC%EB%B3%B8%20%EC%B9%98%EA%B3%BC%20%EC%B4%9D%EA%B2%A9%20%EC%82%AC%EA%B1%B4",
+      "google_url": "https://www.google.com/search?q=%EC%9D%BC%EB%B3%B8%20%EC%B9%98%EA%B3%BC%20%EC%B4%9D%EA%B2%A9%20%EC%82%AC%EA%B1%B4",
+      "rank": 4,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "맥도날드 치이카와 해피밀",
+      "canonical_key": "mcdonaldschikawa",
+      "summary": "맥도날드에서 새롭게 출시된 치이카와 해피밀 세트가 큰 인기를 끌며 전국 매장 오픈런과 인증 글이 이어지고 있다.",
+      "category": "생활",
+      "score": 50.57,
+      "burst_label": "NEW",
+      "axes": [
+        "community",
+        "social"
+      ],
+      "axis_labels": [
+        "커뮤니티",
+        "소셜"
+      ],
+      "source_count": 2,
+      "mention_count": 4,
+      "representative_news": {
+        "title": "맥도날드",
+        "url": "https://twitter.com/search?q=%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C",
+        "source": "X 트렌드"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%20%ED%95%B4%ED%94%BC%EB%B0%80",
+      "google_url": "https://www.google.com/search?q=%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%20%ED%95%B4%ED%94%BC%EB%B0%80",
+      "rank": 5,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "철도 노사 잠정 합의",
+      "canonical_key": "railwaystrike",
+      "summary": "철도 노사가 마라톤 협상 끝에 극적으로 잠정 합의를 도출하면서 예고됐던 총파업이 유보되고 열차가 정상 운행된다.",
+      "category": "생활",
       "score": 46.55,
       "burst_label": "NEW",
       "axes": [
@@ -122,72 +178,45 @@
       "source_count": 3,
       "mention_count": 3,
       "representative_news": {
-        "title": "잘 싸운 서울 이랜드, 승강 플레이오프 1차전 광주FC와 1-1 무승부",
-        "url": "https://www.hani.co.kr/arti/sports/soccer/1291309.html",
-        "source": "한겨레"
+        "title": "철도 노사, 마라톤 협상 끝 잠정 합의…열차 정상 운행",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE13dGwxbnZCck1ydjlnVGZoM1BaZ3RGVm5Eb25wVzRyR2pHUk9ZVlNsYWp6QndUcDVFYko0YjhqRkg4Rm96ZTkySV9mSkNRb0R6VllPYzNBRHhKdw?oc=5",
+        "source": "경향신문"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%8A%B9%EA%B0%95%20PO%201%EC%B0%A8%EC%A0%84",
-      "google_url": "https://www.google.com/search?q=%EC%8A%B9%EA%B0%95%20PO%201%EC%B0%A8%EC%A0%84",
-      "rank": 4,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "에스파 닝닝",
-      "canonical_key": "닝닝",
-      "summary": "그룹 에스파의 멤버 닝닝이 최근 온라인상에서 벌어진 논란과 관련해 국적과 상관없는 이슈라는 소신 발언을 남겨 화제가 되었습니다.",
-      "category": "연예",
-      "score": 46.55,
-      "burst_label": "NEW",
-      "axes": [
-        "community",
-        "social"
-      ],
-      "axis_labels": [
-        "커뮤니티",
-        "소셜"
-      ],
-      "source_count": 2,
-      "mention_count": 3,
-      "representative_news": {
-        "title": "에스파 닝닝",
-        "url": "https://twitter.com/search?q=%EC%97%90%EC%8A%A4%ED%8C%8C%20%EB%8B%9D%EB%8B%9D",
-        "source": "X 트렌드"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%97%90%EC%8A%A4%ED%8C%8C%20%EB%8B%9D%EB%8B%9D",
-      "google_url": "https://www.google.com/search?q=%EC%97%90%EC%8A%A4%ED%8C%8C%20%EB%8B%9D%EB%8B%9D",
-      "rank": 5,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "소년법 연령 인하",
-      "canonical_key": "소년범연령",
-      "summary": "정부가 형사미성년자 연령을 기존 14세에서 13세로 낮추고 가석방 없는 무기형 도입을 추진하는 방안을 발표했습니다.",
-      "category": "이슈",
-      "score": 29.88,
-      "burst_label": "NEW",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 2,
-      "mention_count": 2,
-      "representative_news": {
-        "title": "형사미성년자 기준 14세→13세로…'가석방 없는 무기형'도 도입",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5DTEREZTR4c3ZQWWt0TURGUG53eDV4Q0hrSVFwMHBlUHZvN05UY3hKRHhVdFVPZ00xanBEcU56SjVMMGNYZWcxcXg2YnA3dFd4VEg1V2Q5SXdyQnFZN1ZON2MxV3B6am15VjUzdg?oc=5",
-        "source": "정책브리핑"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%86%8C%EB%85%84%EB%B2%95%20%EC%97%B0%EB%A0%B9%20%EC%9D%B8%ED%95%98",
-      "google_url": "https://www.google.com/search?q=%EC%86%8C%EB%85%84%EB%B2%95%20%EC%97%B0%EB%A0%B9%20%EC%9D%B8%ED%95%98",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%B2%A0%EB%8F%84%20%EB%85%B8%EC%82%AC%20%EC%9E%A0%EC%A0%95%20%ED%95%A9%EC%9D%98",
+      "google_url": "https://www.google.com/search?q=%EC%B2%A0%EB%8F%84%20%EB%85%B8%EC%82%AC%20%EC%9E%A0%EC%A0%95%20%ED%95%A9%EC%9D%98",
       "rank": 6,
       "rank_change": "NEW"
     },
     {
-      "keyword": "임신중지약 허가",
-      "canonical_key": "임신중지약",
-      "summary": "낙태죄 헌법불합치 결정 7년 만에 먹는 임신중지약이 정식 허가된 가운데 의료계 등에서 우려의 목소리가 나오고 있습니다.",
-      "category": "생활",
+      "keyword": "젤렌스키 미국 비판",
+      "canonical_key": "zelenskyus",
+      "summary": "볼로디미르 젤렌스키 우크라이나 대통령이 미국의 전쟁 지원 태도를 비판하자 미국 고위 인사들이 강하게 반발했다.",
+      "category": "이슈",
+      "score": 33.62,
+      "burst_label": "NEW",
+      "axes": [
+        "news"
+      ],
+      "axis_labels": [
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "젤렌스키 “미국이 전쟁 승리 원치않아”…루비오 “배은망덕”",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSUl5WDFvUWVVR1RqbXhaTndGbV9PQk1hcC1nS2JZMUNsOGFVbHo2Q2kxS0luN2wyUEhwN2NPUFVZOWtKVmFXSk1ibUZLUG9rRnBZSXBHSXNuS3pDUzAtNUdEX1hhQW5VcDJZSnQyN0E0MlltVHJIRy1RSEJxeFVwQ1dR?oc=5",
+        "source": "한겨레"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%A4%EB%A0%8C%EC%8A%A4%ED%82%A4%20%EB%AF%B8%EA%B5%AD%20%EB%B9%84%ED%8C%90",
+      "google_url": "https://www.google.com/search?q=%EC%A0%A4%EB%A0%8C%EC%8A%A4%ED%82%A4%20%EB%AF%B8%EA%B5%AD%20%EB%B9%84%ED%8C%90",
+      "rank": 7,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "대전 강도살인범 유튜버",
+      "canonical_key": "daejeonmurderer",
+      "summary": "대전 강도살인 사건의 피의자 지성오가 과거 월 2000만 원을 번 유튜버였다는 사실이 드러나며 충격을 주고 있다.",
+      "category": "이슈",
       "score": 29.88,
       "burst_label": "NEW",
       "axes": [
@@ -199,87 +228,60 @@
       "source_count": 2,
       "mention_count": 2,
       "representative_news": {
-        "title": "먹는 임신중지약 정식 허가…낙태죄 헌법불합치 7년 만에",
-        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9JMDdMOWdULXhHcWE0N3BEMUZIOVh3U2wwbEJjODhLaGxRZXYyM3luakpDTFNfUUxtT1I3WFJIZXNHNU81ZW1PaXVvdHU0Yjc3akNjdnVfZVlYQ1lsbE1yTmxCUDdkZw?oc=5",
-        "source": "한겨레"
+        "title": "'월 2000만원' 번 유튜버?…'대전 강도살인' 지성오의 과거",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3YTc0VjJOMGhOckl5Y09hcUg1YU5uUUdLdURSa1hlR2FqM1pjT2Z1b3F3Z0dsSG5WXzk4SkI4MmwtenVzRzZ4YzZBUWlpVE5USzBROXVCR0kwQQ?oc=5",
+        "source": "한국경제"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9E%84%EC%8B%A0%EC%A4%91%EC%A7%80%EC%95%BD%20%ED%97%88%EA%B0%80",
-      "google_url": "https://www.google.com/search?q=%EC%9E%84%EC%8B%A0%EC%A4%91%EC%A7%80%EC%95%BD%20%ED%97%88%EA%B0%80",
-      "rank": 7,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "뉴욕 아시안 폭행",
-      "canonical_key": "뉴욕아시안폭행",
-      "summary": "미국 뉴욕에서 아시아계를 상대로 한 묻지마 폭행 및 빠따질 사건이 발생해 현지 교민사회와 온라인이 충격에 빠졌습니다.",
-      "category": "이슈",
-      "score": 19.4,
-      "burst_label": "NEW",
-      "axes": [
-        "community"
-      ],
-      "axis_labels": [
-        "커뮤니티"
-      ],
-      "source_count": 1,
-      "mention_count": 3,
-      "representative_news": {
-        "title": "혐오) 뉴욕 아시안 빠따질 당함",
-        "url": "https://www.fmkorea.com/best/10641605274",
-        "source": "에펨코리아"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%89%B4%EC%9A%95%20%EC%95%84%EC%8B%9C%EC%95%88%20%ED%8F%AD%ED%96%89",
-      "google_url": "https://www.google.com/search?q=%EB%89%B4%EC%9A%95%20%EC%95%84%EC%8B%9C%EC%95%88%20%ED%8F%AD%ED%96%89",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%8C%80%EC%A0%84%20%EA%B0%95%EB%8F%84%EC%82%B4%EC%9D%B8%EB%B2%94%20%EC%9C%A0%ED%8A%9C%EB%B2%84",
+      "google_url": "https://www.google.com/search?q=%EB%8C%80%EC%A0%84%20%EA%B0%95%EB%8F%84%EC%82%B4%EC%9D%B8%EB%B2%94%20%EC%9C%A0%ED%8A%9C%EB%B2%84",
       "rank": 8,
       "rank_change": "NEW"
     },
     {
-      "keyword": "북한 탄도미사일",
-      "canonical_key": "북한미사일",
-      "summary": "합동참모본부는 북한이 평양 일대에서 동해상으로 수 발의 단거리 탄도미사일을 발사했다고 밝히고 긴급 안보회의를 소집했습니다.",
-      "category": "이슈",
-      "score": 19.39,
-      "burst_label": "",
+      "keyword": "에릭센 현역 은퇴",
+      "canonical_key": "eriksen",
+      "summary": "축구선수 에릭센이 심장 문제 등의 여파로 결국 현역 은퇴를 선언하며라운드를 떠나게 됐다.",
+      "category": "스포츠",
+      "score": 29.88,
+      "burst_label": "NEW",
       "axes": [
-        "news"
+        "portal"
       ],
       "axis_labels": [
-        "뉴스"
+        "포털"
       ],
       "source_count": 2,
-      "mention_count": 5,
-      "representative_news": {
-        "title": "합참 “북, 동해상으로 단거리 탄도미사일 발사”",
-        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBkUzZVVFc0NkNvZVltb045ZXJROWd0YU9vMzVEVzk3X3RTanU2Q1I5a2pDSjBHZEFobzRWSHhNZHhHd25EcHk2RU5qMWZiWFkwMTQyRXQtdVRZdHdJbE42TGRydGlzbmZE?oc=5",
-        "source": "한겨레"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%B6%81%ED%95%9C%20%ED%83%84%EB%8F%84%EB%AF%B8%EC%82%AC%EC%9D%BC",
-      "google_url": "https://www.google.com/search?q=%EB%B6%81%ED%95%9C%20%ED%83%84%EB%8F%84%EB%AF%B8%EC%82%AC%EC%9D%BC",
+      "mention_count": 2,
+      "representative_news": null,
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%97%90%EB%A6%AD%EC%84%BC%20%ED%98%84%EC%97%AD%20%EC%9D%80%ED%87%B4",
+      "google_url": "https://www.google.com/search?q=%EC%97%90%EB%A6%AD%EC%84%BC%20%ED%98%84%EC%97%AD%20%EC%9D%80%ED%87%B4",
       "rank": 9,
       "rank_change": "NEW"
     },
     {
-      "keyword": "크리스티안 에릭센",
-      "canonical_key": "에릭센은퇴",
-      "summary": "축구선수 크리스티안 에릭센이 현역 은퇴를 공식 발표하며 팬들과 동료들의 추모와 아쉬움이 이어지고 있습니다.",
-      "category": "스포츠",
-      "score": 17.24,
-      "burst_label": "NEW",
+      "keyword": "북한 탄도미사일 발사",
+      "canonical_key": "northkoreamissile",
+      "summary": "북한이 동해상으로 탄도미사일을 발사한 가운데, 우리 군과 미 당국이 정확한 제원과 경위를 정밀 분석 중이다.",
+      "category": "이슈",
+      "score": 23.57,
+      "burst_label": "",
       "axes": [
-        "community"
+        "portal",
+        "news"
       ],
       "axis_labels": [
-        "커뮤니티"
+        "포털",
+        "뉴스"
       ],
-      "source_count": 1,
-      "mention_count": 2,
+      "source_count": 3,
+      "mention_count": 4,
       "representative_news": {
-        "title": "[오피셜] 크리스티안 에릭센, 은퇴",
-        "url": "https://www.fmkorea.com/best/10641703413",
-        "source": "에펨코리아"
+        "title": "미군 태평양사령부 \"북한 미사일 발사 인지‥동맹과 긴밀 협의\"",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5pZWRKWTZVbUdFOXdmVDZpLTBKUVlJdjhfcDIzZ21xMjNnMFV0a1FBUmZVYXRwdUlEbVdTb0NOX0hNMEVRUjRhZENtRzNDUVVtUDdJWjBrYlZEOGh6eXA2ZnhlYS1XVTFaVmoxeERwTjBBTUhH0gF0QVVfeXFMTWpjSkNLTG8tNmtSQ2p6VGVZWDRaUDRIYWhFdzFNbmNOeGptMlpZOGMxMDNuel8wVjhtTTJRbks0LTlCVlkzM0t0Tk4ySVppLWNqMkM4dTlQLWRmaG5OdmV0dE5KZ0dVdWFNNnNJRWozSU96ZkY?oc=5",
+        "source": "MBC 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8B%B0%EC%95%88%20%EC%97%90%EB%A6%AD%EC%84%BC",
-      "google_url": "https://www.google.com/search?q=%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8B%B0%EC%95%88%20%EC%97%90%EB%A6%AD%EC%84%BC",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B6%81%ED%95%9C%20%ED%83%84%EB%8F%84%EB%AF%B8%EC%82%AC%EC%9D%BC%20%EB%B0%9C%EC%82%AC",
+      "google_url": "https://www.google.com/search?q=%EB%B6%81%ED%95%9C%20%ED%83%84%EB%8F%84%EB%AF%B8%EC%82%AC%EC%9D%BC%20%EB%B0%9C%EC%82%AC",
       "rank": 10,
       "rank_change": "NEW"
     }
