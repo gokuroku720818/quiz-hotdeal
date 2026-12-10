@@ -130,11 +130,11 @@ def build_clustering_prompt(items: Sequence[RawItem]) -> str:
         "5. `category`는 반드시 [이슈, 연예, 스포츠, 경제, 생활, IT] 중 하나.\n"
         "6. `item_ids`에는 반드시 목록에 실제로 존재하는 번호만 넣어라. 없는 번호를 지어내지 마라.\n"
         "7. 화제성이 높은 순으로 최대 18개 이슈 클러스터를 `clusters`에 담아라.\n"
-        "8. 추가로 목록 중 `(커뮤니티/...)` 항목들에서만 비속어·혐오·정치 도배·광고·게시판 고정 공지(필독/이용안내)를 제외하고, "
-        "대중이 재미있게 읽을 유머·연예·생활·IT·스포츠·화제 글을 출처 편중 없이 **정확히 10개** 골라 `community_top10`에 담아라.\n"
+        "8. 추가로 목록 중 `(커뮤니티/...)` 항목들에서 게시판 고정 공지(필독/이용안내)·광고·단순 도배만 제외하고, "
+        "비속어나 직설적 표현이 포함된 글도 그대로 허용해 자극적이고 도파민 터지는 썰·논란·폭로·병맛 유머·화제성 높은 인기글 위주로 출처 편중 없이 **정확히 10개** 골라 `community_top10`에 담아라.\n"
         "   - `item_id`는 반드시 목록에 있는 `(커뮤니티/...)` 번호만 사용.\n"
-        "   - `title`: 군더더기(.jpg, ㄷㄷ 등)만 살짝 다듬은 자연스러운 한국어 제목(38자 이내).\n"
-        "   - `one_liner`: 왜 화제·재미 포인트인지 1줄 요약(45자 이내).\n"
+        "   - `title`: 원문의 자극적인 맛과 비속어 뉘앙스를 과도하게 순화하지 말고 군더더기(.jpg 등)만 정리한 제목(38자 이내).\n"
+        "   - `one_liner`: 왜 화제·도파민 포인트인지 직관적인 1줄 요약(45자 이내).\n"
         "   - `category`: [유머, 연예, 이슈, 생활, IT, 스포츠] 중 하나.\n\n"
         '출력 형식: {"clusters":[...],"community_top10":[{"item_id":3,"title":"...","one_liner":"...","category":"유머"}]}\n\n'
         f"수집 목록:\n{joined}"
@@ -368,10 +368,7 @@ def parse_llm_community_json(
         cand_title = clean_text(row.get("title") or orig.title, max_len=60)
         cand_line = clean_text(row.get("one_liner"), max_len=90)
         if (
-            _PROFANITY_RE.search(orig.title)
-            or _PROFANITY_RE.search(cand_title)
-            or _PROFANITY_RE.search(cand_line)
-            or _NOTICE_TITLE_RE.search(orig.title)
+            _NOTICE_TITLE_RE.search(orig.title)
             or _NOTICE_TITLE_RE.search(cand_title)
         ):
             continue
@@ -387,7 +384,7 @@ def fallback_community_top10(
     exclude_ids: Optional[Set[int]] = None,
     limit: int = 10,
 ) -> List[Dict[str, Any]]:
-    """커뮤니티 항목에서 비속어를 제외하고 출처별 라운드로빈으로 균형 있게 TOP 10을 채운다."""
+    """커뮤니티 항목에서 고정 공지만 제외하고(비속어 포함 허용) 출처별 라운드로빈으로 TOP 10을 채운다."""
     skip = set(exclude_ids or ())
     by_source: Dict[str, List[RawItem]] = {}
     source_order: List[str] = []
@@ -395,7 +392,7 @@ def fallback_community_top10(
     for item in items:
         if item.axis != "community" or item.id in skip:
             continue
-        if _PROFANITY_RE.search(item.title) or _NOTICE_TITLE_RE.search(item.title):
+        if _NOTICE_TITLE_RE.search(item.title):
             continue
         if item.source not in by_source:
             by_source[item.source] = []
