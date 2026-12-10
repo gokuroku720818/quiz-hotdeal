@@ -387,40 +387,30 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
             min_title_len=4,
         )
 
-    def _clien_ppomppu() -> List[RawItem]:
-        collected: List[RawItem] = []
-        try:
-            clien_html = fetch("https://www.clien.net/service/board/park", FETCH_TIMEOUT_SECONDS)
-            collected.extend(
-                parse_html_links(
-                    clien_html,
-                    "community",
-                    "clien_ppomppu",
-                    "https://www.clien.net",
-                    ("a.list_subject",),
-                    limit=12,
-                    min_title_len=4,
-                    require_url=True,
-                )
-            )
-        except Exception:  # noqa: BLE001
-            pass
-        try:
-            ppom_html = fetch("https://www.ppomppu.co.kr/hot.php", FETCH_TIMEOUT_SECONDS)
-            collected.extend(
-                parse_html_links(
-                    ppom_html,
-                    "community",
-                    "clien_ppomppu",
-                    "https://www.ppomppu.co.kr",
-                    ("a.baseList-title", "td.title a"),
-                    limit=12,
-                    min_title_len=4,
-                )
-            )
-        except Exception:  # noqa: BLE001
-            pass
-        return collected[:20]
+    def _clien() -> List[RawItem]:
+        clien_html = fetch("https://www.clien.net/service/board/park", FETCH_TIMEOUT_SECONDS)
+        return parse_html_links(
+            clien_html,
+            "community",
+            "clien",
+            "https://www.clien.net",
+            ("a.list_subject",),
+            limit=15,
+            min_title_len=4,
+            require_url=True,
+        )
+
+    def _ppomppu() -> List[RawItem]:
+        ppom_html = fetch("https://www.ppomppu.co.kr/hot.php", FETCH_TIMEOUT_SECONDS)
+        return parse_html_links(
+            ppom_html,
+            "community",
+            "ppomppu",
+            "https://www.ppomppu.co.kr",
+            ("a.baseList-title", "td.title a"),
+            limit=15,
+            min_title_len=4,
+        )
 
     def _google_news() -> List[RawItem]:
         xml = fetch("https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko", FETCH_TIMEOUT_SECONDS)
@@ -497,7 +487,8 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
         ("community", "fmkorea", _fmkorea),
         ("community", "theqoo", _theqoo),
         ("community", "dcinside", _dcinside),
-        ("community", "clien_ppomppu", _clien_ppomppu),
+        ("community", "clien", _clien),
+        ("community", "ppomppu", _ppomppu),
         ("news", "google_news_kr", _google_news),
         ("news", "korean_rss", _korean_rss),
         ("news", "naver_ranking", _naver_ranking),

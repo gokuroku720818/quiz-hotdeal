@@ -4,17 +4,21 @@ from __future__ import annotations
 
 import json
 import re
-from typing import Callable, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
+from urllib.parse import quote
 
 import requests
 
 from scripts.trends.models import (
     AXIS_LABELS,
+    COMMUNITY_CATEGORIES,
+    SOURCE_LABELS,
     VALID_CATEGORIES,
     ClusterCandidate,
     RawItem,
     clean_text,
     normalize_canonical_key,
+    safe_http_url,
 )
 
 GEMINI_MODELS = (
@@ -30,6 +34,10 @@ MAX_CLUSTERS = 20
 _TOKEN_RE = re.compile(r"[가-힣a-zA-Z0-9\u4e00-\u9fff]{2,}")
 _PROFANITY_RE = re.compile(
     r"(시발|씨발|병신|지랄|개새끼|미친년|미친놈|페미년|한남충|김치녀|맘충|틀딱|개돼지|존나|좆|창녀)",
+    re.IGNORECASE,
+)
+_NOTICE_TITLE_RE = re.compile(
+    r"(필독|이용\s*안내|공지사항|로그인\s*보안|운영\s*규칙|게시판\s*규정|\[공지\]|◤|◢)",
     re.IGNORECASE,
 )
 _RESPONSE_SCHEMA = {
@@ -48,9 +56,22 @@ _RESPONSE_SCHEMA = {
                 },
                 "required": ["keyword", "canonical_key", "summary", "category", "item_ids"],
             },
-        }
+        },
+        "community_top10": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "item_id": {"type": "INTEGER"},
+                    "title": {"type": "STRING"},
+                    "one_liner": {"type": "STRING"},
+                    "category": {"type": "STRING"},
+                },
+                "required": ["item_id", "title", "one_liner", "category"],
+            },
+        },
     },
-    "required": ["clusters"],
+    "required": ["clusters", "community_top10"],
 }
 _STOPWORDS = frozenset(
     {
@@ -108,8 +129,14 @@ def build_clustering_prompt(items: Sequence[RawItem]) -> str:
         "4. `summary`는 배경을 모르는 사람도 이해하는 핵심 1줄 요약(25~70자, 존댓말 대신 깔끔한 뉴스체).\n"
         "5. `category`는 반드시 [이슈, 연예, 스포츠, 경제, 생활, IT] 중 하나.\n"
         "6. `item_ids`에는 반드시 목록에 실제로 존재하는 번호만 넣어라. 없는 번호를 지어내지 마라.\n"
-        "7. 화제성이 높은 순으로 최대 18개 클러스터를 아래 JSON 객체 형식으로만 반환하라.\n\n"
-        '출력 형식: {"clusters":[{"keyword":"...","canonical_key":"...","summary":"...","category":"이슈","item_ids":[1,2]}]}\n\n'
+        "7. 화제성이 높은 순으로 최대 18개 이슈 클러스터를 `clusters`에 담아라.\n"
+        "8. 추가로 목록 중 `(커뮤니티/...)` 항목들에서만 비속어·혐오·정치 도배·광고·게시판 고정 공지(필독/이용안내)를 제외하고, "
+        "대중이 재미있게 읽을 유머·연예·생활·IT·스포츠·화제 글을 출처 편중 없이 **정확히 10개** 골라 `community_top10`에 담아라.\n"
+        "   - `item_id`는 반드시 목록에 있는 `(커뮤니티/...)` 번호만 사용.\n"
+        "   - `title`: 군더더기(.jpg, ㄷㄷ 등)만 살짝 다듬은 자연스러운 한국어 제목(38자 이내).\n"
+        "   - `one_liner`: 왜 화제·재미 포인트인지 1줄 요약(45자 이내).\n"
+        "   - `category`: [유머, 연예, 이슈, 생활, IT, 스포츠] 중 하나.\n\n"
+        '출력 형식: {"clusters":[...],"community_top10":[{"item_id":3,"title":"...","one_liner":"...","category":"유머"}]}\n\n'
         f"수집 목록:\n{joined}"
     )
 
@@ -286,17 +313,140 @@ def fallback_cluster_items(items: Sequence[RawItem], max_clusters: int = MAX_CLU
     return candidates
 
 
-def cluster_items(
+def _build_community_entry(
+    item: RawItem,
+    title: str,
+    one_liner: str,
+    category: str,
+) -> Dict[str, Any]:
+    clean_title = clean_text(title or item.title, max_len=60) or clean_text(item.title, max_len=60)
+    clean_line = clean_text(one_liner, max_len=90)
+    cat = clean_text(category, max_len=12)
+    if cat not in COMMUNITY_CATEGORIES:
+        cat = "이슈"
+    encoded = quote(clean_title)
+    return {
+        "item_id": item.id,
+        "title": clean_title,
+        "one_liner": clean_line,
+        "category": cat,
+        "source": item.source,
+        "source_label": SOURCE_LABELS.get(item.source, item.source),
+        "url": safe_http_url(item.url),
+        "naver_url": f"https://search.naver.com/search.naver?query={encoded}",
+    }
+
+
+def parse_llm_community_json(
+    raw_text: str,
+    items_by_id: Dict[int, RawItem],
+    limit: int = 10,
+) -> List[Dict[str, Any]]:
+    """LLM 응답의 community_top10 배열에서 실제 커뮤니티 item_id만 검증해 추출한다."""
+    data = json.loads(_strip_json_wrapper(raw_text))
+    rows = data.get("community_top10") if isinstance(data, dict) else None
+    if not isinstance(rows, list):
+        return []
+
+    selected: List[Dict[str, Any]] = []
+    seen_ids: Set[int] = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        raw_id = row.get("item_id")
+        if isinstance(raw_id, bool):
+            continue
+        try:
+            iid = int(raw_id)
+        except (TypeError, ValueError):
+            continue
+        if iid in seen_ids:
+            continue
+        orig = items_by_id.get(iid)
+        if orig is None or orig.axis != "community":
+            continue
+        cand_title = clean_text(row.get("title") or orig.title, max_len=60)
+        cand_line = clean_text(row.get("one_liner"), max_len=90)
+        if (
+            _PROFANITY_RE.search(orig.title)
+            or _PROFANITY_RE.search(cand_title)
+            or _PROFANITY_RE.search(cand_line)
+            or _NOTICE_TITLE_RE.search(orig.title)
+            or _NOTICE_TITLE_RE.search(cand_title)
+        ):
+            continue
+        seen_ids.add(iid)
+        selected.append(_build_community_entry(orig, cand_title, cand_line, str(row.get("category") or "이슈")))
+        if len(selected) >= limit:
+            break
+    return selected
+
+
+def fallback_community_top10(
+    items: Sequence[RawItem],
+    exclude_ids: Optional[Set[int]] = None,
+    limit: int = 10,
+) -> List[Dict[str, Any]]:
+    """커뮤니티 항목에서 비속어를 제외하고 출처별 라운드로빈으로 균형 있게 TOP 10을 채운다."""
+    skip = set(exclude_ids or ())
+    by_source: Dict[str, List[RawItem]] = {}
+    source_order: List[str] = []
+
+    for item in items:
+        if item.axis != "community" or item.id in skip:
+            continue
+        if _PROFANITY_RE.search(item.title) or _NOTICE_TITLE_RE.search(item.title):
+            continue
+        if item.source not in by_source:
+            by_source[item.source] = []
+            source_order.append(item.source)
+        by_source[item.source].append(item)
+
+    picked: List[Dict[str, Any]] = []
+    cursors = {src: 0 for src in source_order}
+    while len(picked) < limit and source_order:
+        progressed = False
+        for src in source_order:
+            rows = by_source[src]
+            idx = cursors[src]
+            if idx < len(rows):
+                orig = rows[idx]
+                cursors[src] = idx + 1
+                picked.append(_build_community_entry(orig, orig.title, "", "이슈"))
+                progressed = True
+                if len(picked) >= limit:
+                    break
+        if not progressed:
+            break
+    return picked
+
+
+def _finalize_community_top10(
+    llm_picks: List[Dict[str, Any]],
+    items: Sequence[RawItem],
+    limit: int = 10,
+) -> List[Dict[str, Any]]:
+    result = list(llm_picks[:limit])
+    if len(result) < limit:
+        used_ids = {int(row["item_id"]) for row in result}
+        result.extend(fallback_community_top10(items, exclude_ids=used_ids, limit=limit - len(result)))
+    for idx, row in enumerate(result, start=1):
+        row["rank"] = idx
+    return result
+
+
+def cluster_and_pick_community(
     items: Sequence[RawItem],
     api_key: str = "",
     requester: Optional[LLMRequester] = None,
-) -> Tuple[List[ClusterCandidate], str]:
-    """수집 항목을 Gemini Flash로 클러스터링하고 실패 시 결정론적 폴백을 반환한다."""
+) -> Tuple[List[ClusterCandidate], List[Dict[str, Any]], str]:
+    """단일 LLM 호출로 이슈 클러스터와 핫한 커뮤글 TOP 10을 동시에 추출한다."""
     if not items:
-        return [], "fallback_rule"
+        return [], [], "fallback_rule"
 
     clean_key = (api_key or "").strip()
-    valid_ids = {item.id for item in items}
+    items_by_id = {item.id: item for item in items}
+    valid_ids = set(items_by_id.keys())
 
     if clean_key:
         req = requester or default_gemini_request
@@ -306,8 +456,23 @@ def cluster_items(
                 raw = req(model, prompt, clean_key)
                 cands = parse_llm_clusters_json(raw, valid_ids)
                 if cands:
-                    return cands, "gemini_flash"
+                    comm_picks = parse_llm_community_json(raw, items_by_id, limit=10)
+                    return cands, _finalize_community_top10(comm_picks, items, limit=10), "gemini_flash"
             except Exception:  # noqa: BLE001 - 다음 모델 또는 결정론적 폴백
                 continue
 
-    return fallback_cluster_items(items), "fallback_rule"
+    return (
+        fallback_cluster_items(items),
+        _finalize_community_top10([], items, limit=10),
+        "fallback_rule",
+    )
+
+
+def cluster_items(
+    items: Sequence[RawItem],
+    api_key: str = "",
+    requester: Optional[LLMRequester] = None,
+) -> Tuple[List[ClusterCandidate], str]:
+    """수집 항목을 Gemini Flash로 클러스터링하고 실패 시 결정론적 폴백을 반환한다."""
+    cands, _, mode = cluster_and_pick_community(items, api_key=api_key, requester=requester)
+    return cands, mode

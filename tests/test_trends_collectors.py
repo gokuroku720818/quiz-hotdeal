@@ -113,7 +113,7 @@ def test_clien_collector_preserves_anchor_href():
         raise RuntimeError("skip")
 
     items, _ = collect_all(mode="pc", fetcher=fake_fetcher)
-    clien_items = [it for it in items if it.source == "clien_ppomppu"]
+    clien_items = [it for it in items if it.source == "clien"]
     assert len(clien_items) == 1
     assert clien_items[0].url == "https://www.clien.net/service/board/park/123456"
 

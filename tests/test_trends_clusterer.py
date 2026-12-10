@@ -115,4 +115,61 @@ def test_default_gemini_request_uses_schema_thinking_budget_and_skips_thought_pa
     gen_cfg = captured["json"]["generationConfig"]
     assert "responseSchema" in gen_cfg
     assert gen_cfg["thinkingConfig"]["thinkingBudget"] == 0
+    assert "community_top10" in gen_cfg["responseSchema"]["properties"]
+
+
+def test_cluster_and_pick_community_extracts_valid_community_posts_and_blocks_non_community_ids():
+    from scripts.trends.clusterer import cluster_and_pick_community
+
+    items = [
+        RawItem(1, "portal", "google_trends", "기대수명", "https://ex/p1"),
+        RawItem(2, "news", "korean_rss", "한국 기대수명 84세", "https://ex/n2", news_source="조선일보"),
+        RawItem(3, "community", "theqoo", "오늘자 고양이 레전드 짤.jpg", "https://theqoo.net/hot/101"),
+        RawItem(4, "community", "dcinside", "자취생 3천원 꿀팁 정리", "https://gall.dcinside.com/102"),
+        RawItem(5, "community", "clien", "맥북 배터리 수명 늘리는 법", "https://www.clien.net/103"),
+    ]
+
+    def fake_requester(model: str, prompt: str, api_key: str) -> str:
+        return (
+            '{"clusters":[{"keyword":"기대수명 84세","canonical_key":"기대수명84세","summary":"기대수명 최고치","category":"생활","item_ids":[1,2]}],'
+            '"community_top10":['
+            '{"item_id":3,"title":"오늘자 고양이 레전드 짤","one_liner":"귀여운 반응 폭발한 고양이 모음","category":"유머"},'
+            '{"item_id":2,"title":"뉴스 아이디 오인","one_liner":"커뮤 아님","category":"이슈"},'
+            '{"item_id":999,"title":"환각 아이디","one_liner":"없는 글","category":"이슈"},'
+            '{"item_id":4,"title":"자취생 3천원 꿀팁","one_liner":"초간단 절약 레시피 공유","category":"생활"}'
+            "]}"
+        )
+
+    cands, comm, mode = cluster_and_pick_community(items, api_key="test-k", requester=fake_requester)
+    assert mode == "gemini_flash"
+    assert len(cands) == 1
+    # 유효한 커뮤 ID(3, 4)는 LLM 결과 반영 + 남은 커뮤 글(5)은 자동 보충되어 3건, 뉴스(2)·환각(999)은 제외
+    assert [c["item_id"] for c in comm[:2]] == [3, 4]
+    assert all(c["item_id"] in {3, 4, 5} for c in comm)
+    assert comm[0]["source"] == "theqoo"
+    assert comm[0]["source_label"] == "더쿠"
+    assert comm[0]["url"] == "https://theqoo.net/hot/101"
+    assert comm[0]["rank"] == 1
+    assert comm[0]["naver_url"].startswith("https://search.naver.com/search.naver?query=")
+
+
+def test_cluster_and_pick_community_fallback_balances_sources_and_filters_profanity():
+    from scripts.trends.clusterer import cluster_and_pick_community
+
+    items = [
+        RawItem(1, "community", "theqoo", "더쿠 인기 유머글 1", "https://theqoo.net/1"),
+        RawItem(2, "community", "theqoo", "더쿠 인기 유머글 2", "https://theqoo.net/2"),
+        RawItem(3, "community", "dcinside", "디시 실베 꿀팁 1", "https://gall.dcinside.com/3"),
+        RawItem(4, "community", "clien", "클리앙 IT 후기 1", "https://www.clien.net/4"),
+        RawItem(5, "community", "dcinside", "비속어 씨발 제목 제외 대상", "https://gall.dcinside.com/5"),
+        RawItem(6, "community", "theqoo", "◤필독◢ [로그인 보안 강화]", "https://theqoo.net/6"),
+        RawItem(7, "community", "dcinside", "실시간베스트 갤러리 이용 안내", "https://gall.dcinside.com/7"),
+    ]
+    _, comm, mode = cluster_and_pick_community(items, api_key="")
+    assert mode == "fallback_rule"
+    assert len(comm) == 4
+    assert not any("씨발" in c["title"] or "필독" in c["title"] or "이용 안내" in c["title"] for c in comm)
+    # 라운드로빈으로 초반 3개가 서로 다른 출처에서 골고루 선택됨
+    assert len({c["source"] for c in comm[:3]}) == 3
+
 

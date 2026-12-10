@@ -19,6 +19,23 @@ AXIS_LABELS = {
     "social": "소셜",
 }
 VALID_CATEGORIES = ("이슈", "연예", "스포츠", "경제", "생활", "IT")
+COMMUNITY_CATEGORIES = ("유머", "연예", "이슈", "생활", "IT", "스포츠")
+SOURCE_LABELS = {
+    "google_trends": "구글 트렌드",
+    "signal_bz": "시그널",
+    "nate_issue": "네이트",
+    "fmkorea": "에펨코리아",
+    "theqoo": "더쿠",
+    "dcinside": "디시인사이드",
+    "clien": "클리앙",
+    "ppomppu": "뽐뿌",
+    "clien_ppomppu": "클리앙·뽐뿌",
+    "google_news_kr": "구글 뉴스",
+    "korean_rss": "주요 언론사",
+    "naver_ranking": "네이버 뉴스",
+    "youtube_kr": "유튜브",
+    "x_trends_kr": "X 트렌드",
+}
 
 _CONTROL_CHARS_RE = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 _CANONICAL_STRIP_RE = re.compile(r"[^0-9a-zA-Z가-힣\u4e00-\u9fff]+")

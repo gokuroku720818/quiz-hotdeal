@@ -1,15 +1,16 @@
 {
   "version": 2,
-  "updated_at": "2026-12-10T15:00:12+09:00",
+  "updated_at": "2026-12-10T15:26:28+09:00",
   "runner": "pc_local",
   "clustering_mode": "gemini_flash",
-  "collected_count": 194,
+  "collected_count": 204,
   "sources_ok": [
     "google_trends",
     "nate_issue",
     "signal_bz",
-    "clien_ppomppu",
+    "clien",
     "dcinside",
+    "ppomppu",
     "theqoo",
     "google_news_kr",
     "korean_rss",
@@ -22,12 +23,12 @@
   ],
   "items": [
     {
-      "keyword": "국회 정문 차량 화재",
-      "canonical_key": "국회차량화재",
-      "summary": "국회 정문 인근을 지나던 차량에서 폭발음과 함께 불이 나 운전자가 의식을 잃은 상태로 병원으로 긴급 이송되었습니다.",
+      "keyword": "조희대 대법원장 탄핵",
+      "canonical_key": "조희대탄핵",
+      "summary": "국회가 조희대 대법원장 탄핵안 표결을 앞둔 가운데 판사들의 반대 성명이 잇따르고 국회 앞에서는 차량 분신 소동이 벌어졌다.",
       "category": "이슈",
-      "score": 101.92,
-      "burst_label": "NEW",
+      "score": 142.33,
+      "burst_label": "급상승",
       "axes": [
         "portal",
         "community",
@@ -40,54 +41,56 @@
         "뉴스",
         "소셜"
       ],
-      "source_count": 6,
-      "mention_count": 8,
+      "source_count": 7,
+      "mention_count": 18,
       "representative_news": {
-        "title": "국회 정문 지나던 차량서 불…운전자 병원 이송",
-        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE12VnlfZmwtTmtrZnlZZm5TQWZURkZvMlIweU1IQ1JMY1lHMzRjSTJ1NHRnZF9GMFFaa29YQUJmdzAxcjN1TG9feldHYVVpS1daNXNOaFR4SnNBZ1k?oc=5",
-        "source": "KBS 뉴스"
+        "title": "[단독]“국회의원들, 브레이크 밟아달라”…대법원장 탄핵 표결 앞두고 판사들 반대 잇달아",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9LcERMTFIwalVOQmloMmphcEFOODhZWlBZZ09ySFJKbjJSUDhxNENMRUkyWTVfd1pZS0pWNjExbHFtOUJDYV9UcUhrME1RNWc2T3hESXRUSkZQUQ?oc=5",
+        "source": "경향신문"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B5%AD%ED%9A%8C%20%EC%A0%95%EB%AC%B8%20%EC%B0%A8%EB%9F%89%20%ED%99%94%EC%9E%AC",
-      "google_url": "https://www.google.com/search?q=%EA%B5%AD%ED%9A%8C%20%EC%A0%95%EB%AC%B8%20%EC%B0%A8%EB%9F%89%20%ED%99%94%EC%9E%AC",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
+      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
       "rank": 1,
-      "rank_change": "NEW"
+      "rank_change": 1
     },
     {
-      "keyword": "한준호 청문회 논란",
-      "canonical_key": "한준호청문회",
-      "summary": "한준호 의원이 청문회에서 경찰 계급 질문에 오답을 말하고 학력 관련 논란 및 보도 무마 청탁 의혹까지 휩싸이며 집중 조명을 받았습니다.",
+      "keyword": "국회 앞 차량 화재",
+      "canonical_key": "국회차량화재",
+      "summary": "국회 정문 앞에서 폭발음과 함께 차량 화재 및 분신 추정 사고가 발생해 운전자가 병원으로 이송되었다.",
       "category": "이슈",
-      "score": 91.75,
-      "burst_label": "",
+      "score": 116.94,
+      "burst_label": "급상승",
       "axes": [
         "portal",
         "community",
-        "news"
+        "news",
+        "social"
       ],
       "axis_labels": [
         "포털",
         "커뮤니티",
-        "뉴스"
+        "뉴스",
+        "소셜"
       ],
-      "source_count": 6,
-      "mention_count": 20,
+      "source_count": 7,
+      "mention_count": 10,
       "representative_news": {
-        "title": "한준호 “학력 콤플렉스 있었다…이력 전체가 허위·과장이란 건 유감”",
-        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE91UnBMNTVoUnFDOU9vM01GWUlWWjdLdnlfWEZOS2xuM2I2NUNqaEpGUHZISGRXd2ZIM2FMdUlSXzNucHBLQlpkYnVmQkJPV3ZFeHptSTlJWThlZklzSGZnWk1PSnd0NW5KNnJnbEwtWVJsTzFW?oc=5",
-        "source": "한겨레"
+        "title": "국회 정문 앞에선 무슨 일이···폭발음과 함께 차량 화재, 운전자 병원 이송",
+        "url": "https://n.news.naver.com/article/032/0003488200?ntype=RANKING",
+        "source": "네이버 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EB%85%BC%EB%9E%80",
-      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EB%85%BC%EB%9E%80",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B5%AD%ED%9A%8C%20%EC%95%9E%20%EC%B0%A8%EB%9F%89%20%ED%99%94%EC%9E%AC",
+      "google_url": "https://www.google.com/search?q=%EA%B5%AD%ED%9A%8C%20%EC%95%9E%20%EC%B0%A8%EB%9F%89%20%ED%99%94%EC%9E%AC",
       "rank": 2,
-      "rank_change": "NEW"
+      "rank_change": 3
     },
     {
-      "keyword": "조희대 탄핵안 표결",
-      "canonical_key": "조희대탄핵안",
-      "summary": "국회가 오후 본회의를 열고 조희대 대법원장 탄핵소추안에 대한 표결을 진행할 예정인 가운데 정치권의 긴장이 고조되고 있습니다.",
+      "keyword": "한준호 청문회 논란",
+      "canonical_key": "한준호청문회",
+      "summary": "한준호 의원이 인사청문회에서 학력 및 경력 과장 의혹에 대해 사과하고 경찰 계급 관련 질의에서 진땀을 흘렸다.",
       "category": "이슈",
-      "score": 81.99,
-      "burst_label": "NEW",
+      "score": 91.29,
+      "burst_label": "",
       "axes": [
         "portal",
         "community",
@@ -99,79 +102,23 @@
         "뉴스"
       ],
       "source_count": 5,
-      "mention_count": 7,
+      "mention_count": 21,
       "representative_news": {
-        "title": "국회, 오후 4시 본회의…‘조희대 탄핵안’ 표결할듯",
-        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA1TzU3LXNZS3IwT1BBR2FQUXRYZkw5MURDVGxicElwekVFdTh0bm1kX1B0OHRjdFJxT0NScmQtUk9pTGM3c0U2QmRrbF9yUlRJMWtOMEdjcDljT000anAxR1BwaUlfa3pQV1RRSzA0Q3BkRGlUbGhR0gFmQVVfeXFMTmdrUWF4aFFjWDZSSDVwNHpkaUE2TERWeUxELUtVSWZBd1J6WjlXOUJTRlluWjJSVnprbGtRYUdqNkhRX0RYejdlZlVEa2VxX3hkbzFTVHN3Z3JGcVZRanJ5OXlmcTZR?oc=5",
-        "source": "동아일보"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%EC%95%88%20%ED%91%9C%EA%B2%B0",
-      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%EC%95%88%20%ED%91%9C%EA%B2%B0",
-      "rank": 3,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "구자욱 SSG 이적",
-      "canonical_key": "구자욱ssg",
-      "summary": "구자욱이 SSG 랜더스로 이적하며 새 유니폼을 입고 청라에서의 새로운 도전을 시작한다는 소식이 야구팬들의 관심을 모았습니다.",
-      "category": "스포츠",
-      "score": 70.24,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "community",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "커뮤니티",
-        "뉴스"
-      ],
-      "source_count": 4,
-      "mention_count": 4,
-      "representative_news": {
-        "title": "“유니폼만 바뀌었을 뿐” 청라 시대 이끌 ‘쓱자욱’의 첫 인사",
-        "url": "https://www.hani.co.kr/arti/sports/baseball/1291397.html",
+        "title": "한준호 “학력 콤플렉스 있었다…이력 전체가 허위·과장이란 건 유감”",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE91UnBMNTVoUnFDOU9vM01GWUlWWjdLdnlfWEZOS2xuM2I2NUNqaEpGUHZISGRXd2ZIM2FMdUlSXzNucHBLQlpkYnVmQkJPV3ZFeHptSTlJWThlZklzSGZnWk1PSnd0NW5KNnJnbEwtWVJsTzFW?oc=5",
         "source": "한겨레"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B5%AC%EC%9E%90%EC%9A%B1%20SSG%20%EC%9D%B4%EC%A0%81",
-      "google_url": "https://www.google.com/search?q=%EA%B5%AC%EC%9E%90%EC%9A%B1%20SSG%20%EC%9D%B4%EC%A0%81",
-      "rank": 4,
-      "rank_change": "NEW"
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EB%85%BC%EB%9E%80",
+      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EB%85%BC%EB%9E%80",
+      "rank": 3,
+      "rank_change": -2
     },
     {
-      "keyword": "임웅순 외교장관 후보자",
-      "canonical_key": "임웅순청문회",
-      "summary": "임웅순 외교장관 후보자 인사청문회에서 북한과의 대화 재개 여건 조성 및 대미 투자 등 외교 현안에 대한 질의가 이어졌습니다.",
+      "keyword": "10대 여성 살인미수",
+      "canonical_key": "살인미수체포",
+      "summary": "술에 취한 20대 남성이 10대 여성을 다리 아래로 떨어뜨려 살인미수 혐의로 경찰에 긴급 체포됐다.",
       "category": "이슈",
-      "score": 56.63,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 4,
-      "mention_count": 6,
-      "representative_news": {
-        "title": "임웅순 \"한미간 긴밀한 공조하에 북한과 대화 재개 여건 조성\"",
-        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE83aEZMMUZQQl9vMk00RTlmSnVBcVI1VWpRd0oxRjJkdHpGbmR3V3plcUpJb0lWT25PQWRYMnJ0bFhTVzdYUWZrX3pjRzNlR25pVzM1bk4tOF8yR1ZwZHRwS1kyWWZxb0RSTjRwNlZHclBJOU13TDF2dtIBeEFVX3lxTE9NQW9Hb3puYi1KRzVOZW50elFRZExhd2VwTUxhTWNCOW1rT19yWDVIQXIxMjQyZFNkMi0telFQQ284b3NnOUdxYzhFbThQX2dSUGRKVEtjbHJ4Mko4YnlBZHBBaUFWekRGbHk5djh1cTVhQ3VSQm1GVA?oc=5",
-        "source": "MBC 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9E%84%EC%9B%85%EC%88%9C%20%EC%99%B8%EA%B5%90%EC%9E%A5%EA%B4%80%20%ED%9B%84%EB%B3%B4%EC%9E%90",
-      "google_url": "https://www.google.com/search?q=%EC%9E%84%EC%9B%85%EC%88%9C%20%EC%99%B8%EA%B5%90%EC%9E%A5%EA%B4%80%20%ED%9B%84%EB%B3%B4%EC%9E%90",
-      "rank": 5,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "10대 여성 다리 아래 유기",
-      "canonical_key": "다리밑유기사건",
-      "summary": "10대 여성을 다리 아래로 떨어뜨려 살해하려 한 20대 남성이 살인미수 혐의로 경찰에 긴급 체포되었습니다.",
-      "category": "이슈",
-      "score": 50.57,
+      "score": 46.55,
       "burst_label": "NEW",
       "axes": [
         "community",
@@ -182,73 +129,75 @@
         "뉴스"
       ],
       "source_count": 3,
-      "mention_count": 4,
+      "mention_count": 3,
       "representative_news": {
         "title": "다리 아래로 10대 여성 떨어뜨린 20대 남성 ‘살인미수 혐의’ 체포",
         "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9fbzhfNDV4SUxLcnZSWklkODFualpvVnZCZUc2cVVLbkwxLW9PQ1Radms1Y1Yxa1VBYzZ6alM3VkpFdS1YdkZNa2tEQ29VR2RzRWE0TGM5UGFWdw?oc=5",
         "source": "경향신문"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=10%EB%8C%80%20%EC%97%AC%EC%84%B1%20%EB%8B%A4%EB%A6%AC%20%EC%95%84%EB%9E%98%20%EC%9C%A0%EA%B8%B0",
-      "google_url": "https://www.google.com/search?q=10%EB%8C%80%20%EC%97%AC%EC%84%B1%20%EB%8B%A4%EB%A6%AC%20%EC%95%84%EB%9E%98%20%EC%9C%A0%EA%B8%B0",
+      "naver_url": "https://search.naver.com/search.naver?query=10%EB%8C%80%20%EC%97%AC%EC%84%B1%20%EC%82%B4%EC%9D%B8%EB%AF%B8%EC%88%98",
+      "google_url": "https://www.google.com/search?q=10%EB%8C%80%20%EC%97%AC%EC%84%B1%20%EC%82%B4%EC%9D%B8%EB%AF%B8%EC%88%98",
+      "rank": 4,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "삼성 구글 AI 안경",
+      "canonical_key": "ai안경출시",
+      "summary": "삼성과 구글이 협력하여 선보인 AI 안경 관련 제품과 매장 오픈런 행사가 화제다.",
+      "category": "IT",
+      "score": 46.55,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 3,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "캠핑의자 펴고 자정부터 '오픈런'…젠틀몬스터 AI안경 매장 북적",
+        "url": "https://n.news.naver.com/article/001/0016491503?ntype=RANKING",
+        "source": "네이버 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%82%BC%EC%84%B1%20%EA%B5%AC%EA%B8%80%20AI%20%EC%95%88%EA%B2%BD",
+      "google_url": "https://www.google.com/search?q=%EC%82%BC%EC%84%B1%20%EA%B5%AC%EA%B8%80%20AI%20%EC%95%88%EA%B2%BD",
+      "rank": 5,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "임웅순 북미 대화",
+      "canonical_key": "임웅순북미대화",
+      "summary": "임웅순이 한미 간 긴밀한 공조 하에 북한과 대화 재개 여건을 조성하겠다고 밝혔다.",
+      "category": "이슈",
+      "score": 36.52,
+      "burst_label": "NEW",
+      "axes": [
+        "news"
+      ],
+      "axis_labels": [
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 4,
+      "representative_news": {
+        "title": "임웅순 \"한미간 긴밀한 공조하에 북한과 대화 재개 여건 조성\"",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE83aEZMMUZQQl9vMk00RTlmSnVBcVI1VWpRd0oxRjJkdHpGbmR3V3plcUpJb0lWT25PQWRYMnJ0bFhTVzdYUWZrX3pjRzNlR25pVzM1bk4tOF8yR1ZwZHRwS1kyWWZxb0RSTjRwNlZHclBJOU13TDF2dtIBeEFVX3lxTE9NQW9Hb3puYi1KRzVOZW50elFRZExhd2VwTUxhTWNCOW1rT19yWDVIQXIxMjQyZFNkMi0telFQQ284b3NnOUdxYzhFbThQX2dSUGRKVEtjbHJ4Mko4YnlBZHBBaUFWekRGbHk5djh1cTVhQ3VSQm1GVA?oc=5",
+        "source": "MBC 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9E%84%EC%9B%85%EC%88%9C%20%EB%B6%81%EB%AF%B8%20%EB%8C%80%ED%99%94",
+      "google_url": "https://www.google.com/search?q=%EC%9E%84%EC%9B%85%EC%88%9C%20%EB%B6%81%EB%AF%B8%20%EB%8C%80%ED%99%94",
       "rank": 6,
       "rank_change": "NEW"
     },
     {
-      "keyword": "주사액 락스 혼합 사건",
-      "canonical_key": "주사액락스",
-      "summary": "환자에게 투여할 주사액에 락스와 주방세제를 섞은 30대 방사선사가 구속심사를 받는 등 충격적인 사건이 발생했습니다.",
-      "category": "이슈",
-      "score": 33.62,
-      "burst_label": "NEW",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 2,
-      "mention_count": 3,
-      "representative_news": {
-        "title": "환자에 투여할 주사액에 락스·주방세제 섞은 30대 방사선사 구속심사",
-        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9xZ2R3cFNBY2FtZWcwQUxjQmJyVUk5Z2I5ajZYZDgzaTFXLXhLdnh2aFkyV2J1Q29CWHMzNHhtX1E0XzRSRmVjTE5uNVk5OXQ3WTFlS0ZQQ21DSHR1TGZreUE5cnY4aFRZa2wyM0hZNlhIcGhoaGU00gF3QVVfeXFMUFNYZ1FhOGdhZ3Y4aDF1cjRUVjlWQlp5TDlyWUhhRjVrTGxERlpFa2hvelJRYVdGaFVUZmdobkJTcGhaeHYwanRtNkpQZ0ZKMklfM0NwdnBQQjB2a290Mk1nd0pQcVE4RjEzclFhTW1xSkpFcGFqZUU?oc=5",
-        "source": "MBC 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A3%BC%EC%82%AC%EC%95%A1%20%EB%9D%BD%EC%8A%A4%20%ED%98%BC%ED%95%A9%20%EC%82%AC%EA%B1%B4",
-      "google_url": "https://www.google.com/search?q=%EC%A3%BC%EC%82%AC%EC%95%A1%20%EB%9D%BD%EC%8A%A4%20%ED%98%BC%ED%95%A9%20%EC%82%AC%EA%B1%B4",
-      "rank": 7,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "강원도 사흘째 폭설",
-      "canonical_key": "강원도폭설",
-      "summary": "강원도 산지에 사흘째 많은 눈이 내리며 습설로 인한 피해 예방과 철저한 대비가 요구되고 있습니다.",
+      "keyword": "촉법소년 연령 하향",
+      "canonical_key": "촉법소년하향",
+      "summary": "정부가 소년범 처벌 연령을 13세로 낮추는 방안을 추진하는 가운데 실효성을 두고 찬반 논란이 거세지고 있다.",
       "category": "생활",
-      "score": 29.88,
-      "burst_label": "NEW",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 2,
-      "mention_count": 2,
-      "representative_news": {
-        "title": "오늘도 이어지는 겨울비, 강원도 산지 많은 ‘습설’",
-        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5lOUx6Njl6X0syWVdmekRDQnpyRjlfWVd4RVFqWlJwR2phUkFGQUg1R3c0ZXBJdFFmbWU1TUl3RUdPVnZPSU1JaklUdmtJY19zMGJQeHlpRzVzd01jcTZ2VVpzR2RrRWpBeThaTGxZUFItQQ?oc=5",
-        "source": "한겨레"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%95%EC%9B%90%EB%8F%84%20%EC%82%AC%ED%9D%98%EC%A7%B8%20%ED%8F%AD%EC%84%A4",
-      "google_url": "https://www.google.com/search?q=%EA%B0%95%EC%9B%90%EB%8F%84%20%EC%82%AC%ED%9D%98%EC%A7%B8%20%ED%8F%AD%EC%84%A4",
-      "rank": 8,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "박진영 독립유공자 기부",
-      "canonical_key": "박진영기부",
-      "summary": "가수 겸 프로듀서 박진영이 유퀴즈 상금에 사비를 더해 독립유공자 후손들에게 5100만 원을 기부해 훈훈함을 자아냈습니다.",
-      "category": "연예",
-      "score": 14.38,
+      "score": 32.15,
       "burst_label": "",
       "axes": [
         "community",
@@ -259,41 +208,205 @@
         "뉴스"
       ],
       "source_count": 2,
-      "mention_count": 2,
+      "mention_count": 3,
       "representative_news": {
-        "title": "유퀴즈 상금에 사비 5000만원 보태 ‘쾌척’···‘100일의 거짓말’ 박진영, 독립유공자 후손들에 5100만원 기부",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5jM1paSGEtcDM0U205RFhzeTZ4WGhfV0dsUUlwQmVWeTBoTWdXb1Vzb25zWFIzU1VEME5raFM4Um9SblFod09tM1NMLTZEYnR4Zm1aNjNpUmZ6Zw?oc=5",
-        "source": "경향신문"
+        "title": "보호시설 인프라 개선없이 ‘소년범 처벌’ 연령부터 낮춘 정부",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE8yT2lqODdrbmhzMDMxcnF3ZGR6UmxMMWxhQnduR2ExYkNYamxlZzBCWk8yZHNzQlRqMUt5aTRGQ2tGLUZidnFaYjZMaG9BTmdLa3FHelFTY2RmUjNGeEJYV1NzeUkwSUxZZ3lhM3phdzFrZw?oc=5",
+        "source": "한겨레"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%95%EC%A7%84%EC%98%81%20%EB%8F%85%EB%A6%BD%EC%9C%A0%EA%B3%B5%EC%9E%90%20%EA%B8%B0%EB%B6%80",
-      "google_url": "https://www.google.com/search?q=%EB%B0%95%EC%A7%84%EC%98%81%20%EB%8F%85%EB%A6%BD%EC%9C%A0%EA%B3%B5%EC%9E%90%20%EA%B8%B0%EB%B6%80",
-      "rank": 9,
-      "rank_change": 1
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%B4%89%EB%B2%95%EC%86%8C%EB%85%84%20%EC%97%B0%EB%A0%B9%20%ED%95%98%ED%96%A5",
+      "google_url": "https://www.google.com/search?q=%EC%B4%89%EB%B2%95%EC%86%8C%EB%85%84%20%EC%97%B0%EB%A0%B9%20%ED%95%98%ED%96%A5",
+      "rank": 7,
+      "rank_change": 0
     },
     {
-      "keyword": "철도 노사 교섭 타결",
-      "canonical_key": "철도노사타결",
-      "summary": "철도 노사 간의 교섭이 극적으로 타결되면서 열차가 정상 운행에 돌입하여 출퇴근길 혼란을 피했습니다.",
-      "category": "경제",
-      "score": 6.93,
+      "keyword": "박진영 독립유공자 기부",
+      "canonical_key": "박진영기부",
+      "summary": "가수 박진영이 유퀴즈 상금에 사비를 보태 독립유공자 후손을 위해 5,100만 원을 기부했다.",
+      "category": "연예",
+      "score": 31.43,
       "burst_label": "",
       "axes": [
+        "community",
         "news"
       ],
       "axis_labels": [
+        "커뮤니티",
         "뉴스"
       ],
-      "source_count": 1,
-      "mention_count": 1,
+      "source_count": 3,
+      "mention_count": 3,
       "representative_news": {
-        "title": "철도 노사, 교섭 타결…오늘 열차 정상운행",
-        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9aRl96YVdMTEc5djhUTWVoQ2hSaXBUbTA0NXJrVjFsZlJ4N1hDczU0aVFiMUlCYm9NeTROdDQ2eDVEaVZZUmhHazlrX0F1Q2tfMnE1bDh0cWV4RjljcDU2X1d4aDA?oc=5",
-        "source": "한겨레"
+        "title": "박진영, 독립유공자 후손 위해 5,100만 원 기부…'유퀴즈' 상금에 사비 보탰다",
+        "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNT1I3ekZJZXVUNjdrRmdQSHY5bG5CaDJmZl9aN2NhZGJCeUNXTElEdUMzXzYzYTVQWmtvZThneTBXbVhtM1VESUlSWU9BWlhMWjgzek5DQlkxTjZYd3o0OXkzYXF2NmdRcHlXVTRXZWpUTDFVQnd0R3VqT003VVlPQnN4dmZhZw?oc=5",
+        "source": "news.sbs.co.kr"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%B2%A0%EB%8F%84%20%EB%85%B8%EC%82%AC%20%EA%B5%90%EC%84%AD%20%ED%83%80%EA%B2%B0",
-      "google_url": "https://www.google.com/search?q=%EC%B2%A0%EB%8F%84%20%EB%85%B8%EC%82%AC%20%EA%B5%90%EC%84%AD%20%ED%83%80%EA%B2%B0",
-      "rank": 10,
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%95%EC%A7%84%EC%98%81%20%EB%8F%85%EB%A6%BD%EC%9C%A0%EA%B3%B5%EC%9E%90%20%EA%B8%B0%EB%B6%80",
+      "google_url": "https://www.google.com/search?q=%EB%B0%95%EC%A7%84%EC%98%81%20%EB%8F%85%EB%A6%BD%EC%9C%A0%EA%B3%B5%EC%9E%90%20%EA%B8%B0%EB%B6%80",
+      "rank": 8,
       "rank_change": "NEW"
+    },
+    {
+      "keyword": "강기둥 쌍둥이 아빠",
+      "canonical_key": "강기둥출산",
+      "summary": "배우 강기둥이 쌍둥이 아빠가 되었다는 기쁜 소식을 전했다.",
+      "category": "연예",
+      "score": 29.88,
+      "burst_label": "NEW",
+      "axes": [
+        "portal"
+      ],
+      "axis_labels": [
+        "포털"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": null,
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%95%EA%B8%B0%EB%91%A5%20%EC%8C%8D%EB%91%A5%EC%9D%B4%20%EC%95%84%EB%B9%A0",
+      "google_url": "https://www.google.com/search?q=%EA%B0%95%EA%B8%B0%EB%91%A5%20%EC%8C%8D%EB%91%A5%EC%9D%B4%20%EC%95%84%EB%B9%A0",
+      "rank": 9,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "서울 아파트값 하락",
+      "canonical_key": "서울아파트값",
+      "summary": "서울 아파트값이 2주 연속 하락세를 기록하며 전주보다 하락 폭이 확대됐다.",
+      "category": "경제",
+      "score": 27.16,
+      "burst_label": "",
+      "axes": [
+        "portal",
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "커뮤니티",
+        "뉴스"
+      ],
+      "source_count": 3,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "서울 아파트값 −0.05% 내려…전주보다 하락폭 확대",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ORWRsb1l5THd5V3JIMHE4NWMzWVJBN0pOMGNKTWFyRkpLVlE2VTJFMEJETGNfMmVSRS0wNWpISEVsQ19ZbFhqMEtic0kwVVRCS0xvTHlKblVNc3c?oc=5",
+        "source": "KBS 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%20%EC%95%84%ED%8C%8C%ED%8A%B8%EA%B0%92%20%ED%95%98%EB%9D%BD",
+      "google_url": "https://www.google.com/search?q=%EC%84%9C%EC%9A%B8%20%EC%95%84%ED%8C%8C%ED%8A%B8%EA%B0%92%20%ED%95%98%EB%9D%BD",
+      "rank": 10,
+      "rank_change": -7
+    }
+  ],
+  "community_top10": [
+    {
+      "item_id": 30,
+      "title": "사람마다 갈리는 방 구조.jpg",
+      "one_liner": "침대와 책상 배치를 두고 네티즌들의 의견이 팽팽하게 갈린 방 구조",
+      "category": "유머",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4433333475",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%82%AC%EB%9E%8C%EB%A7%88%EB%8B%A4%20%EA%B0%88%EB%A6%AC%EB%8A%94%20%EB%B0%A9%20%EA%B5%AC%EC%A1%B0.jpg",
+      "rank": 1
+    },
+    {
+      "item_id": 74,
+      "title": "심진화 생일파티에 장영란만 온 사연",
+      "one_liner": "20명 초대했으나 장영란만 참석해 케이크 먹다 오열한 사연",
+      "category": "연예",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4433038375",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%8B%AC%EC%A7%84%ED%99%94%20%EC%83%9D%EC%9D%BC%ED%8C%8C%ED%8B%B0%EC%97%90%20%EC%9E%A5%EC%98%81%EB%9E%80%EB%A7%8C%20%EC%98%A8%20%EC%82%AC%EC%97%B0",
+      "rank": 2
+    },
+    {
+      "item_id": 132,
+      "title": "배달은 되고 오토바이는 안 된다는 아파트",
+      "one_liner": "일명 천룡인 아파트라 불리는 독특한 출입 제한 규정 논란",
+      "category": "이슈",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10218250",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%B0%EB%8B%AC%EC%9D%80%20%EB%90%98%EA%B3%A0%20%EC%98%A4%ED%86%A0%EB%B0%94%EC%9D%B4%EB%8A%94%20%EC%95%88%20%EB%90%9C%EB%8B%A4%EB%8A%94%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+      "rank": 3
+    },
+    {
+      "item_id": 158,
+      "title": "2차 세계대전 주요 강대국별 사망자 수",
+      "one_liner": "역사 속 전쟁의 참혹함을 보여주는 국가별 인명 피해 통계",
+      "category": "생활",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486021&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=2%EC%B0%A8%20%EC%84%B8%EA%B3%84%EB%8C%80%EC%A0%84%20%EC%A3%BC%EC%9A%94%20%EA%B0%95%EB%8C%80%EA%B5%AD%EB%B3%84%20%EC%82%AC%EB%A7%9D%EC%9E%90%20%EC%88%98",
+      "rank": 4
+    },
+    {
+      "item_id": 160,
+      "title": "티원 임직원 수가 두산베어스보다 많은 이유",
+      "one_liner": "스포츠 구단과 이스포츠 기업의 의외의 직원 수 비교",
+      "category": "스포츠",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486017&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%8B%B0%EC%9B%90%20%EC%9E%84%EC%A7%81%EC%9B%90%20%EC%88%98%EA%B0%80%20%EB%91%90%EC%82%B0%EB%B2%A0%EC%96%B4%EC%8A%A4%EB%B3%B4%EB%8B%A4%20%EB%A7%8E%EC%9D%80%20%EC%9D%B4%EC%9C%A0",
+      "rank": 5
+    },
+    {
+      "item_id": 182,
+      "title": "일본인이 한국 회사 다니며 충격받은 것들",
+      "one_liner": "문화 차이에서 오는 직장 생활의 신선한 포인트들",
+      "category": "유머",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=485991&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%BC%EB%B3%B8%EC%9D%B8%EC%9D%B4%20%ED%95%9C%EA%B5%AD%20%ED%9A%8C%EC%82%AC%20%EB%8B%A4%EB%8B%88%EB%A9%B0%20%EC%B6%A9%EA%B2%A9%EB%B0%9B%EC%9D%80%20%EA%B2%83%EB%93%A4",
+      "rank": 6
+    },
+    {
+      "item_id": 186,
+      "title": "시대별 가수들의 콘서트 티켓 가격 변화",
+      "one_liner": "물가 상승과 함께 변해온 대중음악 콘서트 티켓값 변천사",
+      "category": "생활",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=485981&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%8B%9C%EB%8C%80%EB%B3%84%20%EA%B0%80%EC%88%98%EB%93%A4%EC%9D%98%20%EC%BD%98%EC%84%9C%ED%8A%B8%20%ED%8B%B0%EC%BC%93%20%EA%B0%80%EA%B2%A9%20%EB%B3%80%ED%99%94",
+      "rank": 7
+    },
+    {
+      "item_id": 190,
+      "title": "미국 주식 폭락에 맥도날드로 뛰어가는 근황",
+      "one_liner": "자산 시장 하락에 밈처럼 번진 서민형 절약 풍경",
+      "category": "유머",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=485977&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%20%EC%A3%BC%EC%8B%9D%20%ED%8F%AD%EB%9D%BD%EC%97%90%20%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%EB%A1%9C%20%EB%9B%B0%EC%96%B4%EA%B0%80%EB%8A%94%20%EA%B7%BC%ED%99%A9",
+      "rank": 8
+    },
+    {
+      "item_id": 192,
+      "title": "미국 블프 주간 스위치2 판매량 1위",
+      "one_liner": "블랙프라이데이 시즌 전 세계 게이머들의 선택을 받은 콘솔",
+      "category": "IT",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=485975&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%20%EB%B8%94%ED%94%84%20%EC%A3%BC%EA%B0%84%20%EC%8A%A4%EC%9C%84%EC%B9%982%20%ED%8C%90%EB%A7%A4%EB%9F%89%201%EC%9C%84",
+      "rank": 9
+    },
+    {
+      "item_id": 200,
+      "title": "싱글벙글 귀여운 가오리들의 모습",
+      "one_liner": "바닷속에서 해맑은 표정을 짓고 있는 듯한 귀여운 가오리 사진",
+      "category": "유머",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=485967&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%8B%B1%EA%B8%80%EB%B2%99%EA%B8%80%20%EA%B7%80%EC%97%AC%EC%9A%B4%20%EA%B0%80%EC%98%A4%EB%A6%AC%EB%93%A4%EC%9D%98%20%EB%AA%A8%EC%8A%B5",
+      "rank": 10
     }
   ]
 }

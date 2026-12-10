@@ -64,8 +64,14 @@ def test_run_pipeline_skips_when_fresh_and_preserves_file_on_empty_collection(tm
 def test_run_pipeline_writes_v2_trends_and_history_atomically(tmp_path):
     out = tmp_path / "trends.json"
     hist = tmp_path / "trends_history.json"
-    fake_items = [RawItem(1, "portal", "google_trends", "실검테스트", "https://ex/1")]
-    fake_statuses = [SourceStatus("portal", "google_trends", True, 1)]
+    fake_items = [
+        RawItem(1, "portal", "google_trends", "실검테스트", "https://ex/1"),
+        RawItem(2, "community", "theqoo", "커뮤 핫글 테스트", "https://theqoo.net/hot/999"),
+    ]
+    fake_statuses = [
+        SourceStatus("portal", "google_trends", True, 1),
+        SourceStatus("community", "theqoo", True, 1),
+    ]
     res = run_pipeline(
         mode="pc",
         output_path=out,
@@ -79,4 +85,8 @@ def test_run_pipeline_writes_v2_trends_and_history_atomically(tmp_path):
     assert payload["version"] == 2
     assert payload["runner"] == "pc_local"
     assert len(payload["items"]) == 1
+    assert isinstance(payload.get("community_top10"), list)
+    assert len(payload["community_top10"]) == 1
+    assert payload["community_top10"][0]["source_label"] == "더쿠"
+    assert payload["community_top10"][0]["url"] == "https://theqoo.net/hot/999"
     assert len(json.loads(hist.read_text(encoding="utf-8"))["snapshots"]) == 1

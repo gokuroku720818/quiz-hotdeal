@@ -9,6 +9,7 @@ from urllib.parse import quote
 from scripts.trends.models import (
     AXES,
     AXIS_LABELS,
+    SOURCE_LABELS,
     ClusterCandidate,
     RawItem,
     normalize_canonical_key,
@@ -18,21 +19,6 @@ from scripts.trends.models import (
 HISTORY_MAX_SNAPSHOTS = 24
 STAGNATION_WINDOW = 6
 TOP_N = 10
-
-SOURCE_LABELS = {
-    "google_trends": "구글 트렌드",
-    "signal_bz": "시그널",
-    "nate_issue": "네이트",
-    "fmkorea": "에펨코리아",
-    "theqoo": "더쿠",
-    "dcinside": "디시인사이드",
-    "clien_ppomppu": "클리앙·뽐뿌",
-    "google_news_kr": "구글 뉴스",
-    "korean_rss": "주요 언론사",
-    "naver_ranking": "네이버 뉴스",
-    "youtube_kr": "유튜브",
-    "x_trends_kr": "X 트렌드",
-}
 
 
 def cross_multiplier(axes: Set[str], sources: Set[str]) -> float:
