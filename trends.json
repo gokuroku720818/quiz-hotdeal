@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "updated_at": "2026-12-11T04:00:54+09:00",
+  "updated_at": "2026-12-11T07:00:13+09:00",
   "runner": "pc_local",
-  "clustering_mode": "fallback_rule",
-  "collected_count": 204,
+  "clustering_mode": "gemini_flash",
+  "collected_count": 203,
   "sources_ok": [
     "google_trends",
     "nate_issue",
@@ -23,65 +23,40 @@
   ],
   "items": [
     {
-      "keyword": "트럼프 미중 무역휴전 연장",
-      "canonical_key": "트럼프미중무역휴전연장",
-      "summary": "[속보] 트럼프, '내년 1월 만료' 미중 무역휴전에 \"연장할 것\"",
+      "keyword": "한준호 골수기증 논란",
+      "canonical_key": "한준호골수기증",
+      "summary": "골수 기증을 했다고 밝혔던 한준호 후보자가 기록 확인 후 성분 헌혈이었다고 정정하며 거짓말 논란과 사퇴 압박에 직면했습니다.",
       "category": "이슈",
-      "score": 46.55,
+      "score": 95.98,
       "burst_label": "NEW",
       "axes": [
         "portal",
+        "community",
         "news"
       ],
       "axis_labels": [
         "포털",
+        "커뮤니티",
         "뉴스"
       ],
-      "source_count": 3,
-      "mention_count": 3,
+      "source_count": 7,
+      "mention_count": 13,
       "representative_news": {
-        "title": "[속보] 트럼프, '내년 1월 만료' 미중 무역휴전에 \"연장할 것\"",
-        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBuZHVEaC12QzBjTFl2c3BoWUQ3OVJfbUJEU0tQNm1aazQzU1ktc1JpMWpzVnF4U0lwT25YS0dfNjB6Vnh6dUNOeWE4bjViQmprRkFaVC1NSE1VNFHSAWBBVV95cUxNekF6bW82bjRBazJzeF9wX2NSdkIyQklkNGhvUzVybjdmYkZhT0dfYzVrVUZIaWZmOTE4VGNJdnpOQVZZc2hSS2hmMVZNZ25SRkY2VmlpNXE4T1lPdXpoa1Q?oc=5",
-        "source": "연합뉴스"
+        "title": "골수 기증했다는 한준호, 기록 들이대자 “헌혈이었다…죄송”",
+        "url": "https://n.news.naver.com/article/020/0003768893?ntype=RANKING",
+        "source": "네이버 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%8A%B8%EB%9F%BC%ED%94%84%20%EB%AF%B8%EC%A4%91%20%EB%AC%B4%EC%97%AD%ED%9C%B4%EC%A0%84%20%EC%97%B0%EC%9E%A5",
-      "google_url": "https://www.google.com/search?q=%ED%8A%B8%EB%9F%BC%ED%94%84%20%EB%AF%B8%EC%A4%91%20%EB%AC%B4%EC%97%AD%ED%9C%B4%EC%A0%84%20%EC%97%B0%EC%9E%A5",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EA%B3%A8%EC%88%98%EA%B8%B0%EC%A6%9D%20%EB%85%BC%EB%9E%80",
+      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%EA%B3%A8%EC%88%98%EA%B8%B0%EC%A6%9D%20%EB%85%BC%EB%9E%80",
       "rank": 1,
       "rank_change": "NEW"
     },
     {
-      "keyword": "한준호 성분헌혈 확인",
-      "canonical_key": "한준호성분헌혈확인",
-      "summary": "한준호, 골수 기증도 거짓말… “확인 결과 성분 헌혈” 사과",
+      "keyword": "조희대 대법원장 탄핵",
+      "canonical_key": "조희대탄핵",
+      "summary": "국회에서 조희대 대법원장 탄핵소추안이 가결되면서 헌정사 최초로 대법원장 탄핵심판이 개시되었습니다.",
       "category": "이슈",
-      "score": 46.55,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 3,
-      "mention_count": 3,
-      "representative_news": {
-        "title": "한준호, 골수 기증도 거짓말… “확인 결과 성분 헌혈” 사과",
-        "url": "https://n.news.naver.com/article/023/0004014654?ntype=RANKING",
-        "source": "네이버 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%84%B1%EB%B6%84%ED%97%8C%ED%98%88%20%ED%99%95%EC%9D%B8",
-      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%84%B1%EB%B6%84%ED%97%8C%ED%98%88%20%ED%99%95%EC%9D%B8",
-      "rank": 2,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "조희대 대법원장 담화문 발표",
-      "canonical_key": "조희대대법원장담화문발표",
-      "summary": "‘尹 탄핵’ 국회 측 대리인도 “조희대 대법원장 탄핵 반대”",
-      "category": "이슈",
-      "score": 44.79,
+      "score": 60.21,
       "burst_label": "",
       "axes": [
         "portal",
@@ -93,102 +68,131 @@
         "커뮤니티",
         "뉴스"
       ],
-      "source_count": 4,
-      "mention_count": 5,
+      "source_count": 5,
+      "mention_count": 12,
       "representative_news": {
-        "title": "‘尹 탄핵’ 국회 측 대리인도 “조희대 대법원장 탄핵 반대”",
-        "url": "https://n.news.naver.com/article/023/0004014605?ntype=RANKING",
+        "title": "외신, 조희대 탄핵안 가결 긴급 타전···“여당·사법부 갈등 고조”",
+        "url": "https://n.news.naver.com/article/018/0006423733?ntype=RANKING",
         "source": "네이버 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%EB%8B%B4%ED%99%94%EB%AC%B8%20%EB%B0%9C%ED%91%9C",
-      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%EB%8B%B4%ED%99%94%EB%AC%B8%20%EB%B0%9C%ED%91%9C",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
+      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
+      "rank": 2,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "이스라엘 네타냐후 실각",
+      "canonical_key": "네타냐후실각",
+      "summary": "이스라엘 의회 신임투표를 통과한 아이젠코트가 새 총리로 취임하며 네타냐후의 19년 집권이 종료되었습니다.",
+      "category": "이슈",
+      "score": 53.85,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 5,
+      "mention_count": 5,
+      "representative_news": {
+        "title": "[속보] 아이젠코트, 이스라엘 의회 신임투표 통과…네타냐후 실각",
+        "url": "https://n.news.naver.com/article/008/0005453914?ntype=RANKING",
+        "source": "네이버 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EB%84%A4%ED%83%80%EB%83%90%ED%9B%84%20%EC%8B%A4%EA%B0%81",
+      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EB%84%A4%ED%83%80%EB%83%90%ED%9B%84%20%EC%8B%A4%EA%B0%81",
       "rank": 3,
       "rank_change": "NEW"
     },
     {
-      "keyword": "슈화 합성 사진 분노",
-      "canonical_key": "슈화합성사진분노",
-      "summary": "슈화 합성 사진 분노",
+      "keyword": "위성락 핵잠 협의 재개",
+      "canonical_key": "위성락핵잠협의",
+      "summary": "방미 중인 위성락 의원이 미국과 핵추진 잠수함 및 농축 재처리 협의를 신속히 재개하기로 합의했습니다.",
       "category": "이슈",
-      "score": 41.38,
+      "score": 50.57,
       "burst_label": "NEW",
       "axes": [
         "portal",
-        "community"
+        "news"
       ],
       "axis_labels": [
         "포털",
-        "커뮤니티"
+        "뉴스"
       ],
-      "source_count": 2,
-      "mention_count": 2,
+      "source_count": 4,
+      "mention_count": 4,
       "representative_news": {
-        "title": "본인 사진 수정해서 올린 인스타에 댓글 박은 아이들 슈화 ㄷㄷ",
-        "url": "https://theqoo.net/hot/4433705282",
-        "source": "더쿠"
+        "title": "위성락 “미국과 핵잠·농축·재처리 협의 신속 재개 합의”",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9WQWNPaVhCZU9MclZxWTF5RXJxNDRxeFdyRENwS05SVjRpeEY5SmdoTnBlcXRnSGczbVFidXdrczVmTTcwRC1GcjNUalBlUHBrcmthVGVtd1RuaVE3QmxyOHlsWXpYdEpDWTBaYzFMNA?oc=5",
+        "source": "한겨레"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%8A%88%ED%99%94%20%ED%95%A9%EC%84%B1%20%EC%82%AC%EC%A7%84%20%EB%B6%84%EB%85%B8",
-      "google_url": "https://www.google.com/search?q=%EC%8A%88%ED%99%94%20%ED%95%A9%EC%84%B1%20%EC%82%AC%EC%A7%84%20%EB%B6%84%EB%85%B8",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9C%84%EC%84%B1%EB%9D%BD%20%ED%95%B5%EC%9E%A0%20%ED%98%91%EC%9D%98%20%EC%9E%AC%EA%B0%9C",
+      "google_url": "https://www.google.com/search?q=%EC%9C%84%EC%84%B1%EB%9D%BD%20%ED%95%B5%EC%9E%A0%20%ED%98%91%EC%9D%98%20%EC%9E%AC%EA%B0%9C",
       "rank": 4,
       "rank_change": "NEW"
     },
     {
-      "keyword": "조희대 탄핵 우려 증가",
-      "canonical_key": "조희대탄핵우려증가",
-      "summary": "조희대 탄핵 우려 증가",
-      "category": "이슈",
-      "score": 41.38,
+      "keyword": "미국 11월 소비자물가",
+      "canonical_key": "미국물가지표",
+      "summary": "미국의 11월 소비자물가지수가 3.7% 상승하며 시장 예상치에 부합하는 흐름을 보였습니다.",
+      "category": "경제",
+      "score": 46.55,
       "burst_label": "NEW",
       "axes": [
         "portal",
-        "community"
-      ],
-      "axis_labels": [
-        "포털",
-        "커뮤니티"
-      ],
-      "source_count": 2,
-      "mention_count": 2,
-      "representative_news": {
-        "title": "[속보] 조희대, 탄핵 사유 6개 반박…“계엄 때 강경한 성명서 마련해 공표할 준비했다”",
-        "url": "https://theqoo.net/hot/4433613048",
-        "source": "더쿠"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EC%9A%B0%EB%A0%A4%20%EC%A6%9D%EA%B0%80",
-      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EC%9A%B0%EB%A0%A4%20%EC%A6%9D%EA%B0%80",
-      "rank": 5,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "이 대통령, 주식 얘기에 “저도 가슴 콱",
-      "canonical_key": "이대통령주식얘기에저도가슴콱",
-      "summary": "이 대통령, 주식 얘기에 “저도 가슴 콱 막힌다…지금은 조정 국면”",
-      "category": "이슈",
-      "score": 33.62,
-      "burst_label": "NEW",
-      "axes": [
         "news"
       ],
       "axis_labels": [
+        "포털",
         "뉴스"
       ],
       "source_count": 3,
       "mention_count": 3,
       "representative_news": {
-        "title": "이 대통령, 주식 얘기에 “저도 가슴 콱 막힌다…지금은 조정 국면”",
-        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9yV20xZlE1MXJwRndjMjU0Vko3bU1iWER0dzZnb0pPLVRmR3h4bTZ0WS03WE5iSDM3S1JxeUpOOF9ZX2tyT3YzbENrRjBtby0tNGRjTnp4c2VaWFRFZ2wtdmpZcUNnc0xnZ3Rn?oc=5",
-        "source": "한겨레"
+        "title": "미국 11월 소비자물가 전월 대비 0.1%↓…예상치 부합",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE12d3V6elBVVUxSSGRxNGNRMW9RY1c0RWtXWUg4SHQwcW1CMkphRWJfcFlvUVdvVUhDNVg3UzFxUEVGZjcxQy1xYmstcWpMOWhWSHRPNFVTX252cGs?oc=5",
+        "source": "KBS 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%20%EB%8C%80%ED%86%B5%EB%A0%B9%2C%20%EC%A3%BC%EC%8B%9D%20%EC%96%98%EA%B8%B0%EC%97%90%20%E2%80%9C%EC%A0%80%EB%8F%84%20%EA%B0%80%EC%8A%B4%20%EC%BD%B1",
-      "google_url": "https://www.google.com/search?q=%EC%9D%B4%20%EB%8C%80%ED%86%B5%EB%A0%B9%2C%20%EC%A3%BC%EC%8B%9D%20%EC%96%98%EA%B8%B0%EC%97%90%20%E2%80%9C%EC%A0%80%EB%8F%84%20%EA%B0%80%EC%8A%B4%20%EC%BD%B1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%2011%EC%9B%94%20%EC%86%8C%EB%B9%84%EC%9E%90%EB%AC%BC%EA%B0%80",
+      "google_url": "https://www.google.com/search?q=%EB%AF%B8%EA%B5%AD%2011%EC%9B%94%20%EC%86%8C%EB%B9%84%EC%9E%90%EB%AC%BC%EA%B0%80",
+      "rank": 5,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "뉴욕증시 급락",
+      "canonical_key": "뉴욕증시급락",
+      "summary": "추가 긴축 우려와 AI 투자 불안감이 겹치면서 뉴욕증시 주요 지수가 일제히 급락세를 기록했습니다.",
+      "category": "경제",
+      "score": 41.38,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": {
+        "title": "뉴욕증시, 추가 긴축·AI 투자 불안에 일제히 급락…다우 3.1%↓",
+        "url": "https://www.yna.co.kr/view/AKR20261211009251072",
+        "source": "연합뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%89%B4%EC%9A%95%EC%A6%9D%EC%8B%9C%20%EA%B8%89%EB%9D%BD",
+      "google_url": "https://www.google.com/search?q=%EB%89%B4%EC%9A%95%EC%A6%9D%EC%8B%9C%20%EA%B8%89%EB%9D%BD",
       "rank": 6,
       "rank_change": "NEW"
     },
     {
-      "keyword": "BWF 투어 조별리그 2차전",
-      "canonical_key": "bwf투어조별리그2차전",
-      "summary": "BWF 투어 조별리그 2차전",
-      "category": "이슈",
+      "keyword": "김가원 치어리더",
+      "canonical_key": "김가원치어리더",
+      "summary": "치어리더 김가원의 상큼하고 매력적인 근황과 사진들이 대중의 시선을 사로잡았습니다.",
+      "category": "연예",
       "score": 29.88,
       "burst_label": "NEW",
       "axes": [
@@ -200,41 +204,41 @@
       "source_count": 2,
       "mention_count": 2,
       "representative_news": null,
-      "naver_url": "https://search.naver.com/search.naver?query=BWF%20%ED%88%AC%EC%96%B4%20%EC%A1%B0%EB%B3%84%EB%A6%AC%EA%B7%B8%202%EC%B0%A8%EC%A0%84",
-      "google_url": "https://www.google.com/search?q=BWF%20%ED%88%AC%EC%96%B4%20%EC%A1%B0%EB%B3%84%EB%A6%AC%EA%B7%B8%202%EC%B0%A8%EC%A0%84",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B9%80%EA%B0%80%EC%9B%90%20%EC%B9%98%EC%96%B4%EB%A6%AC%EB%8D%94",
+      "google_url": "https://www.google.com/search?q=%EA%B9%80%EA%B0%80%EC%9B%90%20%EC%B9%98%EC%96%B4%EB%A6%AC%EB%8D%94",
       "rank": 7,
       "rank_change": "NEW"
     },
     {
-      "keyword": "골수기증했다던 한준호 \"헌혈이었다\"‥靑관계자",
-      "canonical_key": "골수기증했다던한준호헌혈이었다靑관계자",
-      "summary": "골수기증했다던 한준호 \"헌혈이었다\"‥靑관계자 문자도 구설",
-      "category": "이슈",
+      "keyword": "밀란 대 선덜랜드",
+      "canonical_key": "밀란선덜랜드",
+      "summary": "해외 축구 매치업인 밀란과 선덜랜드의 경기 일정에 스포츠 팬들의 관심이 쏠렸습니다.",
+      "category": "스포츠",
       "score": 29.88,
       "burst_label": "NEW",
       "axes": [
-        "news"
+        "portal"
       ],
       "axis_labels": [
-        "뉴스"
+        "포털"
       ],
       "source_count": 2,
       "mention_count": 2,
       "representative_news": {
-        "title": "골수기증했다던 한준호 \"헌혈이었다\"‥靑관계자 문자도 구설",
-        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBqTllVbE1hZFN0My0wakppTi1ZUi1oQjY3ZkVWZER4STJlTmVIaGV2MHR3QlRZN3VRVUdheFkzZDhxOU5FT2JKRHhpbkhRNGdhVm0yN2VDb2RNUWpUOWg2RDhBVldkcFpWVDNZUG1mMXQ5UGlJd2EyMtIBeEFVX3lxTE93b3QtR1BiZWtkU0JBWTVBM3dsdnNwcUdDcE5MZ3J2Y2RkRmZ0WDZWYW9DS2dhc2E3cnBzY0hHRkVkRmhadmhLNGpxTE5yakN6MHpzSEJOZktPdTBBOUFhb3Vkbi0xSEFiT0c0M0hSdG0yRm5kMzBEbQ?oc=5",
-        "source": "MBC 뉴스"
+        "title": "밀란 대 선덜랜드",
+        "url": "https://www.yonhapnewstv.co.kr/news/MYH20261207235301EoO",
+        "source": "연합뉴스TV"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B3%A8%EC%88%98%EA%B8%B0%EC%A6%9D%ED%96%88%EB%8B%A4%EB%8D%98%20%ED%95%9C%EC%A4%80%ED%98%B8%20%22%ED%97%8C%ED%98%88%EC%9D%B4%EC%97%88%EB%8B%A4%22%E2%80%A5%E9%9D%91%EA%B4%80%EA%B3%84%EC%9E%90",
-      "google_url": "https://www.google.com/search?q=%EA%B3%A8%EC%88%98%EA%B8%B0%EC%A6%9D%ED%96%88%EB%8B%A4%EB%8D%98%20%ED%95%9C%EC%A4%80%ED%98%B8%20%22%ED%97%8C%ED%98%88%EC%9D%B4%EC%97%88%EB%8B%A4%22%E2%80%A5%E9%9D%91%EA%B4%80%EA%B3%84%EC%9E%90",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%80%EB%9E%80%20%EB%8C%80%20%EC%84%A0%EB%8D%9C%EB%9E%9C%EB%93%9C",
+      "google_url": "https://www.google.com/search?q=%EB%B0%80%EB%9E%80%20%EB%8C%80%20%EC%84%A0%EB%8D%9C%EB%9E%9C%EB%93%9C",
       "rank": 8,
       "rank_change": "NEW"
     },
     {
-      "keyword": "김여정 핵보유국 지위 불가침",
-      "canonical_key": "김여정핵보유국지위불가침",
-      "summary": "김여정 핵보유국 지위 불가침",
-      "category": "이슈",
+      "keyword": "트럼프 미중 무역휴전",
+      "canonical_key": "미중무역휴전",
+      "summary": "트럼프 대통령이 미중 간의 무역 휴전을 연장할 것이라는 전망이 나오며 시장의 주목을 받고 있습니다.",
+      "category": "경제",
       "score": 29.88,
       "burst_label": "NEW",
       "axes": [
@@ -246,17 +250,17 @@
       "source_count": 2,
       "mention_count": 2,
       "representative_news": null,
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B9%80%EC%97%AC%EC%A0%95%20%ED%95%B5%EB%B3%B4%EC%9C%A0%EA%B5%AD%20%EC%A7%80%EC%9C%84%20%EB%B6%88%EA%B0%80%EC%B9%A8",
-      "google_url": "https://www.google.com/search?q=%EA%B9%80%EC%97%AC%EC%A0%95%20%ED%95%B5%EB%B3%B4%EC%9C%A0%EA%B5%AD%20%EC%A7%80%EC%9C%84%20%EB%B6%88%EA%B0%80%EC%B9%A8",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%8A%B8%EB%9F%BC%ED%94%84%20%EB%AF%B8%EC%A4%91%20%EB%AC%B4%EC%97%AD%ED%9C%B4%EC%A0%84",
+      "google_url": "https://www.google.com/search?q=%ED%8A%B8%EB%9F%BC%ED%94%84%20%EB%AF%B8%EC%A4%91%20%EB%AC%B4%EC%97%AD%ED%9C%B4%EC%A0%84",
       "rank": 9,
       "rank_change": "NEW"
     },
     {
-      "keyword": "사상 첫 대법원장 탄핵안 통과…“역사적",
-      "canonical_key": "사상첫대법원장탄핵안통과역사적",
-      "summary": "사상 첫 대법원장 탄핵안 통과…“역사적 사명감” “역사의 죄인”",
-      "category": "이슈",
-      "score": 29.88,
+      "keyword": "이 대통령 주식 발언",
+      "canonical_key": "대통령주식발언",
+      "summary": "이 대통령이 주식 시장과 관련해 가슴이 콱 막힌다며 현재 시장은 조정 국면이라고 언급했습니다.",
+      "category": "경제",
+      "score": 25.86,
       "burst_label": "NEW",
       "axes": [
         "news"
@@ -264,128 +268,128 @@
       "axis_labels": [
         "뉴스"
       ],
-      "source_count": 2,
-      "mention_count": 2,
+      "source_count": 1,
+      "mention_count": 3,
       "representative_news": {
-        "title": "사상 첫 대법원장 탄핵안 통과…“역사적 사명감” “역사의 죄인”",
-        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFB0MXduR0pmTi1vdE43aDVqa3FPQTBCQm01OHkzSE9RVENnZXFVdXJSSHRNWWNnLUlMaWltNzJUQjd6OW5OcGFJYjF5SEtIVk9OaWJPTXRqSFp2RkxVT09aVDBKaGtXalh4N184NEhyYzdxVjJR?oc=5",
-        "source": "한겨레"
+        "title": "李 “코스피 5000, 임기 말에나 갈 줄 알았다…너무 빨리 올라 불안”",
+        "url": "https://n.news.naver.com/article/018/0006423703?ntype=RANKING",
+        "source": "네이버 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%82%AC%EC%83%81%20%EC%B2%AB%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%EC%95%88%20%ED%86%B5%EA%B3%BC%E2%80%A6%E2%80%9C%EC%97%AD%EC%82%AC%EC%A0%81",
-      "google_url": "https://www.google.com/search?q=%EC%82%AC%EC%83%81%20%EC%B2%AB%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%EC%95%88%20%ED%86%B5%EA%B3%BC%E2%80%A6%E2%80%9C%EC%97%AD%EC%82%AC%EC%A0%81",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%20%EB%8C%80%ED%86%B5%EB%A0%B9%20%EC%A3%BC%EC%8B%9D%20%EB%B0%9C%EC%96%B8",
+      "google_url": "https://www.google.com/search?q=%EC%9D%B4%20%EB%8C%80%ED%86%B5%EB%A0%B9%20%EC%A3%BC%EC%8B%9D%20%EB%B0%9C%EC%96%B8",
       "rank": 10,
       "rank_change": "NEW"
     }
   ],
   "community_top10": [
     {
-      "item_id": 10,
-      "title": "공지가 길다면 한번씩 눌러서 읽어주시면 됩니다.",
-      "one_liner": "",
+      "item_id": 46,
+      "title": "양양 놀러왔는데 누가 강아지 버렸나봐ㅅㅂ",
+      "one_liner": "휴가지 양양에서 유기견을 발견한 다급한 사연과 분노.",
       "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/2984500576",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B3%B5%EC%A7%80%EA%B0%80%20%EA%B8%B8%EB%8B%A4%EB%A9%B4%20%ED%95%9C%EB%B2%88%EC%94%A9%20%EB%88%8C%EB%9F%AC%EC%84%9C%20%EC%9D%BD%EC%96%B4%EC%A3%BC%EC%8B%9C%EB%A9%B4%20%EB%90%A9%EB%8B%88%EB%8B%A4.",
+      "url": "https://theqoo.net/hot/4433764522",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%96%91%EC%96%91%20%EB%86%80%EB%9F%AC%EC%99%94%EB%8A%94%EB%8D%B0%20%EB%88%84%EA%B0%80%20%EA%B0%95%EC%95%84%EC%A7%80%20%EB%B2%84%EB%A0%B8%EB%82%98%EB%B4%90%E3%85%85%E3%85%82",
       "rank": 1
     },
     {
-      "item_id": 92,
-      "title": "[호갤] 좋아하는 짤들",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486344&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%ED%98%B8%EA%B0%A4%5D%20%EC%A2%8B%EC%95%84%ED%95%98%EB%8A%94%20%EC%A7%A4%EB%93%A4",
+      "item_id": 58,
+      "title": "본인 사진 수정해서 올린 인스타에 댓글 박은 아이들 슈화 ㄷㄷ",
+      "one_liner": "(여자)아이들 슈화가 인스타 게시물에 남긴 솔직한 댓글 반응.",
+      "category": "연예",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4433705282",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B3%B8%EC%9D%B8%20%EC%82%AC%EC%A7%84%20%EC%88%98%EC%A0%95%ED%95%B4%EC%84%9C%20%EC%98%AC%EB%A6%B0%20%EC%9D%B8%EC%8A%A4%ED%83%80%EC%97%90%20%EB%8C%93%EA%B8%80%20%EB%B0%95%EC%9D%80%20%EC%95%84%EC%9D%B4%EB%93%A4%20%EC%8A%88%ED%99%94%20%E3%84%B7%E3%84%B7",
       "rank": 2
     },
     {
-      "item_id": 144,
-      "title": "클리앙 공식 앱 출시 안내 -1.2.0 업데이트",
-      "one_liner": "",
+      "item_id": 68,
+      "title": "반년간 있었던 범죄들 한남이 아니라 한녀가 했어봐",
+      "one_liner": "최근 범죄 관련 성별 반응을 주제로 커뮤니티에서 벌어진 갑론을박.",
       "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/annonce/19271722",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%81%B4%EB%A6%AC%EC%95%99%20%EA%B3%B5%EC%8B%9D%20%EC%95%B1%20%EC%B6%9C%EC%8B%9C%20%EC%95%88%EB%82%B4%20-1.2.0%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4433646085",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%98%EB%85%84%EA%B0%84%20%EC%9E%88%EC%97%88%EB%8D%98%20%EB%B2%94%EC%A3%84%EB%93%A4%20%ED%95%9C%EB%82%A8%EC%9D%B4%20%EC%95%84%EB%8B%88%EB%9D%BC%20%ED%95%9C%EB%85%80%EA%B0%80%20%ED%96%88%EC%96%B4%EB%B4%90",
       "rank": 3
     },
     {
-      "item_id": 174,
-      "title": "가난할수록 돈 많이 사용하는 곳 20가지 jpg 14",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "ppomppu",
-      "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10219776",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%80%EB%82%9C%ED%95%A0%EC%88%98%EB%A1%9D%20%EB%8F%88%20%EB%A7%8E%EC%9D%B4%20%EC%82%AC%EC%9A%A9%ED%95%98%EB%8A%94%20%EA%B3%B3%2020%EA%B0%80%EC%A7%80%20jpg%2014",
+      "item_id": 114,
+      "title": "씨발 너네는 Y70같은거 사지 마라...",
+      "one_liner": "PC 케이스 Y70을 직접 구매하고 뼈저리게 후기 남긴 유저의 절규.",
+      "category": "IT",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486394&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%94%A8%EB%B0%9C%20%EB%84%88%EB%84%A4%EB%8A%94%20Y70%EA%B0%99%EC%9D%80%EA%B1%B0%20%EC%82%AC%EC%A7%80%20%EB%A7%88%EB%9D%BC...",
       "rank": 4
     },
     {
-      "item_id": 18,
-      "title": "한양대 시국선언문",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4433910531",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%96%91%EB%8C%80%20%EC%8B%9C%EA%B5%AD%EC%84%A0%EC%96%B8%EB%AC%B8",
+      "item_id": 140,
+      "title": "미친 맥도날드 뭐냐 ㅅㅂ ㅋㅋㅋㅋㅋㅋ",
+      "one_liner": "맥도날드 이용 중 당황스럽고 웃긴 상황을 마주한 커뮤니티 회원.",
+      "category": "유머",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486368&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EC%B9%9C%20%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EB%AD%90%EB%83%90%20%E3%85%85%E3%85%82%20%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B",
       "rank": 5
     },
     {
-      "item_id": 95,
-      "title": "[S갤] 입단식에서 혼자 L세레머니 반대로 하는 바보형…gif",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486342&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5BS%EA%B0%A4%5D%20%EC%9E%85%EB%8B%A8%EC%8B%9D%EC%97%90%EC%84%9C%20%ED%98%BC%EC%9E%90%20L%EC%84%B8%EB%A0%88%EB%A8%B8%EB%8B%88%20%EB%B0%98%EB%8C%80%EB%A1%9C%20%ED%95%98%EB%8A%94%20%EB%B0%94%EB%B3%B4%ED%98%95%E2%80%A6gif",
-      "rank": 6
-    },
-    {
-      "item_id": 146,
-      "title": "[베타] 토픽 필터 기능을 추가합니다.(메인 추가)",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/annonce/19238259",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EB%B2%A0%ED%83%80%5D%20%ED%86%A0%ED%94%BD%20%ED%95%84%ED%84%B0%20%EA%B8%B0%EB%8A%A5%EC%9D%84%20%EC%B6%94%EA%B0%80%ED%95%A9%EB%8B%88%EB%8B%A4.%28%EB%A9%94%EC%9D%B8%20%EC%B6%94%EA%B0%80%29",
-      "rank": 7
-    },
-    {
-      "item_id": 176,
-      "title": "가난할수록 돈 많이 사용하는 곳 20가지 jpg",
-      "one_liner": "",
+      "item_id": 148,
+      "title": "살해 의도 없다는 살인범 수준 ㄷ",
+      "one_liner": "황당한 변명을 늘어놓는 살인범의 뻔뻔한 태도에 분노하는 여론.",
       "category": "이슈",
       "source": "ppomppu",
       "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10219776",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%80%EB%82%9C%ED%95%A0%EC%88%98%EB%A1%9D%20%EB%8F%88%20%EB%A7%8E%EC%9D%B4%20%EC%82%AC%EC%9A%A9%ED%95%98%EB%8A%94%20%EA%B3%B3%2020%EA%B0%80%EC%A7%80%20jpg",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=youtube_info&no=28158",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%82%B4%ED%95%B4%20%EC%9D%98%EB%8F%84%20%EC%97%86%EB%8B%A4%EB%8A%94%20%EC%82%B4%EC%9D%B8%EB%B2%94%20%EC%88%98%EC%A4%80%20%E3%84%B7",
+      "rank": 6
+    },
+    {
+      "item_id": 160,
+      "title": "최근 주택에 거꾸로 쳐박힌 차량 ㄷ",
+      "one_liner": "도저히 이해할 수 없는 주택가 기괴한 차량 사고 현장 포착.",
+      "category": "이슈",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=car&no=984508",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%B5%9C%EA%B7%BC%20%EC%A3%BC%ED%83%9D%EC%97%90%20%EA%B1%B0%EA%BE%B8%EB%A1%9C%20%EC%B3%90%EB%B0%95%ED%9E%8C%20%EC%B0%A8%EB%9F%89%20%E3%84%B7",
+      "rank": 7
+    },
+    {
+      "item_id": 166,
+      "title": "여사친이 사고가 났다는데",
+      "one_liner": "여사친의 돌발 교통사고 소식을 들은 작성자의 혼란스러운 심경.",
+      "category": "유머",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=problem&no=239123",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%97%AC%EC%82%AC%EC%B9%9C%EC%9D%B4%20%EC%82%AC%EA%B3%A0%EA%B0%80%20%EB%82%AC%EB%8B%A4%EB%8A%94%EB%8D%B0",
       "rank": 8
     },
     {
-      "item_id": 22,
-      "title": "해외나가서 인종차별 당하면 백인이 도와줄거 같냐 흑인이 도와줄거 같냐.twt",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4433896520",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%B4%EC%99%B8%EB%82%98%EA%B0%80%EC%84%9C%20%EC%9D%B8%EC%A2%85%EC%B0%A8%EB%B3%84%20%EB%8B%B9%ED%95%98%EB%A9%B4%20%EB%B0%B1%EC%9D%B8%EC%9D%B4%20%EB%8F%84%EC%99%80%EC%A4%84%EA%B1%B0%20%EA%B0%99%EB%83%90%20%ED%9D%91%EC%9D%B8%EC%9D%B4%20%EB%8F%84%EC%99%80%EC%A4%84%EA%B1%B0%20%EA%B0%99%EB%83%90.twt",
+      "item_id": 172,
+      "title": "ㅇㅎ) 방송하는 독서실 처자 ㄷ",
+      "one_liner": "독서실에서 라이브 방송을 진행하는 인물의 독특한 근황.",
+      "category": "유머",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=humor&no=797705",
+      "naver_url": "https://search.naver.com/search.naver?query=%E3%85%87%E3%85%8E%29%20%EB%B0%A9%EC%86%A1%ED%95%98%EB%8A%94%20%EB%8F%85%EC%84%9C%EC%8B%A4%20%EC%B2%98%EC%9E%90%20%E3%84%B7",
       "rank": 9
     },
     {
-      "item_id": 98,
-      "title": "[무갤] 요즘 공대생이 현차 사무직 입사하는법",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486340&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EB%AC%B4%EA%B0%A4%5D%20%EC%9A%94%EC%A6%98%20%EA%B3%B5%EB%8C%80%EC%83%9D%EC%9D%B4%20%ED%98%84%EC%B0%A8%20%EC%82%AC%EB%AC%B4%EC%A7%81%20%EC%9E%85%EC%82%AC%ED%95%98%EB%8A%94%EB%B2%95",
+      "item_id": 180,
+      "title": "떡볶이도 준다는 요즘 태권도 ㄷㄷ",
+      "one_liner": "학원생 유치를 위해 간식까지 챙겨주는 요즘 태권도장의 신개념 마케팅.",
+      "category": "유머",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19305926?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%96%A1%EB%B3%B6%EC%9D%B4%EB%8F%84%20%EC%A4%80%EB%8B%A4%EB%8A%94%20%EC%9A%94%EC%A6%98%20%ED%83%9C%EA%B6%8C%EB%8F%84%20%E3%84%B7%E3%84%B7",
       "rank": 10
     }
   ]
