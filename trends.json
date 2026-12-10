@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "updated_at": "2026-12-10T19:00:23+09:00",
+  "updated_at": "2026-12-10T20:00:23+09:00",
   "runner": "pc_local",
-  "clustering_mode": "gemini_flash",
+  "clustering_mode": "fallback_rule",
   "collected_count": 204,
   "sources_ok": [
     "google_trends",
@@ -23,12 +23,12 @@
   ],
   "items": [
     {
-      "keyword": "조희대 대법원장 탄핵",
-      "canonical_key": "조희대탄핵",
-      "summary": "국회가 헌정사상 처음으로 조희대 대법원장 탄핵소추안을 가결해 헌법재판소의 심판 절차가 개시됐다.",
+      "keyword": "조희대 대법원장 탄핵소추안 가결",
+      "canonical_key": "조희대대법원장탄핵소추안가결",
+      "summary": "[속보]조희대 대법원장 탄핵소추안 본회의 통과…헌정 최초",
       "category": "이슈",
-      "score": 148.06,
-      "burst_label": "급상승",
+      "score": 121.0,
+      "burst_label": "NEW",
       "axes": [
         "portal",
         "community",
@@ -42,132 +42,107 @@
         "소셜"
       ],
       "source_count": 7,
-      "mention_count": 22,
+      "mention_count": 16,
       "representative_news": {
-        "title": "“역사적 반역” “무거운 결단” 내세웠지만…조희대 탄핵, 민주당 ‘내부 결집용’ 분석도",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5mbDAwcTdtMHZvWFpWeW9jbXpLVU4zQ1lHTU5QdGl2ZWtrR3haY1U4M1lWdWNKN2NJTE1vMllGaEVhaFBDR2hjZHhiNmNydmpSXzlPckx3R3RfQQ?oc=5",
-        "source": "경향신문"
+        "title": "[속보]조희대 대법원장 탄핵소추안 본회의 통과…헌정 최초",
+        "url": "https://n.news.naver.com/article/437/0000524967?ntype=RANKING",
+        "source": "네이버 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
-      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%EC%86%8C%EC%B6%94%EC%95%88%20%EA%B0%80%EA%B2%B0",
+      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%EC%86%8C%EC%B6%94%EC%95%88%20%EA%B0%80%EA%B2%B0",
       "rank": 1,
-      "rank_change": 2
+      "rank_change": "NEW"
     },
     {
-      "keyword": "10대 여성 살인미수",
-      "canonical_key": "살인미수체포",
-      "summary": "술에 취해 10대 여성을 다리 밑으로 밀어 떨어뜨린 20대 남성이 살인미수 혐의로 경찰에 체포됐다.",
+      "keyword": "조희대",
+      "canonical_key": "조희대",
+      "summary": "국힘, 국회 본회의장 출입문 막고 ‘조희대 탄핵’ 규탄",
       "category": "이슈",
-      "score": 59.25,
-      "burst_label": "급상승",
+      "score": 94.12,
+      "burst_label": "NEW",
       "axes": [
+        "portal",
         "community",
         "news"
       ],
       "axis_labels": [
+        "포털",
         "커뮤니티",
         "뉴스"
       ],
-      "source_count": 3,
-      "mention_count": 5,
+      "source_count": 6,
+      "mention_count": 12,
       "representative_news": {
-        "title": "술 취해 다리 밑으로 10대 여성 떨어뜨려···20대 남성 ‘살인미수 혐의’ 체포",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9fbzhfNDV4SUxLcnZSWklkODFualpvVnZCZUc2cVVLbkwxLW9PQ1Radms1Y1Yxa1VBYzZ6alM3VkpFdS1YdkZNa2tEQ29VR2RzRWE0TGM5UGFWdw?oc=5",
-        "source": "경향신문"
+        "title": "국힘, 국회 본회의장 출입문 막고 ‘조희대 탄핵’ 규탄",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE93ZjVjMV81MG1jbVJ5Rm5JU2tFbHpnYno4ak95a0JTd2VZS1BmN0tSZ3YyR1lRd0wtc0txLWFtYWxoOUctNkRId3NLTDZac1VWTUFQM0U2VHgtR3phTHBEQlhvOWRfWGZrZ1U0QWdvZ2dWWjJu?oc=5",
+        "source": "한겨레"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=10%EB%8C%80%20%EC%97%AC%EC%84%B1%20%EC%82%B4%EC%9D%B8%EB%AF%B8%EC%88%98",
-      "google_url": "https://www.google.com/search?q=10%EB%8C%80%20%EC%97%AC%EC%84%B1%20%EC%82%B4%EC%9D%B8%EB%AF%B8%EC%88%98",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80",
+      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80",
       "rank": 2,
       "rank_change": "NEW"
     },
     {
-      "keyword": "치이카와 해피밀 사재기",
-      "canonical_key": "치이카와사재기",
-      "summary": "맥도날드 해피밀 세트로 출시된 치이카와 장난감을 구하기 위한 새벽 줄서기와 사재기 논란이 빚어졌다.",
-      "category": "생활",
+      "keyword": "주사액 락스 방사선사 구속",
+      "canonical_key": "주사액락스방사선사구속",
+      "summary": "주사액에 락스 섞은 방사선사 구속‥\"도주 우려\"",
+      "category": "이슈",
       "score": 46.55,
       "burst_label": "NEW",
       "axes": [
-        "community",
+        "portal",
         "news"
       ],
       "axis_labels": [
-        "커뮤니티",
+        "포털",
         "뉴스"
       ],
       "source_count": 3,
       "mention_count": 3,
       "representative_news": {
-        "title": "\"새벽 4시 빗길 줄 섰는데 앞사람이 100개 싹쓸이\"…맥도날드 마비시킨 '치이카와' 사재기 논란",
-        "url": "https://n.news.naver.com/article/014/0005617454?ntype=RANKING",
-        "source": "네이버 뉴스"
+        "title": "주사액에 락스 섞은 방사선사 구속‥\"도주 우려\"",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9xbjFDTlQ3bzF5QndlNHIxTXRGQy1yMWpCWDZZT05nVHpTN1JFSTJ6UWt5VnRzemNFVEpJZUJRdF8zLUlILWtwZjhlanBuMy1GdXl6NnVTeldMOFNmRHRXZGVsaVJjNFI5RWNIOUFaQmlUdjczeXU00gF3QVVfeXFMT1ZNT01jc0pCQWRwUnlMRHZnUnNhY1NmUWhPa1pRd3lIM0J6RGYtNzR4NXVlalB0LS03ZzBGOGFKTGp0b3RwVDdIM1QtOG1wcHJISnZvdVptMTU4MlByY1lFdk9ZWnZkSWNWcXhDd2JyN1RXMWFxQVk?oc=5",
+        "source": "MBC 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%20%ED%95%B4%ED%94%BC%EB%B0%80%20%EC%82%AC%EC%9E%AC%EA%B8%B0",
-      "google_url": "https://www.google.com/search?q=%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%20%ED%95%B4%ED%94%BC%EB%B0%80%20%EC%82%AC%EC%9E%AC%EA%B8%B0",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A3%BC%EC%82%AC%EC%95%A1%20%EB%9D%BD%EC%8A%A4%20%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC%20%EA%B5%AC%EC%86%8D",
+      "google_url": "https://www.google.com/search?q=%EC%A3%BC%EC%82%AC%EC%95%A1%20%EB%9D%BD%EC%8A%A4%20%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC%20%EA%B5%AC%EC%86%8D",
       "rank": 3,
       "rank_change": "NEW"
     },
     {
-      "keyword": "겨울 장마 폭우",
-      "canonical_key": "겨울장마",
-      "summary": "주말 동안 비가 잠시 그쳤다가 일요일부터 다시 눈과 비가 반복되는 역대급 겨울 장마가 이어지고 있다.",
-      "category": "생활",
+      "keyword": "개인정보",
+      "canonical_key": "개인정보",
+      "summary": "개인정보",
+      "category": "이슈",
       "score": 41.38,
       "burst_label": "NEW",
       "axes": [
-        "community",
-        "news"
+        "portal",
+        "community"
       ],
       "axis_labels": [
-        "커뮤니티",
-        "뉴스"
+        "포털",
+        "커뮤니티"
       ],
       "source_count": 2,
       "mention_count": 2,
       "representative_news": {
-        "title": "주말엔 잠시 비 그치지만…다음 주도 겨울비 계속",
-        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9zTEpHZnFYd1BRaDIwYTN1a25BNm1Jakwzd3RMOUxyeFdjRFNHc2ZSS0lrMmVpV3prZTdKWUFiVWV2Z1otYkRSSFJtNzJJenpTZUw0UGNvRHFKbDl3bk1qUHpwYzFYRmV3bFhKX0pBZk8yUQ?oc=5",
-        "source": "한겨레"
+        "title": "개인정보",
+        "url": "https://www.boannews.com/news/articleView.html?idxno=147917",
+        "source": "보안뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B2%A8%EC%9A%B8%20%EC%9E%A5%EB%A7%88%20%ED%8F%AD%EC%9A%B0",
-      "google_url": "https://www.google.com/search?q=%EA%B2%A8%EC%9A%B8%20%EC%9E%A5%EB%A7%88%20%ED%8F%AD%EC%9A%B0",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4",
+      "google_url": "https://www.google.com/search?q=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4",
       "rank": 4,
       "rank_change": "NEW"
     },
     {
-      "keyword": "한준호 후보자 청문회 논란",
-      "canonical_key": "한준호청문회",
-      "summary": "국회 인사청문회에서 한준호 장관 후보자를 둘러싼 학력, 경력, 지분 보유 의혹 및 자질 논란이 이어졌다.",
+      "keyword": "이용철 청주교도소 방문",
+      "canonical_key": "이용철청주교도소방문",
+      "summary": "[동정] 이용철 법무장관, 청주교도소 찾아 과밀수용 실태 점검",
       "category": "이슈",
-      "score": 33.89,
-      "burst_label": "",
-      "axes": [
-        "community",
-        "news"
-      ],
-      "axis_labels": [
-        "커뮤니티",
-        "뉴스"
-      ],
-      "source_count": 5,
-      "mention_count": 16,
-      "representative_news": {
-        "title": "한준호 “투포환 예선 1위지만 결선서 실격…태권도 단증 없어”",
-        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBya210QzhTOHUwMHVTUlNoUTRQOXliemdLa2Y0WDdfdTNkLWdhZE9XWkV0RzgwcGVEbXhTeUx1ZFZvbUJ1ckJoQzlNMDBaVndBRVpZMDU4MFlucG9HbU94d3NMaFlYTUtxd3UxQUQ0RG1OWkFr?oc=5",
-        "source": "한겨레"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%ED%9B%84%EB%B3%B4%EC%9E%90%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EB%85%BC%EB%9E%80",
-      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%ED%9B%84%EB%B3%B4%EC%9E%90%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EB%85%BC%EB%9E%80",
-      "rank": 5,
-      "rank_change": 2
-    },
-    {
-      "keyword": "북한 미사일 도발",
-      "canonical_key": "북한미사일",
-      "summary": "북한이 이틀 연속 동해상으로 미상 발사체를 발사하며 연이틀 탄도미사일 도발을 감행했다.",
-      "category": "이슈",
-      "score": 32.34,
-      "burst_label": "",
+      "score": 41.38,
+      "burst_label": "NEW",
       "axes": [
         "portal",
         "news"
@@ -176,224 +151,255 @@
         "포털",
         "뉴스"
       ],
-      "source_count": 4,
-      "mention_count": 6,
+      "source_count": 2,
+      "mention_count": 2,
       "representative_news": {
-        "title": "[속보]北, 이틀 연속 도발…합참 “동해상 미상 발사체 발사”",
-        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9EQURfdkpXZjZnV2NOc0pXbkQ0SDZmWk5DTzFfT1JzNzBjYXphRnVoeXN2cUZzMloxR0tYaG5JOWVlMXpLMU9hUzV5RDI3Q3pqVk5oWk9LMnFwajFRVEtUeG5sUG9IeXNWZ01KRW1qYzNmQ0FUWTIw0gFmQVVfeXFMTnhnOFNFMl90RV8zRFBBaV80d1Z2YXZWVURON2pmRll1enNlYzRqOEdHekdfXzNYdnhMRlVfSFRyR0w2SURxNWpMd2YxNG5UY2sxWWg0X3BzSVZBcEhSN2sxUVd2NzVR?oc=5",
-        "source": "동아일보"
+        "title": "[동정] 이용철 법무장관, 청주교도소 찾아 과밀수용 실태 점검",
+        "url": "https://www.yna.co.kr/view/AKR20261210194500004",
+        "source": "연합뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%B6%81%ED%95%9C%20%EB%AF%B8%EC%82%AC%EC%9D%BC%20%EB%8F%84%EB%B0%9C",
-      "google_url": "https://www.google.com/search?q=%EB%B6%81%ED%95%9C%20%EB%AF%B8%EC%82%AC%EC%9D%BC%20%EB%8F%84%EB%B0%9C",
-      "rank": 6,
-      "rank_change": -1
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9A%A9%EC%B2%A0%20%EC%B2%AD%EC%A3%BC%EA%B5%90%EB%8F%84%EC%86%8C%20%EB%B0%A9%EB%AC%B8",
+      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%9A%A9%EC%B2%A0%20%EC%B2%AD%EC%A3%BC%EA%B5%90%EB%8F%84%EC%86%8C%20%EB%B0%A9%EB%AC%B8",
+      "rank": 5,
+      "rank_change": "NEW"
     },
     {
-      "keyword": "벤투 전북 감독 선임",
-      "canonical_key": "벤투전북선임",
-      "summary": "파울루 벤투 전 축구대표팀 감독의 전북 현대 감독 선임 소식이 전해지며 이목을 모았다.",
-      "category": "스포츠",
-      "score": 29.88,
+      "keyword": "장모 최은순 벌금 700만원",
+      "canonical_key": "장모최은순벌금700만원",
+      "summary": "'윤석열 장모' 최은순, 농지법 위반 혐의로 벌금 700만 원",
+      "category": "이슈",
+      "score": 41.38,
       "burst_label": "NEW",
       "axes": [
-        "portal"
+        "portal",
+        "news"
       ],
       "axis_labels": [
-        "포털"
+        "포털",
+        "뉴스"
       ],
       "source_count": 2,
       "mention_count": 2,
-      "representative_news": null,
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%B2%A4%ED%88%AC%20%EC%A0%84%EB%B6%81%20%EA%B0%90%EB%8F%85%20%EC%84%A0%EC%9E%84",
-      "google_url": "https://www.google.com/search?q=%EB%B2%A4%ED%88%AC%20%EC%A0%84%EB%B6%81%20%EA%B0%90%EB%8F%85%20%EC%84%A0%EC%9E%84",
+      "representative_news": {
+        "title": "'윤석열 장모' 최은순, 농지법 위반 혐의로 벌금 700만 원",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9oQXZOSnVQMUhsV29pa2RkcnVXUkUxQUU3dkxkVXUyTFl5blRabVJQcEZIQzlROVFOTzRUbF8tX1pJaUZRR1MwSXJCZnJUXzNRNlNRNjlidTZaR1hFc2g4UWpfZDBYYnQ4S2ZBVnpiSDh4U1lReGM40gF3QVVfeXFMTXVVUXN4eldkUmF0bTF0UWtkMFhUUFU5WW9nSkNiM1pfZUQzaHhIZ0JrUEsyWEd2Tl9ZZ0Z0a05vSGdpTGt2dmlUektIUy0tdF9kX0VwMXJSTzBrVGRUb3NmNVBpbDVSdkpQXy1yckdINGthNTgyQUE?oc=5",
+        "source": "MBC 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9E%A5%EB%AA%A8%20%EC%B5%9C%EC%9D%80%EC%88%9C%20%EB%B2%8C%EA%B8%88%20700%EB%A7%8C%EC%9B%90",
+      "google_url": "https://www.google.com/search?q=%EC%9E%A5%EB%AA%A8%20%EC%B5%9C%EC%9D%80%EC%88%9C%20%EB%B2%8C%EA%B8%88%20700%EB%A7%8C%EC%9B%90",
+      "rank": 6,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "행안부 장관 후보 한준호 “골수 기증 병원",
+      "canonical_key": "행안부장관후보한준호골수기증병원",
+      "summary": "행안부 장관 후보 한준호 “골수 기증 병원 기억 못 한다“",
+      "category": "이슈",
+      "score": 36.52,
+      "burst_label": "NEW",
+      "axes": [
+        "community"
+      ],
+      "axis_labels": [
+        "커뮤니티"
+      ],
+      "source_count": 3,
+      "mention_count": 4,
+      "representative_news": {
+        "title": "행안부 장관 후보 한준호 “골수 기증 병원 기억 못 한다“",
+        "url": "https://theqoo.net/hot/4433414137",
+        "source": "더쿠"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%96%89%EC%95%88%EB%B6%80%20%EC%9E%A5%EA%B4%80%20%ED%9B%84%EB%B3%B4%20%ED%95%9C%EC%A4%80%ED%98%B8%20%E2%80%9C%EA%B3%A8%EC%88%98%20%EA%B8%B0%EC%A6%9D%20%EB%B3%91%EC%9B%90",
+      "google_url": "https://www.google.com/search?q=%ED%96%89%EC%95%88%EB%B6%80%20%EC%9E%A5%EA%B4%80%20%ED%9B%84%EB%B3%B4%20%ED%95%9C%EC%A4%80%ED%98%B8%20%E2%80%9C%EA%B3%A8%EC%88%98%20%EA%B8%B0%EC%A6%9D%20%EB%B3%91%EC%9B%90",
       "rank": 7,
       "rank_change": "NEW"
     },
     {
-      "keyword": "전원주 유튜브 AI 도전",
-      "canonical_key": "전원주ai",
-      "summary": "배우 전원주가 인공지능(AI) 기술을 접목한 유튜브 콘텐츠에 도전해 눈길을 끌고 있다.",
-      "category": "연예",
-      "score": 29.88,
+      "keyword": "'李 의중' 언급한 한준호 \"내 판단과 내",
+      "canonical_key": "의중언급한한준호내판단과내",
+      "summary": "'李 의중' 언급한 한준호 \"내 판단과 내 결정\" 급하게 해명",
+      "category": "이슈",
+      "score": 33.62,
       "burst_label": "NEW",
       "axes": [
-        "portal"
+        "news"
       ],
       "axis_labels": [
-        "포털"
+        "뉴스"
       ],
       "source_count": 2,
-      "mention_count": 2,
-      "representative_news": null,
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%84%EC%9B%90%EC%A3%BC%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20AI%20%EB%8F%84%EC%A0%84",
-      "google_url": "https://www.google.com/search?q=%EC%A0%84%EC%9B%90%EC%A3%BC%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20AI%20%EB%8F%84%EC%A0%84",
+      "mention_count": 3,
+      "representative_news": {
+        "title": "'李 의중' 언급한 한준호 \"내 판단과 내 결정\" 급하게 해명",
+        "url": "https://n.news.naver.com/article/448/0000656542?ntype=RANKING",
+        "source": "네이버 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%27%EF%A7%A1%20%EC%9D%98%EC%A4%91%27%20%EC%96%B8%EA%B8%89%ED%95%9C%20%ED%95%9C%EC%A4%80%ED%98%B8%20%22%EB%82%B4%20%ED%8C%90%EB%8B%A8%EA%B3%BC%20%EB%82%B4",
+      "google_url": "https://www.google.com/search?q=%27%EF%A7%A1%20%EC%9D%98%EC%A4%91%27%20%EC%96%B8%EA%B8%89%ED%95%9C%20%ED%95%9C%EC%A4%80%ED%98%B8%20%22%EB%82%B4%20%ED%8C%90%EB%8B%A8%EA%B3%BC%20%EB%82%B4",
       "rank": 8,
       "rank_change": "NEW"
     },
     {
-      "keyword": "미국 기준금리 인상",
-      "canonical_key": "미국금리인상",
-      "summary": "12월 미국 연방공개시장위원회(FOMC)가 금리를 인상하고 내년에도 긴축 기조를 이어갈 방침이다.",
-      "category": "경제",
-      "score": 28.97,
-      "burst_label": "",
+      "keyword": "曺탄핵안 국회 통과…사상 초유 대법원장",
+      "canonical_key": "曺탄핵안국회통과사상초유대법원장",
+      "summary": "曺탄핵안 국회 통과…사상 초유 대법원장 탄핵심판 절차 개시",
+      "category": "이슈",
+      "score": 33.62,
+      "burst_label": "NEW",
       "axes": [
-        "community",
         "news"
       ],
       "axis_labels": [
-        "커뮤니티",
         "뉴스"
       ],
       "source_count": 2,
-      "mention_count": 4,
+      "mention_count": 3,
       "representative_news": {
-        "title": "12월 미국 FOMC, 금리 올리고 내년에도 긴축 이어간다",
-        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1MTkQzbWM3TDg4Y2dEVlBSeVc1LU1Ka0xXNF84RWN6UlU3Z2sxMlZac1BSamVnQkhxRGdZOVh5VVU5Tm9nMkdNT1VkRTMxMVJMUGwxZ1pzSTE?oc=5",
-        "source": "네이버페이 머니스토리"
+        "title": "曺탄핵안 국회 통과…사상 초유 대법원장 탄핵심판 절차 개시",
+        "url": "https://n.news.naver.com/article/001/0016492549?ntype=RANKING",
+        "source": "네이버 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%20%EA%B8%B0%EC%A4%80%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81",
-      "google_url": "https://www.google.com/search?q=%EB%AF%B8%EA%B5%AD%20%EA%B8%B0%EC%A4%80%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81",
+      "naver_url": "https://search.naver.com/search.naver?query=%E6%9B%BA%ED%83%84%ED%95%B5%EC%95%88%20%EA%B5%AD%ED%9A%8C%20%ED%86%B5%EA%B3%BC%E2%80%A6%EC%82%AC%EC%83%81%20%EC%B4%88%EC%9C%A0%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5",
+      "google_url": "https://www.google.com/search?q=%E6%9B%BA%ED%83%84%ED%95%B5%EC%95%88%20%EA%B5%AD%ED%9A%8C%20%ED%86%B5%EA%B3%BC%E2%80%A6%EC%82%AC%EC%83%81%20%EC%B4%88%EC%9C%A0%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5",
       "rank": 9,
       "rank_change": "NEW"
     },
     {
-      "keyword": "이재명 대통령 순방",
-      "canonical_key": "이재명순방",
-      "summary": "이재명 대통령이 미주 순방길에 올라 G20 정상회의 참석 및 페루·캐나다 방문 일정을 소화한다.",
+      "keyword": "합참 “북, 동해상으로 단거리 탄도미사일 발사",
+      "canonical_key": "합참북동해상으로단거리탄도미사일발사",
+      "summary": "합참 “북, 동해상으로 단거리 탄도미사일 발사”",
       "category": "이슈",
-      "score": 28.65,
-      "burst_label": "",
+      "score": 33.62,
+      "burst_label": "NEW",
       "axes": [
-        "portal",
         "news"
       ],
       "axis_labels": [
-        "포털",
         "뉴스"
       ],
-      "source_count": 4,
-      "mention_count": 5,
+      "source_count": 2,
+      "mention_count": 3,
       "representative_news": {
-        "title": "[속보]이 대통령, 13~19일 미주 순방…미 G20 정상회의 참석, 페루·캐나다 방문",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB6YmhuSU5qQVNDZkFwdlp1Nlg1MTBpN0dKYzJkVU8xUUY4SzNUcWlwQVo1c014eUR3TjhVS0ZaaEpzTWRySnVOUDFseEh3cVZCRWllMlpJel9QZw?oc=5",
-        "source": "경향신문"
+        "title": "합참 “북, 동해상으로 단거리 탄도미사일 발사”",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5LQ3VTNDdEanJRVklSRkc5VGFlMlJnZWpwdDRDMVY4LWpRX09WOVl6cXhQRW9TWVYyZ25wVWpMS0c1SUVNNGlmaGtjTEYtcElndmdCbmdOYkFULVgxYWg0RVZJbDJRQWhs?oc=5",
+        "source": "한겨레"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9E%AC%EB%AA%85%20%EB%8C%80%ED%86%B5%EB%A0%B9%20%EC%88%9C%EB%B0%A9",
-      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%9E%AC%EB%AA%85%20%EB%8C%80%ED%86%B5%EB%A0%B9%20%EC%88%9C%EB%B0%A9",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%A9%EC%B0%B8%20%E2%80%9C%EB%B6%81%2C%20%EB%8F%99%ED%95%B4%EC%83%81%EC%9C%BC%EB%A1%9C%20%EB%8B%A8%EA%B1%B0%EB%A6%AC%20%ED%83%84%EB%8F%84%EB%AF%B8%EC%82%AC%EC%9D%BC%20%EB%B0%9C%EC%82%AC",
+      "google_url": "https://www.google.com/search?q=%ED%95%A9%EC%B0%B8%20%E2%80%9C%EB%B6%81%2C%20%EB%8F%99%ED%95%B4%EC%83%81%EC%9C%BC%EB%A1%9C%20%EB%8B%A8%EA%B1%B0%EB%A6%AC%20%ED%83%84%EB%8F%84%EB%AF%B8%EC%82%AC%EC%9D%BC%20%EB%B0%9C%EC%82%AC",
       "rank": 10,
-      "rank_change": -8
+      "rank_change": "NEW"
     }
   ],
   "community_top10": [
     {
-      "item_id": 18,
-      "title": "햄스터의 정식 한국어 명칭",
-      "one_liner": "햄스터의 공식 우리말 이름에 대한 소소한 궁금증",
-      "category": "유머",
+      "item_id": 10,
+      "title": "공지가 길다면 한번씩 눌러서 읽어주시면 됩니다.",
+      "one_liner": "",
+      "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4433524757",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%96%84%EC%8A%A4%ED%84%B0%EC%9D%98%20%EC%A0%95%EC%8B%9D%20%ED%95%9C%EA%B5%AD%EC%96%B4%20%EB%AA%85%EC%B9%AD",
+      "url": "https://theqoo.net/hot/2984500576",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B3%B5%EC%A7%80%EA%B0%80%20%EA%B8%B8%EB%8B%A4%EB%A9%B4%20%ED%95%9C%EB%B2%88%EC%94%A9%20%EB%88%8C%EB%9F%AC%EC%84%9C%20%EC%9D%BD%EC%96%B4%EC%A3%BC%EC%8B%9C%EB%A9%B4%20%EB%90%A9%EB%8B%88%EB%8B%A4.",
       "rank": 1
     },
     {
-      "item_id": 34,
-      "title": "요즘 세대와 부모님 세대의 삶의 무게 비교",
-      "one_liner": "부모님 세대와 MZ세대의 고충을 현실적으로 비교한 글",
+      "item_id": 92,
+      "title": "[L갤] 트윈스가 홍창기에게 보내는 작별인사...",
+      "one_liner": "",
       "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4433475485",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9A%94%EC%A6%98%20%EC%84%B8%EB%8C%80%EC%99%80%20%EB%B6%80%EB%AA%A8%EB%8B%98%20%EC%84%B8%EB%8C%80%EC%9D%98%20%EC%82%B6%EC%9D%98%20%EB%AC%B4%EA%B2%8C%20%EB%B9%84%EA%B5%90",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486137&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5BL%EA%B0%A4%5D%20%ED%8A%B8%EC%9C%88%EC%8A%A4%EA%B0%80%20%ED%99%8D%EC%B0%BD%EA%B8%B0%EC%97%90%EA%B2%8C%20%EB%B3%B4%EB%82%B4%EB%8A%94%20%EC%9E%91%EB%B3%84%EC%9D%B8%EC%82%AC...",
       "rank": 2
     },
     {
-      "item_id": 38,
-      "title": "결혼 3년 차 통장 잔고 23만 원",
-      "one_liner": "현실적인 신혼부부의 경제적 고민을 담은 사연",
-      "category": "생활",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4433471241",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B2%B0%ED%98%BC%203%EB%85%84%20%EC%B0%A8%20%ED%86%B5%EC%9E%A5%20%EC%9E%94%EA%B3%A0%2023%EB%A7%8C%20%EC%9B%90",
+      "item_id": 144,
+      "title": "클리앙 공식 앱 출시 안내 -1.2.0 업데이트",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/annonce/19271722",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%81%B4%EB%A6%AC%EC%95%99%20%EA%B3%B5%EC%8B%9D%20%EC%95%B1%20%EC%B6%9C%EC%8B%9C%20%EC%95%88%EB%82%B4%20-1.2.0%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8",
       "rank": 3
     },
     {
-      "item_id": 42,
-      "title": "2026 해리포터 의류 콜라보 한일전",
-      "one_liner": "한일 양국의 해리포터 패션 콜라보 반응 비교",
-      "category": "유머",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4433450576",
-      "naver_url": "https://search.naver.com/search.naver?query=2026%20%ED%95%B4%EB%A6%AC%ED%8F%AC%ED%84%B0%20%EC%9D%98%EB%A5%98%20%EC%BD%9C%EB%9D%BC%EB%B3%B4%20%ED%95%9C%EC%9D%BC%EC%A0%84",
+      "item_id": 174,
+      "title": "음주운전 무죄 받는 방법 ㄷ 12",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=car&no=984511",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%8C%EC%A3%BC%EC%9A%B4%EC%A0%84%20%EB%AC%B4%EC%A3%84%20%EB%B0%9B%EB%8A%94%20%EB%B0%A9%EB%B2%95%20%E3%84%B7%2012",
       "rank": 4
     },
     {
-      "item_id": 65,
-      "title": "사람마다 완전히 갈리는 방 구조",
-      "one_liner": "누리꾼들 사이에서 취향이 극명하게 갈리는 방 배치",
-      "category": "유머",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4433333475",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%82%AC%EB%9E%8C%EB%A7%88%EB%8B%A4%20%EC%99%84%EC%A0%84%ED%9E%88%20%EA%B0%88%EB%A6%AC%EB%8A%94%20%EB%B0%A9%20%EA%B5%AC%EC%A1%B0",
-      "rank": 5
-    },
-    {
-      "item_id": 77,
-      "title": "최근 한국인 호감도 상승 중이라는 중국인들",
-      "one_liner": "최근 중국 커뮤니티 등에서 불고 있는 한국인 호감 트렌드",
+      "item_id": 18,
+      "title": "[속보] 조희대, 탄핵 사유 6개 반박…“계엄 때 강경한 성명서 마련해 공표할 준비했다”",
+      "one_liner": "",
       "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4433220885",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%B5%9C%EA%B7%BC%20%ED%95%9C%EA%B5%AD%EC%9D%B8%20%ED%98%B8%EA%B0%90%EB%8F%84%20%EC%83%81%EC%8A%B9%20%EC%A4%91%EC%9D%B4%EB%9D%BC%EB%8A%94%20%EC%A4%91%EA%B5%AD%EC%9D%B8%EB%93%A4",
+      "url": "https://theqoo.net/hot/4433613048",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%86%8D%EB%B3%B4%5D%20%EC%A1%B0%ED%9D%AC%EB%8C%80%2C%20%ED%83%84%ED%95%B5%20%EC%82%AC%EC%9C%A0%206%EA%B0%9C%20%EB%B0%98%EB%B0%95%E2%80%A6%E2%80%9C%EA%B3%84%EC%97%84%20%EB%95%8C%20%EA%B0%95%EA%B2%BD%ED%95%9C%20%EC%84%B1%EB%AA%85%EC%84%9C%20%EB%A7%88%EB%A0%A8%ED%95%B4%20%EA%B3%B5%ED%91%9C%ED%95%A0%20%EC%A4%80%EB%B9%84%ED%96%88%EB%8B%A4%E2%80%9D",
+      "rank": 5
+    },
+    {
+      "item_id": 95,
+      "title": "[싱갤] 꿀팁)암컷 아저씨가 알려주는 수산시장 저울치기 방법",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486136&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%8B%B1%EA%B0%A4%5D%20%EA%BF%80%ED%8C%81%29%EC%95%94%EC%BB%B7%20%EC%95%84%EC%A0%80%EC%94%A8%EA%B0%80%20%EC%95%8C%EB%A0%A4%EC%A3%BC%EB%8A%94%20%EC%88%98%EC%82%B0%EC%8B%9C%EC%9E%A5%20%EC%A0%80%EC%9A%B8%EC%B9%98%EA%B8%B0%20%EB%B0%A9%EB%B2%95",
       "rank": 6
     },
     {
-      "item_id": 92,
-      "title": "부산 돼지국밥집이 인생 맛집이라는 일본인 아내",
-      "one_liner": "일본인 아내가 한국 돼지국밥을 맛보고 감탄한 후기",
-      "category": "생활",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486112&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%B6%80%EC%82%B0%20%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5%EC%A7%91%EC%9D%B4%20%EC%9D%B8%EC%83%9D%20%EB%A7%9B%EC%A7%91%EC%9D%B4%EB%9D%BC%EB%8A%94%20%EC%9D%BC%EB%B3%B8%EC%9D%B8%20%EC%95%84%EB%82%B4",
+      "item_id": 146,
+      "title": "[베타] 토픽 필터 기능을 추가합니다.(메인 추가)",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/annonce/19238259",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EB%B2%A0%ED%83%80%5D%20%ED%86%A0%ED%94%BD%20%ED%95%84%ED%84%B0%20%EA%B8%B0%EB%8A%A5%EC%9D%84%20%EC%B6%94%EA%B0%80%ED%95%A9%EB%8B%88%EB%8B%A4.%28%EB%A9%94%EC%9D%B8%20%EC%B6%94%EA%B0%80%29",
       "rank": 7
     },
     {
-      "item_id": 101,
-      "title": "올 한 해 바이럴된 추억의 음식들",
-      "one_liner": "올 한 해 온라인을 뜨겁게 달궜던 화제의 음식 모음",
-      "category": "유머",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486105&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%98%AC%20%ED%95%9C%20%ED%95%B4%20%EB%B0%94%EC%9D%B4%EB%9F%B4%EB%90%9C%20%EC%B6%94%EC%96%B5%EC%9D%98%20%EC%9D%8C%EC%8B%9D%EB%93%A4",
+      "item_id": 176,
+      "title": "음주운전 무죄 받는 방법 ㄷ",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=car&no=984511",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%8C%EC%A3%BC%EC%9A%B4%EC%A0%84%20%EB%AC%B4%EC%A3%84%20%EB%B0%9B%EB%8A%94%20%EB%B0%A9%EB%B2%95%20%E3%84%B7",
       "rank": 8
     },
     {
-      "item_id": 106,
-      "title": "크리스 햄스워스의 한국과 일본 온도차",
-      "one_liner": "내한 당시와 일본 방문 때의 유쾌한 태도 차이",
-      "category": "유머",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486101&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%81%AC%EB%A6%AC%EC%8A%A4%20%ED%96%84%EC%8A%A4%EC%9B%8C%EC%8A%A4%EC%9D%98%20%ED%95%9C%EA%B5%AD%EA%B3%BC%20%EC%9D%BC%EB%B3%B8%20%EC%98%A8%EB%8F%84%EC%B0%A8",
+      "item_id": 22,
+      "title": "[속보] 조희대 대법원장, 곧 대법원 회견장서 대국민 입장 발표",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4433577995",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%86%8D%EB%B3%B4%5D%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%2C%20%EA%B3%A7%20%EB%8C%80%EB%B2%95%EC%9B%90%20%ED%9A%8C%EA%B2%AC%EC%9E%A5%EC%84%9C%20%EB%8C%80%EA%B5%AD%EB%AF%BC%20%EC%9E%85%EC%9E%A5%20%EB%B0%9C%ED%91%9C",
       "rank": 9
     },
     {
-      "item_id": 130,
-      "title": "중고차 앱에 올라온 역대급 매물",
-      "one_liner": "중고차 플랫폼에 황당한 조건으로 올라온 웃픈 매물",
-      "category": "유머",
+      "item_id": 98,
+      "title": "[S갤] 우리형 유니폼 ai로 바꿔봤다 올려라",
+      "one_liner": "",
+      "category": "이슈",
       "source": "dcinside",
       "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486076&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A4%91%EA%B3%A0%EC%B0%A8%20%EC%95%B1%EC%97%90%20%EC%98%AC%EB%9D%BC%EC%98%A8%20%EC%97%AD%EB%8C%80%EA%B8%89%20%EB%A7%A4%EB%AC%BC",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486132&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5BS%EA%B0%A4%5D%20%EC%9A%B0%EB%A6%AC%ED%98%95%20%EC%9C%A0%EB%8B%88%ED%8F%BC%20ai%EB%A1%9C%20%EB%B0%94%EA%BF%94%EB%B4%A4%EB%8B%A4%20%EC%98%AC%EB%A0%A4%EB%9D%BC",
       "rank": 10
     }
   ]
