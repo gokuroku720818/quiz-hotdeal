@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_at": "2026-12-10T09:55:39+09:00",
-  "runner": "github_actions",
+  "updated_at": "2026-12-10T10:00:12+09:00",
+  "runner": "pc_local",
   "clustering_mode": "gemini_flash",
   "collected_count": 194,
   "sources_ok": [
@@ -22,12 +22,43 @@
   ],
   "items": [
     {
-      "keyword": "미국 연준 기준금리 인상",
-      "canonical_key": "fedratehike",
-      "summary": "미국 연방준비제도가 기준금리를 0.25%p 인상하고 내년 추가 인상을 시사하면서 글로벌 금융시장이 출렁였습니다.",
+      "keyword": "미국 기준금리 인상",
+      "canonical_key": "미국금리인상",
+      "summary": "미국 연방준비제도가 기준금리를 0.25%p 인상하고 내년 추가 인상을 시사하면서 글로벌 경제에 파장이 일고 있습니다.",
       "category": "경제",
-      "score": 81.99,
+      "score": 94.38,
       "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "community",
+        "news",
+        "social"
+      ],
+      "axis_labels": [
+        "포털",
+        "커뮤니티",
+        "뉴스",
+        "소셜"
+      ],
+      "source_count": 5,
+      "mention_count": 6,
+      "representative_news": {
+        "title": "미국 연준, 기준금리 0.25%p 인상‥내년 2차례 추가 인상 시사",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBkWDdwcGpHQ0lMWmhyWnc0S0VPQVctZkJVendrMk02Qkk5RFBUUjJuZXNnZFZrQW5FZzRBbkphbUpHYkZrTnNuSnVrLTFPd3dveXQxMUF6WmVReFdPbnVHa014clJoMkRveWNSS2ltM0prVnpu0gF0QVVfeXFMUHl1TEZVWUxuTWRkMFl3ajVaTWpXUDdrVlVpR0wtaGdtY0hNbC10MUVDakxFUXlZaGYwdFRVV2lUbmhwanBMakRkQURHeExCUlEyWmljUDJndFpUVkhJUElMZnRoSHJVWjlIamhoU3BBRW9ZMUw?oc=5",
+        "source": "MBC 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%20%EA%B8%B0%EC%A4%80%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81",
+      "google_url": "https://www.google.com/search?q=%EB%AF%B8%EA%B5%AD%20%EA%B8%B0%EC%A4%80%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81",
+      "rank": 1,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "한준호 청문회 논란",
+      "canonical_key": "한준호청문회",
+      "summary": "허위 이력 및 논문 표절 의혹을 받는 한준호 후보자에 대한 인사청문회와 임명을 둘러싸고 정치권 공방이 이어지고 있습니다.",
+      "category": "이슈",
+      "score": 77.12,
+      "burst_label": "",
       "axes": [
         "portal",
         "community",
@@ -38,24 +69,24 @@
         "커뮤니티",
         "뉴스"
       ],
-      "source_count": 4,
-      "mention_count": 7,
+      "source_count": 6,
+      "mention_count": 11,
       "representative_news": {
-        "title": "미국 연준, 기준금리 0.25%p 인상‥내년 2차례 추가 인상 시사",
-        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBkWDdwcGpHQ0lMWmhyWnc0S0VPQVctZkJVendrMk02Qkk5RFBUUjJuZXNnZFZrQW5FZzRBbkphbUpHYkZrTnNuSnVrLTFPd3dveXQxMUF6WmVReFdPbnVHa014clJoMkRveWNSS2ltM0prVnpu0gF0QVVfeXFMUHl1TEZVWUxuTWRkMFl3ajVaTWpXUDdrVlVpR0wtaGdtY0hNbC10MUVDakxFUXlZaGYwdFRVV2lUbmhwanBMakRkQURHeExCUlEyWmljUDJndFpUVkhJUElMZnRoSHJVWjlIamhoU3BBRW9ZMUw?oc=5",
-        "source": "MBC 뉴스"
+        "title": "한준호의 허위 이력·인종 차별... 유럽선 장관·의원 다 날아갔다",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQc3J0QkNuZFI3SE1NVjhBLU9RekdUaG5Kd0NaUnFCLUNFaDRqRmZZZmZQeWJpRjFmMnVkVWZ3UUh0VEItV0lqVFA5Zy1FNDhJRk5ZOFB3WUM4MFJxaUJtamprMW91eUVkNmdtUWZoVDRsZmkyM2ZEektPSnVsX1ZjUFYxTnlwSWRJbVNya3pIX1gzeTlGazNVY3IweEFhZw?oc=5",
+        "source": "조선일보"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%20%EC%97%B0%EC%A4%80%20%EA%B8%B0%EC%A4%80%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81",
-      "google_url": "https://www.google.com/search?q=%EB%AF%B8%EA%B5%AD%20%EC%97%B0%EC%A4%80%20%EA%B8%B0%EC%A4%80%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81",
-      "rank": 1,
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EB%85%BC%EB%9E%80",
+      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EB%85%BC%EB%9E%80",
+      "rank": 2,
       "rank_change": "NEW"
     },
     {
-      "keyword": "젠슨 황 연봉 삭감",
-      "canonical_key": "jensenhuangsalary",
-      "summary": "엔비디아 젠슨 황 CEO가 분기보고서 지각 제출 등의 여파로 연봉이 1달러로 삭감되고 주식 보상이 박탈되었습니다.",
-      "category": "경제",
-      "score": 70.24,
+      "keyword": "지하철 5호선 광나루역 화재",
+      "canonical_key": "5호선광나루역",
+      "summary": "서울 지하철 5호선 광나루역에서 발생한 화재로 인해 열차 운행이 한때 중단되며 출근길 시민들이 불편을 겪었습니다.",
+      "category": "이슈",
+      "score": 74.79,
       "burst_label": "NEW",
       "axes": [
         "portal",
@@ -67,22 +98,22 @@
         "뉴스",
         "소셜"
       ],
-      "source_count": 4,
-      "mention_count": 4,
+      "source_count": 5,
+      "mention_count": 5,
       "representative_news": {
-        "title": "엔비디아, 분기보고서 지각 제출…젠슨 황 연봉 1달러만 받기로",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBURUhRTlJ4LXJkWmRhS2FmX1ZqcWNPNm9aNHV5MWFmLXFHeFZhWldCXzFURG5hMjNUb2w1ZFFnNzZvVVA5NG5uQ2QxS21rWHFWaV9GYzg0aU53aW1HNjVBdV9VMEdUcWc?oc=5",
-        "source": "뉴스1"
+        "title": "[속보]서울 지하철 5호선 광나루역 화재로 열차 운행 정지",
+        "url": "https://n.news.naver.com/article/008/0005453317?ntype=RANKING",
+        "source": "네이버 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%A0%EC%8A%A8%20%ED%99%A9%20%EC%97%B0%EB%B4%89%20%EC%82%AD%EA%B0%90",
-      "google_url": "https://www.google.com/search?q=%EC%A0%A0%EC%8A%A8%20%ED%99%A9%20%EC%97%B0%EB%B4%89%20%EC%82%AD%EA%B0%90",
-      "rank": 2,
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%80%ED%95%98%EC%B2%A0%205%ED%98%B8%EC%84%A0%20%EA%B4%91%EB%82%98%EB%A3%A8%EC%97%AD%20%ED%99%94%EC%9E%AC",
+      "google_url": "https://www.google.com/search?q=%EC%A7%80%ED%95%98%EC%B2%A0%205%ED%98%B8%EC%84%A0%20%EA%B4%91%EB%82%98%EB%A3%A8%EC%97%AD%20%ED%99%94%EC%9E%AC",
+      "rank": 3,
       "rank_change": "NEW"
     },
     {
-      "keyword": "이강인 축구 경기",
-      "canonical_key": "leekangin",
-      "summary": "이강인이 출전한 경기에서 번뜩이는 패스와 활약을 보여주었으나 아쉬운 무승부를 기록했습니다.",
+      "keyword": "이강인 무승부 활약",
+      "canonical_key": "이강인경기",
+      "summary": "이강인이 번뜩이는 킬러 패스와 중거리 슈팅을 선보였으나 팀은 무승부를 기록해 아쉬움을 남겼습니다.",
       "category": "스포츠",
       "score": 70.24,
       "burst_label": "NEW",
@@ -103,69 +134,15 @@
         "url": "https://www.hani.co.kr/arti/sports/soccer/1291343.html",
         "source": "한겨레"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EA%B0%95%EC%9D%B8%20%EC%B6%95%EA%B5%AC%20%EA%B2%BD%EA%B8%B0",
-      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EA%B0%95%EC%9D%B8%20%EC%B6%95%EA%B5%AC%20%EA%B2%BD%EA%B8%B0",
-      "rank": 3,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "한준호 논문 및 자격 논란",
-      "canonical_key": "hanjunhocontroversy",
-      "summary": "한준호 후보자를 둘러싼 허위 이력 및 논문 오류, 법인카드 유용 의혹 등과 관련해 청문회와 정치권 공방이 이어지고 있습니다.",
-      "category": "이슈",
-      "score": 64.76,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 4,
-      "mention_count": 10,
-      "representative_news": {
-        "title": "한준호의 허위 이력·인종 차별... 유럽선 장관·의원 다 날아갔다",
-        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQc3J0QkNuZFI3SE1NVjhBLU9RekdUaG5Kd0NaUnFCLUNFaDRqRmZZZmZQeWJpRjFmMnVkVWZ3UUh0VEItV0lqVFA5Zy1FNDhJRk5ZOFB3WUM4MFJxaUJtamprMW91eUVkNmdtUWZoVDRsZmkyM2ZEektPSnVsX1ZjUFYxTnlwSWRJbVNya3pIX1gzeTlGazNVY3IweEFhZw?oc=5",
-        "source": "조선일보"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EB%85%BC%EB%AC%B8%20%EB%B0%8F%20%EC%9E%90%EA%B2%A9%20%EB%85%BC%EB%9E%80",
-      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%EB%85%BC%EB%AC%B8%20%EB%B0%8F%20%EC%9E%90%EA%B2%A9%20%EB%85%BC%EB%9E%80",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EA%B0%95%EC%9D%B8%20%EB%AC%B4%EC%8A%B9%EB%B6%80%20%ED%99%9C%EC%95%BD",
+      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EA%B0%95%EC%9D%B8%20%EB%AC%B4%EC%8A%B9%EB%B6%80%20%ED%99%9C%EC%95%BD",
       "rank": 4,
       "rank_change": "NEW"
     },
     {
-      "keyword": "조희대 대법원장 탄핵",
-      "canonical_key": "choheedaeimpeachment",
-      "summary": "민주당이 조희대 대법원장 탄핵안 표결을 추진하는 가운데 여야가 극심한 대립을 벌이고 있습니다.",
-      "category": "이슈",
-      "score": 59.03,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 3,
-      "mention_count": 7,
-      "representative_news": {
-        "title": "민주 “당당하게 조희대 탄핵 개시”…국힘, 탁상 내리치며 격렬 반발",
-        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBYZzdWTk0tbXZycHlWZDFfTmZqaXlraTFIM1F3U3BPOHU1MFNNcWxPMEJXd0ZOaFdlZDgxRnNYY2VlTUVWRktfZ0FxeG1NM0NwSFFUdk5jUFpKT2Jia09Pejk2eEJubDFCYzVTMjFZYU55TjJl?oc=5",
-        "source": "한겨레"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
-      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
-      "rank": 5,
-      "rank_change": "NEW"
-    },
-    {
       "keyword": "박진영 독립유공자 기부",
-      "canonical_key": "parkjinyoungdonation",
-      "summary": "가수 박진영이 유퀴즈 상금에 사비를 더해 독립유공자 후손에게 5100만 원을 기부해 훈훈함을 더하고 있습니다.",
+      "canonical_key": "박진영기부",
+      "summary": "가수 박진영이 예능 프로그램 상금에 사비를 더해 독립유공자 후손에게 5100만 원을 기부해 귀감이 되고 있습니다.",
       "category": "연예",
       "score": 46.55,
       "burst_label": "NEW",
@@ -186,39 +163,39 @@
       },
       "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%95%EC%A7%84%EC%98%81%20%EB%8F%85%EB%A6%BD%EC%9C%A0%EA%B3%B5%EC%9E%90%20%EA%B8%B0%EB%B6%80",
       "google_url": "https://www.google.com/search?q=%EB%B0%95%EC%A7%84%EC%98%81%20%EB%8F%85%EB%A6%BD%EC%9C%A0%EA%B3%B5%EC%9E%90%20%EA%B8%B0%EB%B6%80",
+      "rank": 5,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "조희대 대법원장 탄핵",
+      "canonical_key": "조희대탄핵",
+      "summary": "민주당이 발의한 조희대 대법원장 탄핵안 표결을 앞두고 여야가 격렬하게 대치하며 정국이 급랭하고 있습니다.",
+      "category": "이슈",
+      "score": 37.46,
+      "burst_label": "",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 4,
+      "mention_count": 9,
+      "representative_news": {
+        "title": "민주 “당당하게 조희대 탄핵 개시”…국힘, 탁상 내리치며 격렬 반발",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBYZzdWTk0tbXZycHlWZDFfTmZqaXlraTFIM1F3U3BPOHU1MFNNcWxPMEJXd0ZOaFdlZDgxRnNYY2VlTUVWRktfZ0FxeG1NM0NwSFFUdk5jUFpKT2Jia09Pejk2eEJubDFCYzVTMjFZYU55TjJl?oc=5",
+        "source": "한겨레"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
+      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
       "rank": 6,
       "rank_change": "NEW"
     },
     {
-      "keyword": "맥도날드 치이카와 해피밀",
-      "canonical_key": "mcdonaldschiikawa",
-      "summary": "맥도날드에서 출시된 치이카와 해피밀 세트가 뜨거운 관심을 받으며 커뮤니티와 소셜미디어를 달구고 있습니다.",
-      "category": "생활",
-      "score": 46.55,
-      "burst_label": "NEW",
-      "axes": [
-        "community",
-        "social"
-      ],
-      "axis_labels": [
-        "커뮤니티",
-        "소셜"
-      ],
-      "source_count": 2,
-      "mention_count": 3,
-      "representative_news": {
-        "title": "맥도날드",
-        "url": "https://twitter.com/search?q=%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C",
-        "source": "X 트렌드"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%20%ED%95%B4%ED%94%BC%EB%B0%80",
-      "google_url": "https://www.google.com/search?q=%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%20%ED%95%B4%ED%94%BC%EB%B0%80",
-      "rank": 7,
-      "rank_change": "NEW"
-    },
-    {
       "keyword": "대전 강도살인 지성오",
-      "canonical_key": "jisungohmurder",
+      "canonical_key": "지성오강도살인",
       "summary": "대전 강도살인 사건의 피의자 지성오가 과거 10만 구독자를 보유한 유튜버였으며 전 여자친구 폭행 전과가 드러났습니다.",
       "category": "이슈",
       "score": 29.88,
@@ -238,56 +215,87 @@
       },
       "naver_url": "https://search.naver.com/search.naver?query=%EB%8C%80%EC%A0%84%20%EA%B0%95%EB%8F%84%EC%82%B4%EC%9D%B8%20%EC%A7%80%EC%84%B1%EC%98%A4",
       "google_url": "https://www.google.com/search?q=%EB%8C%80%EC%A0%84%20%EA%B0%95%EB%8F%84%EC%82%B4%EC%9D%B8%20%EC%A7%80%EC%84%B1%EC%98%A4",
+      "rank": 7,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "후티 반군 사우디 피격",
+      "canonical_key": "후티반군사우디",
+      "summary": "예멘 후티 반군의 미사일 공격으로 사우디아라비아의 상징인 고층 건물이 피격되어 사상자가 발생했습니다.",
+      "category": "이슈",
+      "score": 29.88,
+      "burst_label": "NEW",
+      "axes": [
+        "news"
+      ],
+      "axis_labels": [
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": {
+        "title": "후티 반군 미사일 공격으로 사우디아라비아 고층 건물 피격…13명 부상",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8zeFpFRGQ2R3lORzI5ZjFxLUFXY3g2U0tXeGIweW90LWF1MFhldmhOV1o4WnJXcFdrSzdIYmZmdzVwYlVibkJsR3lycnQzMkZkUElYTlY2TFhSTWlQRlNLcE40ZmRpNE8xSThaOU5R0gFwQVVfeXFMUE90RWhvUWpocmFFSjc4dXBxazZrdU9zLXNDc1AtOGlUbmRPV1lCdDdrQ2VLdVFla3VtVE1VNEpzZlE2aDJBQTRMemFvdEdVNE85NlNEMmVyaEVXbTlBY0R3MTlyYkpoQUZNZTFJVW5leg?oc=5",
+        "source": "VOA 한국어 홈페이지"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%9B%84%ED%8B%B0%20%EB%B0%98%EA%B5%B0%20%EC%82%AC%EC%9A%B0%EB%94%94%20%ED%94%BC%EA%B2%A9",
+      "google_url": "https://www.google.com/search?q=%ED%9B%84%ED%8B%B0%20%EB%B0%98%EA%B5%B0%20%EC%82%AC%EC%9A%B0%EB%94%94%20%ED%94%BC%EA%B2%A9",
       "rank": 8,
       "rank_change": "NEW"
     },
     {
-      "keyword": "다이애나비 리벤지 드레스",
-      "canonical_key": "revengedress",
-      "summary": "고 다이애나 왕세자비의 상징적인 '리벤지 드레스'가 경매에서 95억 원에 낙찰되며 화제를 모았습니다.",
-      "category": "연예",
-      "score": 22.99,
-      "burst_label": "NEW",
+      "keyword": "젠슨 황 연봉 1달러 삭감",
+      "canonical_key": "젠슨황연봉",
+      "summary": "엔비디아 CEO 젠슨 황이 자신의 연봉을 1달러로 삭감하고 주식 보상 권리도 포기했다는 소식이 전해졌습니다.",
+      "category": "경제",
+      "score": 27.16,
+      "burst_label": "",
       "axes": [
-        "news"
+        "portal",
+        "news",
+        "social"
       ],
       "axis_labels": [
-        "뉴스"
+        "포털",
+        "뉴스",
+        "소셜"
       ],
-      "source_count": 1,
-      "mention_count": 2,
+      "source_count": 3,
+      "mention_count": 3,
       "representative_news": {
-        "title": "불륜 남편 보라고 입은 '복수 드레스', 95억원에 낙찰",
-        "url": "https://n.news.naver.com/article/018/0006423106?ntype=RANKING",
-        "source": "네이버 뉴스"
+        "title": "[속보] 젠슨 황 연봉 1달러로 삭감…2500억원 주식 보상 권리도 몰수",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBVU0JaMmZ3aXNtbUNFd2tUTkliMGZhaThLTXRlR1BUQk5JWlpnbjdDTEhHTXF1eHVtcFFiVC1kdGdvZmtmLUNyd3JzbnVEbnZwUU1jNElMM3hRUWNmb2VWVE56bjBCUEswQ1dYUEs0Yw?oc=5",
+        "source": "한겨레"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%8B%A4%EC%9D%B4%EC%95%A0%EB%82%98%EB%B9%84%20%EB%A6%AC%EB%B2%A4%EC%A7%80%20%EB%93%9C%EB%A0%88%EC%8A%A4",
-      "google_url": "https://www.google.com/search?q=%EB%8B%A4%EC%9D%B4%EC%95%A0%EB%82%98%EB%B9%84%20%EB%A6%AC%EB%B2%A4%EC%A7%80%20%EB%93%9C%EB%A0%88%EC%8A%A4",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%A0%EC%8A%A8%20%ED%99%A9%20%EC%97%B0%EB%B4%89%201%EB%8B%AC%EB%9F%AC%20%EC%82%AD%EA%B0%90",
+      "google_url": "https://www.google.com/search?q=%EC%A0%A0%EC%8A%A8%20%ED%99%A9%20%EC%97%B0%EB%B4%89%201%EB%8B%AC%EB%9F%AC%20%EC%82%AD%EA%B0%90",
       "rank": 9,
       "rank_change": "NEW"
     },
     {
-      "keyword": "원주만두축제 경제효과",
-      "canonical_key": "wonjudumplingfestival",
-      "summary": "원주만두축제에 43만 명이 넘는 방문객이 다녀가며 수백억 원대의 경제 효과를 창출했습니다.",
+      "keyword": "맥도날드 치이카와 해피밀",
+      "canonical_key": "치이카와해피밀",
+      "summary": "맥도날드에서 오늘부터 시작된 치이카와 해피밀 세트 판매로 인해 온오프라인에서 큰 화제가 되고 있습니다.",
       "category": "생활",
-      "score": 22.99,
-      "burst_label": "NEW",
+      "score": 23.57,
+      "burst_label": "",
       "axes": [
-        "news"
+        "community",
+        "social"
       ],
       "axis_labels": [
-        "뉴스"
+        "커뮤니티",
+        "소셜"
       ],
-      "source_count": 1,
-      "mention_count": 2,
+      "source_count": 3,
+      "mention_count": 4,
       "representative_news": {
-        "title": "원주만두축제 방문객 43만6천명…경제효과 352억원",
-        "url": "https://www.yna.co.kr/view/AKR20261210063000062",
-        "source": "연합뉴스"
+        "title": "맥도날드",
+        "url": "https://twitter.com/search?q=%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C",
+        "source": "X 트렌드"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9B%90%EC%A3%BC%EB%A7%8C%EB%91%90%EC%B6%95%EC%A0%9C%20%EA%B2%BD%EC%A0%9C%ED%9A%A8%EA%B3%BC",
-      "google_url": "https://www.google.com/search?q=%EC%9B%90%EC%A3%BC%EB%A7%8C%EB%91%90%EC%B6%95%EC%A0%9C%20%EA%B2%BD%EC%A0%9C%ED%9A%A8%EA%B3%BC",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%20%ED%95%B4%ED%94%BC%EB%B0%80",
+      "google_url": "https://www.google.com/search?q=%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C%20%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%20%ED%95%B4%ED%94%BC%EB%B0%80",
       "rank": 10,
       "rank_change": "NEW"
     }
