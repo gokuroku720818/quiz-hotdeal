@@ -2875,7 +2875,7 @@
   <section class="section" id="sec-cards" role="tabpanel" aria-labelledby="tab-cards">
     <div class="cd-head">
       <h2 class="cd-title">💳 내 카드 혜택 검색기</h2>
-      <p class="cd-banner">현재 대표 인기 카드 <strong id="cdTotal">55종</strong> 반영 · 전체 카드사 순차 확대 중</p>
+      <p class="cd-banner">전체 <strong id="cdTotal">55종</strong> (<span id="cdSplit">신용 41 · 체크 14</span>) 반영 완료</p>
     </div>
     <div class="cd-search-wrap">
       <span class="cd-search-ico" aria-hidden="true">🔍</span>
@@ -5707,27 +5707,41 @@
     var resetBtn = document.getElementById("cdReset");
     var catRow = document.getElementById("cdCatChips");
     var issuerRow = document.getElementById("cdIssuerChips");
-    var cards = Array.prototype.slice.call(list ? list.querySelectorAll(".cd-card") : []);
-    var total = cards.length || (typeof CARD_BENEFITS !== "undefined" && CARD_BENEFITS ? CARD_BENEFITS.length : 0);
+    var cards = [];
+    var total = 0;
+    var index = [];
     var state = { q: "", parts: [], whole: "", cat: "all", issuer: "all" };
     var searchTimer = null;
 
-    var index = cards.map(function (c) {
-      var body = c.querySelector(".cd-body");
-      var nameEl = c.querySelector(".cd-name");
-      var base = [
-        nameEl ? nameEl.textContent : "",
-        c.getAttribute("data-issuer") || "",
-        c.getAttribute("data-type") || "",
-        body ? body.textContent : "",
-        (c.getAttribute("data-tags") || "").replace(/\|/g, " ")
-      ].join(" ");
-      return {
-        el: c,
-        hay: cdNorm(base) + " " + cdAliasText(base),
-        tags: "|" + (c.getAttribute("data-tags") || "") + "|"
-      };
-    });
+    // 검색 인덱스는 DOM 의 .cd-card 에서 만든다. web.js 가 cards.json 을 받아 새 카드를
+    // 덧붙인 뒤 window.__cdReindex() 를 부르면 다시 훑어 697종 전체가 검색·필터에 들어온다.
+    function reindex() {
+      cards = Array.prototype.slice.call(list ? list.querySelectorAll(".cd-card") : []);
+      total = cards.length || (typeof CARD_BENEFITS !== "undefined" && CARD_BENEFITS ? CARD_BENEFITS.length : 0);
+      index = cards.map(function (c) {
+        var body = c.querySelector(".cd-body");
+        var nameEl = c.querySelector(".cd-name");
+        var base = [
+          nameEl ? nameEl.textContent : "",
+          c.getAttribute("data-issuer") || "",
+          c.getAttribute("data-type") || "",
+          body ? body.textContent : "",
+          (c.getAttribute("data-tags") || "").replace(/\|/g, " ")
+        ].join(" ");
+        return {
+          el: c,
+          hay: cdNorm(base) + " " + cdAliasText(base),
+          tags: "|" + (c.getAttribute("data-tags") || "") + "|"
+        };
+      });
+      var totalEl = document.getElementById("cdTotal");
+      if (totalEl && total) { totalEl.textContent = total + "종"; }
+      var splitEl = document.getElementById("cdSplit");
+      if (splitEl && total) {
+        var check = cards.filter(function (c) { return c.getAttribute("data-type") === "체크"; }).length;
+        splitEl.textContent = "신용 " + (total - check) + " · 체크 " + check;
+      }
+    }
 
     function ok(item) {
       if (state.issuer !== "all" && item.el.getAttribute("data-issuer") !== state.issuer) { return false; }
@@ -5823,9 +5837,9 @@
       });
     }
 
-    var totalEl = document.getElementById("cdTotal");
-    if (totalEl && total) { totalEl.textContent = total + "종"; }
+    reindex();
     apply();
+    window.__cdReindex = function () { reindex(); apply(); };
   }
   /* CARDS_SEARCH_END */
 

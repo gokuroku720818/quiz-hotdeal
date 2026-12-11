@@ -13,9 +13,9 @@
       · 핫딜: #dealList 의 카드를 feed.json `hotdeals` 로 다시 그리고 필터 칩(전체/역대급 대란/
         로켓배송/로켓직구/신박·인기템)을 새 카드에 다시 묶는다. `card-`·`notice-` 접두 항목은
         카드 혜택·공지라 핫딜 목록에서 뺀다(미니앱 프롬프트와 같은 규칙).
-      · 카드: 기존 카드는 제자리에서 값만 갱신하고(검색 인덱스가 살아 있게), 새 카드는 뒤에
-        덧붙인다. 새로 붙은 카드는 화면에는 보이지만 페이지의 검색 인덱스에는 다음 빌드부터
-        들어간다 — 카테고리·카드사 칩은 이벤트 위임이라 새 카드에도 그대로 동작한다.
+      · 카드: 기존 카드는 제자리에서 값만 갱신하고, 새 카드는 뒤에 덧붙인다. 덧붙인 뒤에는
+        페이지의 검색 인덱스를 다시 만들게(window.__cdReindex) 해서 cards.json 의 697종 전체가
+        검색창·카테고리·카드사 칩에 바로 걸린다. 카드사 칩은 이벤트 위임이라 새 카드에도 그대로 동작한다.
    3) 홈 화면 추가(PWA) — manifest·service worker 는 저장소에 따로 있고, 여기서는
       beforeinstallprompt 를 잡아 두었다가 '설치' 팝업을 띄우고, 지원하지 않는 브라우저
       (iOS Safari·PC 등)에는 단계별 안내 모달과 주소 복사 버튼을 보여 준다.
@@ -729,6 +729,7 @@
         }
       });
       refreshCardCounts(cards.length);
+      if (typeof window.__cdReindex === "function") { window.__cdReindex(); }
       var banner = document.querySelector("#sec-cards .cd-banner");
       if (banner && (added || updated)) {
         banner.title = "cards.json 자동 반영 · 갱신 " + updated + "건 · 새 카드 " + added + "건";
