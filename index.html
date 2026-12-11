@@ -1762,6 +1762,24 @@
   }
   .cd-reset[hidden] { display: none !important; }
 
+  .cd-more {
+    display: block;
+    width: 100%;
+    margin: 12px 0 2px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+  }
+  .cd-more:active { transform: scale(0.99); }
+  .cd-more[hidden] { display: none !important; }
+
   .cd-card {
     position: relative;
     background: var(--surface);
@@ -4060,6 +4078,7 @@
       </article>
       <!-- CARDS_DATA_END -->
     </div>
+    <button type="button" class="cd-more" id="cdMore" hidden>카드 더 보기 (+20개)</button>
     <div class="cd-empty" id="cdEmpty" hidden>
       <div class="cd-empty-ico" aria-hidden="true">🔍</div>
       <p class="cd-empty-title">조건에 맞는 카드가 없어요</p>
@@ -5705,12 +5724,14 @@
     var countEl = document.getElementById("cdCount");
     var emptyEl = document.getElementById("cdEmpty");
     var resetBtn = document.getElementById("cdReset");
+    var moreBtn = document.getElementById("cdMore");
     var catRow = document.getElementById("cdCatChips");
     var issuerRow = document.getElementById("cdIssuerChips");
     var cards = [];
     var total = 0;
     var index = [];
-    var state = { q: "", parts: [], whole: "", cat: "all", issuer: "all" };
+    var CD_PAGE = 20;
+    var state = { q: "", parts: [], whole: "", cat: "all", issuer: "all", limit: CD_PAGE };
     var searchTimer = null;
 
     // 검색 인덱스는 DOM 의 .cd-card 에서 만든다. web.js 가 cards.json 을 받아 새 카드를
@@ -5758,14 +5779,25 @@
     }
 
     function apply() {
+      var matched = 0;
       var shown = 0;
       index.forEach(function (item) {
-        var visible = ok(item);
+        var hit = ok(item);
+        if (hit) { matched += 1; }
+        var visible = hit && matched <= state.limit;
         if (item.el.hidden === visible) { item.el.hidden = !visible; }
         if (visible) { shown += 1; }
       });
-      paintCount(shown);
-      if (emptyEl) { emptyEl.hidden = shown !== 0; }
+      paintCount(matched);
+      if (emptyEl) { emptyEl.hidden = matched !== 0; }
+      if (moreBtn) {
+        var rest = matched - shown;
+        moreBtn.hidden = rest <= 0;
+        if (rest > 0) {
+          var step = Math.min(CD_PAGE, rest);
+          moreBtn.textContent = "카드 더 보기 (+" + step + "개 · 남은 " + rest + "개)";
+        }
+      }
       var filtering = state.q !== "" || state.cat !== "all" || state.issuer !== "all";
       if (resetBtn) { resetBtn.hidden = !filtering; }
       if (clearBtn) { clearBtn.hidden = state.q === ""; }
@@ -5775,6 +5807,7 @@
       state.q = String(value || "").trim();
       state.parts = cdQueryParts(state.q);
       state.whole = cdNorm(state.q);
+      state.limit = CD_PAGE;
       apply();
     }
 
@@ -5793,6 +5826,7 @@
       state.whole = "";
       state.cat = "all";
       state.issuer = "all";
+      state.limit = CD_PAGE;
       if (input) { input.value = ""; }
       setChips(catRow, "data-cd-cat", "all");
       setChips(issuerRow, "data-cd-issuer", "all");
@@ -5812,17 +5846,25 @@
         state.q = "";
         state.parts = [];
         state.whole = "";
+        state.limit = CD_PAGE;
         if (input) { input.value = ""; input.focus(); }
         apply();
       });
     }
     if (resetBtn) { resetBtn.addEventListener("click", resetAll); }
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function () {
+        state.limit += CD_PAGE;
+        apply();
+      });
+    }
 
     if (catRow) {
       catRow.addEventListener("click", function (ev) {
         var chip = ev.target.closest ? ev.target.closest(".chip") : null;
         if (!chip || !catRow.contains(chip)) { return; }
         state.cat = chip.getAttribute("data-cd-cat") || "all";
+        state.limit = CD_PAGE;
         setChips(catRow, "data-cd-cat", state.cat);
         apply();
       });
@@ -5832,6 +5874,7 @@
         var chip = ev.target.closest ? ev.target.closest(".chip") : null;
         if (!chip || !issuerRow.contains(chip)) { return; }
         state.issuer = chip.getAttribute("data-cd-issuer") || "all";
+        state.limit = CD_PAGE;
         setChips(issuerRow, "data-cd-issuer", state.issuer);
         apply();
       });
