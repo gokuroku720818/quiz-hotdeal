@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "updated_at": "2026-12-11T12:00:34+09:00",
+  "updated_at": "2026-12-11T13:00:18+09:00",
   "runner": "pc_local",
-  "clustering_mode": "fallback_rule",
+  "clustering_mode": "gemini_flash",
   "collected_count": 204,
   "sources_ok": [
     "google_trends",
@@ -23,12 +23,153 @@
   ],
   "items": [
     {
-      "keyword": "혜리, 시상식 태도 논란 사과",
-      "canonical_key": "혜리시상식태도논란사과",
-      "summary": "\"안방이냐\" 혜리 시상식 자세 논란에…\"몸 안 좋았다\" 결국 해명",
-      "category": "이슈",
-      "score": 78.65,
+      "keyword": "혜리 시상식 태도 논란",
+      "canonical_key": "혜리태도사과",
+      "summary": "배우 겸 가수 혜리가 최근 시상식에서의 태도 논란에 대해 건강 악화 탓이라며 직접 사과 입장을 밝히고 해명에 나섰다.",
+      "category": "연예",
+      "score": 74.79,
       "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "커뮤니티",
+        "뉴스"
+      ],
+      "source_count": 4,
+      "mention_count": 5,
+      "representative_news": {
+        "title": "“아픈 티 날까봐”…‘시상식 태도 논란’ 사과한 혜리, 사실은",
+        "url": "https://n.news.naver.com/article/009/0005776448?ntype=RANKING",
+        "source": "네이버 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%98%9C%EB%A6%AC%20%EC%8B%9C%EC%83%81%EC%8B%9D%20%ED%83%9C%EB%8F%84%20%EB%85%BC%EB%9E%80",
+      "google_url": "https://www.google.com/search?q=%ED%98%9C%EB%A6%AC%20%EC%8B%9C%EC%83%81%EC%8B%9D%20%ED%83%9C%EB%8F%84%20%EB%85%BC%EB%9E%80",
+      "rank": 1,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "한준호 청문회 논란",
+      "canonical_key": "한준호논란",
+      "summary": "한준호 후보자의 인사청문회 답변 태도와 자질 논란이 이어지는 가운데 여당 내에서도 손절론이 고개 들고 야당과 조국혁신당은 지명 철회와 사퇴를 촉구했다.",
+      "category": "이슈",
+      "score": 61.81,
+      "burst_label": "",
+      "axes": [
+        "portal",
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "커뮤니티",
+        "뉴스"
+      ],
+      "source_count": 7,
+      "mention_count": 15,
+      "representative_news": {
+        "title": "[단독] 답변 회피 29번·사과 53번…숫자로 본 한준호 청문회 답변",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ZTkhJcmdxbFhFTmRZNHZyZmhyMzVlaURvNkhoLWdEMWNpVEQ3QjRGX1N3OWZXdUdPOF9rRFY1OGYyRDJpb0JBSkZqTU04QVNMQ01iaXJnZTVzUQ?oc=5",
+        "source": "한국경제"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EB%85%BC%EB%9E%80",
+      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EB%85%BC%EB%9E%80",
+      "rank": 2,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "강금실 국정원장 후보자 청문회",
+      "canonical_key": "강금실청문회",
+      "summary": "강금실 국정원장 후보자에 대한 인사청문회가 열린 가운데 국가보안법 폐지 발언 및 대미 협력 방안 등을 두고 여야의 공방이 치열하게 전개됐다.",
+      "category": "이슈",
+      "score": 59.03,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 4,
+      "mention_count": 7,
+      "representative_news": {
+        "title": "[속보]강금실 \"한 번도 국가보안법 폐지 발언 한 적 없다\"",
+        "url": "https://n.news.naver.com/article/003/0014377748?ntype=RANKING",
+        "source": "네이버 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%95%EA%B8%88%EC%8B%A4%20%EA%B5%AD%EC%A0%95%EC%9B%90%EC%9E%A5%20%ED%9B%84%EB%B3%B4%EC%9E%90%20%EC%B2%AD%EB%AC%B8%ED%9A%8C",
+      "google_url": "https://www.google.com/search?q=%EA%B0%95%EA%B8%88%EC%8B%A4%20%EA%B5%AD%EC%A0%95%EC%9B%90%EC%9E%A5%20%ED%9B%84%EB%B3%B4%EC%9E%90%20%EC%B2%AD%EB%AC%B8%ED%9A%8C",
+      "rank": 3,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "이재명 대통령 지지율 최저",
+      "canonical_key": "대통령지지율",
+      "summary": "조희대 탄핵과 한준호 논란 등의 여파로 이재명 대통령의 국정 지지율이 정부 출범 후 최저치인 35%까지 급락하며 민주당 지지율도 동반 하락했다.",
+      "category": "이슈",
+      "score": 56.63,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 4,
+      "mention_count": 6,
+      "representative_news": {
+        "title": "李 지지율 35% 최저치…‘조희대 탄핵·한준호 논란’ 5%p 급락",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNazlxR283MlhJZTl3dm45TlZfRXlwOHBpa2dpSjMwY0ptTWJxVkl3MWdfcFFOczhDcjM1VzNHU056eTRJeC1SajJFSF9MNGp2dEt6QTZRbkQxUjMwN09JZm1SWmFralFVclBpSWVsNmZ4OWZpQ3FoZkZyNGtRSHZpbDZ3MmQ1ak9ZOUNEVUloTkM?oc=5",
+        "source": "조선일보"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9E%AC%EB%AA%85%20%EB%8C%80%ED%86%B5%EB%A0%B9%20%EC%A7%80%EC%A7%80%EC%9C%A8%20%EC%B5%9C%EC%A0%80",
+      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%9E%AC%EB%AA%85%20%EB%8C%80%ED%86%B5%EB%A0%B9%20%EC%A7%80%EC%A7%80%EC%9C%A8%20%EC%B5%9C%EC%A0%80",
+      "rank": 4,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "코스피 급락 사이드카",
+      "canonical_key": "코스피사이드카",
+      "summary": "글로벌 긴축 공포와 외국인 자금 순유출 여파로 코스피가 4% 안팎 급락하며 매도 사이드카가 발동되는 등 국내 금융시장에 비상등이 켜졌다.",
+      "category": "경제",
+      "score": 54.93,
+      "burst_label": "",
+      "axes": [
+        "portal",
+        "news",
+        "social"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스",
+        "소셜"
+      ],
+      "source_count": 6,
+      "mention_count": 8,
+      "representative_news": {
+        "title": "[속보] 코스피, 4% 안팎 급락 출발‥매도 사이드카 발동",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA0d0tfT3pHUUl3dDVzLXZIazF0VEFXWm9yU0hOUXBUc0VKTGdfRnRCWERQQ1IxSjNkVkJadWpzU2pGY05Db2h6VUtHOGE5VmQwVVVLcXRfMGlKUzBNZE5ZcV9FOTVFUU45N0gzZ255Ym1tRVdO0gF0QVVfeXFMTWVkQlE0RWowRnFZNmtmdzktbjcxUVZqRXpzWThVX0N0Sm1kaVRKaGV5ekJmZkVPWlJxdXd6b0pQcXhXSURtclZOWFZrNVVCUXNUaHI0TF84MTlPLWxheGZpeS1oVWQyaGRpMUxRTmdJV0o2RnY?oc=5",
+        "source": "MBC 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%BD%94%EC%8A%A4%ED%94%BC%20%EA%B8%89%EB%9D%BD%20%EC%82%AC%EC%9D%B4%EB%93%9C%EC%B9%B4",
+      "google_url": "https://www.google.com/search?q=%EC%BD%94%EC%8A%A4%ED%94%BC%20%EA%B8%89%EB%9D%BD%20%EC%82%AC%EC%9D%B4%EB%93%9C%EC%B9%B4",
+      "rank": 5,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "조희대 대법원장 탄핵심판",
+      "canonical_key": "조희대탄핵",
+      "summary": "국회에서 추진 중인 조희대 대법원장 탄핵심판을 두고 헌법재판소 백브리핑과 법관대표회의 임시회 소집 요구 등 정치·사법계 갈등이 격화하고 있다.",
+      "category": "이슈",
+      "score": 54.62,
+      "burst_label": "",
       "axes": [
         "portal",
         "community",
@@ -40,368 +181,231 @@
         "뉴스"
       ],
       "source_count": 5,
-      "mention_count": 6,
+      "mention_count": 11,
       "representative_news": {
-        "title": "\"안방이냐\" 혜리 시상식 자세 논란에…\"몸 안 좋았다\" 결국 해명",
-        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9ncngwb0V3M250TVhSQTFoQkoyZC1CcG1HaUo0Z3B1VXg4dG9PUHFqRFozbnp2Y2dwVi1OWjVqWVY2a3J2VWpLdE13enZ5Q1NhRDFCT2I1RlVKSFpWMjA4SEdJUUdTd3NOQ3paU293YW0zekHSAXhBVV95cUxPTE5uSE1jelI5cGRyLUk0UzhSQ0V1am1jV3JTQ0luVzlRNjc2YnptRXBDN1d4amhEcWFnRXR1ODFJLU95dkVIeXN5YkNGcVJFRkd5dVg4Qk1Qd1l0cjZxbWN3cExMYVRJX0lpZTI1TU14bHlsbWMwMVM?oc=5",
-        "source": "머니투데이"
+        "title": "민주 “조희대 탄핵안 역사적 사명으로 의결”…역풍 우려 기류도",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5aeE9FbDZDNXVtbDY2SDR2dVdzQlhqVXJhLVAtVFdCU1Bvam1OakdQN2dpSW5rbllkcVJXZkMwS1R2X2U2SHhsckdkVVJ2S2FHMnhKVTRhdFl1RVNFX1NwMGJkR2tmT3N5M09lWXd0eWlzQUZH?oc=5",
+        "source": "한겨레"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%98%9C%EB%A6%AC%2C%20%EC%8B%9C%EC%83%81%EC%8B%9D%20%ED%83%9C%EB%8F%84%20%EB%85%BC%EB%9E%80%20%EC%82%AC%EA%B3%BC",
-      "google_url": "https://www.google.com/search?q=%ED%98%9C%EB%A6%AC%2C%20%EC%8B%9C%EC%83%81%EC%8B%9D%20%ED%83%9C%EB%8F%84%20%EB%85%BC%EB%9E%80%20%EC%82%AC%EA%B3%BC",
-      "rank": 1,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "코스피 매도 사이드카 발동",
-      "canonical_key": "코스피매도사이드카발동",
-      "summary": "美물가 충격에 코스피 매도 사이드카…4% 가까이 급락(상보)",
-      "category": "이슈",
-      "score": 50.57,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 3,
-      "mention_count": 4,
-      "representative_news": {
-        "title": "美물가 충격에 코스피 매도 사이드카…4% 가까이 급락(상보)",
-        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5DcTlwOFdlb05YbzNDZjFTQm9sNjZPY2lfZ1JpZmg4a2xYR2lDczlaTTZ3T0U1WFVCLTlWR3pjcnMxWFBDTDdudDNkREltRUxmZTFtWi1RNTV4TGw0WjdxbGthVDQtWjdwMV9adG4wb2I?oc=5",
-        "source": "연합인포맥스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%BD%94%EC%8A%A4%ED%94%BC%20%EB%A7%A4%EB%8F%84%20%EC%82%AC%EC%9D%B4%EB%93%9C%EC%B9%B4%20%EB%B0%9C%EB%8F%99",
-      "google_url": "https://www.google.com/search?q=%EC%BD%94%EC%8A%A4%ED%94%BC%20%EB%A7%A4%EB%8F%84%20%EC%82%AC%EC%9D%B4%EB%93%9C%EC%B9%B4%20%EB%B0%9C%EB%8F%99",
-      "rank": 2,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "헌재 조희대 탄핵심판 브리핑",
-      "canonical_key": "헌재조희대탄핵심판브리핑",
-      "summary": "조희대 대법원장 탄핵심판 본궤도…헌재, 재판관 회의 소집",
-      "category": "이슈",
-      "score": 50.57,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 3,
-      "mention_count": 4,
-      "representative_news": {
-        "title": "조희대 대법원장 탄핵심판 본궤도…헌재, 재판관 회의 소집",
-        "url": "https://n.news.naver.com/article/055/0001409765?ntype=RANKING",
-        "source": "네이버 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%97%8C%EC%9E%AC%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%EC%8B%AC%ED%8C%90%20%EB%B8%8C%EB%A6%AC%ED%95%91",
-      "google_url": "https://www.google.com/search?q=%ED%97%8C%EC%9E%AC%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%EC%8B%AC%ED%8C%90%20%EB%B8%8C%EB%A6%AC%ED%95%91",
-      "rank": 3,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "강금실 후보자 인사청문회",
-      "canonical_key": "강금실후보자인사청문회",
-      "summary": "강금실 국정원장 후보자 오늘 인사청문회…강유정 문체부장관 후보자도",
-      "category": "이슈",
-      "score": 46.55,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 3,
-      "mention_count": 3,
-      "representative_news": {
-        "title": "강금실 국정원장 후보자 오늘 인사청문회…강유정 문체부장관 후보자도",
-        "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008887999&plink=RSSLINK&cooper=RSSREADER",
-        "source": "SBS"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%95%EA%B8%88%EC%8B%A4%20%ED%9B%84%EB%B3%B4%EC%9E%90%20%EC%9D%B8%EC%82%AC%EC%B2%AD%EB%AC%B8%ED%9A%8C",
-      "google_url": "https://www.google.com/search?q=%EA%B0%95%EA%B8%88%EC%8B%A4%20%ED%9B%84%EB%B3%B4%EC%9E%90%20%EC%9D%B8%EC%82%AC%EC%B2%AD%EB%AC%B8%ED%9A%8C",
-      "rank": 4,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "수능 성적표 배부",
-      "canonical_key": "수능성적표배부",
-      "summary": "수능 성적표 배부",
-      "category": "이슈",
-      "score": 46.55,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "social"
-      ],
-      "axis_labels": [
-        "포털",
-        "소셜"
-      ],
-      "source_count": 3,
-      "mention_count": 3,
-      "representative_news": {
-        "title": "수능 성적표",
-        "url": "https://twitter.com/search?q=%EC%88%98%EB%8A%A5%20%EC%84%B1%EC%A0%81%ED%91%9C",
-        "source": "X 트렌드"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%88%98%EB%8A%A5%20%EC%84%B1%EC%A0%81%ED%91%9C%20%EB%B0%B0%EB%B6%80",
-      "google_url": "https://www.google.com/search?q=%EC%88%98%EB%8A%A5%20%EC%84%B1%EC%A0%81%ED%91%9C%20%EB%B0%B0%EB%B6%80",
-      "rank": 5,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "환자들 맞는 주사액에 락스·세제 섞은",
-      "canonical_key": "환자들맞는주사액에락스세제섞은",
-      "summary": "환자들 맞는 주사액에 락스·세제 섞은 방사선사…“도주 우려”에 구속",
-      "category": "이슈",
-      "score": 46.55,
-      "burst_label": "NEW",
-      "axes": [
-        "community",
-        "news"
-      ],
-      "axis_labels": [
-        "커뮤니티",
-        "뉴스"
-      ],
-      "source_count": 3,
-      "mention_count": 3,
-      "representative_news": {
-        "title": "환자들 맞는 주사액에 락스·세제 섞은 방사선사…“도주 우려”에 구속",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBiT0JOMlJXUzBhdXBKNkpxaVJGWkJlVFFncFo5X2xoRVJ0OFV0VE54d25MeEt2cjRyRmpYczEwNmxHR2NPek1mRzF0Qm9pRlF3SVZnNnAzMF9BQQ?oc=5",
-        "source": "경향신문"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%99%98%EC%9E%90%EB%93%A4%20%EB%A7%9E%EB%8A%94%20%EC%A3%BC%EC%82%AC%EC%95%A1%EC%97%90%20%EB%9D%BD%EC%8A%A4%C2%B7%EC%84%B8%EC%A0%9C%20%EC%84%9E%EC%9D%80",
-      "google_url": "https://www.google.com/search?q=%ED%99%98%EC%9E%90%EB%93%A4%20%EB%A7%9E%EB%8A%94%20%EC%A3%BC%EC%82%AC%EC%95%A1%EC%97%90%20%EB%9D%BD%EC%8A%A4%C2%B7%EC%84%B8%EC%A0%9C%20%EC%84%9E%EC%9D%80",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%EC%8B%AC%ED%8C%90",
+      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%EC%8B%AC%ED%8C%90",
       "rank": 6,
       "rank_change": "NEW"
     },
     {
-      "keyword": "골수 기증 했다던 한준호…민주당 위증죄 우려에",
-      "canonical_key": "골수기증했다던한준호민주당위증죄우려에",
-      "summary": "골수 기증 했다던 한준호…민주당 위증죄 우려에 “헌혈”",
-      "category": "이슈",
-      "score": 46.55,
+      "keyword": "김건모 10년만 신곡 발표",
+      "canonical_key": "김건모컴백",
+      "summary": "가수 김건모가 10년 만의 자작곡 '솔파미레도시라솔'을 발매하며 오랜 공백을 깨고 가요계 복귀 소식을 알렸다.",
+      "category": "연예",
+      "score": 41.38,
       "burst_label": "NEW",
       "axes": [
-        "community",
+        "portal",
         "news"
       ],
       "axis_labels": [
-        "커뮤니티",
+        "포털",
         "뉴스"
       ],
       "source_count": 2,
-      "mention_count": 3,
+      "mention_count": 2,
       "representative_news": {
-        "title": "골수 기증 했다던 한준호…민주당 위증죄 우려에 “헌혈”",
-        "url": "https://n.news.naver.com/article/025/0003571788?ntype=RANKING",
-        "source": "네이버 뉴스"
+        "title": "김건모, 10년만 자작곡 ‘솔파미레도시라솔’ 15일 발매",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE40SUZudVhxYVU1Q3IydFZrWk9YZkMwX2hJdVN2VkwxR0kyZllWLW9BWVlmcmFYOV9MN0lLYjFSeDM0Sl9BQThxSFZhdGRyWTFkUC1xag?oc=5",
+        "source": "JTBC"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B3%A8%EC%88%98%20%EA%B8%B0%EC%A6%9D%20%ED%96%88%EB%8B%A4%EB%8D%98%20%ED%95%9C%EC%A4%80%ED%98%B8%E2%80%A6%EB%AF%BC%EC%A3%BC%EB%8B%B9%20%EC%9C%84%EC%A6%9D%EC%A3%84%20%EC%9A%B0%EB%A0%A4%EC%97%90",
-      "google_url": "https://www.google.com/search?q=%EA%B3%A8%EC%88%98%20%EA%B8%B0%EC%A6%9D%20%ED%96%88%EB%8B%A4%EB%8D%98%20%ED%95%9C%EC%A4%80%ED%98%B8%E2%80%A6%EB%AF%BC%EC%A3%BC%EB%8B%B9%20%EC%9C%84%EC%A6%9D%EC%A3%84%20%EC%9A%B0%EB%A0%A4%EC%97%90",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B9%80%EA%B1%B4%EB%AA%A8%2010%EB%85%84%EB%A7%8C%20%EC%8B%A0%EA%B3%A1%20%EB%B0%9C%ED%91%9C",
+      "google_url": "https://www.google.com/search?q=%EA%B9%80%EA%B1%B4%EB%AA%A8%2010%EB%85%84%EB%A7%8C%20%EC%8B%A0%EA%B3%A1%20%EB%B0%9C%ED%91%9C",
       "rank": 7,
       "rank_change": "NEW"
     },
     {
-      "keyword": "사이드카",
-      "canonical_key": "사이드카",
-      "summary": "사이드카",
-      "category": "이슈",
+      "keyword": "쌍둥이 판다 루이·후이바오",
+      "canonical_key": "판다공개마지막",
+      "summary": "국내 최초 쌍둥이 아기 판다 루이바오와 후이바오의 공식 공개 마지막 날을 맞아 팬들의 아쉬움과 발길이 이어졌다.",
+      "category": "생활",
       "score": 41.38,
       "burst_label": "NEW",
       "axes": [
         "portal",
-        "social"
+        "community"
       ],
       "axis_labels": [
         "포털",
-        "소셜"
+        "커뮤니티"
       ],
       "source_count": 2,
       "mention_count": 2,
       "representative_news": {
-        "title": "사이드카",
-        "url": "https://www.hani.co.kr/arti/economy/economy_general/1291550.html",
-        "source": "한겨레"
+        "title": "오늘(2026년 12월 11일) 우리나라 공식공개 마지막날인 우리나라 최초 쌍둥이 아기판다 루이바오후이바오💜🩷🐼🐼",
+        "url": "https://theqoo.net/hot/4433879959",
+        "source": "더쿠"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%82%AC%EC%9D%B4%EB%93%9C%EC%B9%B4",
-      "google_url": "https://www.google.com/search?q=%EC%82%AC%EC%9D%B4%EB%93%9C%EC%B9%B4",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%8C%8D%EB%91%A5%EC%9D%B4%20%ED%8C%90%EB%8B%A4%20%EB%A3%A8%EC%9D%B4%C2%B7%ED%9B%84%EC%9D%B4%EB%B0%94%EC%98%A4",
+      "google_url": "https://www.google.com/search?q=%EC%8C%8D%EB%91%A5%EC%9D%B4%20%ED%8C%90%EB%8B%A4%20%EB%A3%A8%EC%9D%B4%C2%B7%ED%9B%84%EC%9D%B4%EB%B0%94%EC%98%A4",
       "rank": 8,
       "rank_change": "NEW"
     },
     {
-      "keyword": "한성숙 총리 국가시험 TF 발언",
-      "canonical_key": "한성숙총리국가시험tf발언",
-      "summary": "한성숙 총리, 정부 각 부처에 \"'국가시험 공정성 확보 대책' 속도 내라\" 촉구",
+      "keyword": "강유정 문화부 장관 후보자 논란",
+      "canonical_key": "강유정논란",
+      "summary": "강유정 문화부 장관 후보자의 상습 교통법규 위반 및 세금 체납 논란에 이어 기초예술 지원 확대 등 정책 방향을 두고 청문회에서 질의가 이어졌다.",
       "category": "이슈",
-      "score": 41.38,
+      "score": 38.89,
       "burst_label": "NEW",
       "axes": [
-        "portal",
         "news"
       ],
       "axis_labels": [
-        "포털",
         "뉴스"
       ],
       "source_count": 2,
-      "mention_count": 2,
+      "mention_count": 5,
       "representative_news": {
-        "title": "한성숙 총리, 정부 각 부처에 \"'국가시험 공정성 확보 대책' 속도 내라\" 촉구",
-        "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008888540&plink=RSSLINK&cooper=RSSREADER",
-        "source": "SBS"
+        "title": "강유정 “한국 문화 꽃 피었지만 뿌리 흔들려…기초예술 지원 확대할 것”",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE45RDQyN3FYSURudnM3WUVfck1BOGVwWHViWjM2SDFNeXU5amRSeDVmMUFEOUEzWW82Ty0wZXVhWjVOWTduVmVIa3NWVVAxbkFPRWprWF80ZXpreGM4ZHAwcjhqTWpEQQ?oc=5",
+        "source": "KBS 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%84%B1%EC%88%99%20%EC%B4%9D%EB%A6%AC%20%EA%B5%AD%EA%B0%80%EC%8B%9C%ED%97%98%20TF%20%EB%B0%9C%EC%96%B8",
-      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%84%B1%EC%88%99%20%EC%B4%9D%EB%A6%AC%20%EA%B5%AD%EA%B0%80%EC%8B%9C%ED%97%98%20TF%20%EB%B0%9C%EC%96%B8",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%95%EC%9C%A0%EC%A0%95%20%EB%AC%B8%ED%99%94%EB%B6%80%20%EC%9E%A5%EA%B4%80%20%ED%9B%84%EB%B3%B4%EC%9E%90%20%EB%85%BC%EB%9E%80",
+      "google_url": "https://www.google.com/search?q=%EA%B0%95%EC%9C%A0%EC%A0%95%20%EB%AC%B8%ED%99%94%EB%B6%80%20%EC%9E%A5%EA%B4%80%20%ED%9B%84%EB%B3%B4%EC%9E%90%20%EB%85%BC%EB%9E%80",
       "rank": 9,
       "rank_change": "NEW"
     },
     {
-      "keyword": "이 대통령 지지율 35%, 취임 후",
-      "canonical_key": "이대통령지지율35취임후",
-      "summary": "이 대통령 지지율 35%, 취임 후 최저…‘한준호 임명’ 적합 17%·부적합 54%[한국갤럽]",
+      "keyword": "대학가 시국선언 릴레이",
+      "canonical_key": "대학시국선언",
+      "summary": "고려대, 연세대, 한양대 등 주요 대학 총학생회와 재학생 단체들이 현 시국을 비판하며 잇따라 시국선언문을 발표했다.",
       "category": "이슈",
-      "score": 36.52,
-      "burst_label": "NEW",
+      "score": 33.1,
+      "burst_label": "",
       "axes": [
-        "news"
+        "community"
       ],
       "axis_labels": [
-        "뉴스"
+        "커뮤니티"
       ],
       "source_count": 3,
-      "mention_count": 4,
+      "mention_count": 6,
       "representative_news": {
-        "title": "이 대통령 지지율 35%, 취임 후 최저…‘한준호 임명’ 적합 17%·부적합 54%[한국갤럽]",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5OejFzUExWbkM2WmtGbjFNakkxSE4yeGRlNl85ek9jczQ2Uk44LWlyZzJwY1lOSEdEM014WUNoUXBZaVc5cHgzYWkyM0ZpQXZaSTB6ZVNtQU01Zw?oc=5",
-        "source": "경향신문"
+        "title": "[중갤] 동국대 1인 시국 선언문",
+        "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486545&_dcbest=1&page=1",
+        "source": "디시인사이드"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%20%EB%8C%80%ED%86%B5%EB%A0%B9%20%EC%A7%80%EC%A7%80%EC%9C%A8%2035%25%2C%20%EC%B7%A8%EC%9E%84%20%ED%9B%84",
-      "google_url": "https://www.google.com/search?q=%EC%9D%B4%20%EB%8C%80%ED%86%B5%EB%A0%B9%20%EC%A7%80%EC%A7%80%EC%9C%A8%2035%25%2C%20%EC%B7%A8%EC%9E%84%20%ED%9B%84",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%8C%80%ED%95%99%EA%B0%80%20%EC%8B%9C%EA%B5%AD%EC%84%A0%EC%96%B8%20%EB%A6%B4%EB%A0%88%EC%9D%B4",
+      "google_url": "https://www.google.com/search?q=%EB%8C%80%ED%95%99%EA%B0%80%20%EC%8B%9C%EA%B5%AD%EC%84%A0%EC%96%B8%20%EB%A6%B4%EB%A0%88%EC%9D%B4",
       "rank": 10,
       "rank_change": "NEW"
     }
   ],
   "community_top10": [
     {
-      "item_id": 10,
-      "title": "공지가 길다면 한번씩 눌러서 읽어주시면 됩니다.",
-      "one_liner": "",
+      "item_id": 104,
+      "title": "돌상녀는 김태희라도 싫다는 47세 남자",
+      "one_liner": "결혼 정보 시장에서 돌싱녀를 극도로 거부하는 47세 남성의 사연이 큰 공분을 삼.",
       "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/2984500576",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B3%B5%EC%A7%80%EA%B0%80%20%EA%B8%B8%EB%8B%A4%EB%A9%B4%20%ED%95%9C%EB%B2%88%EC%94%A9%20%EB%88%8C%EB%9F%AC%EC%84%9C%20%EC%9D%BD%EC%96%B4%EC%A3%BC%EC%8B%9C%EB%A9%B4%20%EB%90%A9%EB%8B%88%EB%8B%A4.",
+      "url": "https://theqoo.net/hot/4434073705",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%8F%8C%EC%83%81%EB%85%80%EB%8A%94%20%EA%B9%80%ED%83%9C%ED%9D%AC%EB%9D%BC%EB%8F%84%20%EC%8B%AB%EB%8B%A4%EB%8A%94%2047%EC%84%B8%20%EB%82%A8%EC%9E%90",
       "rank": 1
     },
     {
-      "item_id": 92,
-      "title": "[중갤] 연세대 재학생단체 자유연세 시국선언문",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486543&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%A4%91%EA%B0%A4%5D%20%EC%97%B0%EC%84%B8%EB%8C%80%20%EC%9E%AC%ED%95%99%EC%83%9D%EB%8B%A8%EC%B2%B4%20%EC%9E%90%EC%9C%A0%EC%97%B0%EC%84%B8%20%EC%8B%9C%EA%B5%AD%EC%84%A0%EC%96%B8%EB%AC%B8",
+      "item_id": 110,
+      "title": "캐시미어 100% 코트 샀는데 포장상태 레전드",
+      "one_liner": "63만원짜리 코트가 옷걸이도 없이 쓰레기처럼 접혀 배송되어 판매자와 설전 벌인 후기.",
+      "category": "유머",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4434026542",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%BA%90%EC%8B%9C%EB%AF%B8%EC%96%B4%20100%25%20%EC%BD%94%ED%8A%B8%20%EC%83%80%EB%8A%94%EB%8D%B0%20%ED%8F%AC%EC%9E%A5%EC%83%81%ED%83%9C%20%EB%A0%88%EC%A0%84%EB%93%9C",
       "rank": 2
     },
     {
-      "item_id": 144,
-      "title": "클리앙 공식 앱 출시 안내 -1.2.0 업데이트",
-      "one_liner": "",
+      "item_id": 112,
+      "title": "주사액에 락스 몰래 넣은 방사선사",
+      "one_liner": "병원에서 환자 주사액에 락스를 타서 투약하려던 범인이 붙잡혀 충격을 준 사건.",
       "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/annonce/19271722",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%81%B4%EB%A6%AC%EC%95%99%20%EA%B3%B5%EC%8B%9D%20%EC%95%B1%20%EC%B6%9C%EC%8B%9C%20%EC%95%88%EB%82%B4%20-1.2.0%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4434015258",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A3%BC%EC%82%AC%EC%95%A1%EC%97%90%20%EB%9D%BD%EC%8A%A4%20%EB%AA%B0%EB%9E%98%20%EB%84%A3%EC%9D%80%20%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "rank": 3
     },
     {
-      "item_id": 174,
-      "title": "239억 건물 자랑해도 아무도 욕 못 하는 사람 33",
-      "one_liner": "",
+      "item_id": 142,
+      "title": "양양 놀러왔는데 누가 강아지 버렸나봐ㅅㅂ",
+      "one_liner": "여행지 양양에서 피서객이 버리고 간 것으로 추정되는 유기견을 발견한 안타까운 사연.",
       "category": "이슈",
-      "source": "ppomppu",
-      "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10219863",
-      "naver_url": "https://search.naver.com/search.naver?query=239%EC%96%B5%20%EA%B1%B4%EB%AC%BC%20%EC%9E%90%EB%9E%91%ED%95%B4%EB%8F%84%20%EC%95%84%EB%AC%B4%EB%8F%84%20%EC%9A%95%20%EB%AA%BB%20%ED%95%98%EB%8A%94%20%EC%82%AC%EB%9E%8C%2033",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4433764522",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%96%91%EC%96%91%20%EB%86%80%EB%9F%AC%EC%99%94%EB%8A%94%EB%8D%B0%20%EB%88%84%EA%B0%80%20%EA%B0%95%EC%95%84%EC%A7%80%20%EB%B2%84%EB%A0%B8%EB%82%98%EB%B4%90%E3%85%85%E3%85%82",
       "rank": 4
     },
     {
-      "item_id": 18,
-      "title": "소신발언) 서른까지 돌덕질 졸업못하면 한심해보임",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4434053965",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%86%8C%EC%8B%A0%EB%B0%9C%EC%96%B8%29%20%EC%84%9C%EB%A5%B8%EA%B9%8C%EC%A7%80%20%EB%8F%8C%EB%8D%95%EC%A7%88%20%EC%A1%B8%EC%97%85%EB%AA%BB%ED%95%98%EB%A9%B4%20%ED%95%9C%EC%8B%AC%ED%95%B4%EB%B3%B4%EC%9E%84",
-      "rank": 5
-    },
-    {
-      "item_id": 95,
-      "title": "[몬갤] 바바콩가도 할수있는 플스에서 어센베타 다운받기",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486541&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EB%AA%AC%EA%B0%A4%5D%20%EB%B0%94%EB%B0%94%EC%BD%A9%EA%B0%80%EB%8F%84%20%ED%95%A0%EC%88%98%EC%9E%88%EB%8A%94%20%ED%94%8C%EC%8A%A4%EC%97%90%EC%84%9C%20%EC%96%B4%EC%84%BC%EB%B2%A0%ED%83%80%20%EB%8B%A4%EC%9A%B4%EB%B0%9B%EA%B8%B0",
-      "rank": 6
-    },
-    {
-      "item_id": 146,
-      "title": "[베타] 토픽 필터 기능을 추가합니다.(메인 추가)",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/annonce/19238259",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EB%B2%A0%ED%83%80%5D%20%ED%86%A0%ED%94%BD%20%ED%95%84%ED%84%B0%20%EA%B8%B0%EB%8A%A5%EC%9D%84%20%EC%B6%94%EA%B0%80%ED%95%A9%EB%8B%88%EB%8B%A4.%28%EB%A9%94%EC%9D%B8%20%EC%B6%94%EA%B0%80%29",
-      "rank": 7
-    },
-    {
-      "item_id": 176,
-      "title": "239억 건물 자랑해도 아무도 욕 못 하는 사람",
-      "one_liner": "",
+      "item_id": 200,
+      "title": "회사에서 짐싸라네요",
+      "one_liner": "갑작스러운 권고사직 통보를 받고 하루아침에 쫓겨나게 된 직장인의 절망적인 고백.",
       "category": "이슈",
       "source": "ppomppu",
       "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10219863",
-      "naver_url": "https://search.naver.com/search.naver?query=239%EC%96%B5%20%EA%B1%B4%EB%AC%BC%20%EC%9E%90%EB%9E%91%ED%95%B4%EB%8F%84%20%EC%95%84%EB%AC%B4%EB%8F%84%20%EC%9A%95%20%EB%AA%BB%20%ED%95%98%EB%8A%94%20%EC%82%AC%EB%9E%8C",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=problem&no=239135",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%9A%8C%EC%82%AC%EC%97%90%EC%84%9C%20%EC%A7%90%EC%8B%B8%EB%9D%BC%EB%84%A4%EC%9A%94",
+      "rank": 5
+    },
+    {
+      "item_id": 89,
+      "title": "6년전 헤어진 여친 성폭행 고소당한 남자",
+      "one_liner": "과거 헤어진 전 여자친구로부터 성폭행 혐의로 고소당해 1심에서 유죄를 선고받은 썰.",
+      "category": "이슈",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486519&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=6%EB%85%84%EC%A0%84%20%ED%97%A4%EC%96%B4%EC%A7%84%20%EC%97%AC%EC%B9%9C%20%EC%84%B1%ED%8F%AD%ED%96%89%20%EA%B3%A0%EC%86%8C%EB%8B%B9%ED%95%9C%20%EB%82%A8%EC%9E%90",
+      "rank": 6
+    },
+    {
+      "item_id": 106,
+      "title": "소신발언) 서른까지 돌덕질 졸업못하면 한심",
+      "one_liner": "나이가 서른이 넘도록 아이돌 덕업일치에서 벗어나지 못하는 팬들을 향한 팩폭 글.",
+      "category": "유머",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4434053965",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%86%8C%EC%8B%A0%EB%B0%9C%EC%96%B8%29%20%EC%84%9C%EB%A5%B8%EA%B9%8C%EC%A7%80%20%EB%8F%8C%EB%8D%95%EC%A7%88%20%EC%A1%B8%EC%97%85%EB%AA%BB%ED%95%98%EB%A9%B4%20%ED%95%9C%EC%8B%AC",
+      "rank": 7
+    },
+    {
+      "item_id": 138,
+      "title": "댓글 보고 두눈을 의심함",
+      "one_liner": "온라인 커뮤니티 게시물에 달린 기괴하고 황당한 댓글 때문에 경악한 커뮤니티 반응.",
+      "category": "유머",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4433826943",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%8C%93%EA%B8%80%20%EB%B3%B4%EA%B3%A0%20%EB%91%90%EB%88%88%EC%9D%84%20%EC%9D%98%EC%8B%AC%ED%95%A8",
       "rank": 8
     },
     {
-      "item_id": 22,
-      "title": "우리가 흑인한테 뭘 해줬어야 해?",
-      "one_liner": "",
+      "item_id": 124,
+      "title": "해외나가서 인종차별 당하면 누가 도와줄까",
+      "one_liner": "백인과 흑인 중 해외에서 인종차별 위기에 처했을 때 더 도움이 될 사람에 대한 갑론을박.",
       "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4434039721",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9A%B0%EB%A6%AC%EA%B0%80%20%ED%9D%91%EC%9D%B8%ED%95%9C%ED%85%8C%20%EB%AD%98%20%ED%95%B4%EC%A4%AC%EC%96%B4%EC%95%BC%20%ED%95%B4%3F",
+      "url": "https://theqoo.net/hot/4433896520",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%B4%EC%99%B8%EB%82%98%EA%B0%80%EC%84%9C%20%EC%9D%B8%EC%A2%85%EC%B0%A8%EB%B3%84%20%EB%8B%B9%ED%95%98%EB%A9%B4%20%EB%88%84%EA%B0%80%20%EB%8F%84%EC%99%80%EC%A4%84%EA%B9%8C",
       "rank": 9
     },
     {
-      "item_id": 98,
-      "title": "[싱갤] 싱글벙글 터져서 없어짐 수고하세요 신작...jpg",
+      "item_id": 6,
+      "title": "[몬갤] 스팀 베타 떴다❗❗❗❗❗",
       "one_liner": "",
       "category": "이슈",
       "source": "dcinside",
       "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486540&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%8B%B1%EA%B0%A4%5D%20%EC%8B%B1%EA%B8%80%EB%B2%99%EA%B8%80%20%ED%84%B0%EC%A0%B8%EC%84%9C%20%EC%97%86%EC%96%B4%EC%A7%90%20%EC%88%98%EA%B3%A0%ED%95%98%EC%84%B8%EC%9A%94%20%EC%8B%A0%EC%9E%91...jpg",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486567&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EB%AA%AC%EA%B0%A4%5D%20%EC%8A%A4%ED%8C%80%20%EB%B2%A0%ED%83%80%20%EB%96%B4%EB%8B%A4%E2%9D%97%E2%9D%97%E2%9D%97%E2%9D%97%E2%9D%97",
       "rank": 10
     }
   ]
