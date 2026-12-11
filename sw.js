@@ -3,7 +3,7 @@
    - 같은 출처(quiz-hotdeal Pages)만 다룬다. raw.githubusercontent.com·Render API 는 브라우저가
      직접 부르게 두어 늘 최신 데이터를 받는다.
    - 네트워크 우선, 실패하면 캐시. 캐시는 페이지·매니페스트·아이콘만 담는다(데이터 JSON 제외). */
-const CACHE_NAME = "quiz-hotdeal-web-v1";
+const CACHE_NAME = "quiz-hotdeal-web-v2";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -39,7 +39,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) { return; }
   if (url.pathname.endsWith(".json") || url.pathname.endsWith(".webmanifest")) { return; }
   event.respondWith(
-    fetch(request)
+    fetch(request, { cache: "no-cache" })
       .then((response) => {
         if (response && response.ok) {
           const copy = response.clone();
