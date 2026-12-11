@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import time
 from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 from urllib.parse import quote
@@ -533,13 +534,13 @@ def cluster_and_pick_community(
         prompt = build_clustering_prompt(items)
         for model in GEMINI_MODELS:
             try:
-                raw = _request_with_retry(req, model, prompt, clean_key)
-                cands = parse_llm_clusters_json(raw, valid_ids)
+                raw = _request_with_retry(req, model, prompt, clean_key)                cands = parse_llm_clusters_json(raw, valid_ids)
                 if cands:
                     # 상한(출처당 2개) 적용 뒤에도 LLM의 판단을 최대한 살리려고 후보를 넉넉히 받는다.
                     comm_picks = parse_llm_community_json(raw, items_by_id, limit=MAX_CLUSTERS)
                     return cands, _finalize_community_top10(comm_picks, items, limit=COMMUNITY_TOP_LIMIT), "gemini_flash"
-            except Exception:  # noqa: BLE001 - 다음 모델 또는 결정론적 폴백
+            except Exception as exc:  # noqa: BLE001 - 다음 모델 또는 결정론적 폴백
+                print(f"[trends] llm {model} failed: {type(exc).__name__}: {exc}"[:300], file=sys.stderr)
                 continue
 
     return (
