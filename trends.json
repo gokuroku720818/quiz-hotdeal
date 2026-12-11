@@ -1,14 +1,15 @@
 {
   "version": 2,
-  "updated_at": "2026-12-11T22:36:01+09:00",
+  "updated_at": "2026-12-11T23:16:26+09:00",
   "runner": "github_actions",
-  "clustering_mode": "gemini_flash",
-  "collected_count": 179,
+  "clustering_mode": "fallback_rule",
+  "collected_count": 204,
   "sources_ok": [
     "google_trends",
     "nate_issue",
     "signal_bz",
     "clien",
+    "dcinside",
     "ppomppu",
     "theqoo",
     "google_news_kr",
@@ -17,46 +18,16 @@
     "x_trends_kr"
   ],
   "sources_failed": [
-    "dcinside",
     "fmkorea",
     "youtube_kr"
   ],
   "items": [
     {
-      "keyword": "한준호 의원 논란",
-      "canonical_key": "한준호",
-      "summary": "한준호 의원이 사과 문자를 보내며 정면돌파 의지를 보인 가운데, 여야 공방과 자진 사퇴 요구 등이 이어지고 있다.",
+      "keyword": "한준호, 의원들 사과 문자",
+      "canonical_key": "한준호의원들사과문자",
+      "summary": "한준호, 與의원들에 사과 문자... \"책임있게 소명\" 정면돌파 의지",
       "category": "이슈",
-      "score": 97.7,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "community",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "커뮤니티",
-        "뉴스"
-      ],
-      "source_count": 6,
-      "mention_count": 14,
-      "representative_news": {
-        "title": "한준호, 與의원들에 사과 문자... \"책임있게 소명\" 정면돌파 의지",
-        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPODZuR3NfOFhPazJjdXJBTkRubjl1a05iQlZyUGtnMnFoVW5fcTBJa0RKT0FzOHBiODJtRnVGNjMzZVRNT01GcHNkMF80S0o5YUNzekhkRGYtbVVscE9nZ1h5XzIwU0NWZzVSZXNmSWNlZWhsTnFxVW1OZWhCaXFmUWYwSG9WVzhrZ1RSV2FKaTQ?oc=5",
-        "source": "조선일보"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%9D%98%EC%9B%90%20%EB%85%BC%EB%9E%80",
-      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%9D%98%EC%9B%90%20%EB%85%BC%EB%9E%80",
-      "rank": 1,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "10대 다리 던짐 사건",
-      "canonical_key": "다리던짐사건",
-      "summary": "구로구에서 10대 여성을 다리 아래로 던지고 장난이라고 치부한 20대 남성이 구속되며 공분을 사고 있다.",
-      "category": "이슈",
-      "score": 46.55,
+      "score": 50.57,
       "burst_label": "NEW",
       "axes": [
         "portal",
@@ -64,133 +35,162 @@
       ],
       "axis_labels": [
         "포털",
-        "뉴스"
-      ],
-      "source_count": 3,
-      "mention_count": 3,
-      "representative_news": {
-        "title": "구로구서 10대 여성 다리 아래로 던지고 “장난”…20대 남성 구속",
-        "url": "https://n.news.naver.com/article/005/0001890743?ntype=RANKING",
-        "source": "네이버 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=10%EB%8C%80%20%EB%8B%A4%EB%A6%AC%20%EB%8D%98%EC%A7%90%20%EC%82%AC%EA%B1%B4",
-      "google_url": "https://www.google.com/search?q=10%EB%8C%80%20%EB%8B%A4%EB%A6%AC%20%EB%8D%98%EC%A7%90%20%EC%82%AC%EA%B1%B4",
-      "rank": 2,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "SSG 박시후 지명",
-      "canonical_key": "박시후",
-      "summary": "구자욱을 내준 삼성에 이어 SSG가 보상 선수로 박시후를 지명하며 야구팬들의 관심을 모으고 있다.",
-      "category": "스포츠",
-      "score": 46.55,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 3,
-      "mention_count": 3,
-      "representative_news": {
-        "title": "구자욱 내준 삼성, 보상 선수로 SSG 박시후 지명",
-        "url": "https://www.hani.co.kr/arti/sports/baseball/1291682.html",
-        "source": "한겨레"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=SSG%20%EB%B0%95%EC%8B%9C%ED%9B%84%20%EC%A7%80%EB%AA%85",
-      "google_url": "https://www.google.com/search?q=SSG%20%EB%B0%95%EC%8B%9C%ED%9B%84%20%EC%A7%80%EB%AA%85",
-      "rank": 3,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "유류세 및 석유 인하",
-      "canonical_key": "석유인하",
-      "summary": "물가 안정과 유류 부담 완화를 위해 관련 석유 제품 가격이 일제히 인하 조치된다.",
-      "category": "경제",
-      "score": 41.38,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 2,
-      "mention_count": 2,
-      "representative_news": {
-        "title": "휘발유·경유·등유 ℓ당 60원씩 인하…내일부터 2주간",
-        "url": "https://n.news.naver.com/article/005/0001890732?ntype=RANKING",
-        "source": "네이버 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9C%A0%EB%A5%98%EC%84%B8%20%EB%B0%8F%20%EC%84%9D%EC%9C%A0%20%EC%9D%B8%ED%95%98",
-      "google_url": "https://www.google.com/search?q=%EC%9C%A0%EB%A5%98%EC%84%B8%20%EB%B0%8F%20%EC%84%9D%EC%9C%A0%20%EC%9D%B8%ED%95%98",
-      "rank": 4,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "휘발유 경유 60원 인하",
-      "canonical_key": "기름값인하",
-      "summary": "내일부터 2주간 휘발유, 경유, 등유 가격이 ℓ당 60원씩 인하될 예정이다.",
-      "category": "경제",
-      "score": 41.38,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 2,
-      "mention_count": 2,
-      "representative_news": {
-        "title": "휘발유·경유·등유 ℓ당 60원씩 인하…내일부터 2주간",
-        "url": "https://n.news.naver.com/article/005/0001890732?ntype=RANKING",
-        "source": "네이버 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%9C%98%EB%B0%9C%EC%9C%A0%20%EA%B2%BD%EC%9C%A0%2060%EC%9B%90%20%EC%9D%B8%ED%95%98",
-      "google_url": "https://www.google.com/search?q=%ED%9C%98%EB%B0%9C%EC%9C%A0%20%EA%B2%BD%EC%9C%A0%2060%EC%9B%90%20%EC%9D%B8%ED%95%98",
-      "rank": 5,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "강유정 교통위반 논란",
-      "canonical_key": "강유정",
-      "summary": "벌금 100만 원과 다수 교통위반 내역에 함구하던 강유정 의원이 거듭 사과했으나 야당의 공세가 거세지고 있다.",
-      "category": "이슈",
-      "score": 36.52,
-      "burst_label": "NEW",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
         "뉴스"
       ],
       "source_count": 3,
       "mention_count": 4,
       "representative_news": {
-        "title": "‘벌금 100만원’ 내용 함구하는 강유정…국힘 “인명피해 사고 아닌가”",
-        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBFZ1dLRGF3OGxrYnJZcGx6dmNDWVJ2UDQyanplUHYzSXVVa0tLMzJmUGV3eF81RTRlRWhwRTR2MlluZmV5NGFLaVRwSVBsX2hTbzBWbXZ4RnYyalFWdEpWZU5xYnJDaFFOQ2xJdmxURHZSWFl1ZFJr0gFmQVVfeXFMUFBQYWM5Q0FIOUw1OGExZXRWQTZJMWsyY0ZEbTZ2WFRpa2QtcUdFNUVEbS13OG01Z3RIZ2hIMnNRYTh6WTY4REhtNkdKaWNydHQ4TlpvSG5mZTRtR05IZXlEcHlSbS13?oc=5",
-        "source": "동아일보"
+        "title": "한준호, 與의원들에 사과 문자... \"책임있게 소명\" 정면돌파 의지",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPODZuR3NfOFhPazJjdXJBTkRubjl1a05iQlZyUGtnMnFoVW5fcTBJa0RKT0FzOHBiODJtRnVGNjMzZVRNT01GcHNkMF80S0o5YUNzekhkRGYtbVVscE9nZ1h5XzIwU0NWZzVSZXNmSWNlZWhsTnFxVW1OZWhCaXFmUWYwSG9WVzhrZ1RSV2FKaTQ?oc=5",
+        "source": "조선일보"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%95%EC%9C%A0%EC%A0%95%20%EA%B5%90%ED%86%B5%EC%9C%84%EB%B0%98%20%EB%85%BC%EB%9E%80",
-      "google_url": "https://www.google.com/search?q=%EA%B0%95%EC%9C%A0%EC%A0%95%20%EA%B5%90%ED%86%B5%EC%9C%84%EB%B0%98%20%EB%85%BC%EB%9E%80",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%2C%20%EC%9D%98%EC%9B%90%EB%93%A4%20%EC%82%AC%EA%B3%BC%20%EB%AC%B8%EC%9E%90",
+      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%2C%20%EC%9D%98%EC%9B%90%EB%93%A4%20%EC%82%AC%EA%B3%BC%20%EB%AC%B8%EC%9E%90",
+      "rank": 1,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "이용수 할머니 99세 생신",
+      "canonical_key": "이용수할머니99세생신",
+      "summary": "이용수 할머니 ‘99세 생일잔치’... “청년들은 日과 친하게 지내야”",
+      "category": "이슈",
+      "score": 46.55,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 3,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "이용수 할머니 ‘99세 생일잔치’... “청년들은 日과 친하게 지내야”",
+        "url": "https://n.news.naver.com/article/023/0004014872?ntype=RANKING",
+        "source": "네이버 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9A%A9%EC%88%98%20%ED%95%A0%EB%A8%B8%EB%8B%88%2099%EC%84%B8%20%EC%83%9D%EC%8B%A0",
+      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%9A%A9%EC%88%98%20%ED%95%A0%EB%A8%B8%EB%8B%88%2099%EC%84%B8%20%EC%83%9D%EC%8B%A0",
+      "rank": 2,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "기아샵 개인정보 유출",
+      "canonical_key": "기아샵개인정보유출",
+      "summary": "기아샵 개인정보 유출",
+      "category": "이슈",
+      "score": 41.38,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "community"
+      ],
+      "axis_labels": [
+        "포털",
+        "커뮤니티"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": {
+        "title": "레진엔터테인먼트 324만명 개인정보 유출",
+        "url": "https://www.clien.net/service/board/park/19306487?od=T31&po=0&category=0&groupCd=",
+        "source": "클리앙"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B8%B0%EC%95%84%EC%83%B5%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C",
+      "google_url": "https://www.google.com/search?q=%EA%B8%B0%EC%95%84%EC%83%B5%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C",
+      "rank": 3,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "미 무역대표 한국 부품 세탁",
+      "canonical_key": "미무역대표한국부품세탁",
+      "summary": "그리어 미 무역대표 “한국이 중국산 부품 세탁해 미국에 해 끼쳐···트럼프 ‘과잉생산 관세’ 정당”",
+      "category": "이슈",
+      "score": 41.38,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": {
+        "title": "그리어 미 무역대표 “한국이 중국산 부품 세탁해 미국에 해 끼쳐···트럼프 ‘과잉생산 관세’ 정당”",
+        "url": "https://n.news.naver.com/article/032/0003488531?ntype=RANKING",
+        "source": "네이버 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%20%EB%AC%B4%EC%97%AD%EB%8C%80%ED%91%9C%20%ED%95%9C%EA%B5%AD%20%EB%B6%80%ED%92%88%20%EC%84%B8%ED%83%81",
+      "google_url": "https://www.google.com/search?q=%EB%AF%B8%20%EB%AC%B4%EC%97%AD%EB%8C%80%ED%91%9C%20%ED%95%9C%EA%B5%AD%20%EB%B6%80%ED%92%88%20%EC%84%B8%ED%83%81",
+      "rank": 4,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "현대캐피탈 꺾고 3연승",
+      "canonical_key": "현대캐피탈꺾고3연승",
+      "summary": "현대캐피탈, KB손보 꺾고 선두 유지…흥국생명은 진땀승",
+      "category": "이슈",
+      "score": 41.38,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": {
+        "title": "현대캐피탈, KB손보 꺾고 선두 유지…흥국생명은 진땀승",
+        "url": "https://www.yna.co.kr/view/AKR20261211177900007",
+        "source": "연합뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%98%84%EB%8C%80%EC%BA%90%ED%94%BC%ED%83%88%20%EA%BA%BE%EA%B3%A0%203%EC%97%B0%EC%8A%B9",
+      "google_url": "https://www.google.com/search?q=%ED%98%84%EB%8C%80%EC%BA%90%ED%94%BC%ED%83%88%20%EA%BA%BE%EA%B3%A0%203%EC%97%B0%EC%8A%B9",
+      "rank": 5,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "“조희대 탄핵 소추, 충분히 숙고했나”…대학가",
+      "canonical_key": "조희대탄핵소추충분히숙고했나대학가",
+      "summary": "“조희대 탄핵 소추, 충분히 숙고했나”…대학가 시국선언 잇따라",
+      "category": "이슈",
+      "score": 35.03,
+      "burst_label": "",
+      "axes": [
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "커뮤니티",
+        "뉴스"
+      ],
+      "source_count": 3,
+      "mention_count": 6,
+      "representative_news": {
+        "title": "“조희대 탄핵 소추, 충분히 숙고했나”…대학가 시국선언 잇따라",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE11TldRZG1Zb0hMTldFdUJJUzFrY1pGa1pjS2hBYVI3RTZvSUdFVW11ajFENy1YQmg4V21HeG1sV3VobFgxTzBteHlZXzFnbFpoQTVLY3VOU3pkU2IwZlQ3Ymd3MEFqMzBySW85WjBwLWMzZw?oc=5",
+        "source": "한겨레"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%E2%80%9C%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EC%86%8C%EC%B6%94%2C%20%EC%B6%A9%EB%B6%84%ED%9E%88%20%EC%88%99%EA%B3%A0%ED%96%88%EB%82%98%E2%80%9D%E2%80%A6%EB%8C%80%ED%95%99%EA%B0%80",
+      "google_url": "https://www.google.com/search?q=%E2%80%9C%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EC%86%8C%EC%B6%94%2C%20%EC%B6%A9%EB%B6%84%ED%9E%88%20%EC%88%99%EA%B3%A0%ED%96%88%EB%82%98%E2%80%9D%E2%80%A6%EB%8C%80%ED%95%99%EA%B0%80",
       "rank": 6,
       "rank_change": "NEW"
     },
     {
-      "keyword": "조희대 대법원장 탄핵",
-      "canonical_key": "조희대탄핵",
-      "summary": "대학가와 법조계 등에서 조희대 대법원장 탄핵 소추를 두고 찬반 시국선언과 헌재 앞 집단 대응이 잇따르고 있다.",
+      "keyword": "교통위반 38건 강유정 “남편이 거의",
+      "canonical_key": "교통위반38건강유정남편이거의",
+      "summary": "교통위반 38건 강유정 “남편이 거의 운전”…배현진 “의사남편 진료시간대”",
       "category": "이슈",
-      "score": 28.4,
-      "burst_label": "",
+      "score": 33.62,
+      "burst_label": "NEW",
       "axes": [
         "news"
       ],
@@ -198,24 +198,24 @@
         "뉴스"
       ],
       "source_count": 3,
-      "mention_count": 11,
+      "mention_count": 3,
       "representative_news": {
-        "title": "“조희대 탄핵 소추, 충분히 숙고했나”…대학가 시국선언 잇따라",
-        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE11TldRZG1Zb0hMTldFdUJJUzFrY1pGa1pjS2hBYVI3RTZvSUdFVW11ajFENy1YQmg4V21HeG1sV3VobFgxTzBteHlZXzFnbFpoQTVLY3VOU3pkU2IwZlQ3Ymd3MEFqMzBySW85WjBwLWMzZw?oc=5",
-        "source": "한겨레"
+        "title": "교통위반 38건 강유정 “남편이 거의 운전”…배현진 “의사남편 진료시간대”",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA1ZVJoWS0tUzU4QXhPMUdoQ1V3Z29XdEZBYW9BRnhnakJCckRRSDVhaVE3RWZoc004cWlCbm9aUDBxMTRlSC0tT2ZSQTN1clVYbXJGSTA1M1l6RjVHcDRXV1djY2QxWi1oNXVBTkQ5anJDbmhNZkJv0gFmQVVfeXFMT1p6WS03X1BRSC1jbkRneFk5eWhkZkR1OWxvVUJ1OUxGZzFlUmNsTXN3eGJSd0EzSFl3RXM4clR3YmJiTk9KUDZ5VjB0MFdJX0hJNnNFeUExcnluQlpVOG5uMzRrenln?oc=5",
+        "source": "동아일보"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
-      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B5%90%ED%86%B5%EC%9C%84%EB%B0%98%2038%EA%B1%B4%20%EA%B0%95%EC%9C%A0%EC%A0%95%20%E2%80%9C%EB%82%A8%ED%8E%B8%EC%9D%B4%20%EA%B1%B0%EC%9D%98",
+      "google_url": "https://www.google.com/search?q=%EA%B5%90%ED%86%B5%EC%9C%84%EB%B0%98%2038%EA%B1%B4%20%EA%B0%95%EC%9C%A0%EC%A0%95%20%E2%80%9C%EB%82%A8%ED%8E%B8%EC%9D%B4%20%EA%B1%B0%EC%9D%98",
       "rank": 7,
       "rank_change": "NEW"
     },
     {
-      "keyword": "약수역 인도 돌진 사고",
-      "canonical_key": "약수역사고",
-      "summary": "서울 약수역 사거리에서 60대 남성이 몰던 차량이 인도로 돌진해 4차례 충돌하며 보행자 2명이 숨지는 참사가 발생했다.",
-      "category": "생활",
-      "score": 25.82,
-      "burst_label": "",
+      "keyword": "수능 만점자 재학생 모두 일반고 출신…지방",
+      "canonical_key": "수능만점자재학생모두일반고출신지방",
+      "summary": "수능 만점자 재학생 모두 일반고 출신…지방 의대 다니던 삼수생도",
+      "category": "이슈",
+      "score": 33.62,
+      "burst_label": "NEW",
       "axes": [
         "news"
       ],
@@ -225,47 +225,22 @@
       "source_count": 2,
       "mention_count": 3,
       "representative_news": {
-        "title": "서울 약수역 사거리서 車 인도 돌진... 4차례 충돌, 보행자 2명 숨져",
-        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZEtTZ1ZXSWpLVF9ubzBPbEpvWVJtLVg3aXVjeXVRbVkzbUx6QU1nMlFUd1plekJ0cTdhOGtieWZfdXdtcE5hb2VodG5WWXZ5cDRYb1NEZDNuTHdhS0dCR0R3Wl9sa1l3N0RsbTZuNlhtdjNJVmk4YTBLeDFTZExzdWZIWVVVX3lJTWxKVllYelE?oc=5",
-        "source": "조선일보"
+        "title": "수능 만점자 재학생 모두 일반고 출신…지방 의대 다니던 삼수생도",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBMZlpGMGx3bUQtdzA3OGF1VlgwUkEwWm9FQ0x0TEpycXpFQnNvWDd5WTYydGI5YklzTlVmWFpWeDJSalVQYmpQT2R1eEJqNzJLbTkwQkdQNEdndw?oc=5",
+        "source": "뉴스1"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%95%BD%EC%88%98%EC%97%AD%20%EC%9D%B8%EB%8F%84%20%EB%8F%8C%EC%A7%84%20%EC%82%AC%EA%B3%A0",
-      "google_url": "https://www.google.com/search?q=%EC%95%BD%EC%88%98%EC%97%AD%20%EC%9D%B8%EB%8F%84%20%EB%8F%8C%EC%A7%84%20%EC%82%AC%EA%B3%A0",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%88%98%EB%8A%A5%20%EB%A7%8C%EC%A0%90%EC%9E%90%20%EC%9E%AC%ED%95%99%EC%83%9D%20%EB%AA%A8%EB%91%90%20%EC%9D%BC%EB%B0%98%EA%B3%A0%20%EC%B6%9C%EC%8B%A0%E2%80%A6%EC%A7%80%EB%B0%A9",
+      "google_url": "https://www.google.com/search?q=%EC%88%98%EB%8A%A5%20%EB%A7%8C%EC%A0%90%EC%9E%90%20%EC%9E%AC%ED%95%99%EC%83%9D%20%EB%AA%A8%EB%91%90%20%EC%9D%BC%EB%B0%98%EA%B3%A0%20%EC%B6%9C%EC%8B%A0%E2%80%A6%EC%A7%80%EB%B0%A9",
       "rank": 8,
       "rank_change": "NEW"
     },
     {
-      "keyword": "원숭이 펀치 사망",
-      "canonical_key": "원숭이펀치",
-      "summary": "일본 사육 시설에서 큰 사랑을 받았던 일본원숭이 펀치가 원내 동물병원에서 생을 마감했다.",
-      "category": "생활",
-      "score": 14.2,
+      "keyword": "이재용 장남 이지호, 美 국적 포기 이어",
+      "canonical_key": "이재용장남이지호美국적포기이어",
+      "summary": "이재용 장남 이지호, 美 국적 포기 이어 '위험지역 파병' 자원",
+      "category": "이슈",
+      "score": 33.62,
       "burst_label": "NEW",
-      "axes": [
-        "community"
-      ],
-      "axis_labels": [
-        "커뮤니티"
-      ],
-      "source_count": 1,
-      "mention_count": 1,
-      "representative_news": {
-        "title": "이치카와시 동물·식물원에서 사육되던 일본원숭이 「펀치(1세 수컷)」는 2026년 12월 11일(금) 12시 10분, 원내 동물병원에서 사망했습니다.",
-        "url": "https://theqoo.net/hot/4434347159",
-        "source": "더쿠"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9B%90%EC%88%AD%EC%9D%B4%20%ED%8E%80%EC%B9%98%20%EC%82%AC%EB%A7%9D",
-      "google_url": "https://www.google.com/search?q=%EC%9B%90%EC%88%AD%EC%9D%B4%20%ED%8E%80%EC%B9%98%20%EC%82%AC%EB%A7%9D",
-      "rank": 9,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "배우 김수현 기부",
-      "canonical_key": "김수현기부",
-      "summary": "수색대 출신 배우 김수현이 북한 지뢰 폭발로 부상을 입은 장병을 위해 3억 원을 쾌척해 귀감이 되고 있다.",
-      "category": "연예",
-      "score": 10.38,
-      "burst_label": "",
       "axes": [
         "news"
       ],
@@ -273,127 +248,148 @@
         "뉴스"
       ],
       "source_count": 2,
-      "mention_count": 2,
+      "mention_count": 3,
       "representative_news": {
-        "title": "`수색대 출신` 김수현, 北 지뢰 부상 장병에 3억 기부…소속사도 몰랐다",
-        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5MZnhZQ0JIY2pJblJBT3d1c0Vfa3JCMkZFR2MxZ0JsbHVTWnJBN0hhVm44cVpGRVpscGM4bi1PcW1rX1JYcEZnTWxLenJxT04wcHhmekRuVEFINi1oQnRhSXp3?oc=5",
-        "source": "매일신문"
+        "title": "이재용 장남 이지호, 美 국적 포기 이어 '위험지역 파병' 자원",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5mWlY3NWxBSkFqdWRTamM3ZXQ3WEZzQ1NzQ0NiSmIxMVktejR0bXFDR0pXbVJlUk9TeTRzVXBMMTM2NEhkNC1fZWJQYVJQbVdERnpGWXY2TkEyQQ?oc=5",
+        "source": "한국경제"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%B0%EC%9A%B0%20%EA%B9%80%EC%88%98%ED%98%84%20%EA%B8%B0%EB%B6%80",
-      "google_url": "https://www.google.com/search?q=%EB%B0%B0%EC%9A%B0%20%EA%B9%80%EC%88%98%ED%98%84%20%EA%B8%B0%EB%B6%80",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9E%AC%EC%9A%A9%20%EC%9E%A5%EB%82%A8%20%EC%9D%B4%EC%A7%80%ED%98%B8%2C%20%E7%BE%8E%20%EA%B5%AD%EC%A0%81%20%ED%8F%AC%EA%B8%B0%20%EC%9D%B4%EC%96%B4",
+      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%9E%AC%EC%9A%A9%20%EC%9E%A5%EB%82%A8%20%EC%9D%B4%EC%A7%80%ED%98%B8%2C%20%E7%BE%8E%20%EA%B5%AD%EC%A0%81%20%ED%8F%AC%EA%B8%B0%20%EC%9D%B4%EC%96%B4",
+      "rank": 9,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "10대 여성 다리 던짐 장난 20대 구속",
+      "canonical_key": "10대여성다리던짐장난20대구속",
+      "summary": "10대 여성 다리 던짐 장난 20대 구속",
+      "category": "이슈",
+      "score": 29.88,
+      "burst_label": "NEW",
+      "axes": [
+        "portal"
+      ],
+      "axis_labels": [
+        "포털"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": null,
+      "naver_url": "https://search.naver.com/search.naver?query=10%EB%8C%80%20%EC%97%AC%EC%84%B1%20%EB%8B%A4%EB%A6%AC%20%EB%8D%98%EC%A7%90%20%EC%9E%A5%EB%82%9C%2020%EB%8C%80%20%EA%B5%AC%EC%86%8D",
+      "google_url": "https://www.google.com/search?q=10%EB%8C%80%20%EC%97%AC%EC%84%B1%20%EB%8B%A4%EB%A6%AC%20%EB%8D%98%EC%A7%90%20%EC%9E%A5%EB%82%9C%2020%EB%8C%80%20%EA%B5%AC%EC%86%8D",
       "rank": 10,
       "rank_change": "NEW"
     }
   ],
   "community_top10": [
     {
-      "item_id": 58,
-      "title": "여자들이 민경 알아보고 좋아하니까 개열받음ㅋㅋ",
-      "one_liner": "연예인 알아본 여자들과 모르는 남자의 온도차에킹받는 포인트",
-      "category": "유머",
+      "item_id": 10,
+      "title": "공지가 길다면 한번씩 눌러서 읽어주시면 됩니다.",
+      "one_liner": "",
+      "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4434468706",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%97%AC%EC%9E%90%EB%93%A4%EC%9D%B4%20%EB%AF%BC%EA%B2%BD%20%EC%95%8C%EC%95%84%EB%B3%B4%EA%B3%A0%20%EC%A2%8B%EC%95%84%ED%95%98%EB%8B%88%EA%B9%8C%20%EA%B0%9C%EC%97%B4%EB%B0%9B%EC%9D%8C%E3%85%8B%E3%85%8B",
+      "url": "https://theqoo.net/hot/2984500576",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B3%B5%EC%A7%80%EA%B0%80%20%EA%B8%B8%EB%8B%A4%EB%A9%B4%20%ED%95%9C%EB%B2%88%EC%94%A9%20%EB%88%8C%EB%9F%AC%EC%84%9C%20%EC%9D%BD%EC%96%B4%EC%A3%BC%EC%8B%9C%EB%A9%B4%20%EB%90%A9%EB%8B%88%EB%8B%A4.",
       "rank": 1
     },
     {
-      "item_id": 68,
-      "title": "사람들 ㅈㄴ 음침해 이순채님 찾아가서 얼평하고 지랄",
-      "one_liner": "일하는 곳까지 찾아가서 무례하게 행동하는 사람들에 대한 분노",
+      "item_id": 89,
+      "title": "클리앙 공식 앱 출시 안내 -1.2.0 업데이트",
+      "one_liner": "",
       "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4434427736",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%82%AC%EB%9E%8C%EB%93%A4%20%E3%85%88%E3%84%B4%20%EC%9D%8C%EC%B9%A8%ED%95%B4%20%EC%9D%B4%EC%88%9C%EC%B1%84%EB%8B%98%20%EC%B0%BE%EC%95%84%EA%B0%80%EC%84%9C%20%EC%96%BC%ED%8F%89%ED%95%98%EA%B3%A0%20%EC%A7%80%EB%9E%84",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/annonce/19271722",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%81%B4%EB%A6%AC%EC%95%99%20%EA%B3%B5%EC%8B%9D%20%EC%95%B1%20%EC%B6%9C%EC%8B%9C%20%EC%95%88%EB%82%B4%20-1.2.0%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8",
       "rank": 2
     },
     {
-      "item_id": 71,
-      "title": "김수현에 차은우 후보 지명 됨ㅋㅋㅋㅋ",
-      "one_liner": "올해를 빛낸 후보 명단에 올라온 배우들을 향한 유쾌한 반응",
-      "category": "연예",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4434422686",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B9%80%EC%88%98%ED%98%84%EC%97%90%20%EC%B0%A8%EC%9D%80%EC%9A%B0%20%ED%9B%84%EB%B3%B4%20%EC%A7%80%EB%AA%85%20%EB%90%A8%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B",
+      "item_id": 124,
+      "title": "AI 자동 투표 기능 오픈 안내",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/know/447",
+      "naver_url": "https://search.naver.com/search.naver?query=AI%20%EC%9E%90%EB%8F%99%20%ED%88%AC%ED%91%9C%20%EA%B8%B0%EB%8A%A5%20%EC%98%A4%ED%94%88%20%EC%95%88%EB%82%B4",
       "rank": 3
     },
     {
-      "item_id": 26,
-      "title": "8개월 만삭에 서바 도전했다가 개싸우고 펑펑 운 참가자",
-      "one_liner": "극한의 서바이벌 예능 프로그램에서 벌어진 극적인 갈등 상황",
+      "item_id": 174,
+      "title": "조희대가 악마인 이유 22",
+      "one_liner": "",
       "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4434516065",
-      "naver_url": "https://search.naver.com/search.naver?query=8%EA%B0%9C%EC%9B%94%20%EB%A7%8C%EC%82%AD%EC%97%90%20%EC%84%9C%EB%B0%94%20%EB%8F%84%EC%A0%84%ED%96%88%EB%8B%A4%EA%B0%80%20%EA%B0%9C%EC%8B%B8%EC%9A%B0%EA%B3%A0%20%ED%8E%91%ED%8E%91%20%EC%9A%B4%20%EC%B0%B8%EA%B0%80%EC%9E%90",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10220904",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%EA%B0%80%20%EC%95%85%EB%A7%88%EC%9D%B8%20%EC%9D%B4%EC%9C%A0%2022",
       "rank": 4
     },
     {
-      "item_id": 34,
-      "title": "인생 목표가 결혼인 사람이랑은 친구 못 하겠다는 글",
-      "one_liner": "결혼관을 주제로 친구 관계에 대한 깊은 공감과 토론 유발",
+      "item_id": 18,
+      "title": "현재 논란 중인 피부과 이슈",
+      "one_liner": "",
       "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4434514453",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B8%EC%83%9D%20%EB%AA%A9%ED%91%9C%EA%B0%80%20%EA%B2%B0%ED%98%BC%EC%9D%B8%20%EC%82%AC%EB%9E%8C%EC%9D%B4%EB%9E%91%EC%9D%80%20%EC%B9%9C%EA%B5%AC%20%EB%AA%BB%20%ED%95%98%EA%B2%A0%EB%8B%A4%EB%8A%94%20%EA%B8%80",
+      "url": "https://theqoo.net/hot/4434541358",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%98%84%EC%9E%AC%20%EB%85%BC%EB%9E%80%20%EC%A4%91%EC%9D%B8%20%ED%94%BC%EB%B6%80%EA%B3%BC%20%EC%9D%B4%EC%8A%88",
       "rank": 5
     },
     {
-      "item_id": 54,
-      "title": "3040 여자들의 이혼사유 3,4,5위",
-      "one_liner": "현실적인 3040세대의 이혼 원인 순위를 다룬 커뮤니티 화제글",
+      "item_id": 92,
+      "title": "[베타] 토픽 필터 기능을 추가합니다.(메인 추가)",
+      "one_liner": "",
       "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4434471026",
-      "naver_url": "https://search.naver.com/search.naver?query=3040%20%EC%97%AC%EC%9E%90%EB%93%A4%EC%9D%98%20%EC%9D%B4%ED%98%BC%EC%82%AC%EC%9C%A0%203%2C4%2C5%EC%9C%84",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/annonce/19238259",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EB%B2%A0%ED%83%80%5D%20%ED%86%A0%ED%94%BD%20%ED%95%84%ED%84%B0%20%EA%B8%B0%EB%8A%A5%EC%9D%84%20%EC%B6%94%EA%B0%80%ED%95%A9%EB%8B%88%EB%8B%A4.%28%EB%A9%94%EC%9D%B8%20%EC%B6%94%EA%B0%80%29",
       "rank": 6
     },
     {
       "item_id": 128,
-      "title": "돌싱은 김태희가 와도 안된다는 아재",
-      "one_liner": "돌싱들의 연애와 재혼에 대한 뼈 때리는 현실 아재 멘트",
-      "category": "유머",
-      "source": "ppomppu",
-      "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10220524",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%8F%8C%EC%8B%B1%EC%9D%80%20%EA%B9%80%ED%83%9C%ED%9D%AC%EA%B0%80%20%EC%99%80%EB%8F%84%20%EC%95%88%EB%90%9C%EB%8B%A4%EB%8A%94%20%EC%95%84%EC%9E%AC",
+      "title": "[중갤] 국립창원대학교 시국선언문",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486830&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%A4%91%EA%B0%A4%5D%20%EA%B5%AD%EB%A6%BD%EC%B0%BD%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90%20%EC%8B%9C%EA%B5%AD%EC%84%A0%EC%96%B8%EB%AC%B8",
       "rank": 7
     },
     {
-      "item_id": 136,
-      "title": "약혐) 무임승차 시도하다 사망한 남성.mp4",
-      "one_liner": "아슬아슬한 짓을 벌이다 충격적인 결말을 맞이한 무임승차",
+      "item_id": 176,
+      "title": "조희대가 악마인 이유",
+      "one_liner": "",
       "category": "이슈",
       "source": "ppomppu",
       "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10220337",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%95%BD%ED%98%90%29%20%EB%AC%B4%EC%9E%84%EC%8A%B9%EC%B0%A8%20%EC%8B%9C%EB%8F%84%ED%95%98%EB%8B%A4%20%EC%82%AC%EB%A7%9D%ED%95%9C%20%EB%82%A8%EC%84%B1.mp4",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10220904",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%EA%B0%80%20%EC%95%85%EB%A7%88%EC%9D%B8%20%EC%9D%B4%EC%9C%A0",
       "rank": 8
     },
     {
-      "item_id": 50,
-      "title": "순채 영상 따라한 맛피자 영상 댓글에 긁힌 맛피자 ㅋㅋ",
-      "one_liner": "패러디 영상 속 댓글 반응에 발끈한 당사자의 웃픈 해프닝",
-      "category": "유머",
+      "item_id": 22,
+      "title": "대법원장 탄핵소추에 주요 대학 전국 공동행동 구성하기로(종합)",
+      "one_liner": "",
+      "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4434475057",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%88%9C%EC%B1%84%20%EC%98%81%EC%83%81%20%EB%94%B0%EB%9D%BC%ED%95%9C%20%EB%A7%9B%ED%94%BC%EC%9E%90%20%EC%98%81%EC%83%81%20%EB%8C%93%EA%B8%80%EC%97%90%20%EA%B8%81%ED%9E%8C%20%EB%A7%9B%ED%94%BC%EC%9E%90%20%E3%85%8B%E3%85%8B",
+      "url": "https://theqoo.net/hot/4434537683",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%EC%86%8C%EC%B6%94%EC%97%90%20%EC%A3%BC%EC%9A%94%20%EB%8C%80%ED%95%99%20%EC%A0%84%EA%B5%AD%20%EA%B3%B5%EB%8F%99%ED%96%89%EB%8F%99%20%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0%EB%A1%9C%28%EC%A2%85%ED%95%A9%29",
       "rank": 9
     },
     {
-      "item_id": 110,
-      "title": "2030을 탓하는 가장 악독한 세대가 되어가는 느낌",
-      "one_liner": "청년 세대를 향한 기성세대의 태도를 비판하는 씁쓸한 단상",
+      "item_id": 95,
+      "title": "모두의공원 게시판 이용규칙",
+      "one_liner": "",
       "category": "이슈",
       "source": "clien",
       "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19306459?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=2030%EC%9D%84%20%ED%83%93%ED%95%98%EB%8A%94%20%EA%B0%80%EC%9E%A5%20%EC%95%85%EB%8F%85%ED%95%9C%20%EC%84%B8%EB%8C%80%EA%B0%80%20%EB%90%98%EC%96%B4%EA%B0%80%EB%8A%94%20%EB%8A%90%EB%82%8C",
+      "url": "https://www.clien.net/service/board/rule/10707404",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AA%A8%EB%91%90%EC%9D%98%EA%B3%B5%EC%9B%90%20%EA%B2%8C%EC%8B%9C%ED%8C%90%20%EC%9D%B4%EC%9A%A9%EA%B7%9C%EC%B9%99",
       "rank": 10
     }
   ]
