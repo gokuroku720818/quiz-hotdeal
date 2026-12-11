@@ -8,6 +8,8 @@
    1) 실시간 접속자 배지 — 익명 sid 를 만들어 페이지 로드 때 한 번(ev=view), 이후 60초마다
       (ev=beat) Render 의 /api/quiz-analytics/ping 을 부른다. 콜드 스타트(첫 응답 50초)일 수
       있어 실패하면 10초 간격으로 두 번 더 시도하고, 그래도 안 되면 배지만 '대기 중'으로 둔다.
+      ?real=1(지우 님 실측 확인용)로 들어오면 ping 을 부르지 않고 /stats 만 읽는다 — 확인하러
+      들어온 방문이 집계에 +1 되지 않게 하려는 것이다. 화면은 기존처럼 실측 수치만 보여 준다.
    2) 데이터 자동 동기화 — feed.json(핫딜)과 cards.json(카드 혜택)을 페이지 로드 때 직접
       받아 화면과 다르면 다시 그린다. 실패하면 내장된 HTML 을 그대로 둔다(폴백).
       · 핫딜: #dealList 의 카드를 feed.json `hotdeals` 로 다시 그리고 필터 칩(전체/역대급 대란/
@@ -212,11 +214,10 @@
 
   function initLiveCounter() {
     if (!$("webLiveBadge")) { return; }
-    var sid = readSid();
     var retryLeft = 2;
 
     function ping(event) {
-      var body = JSON.stringify({ sid: sid, page: "quiz-hotdeal", ev: event });
+      var body = JSON.stringify({ sid: readSid(), page: "quiz-hotdeal", ev: event });
       fetch(ANALYTICS_PING, {
         method: "POST",
         mode: "cors",
@@ -240,6 +241,31 @@
           paintLiveWaiting(true);
         }
       });
+    }
+
+    // ?real=1 은 ping 없이 서버가 이미 세어 둔 실측 값만 읽는다(내 방문이 집계에 더해지지 않게).
+    function readStats() {
+      fetchJson(ANALYTICS_STATS).then(function (data) {
+        if (!data || data.ok === false) { throw new Error("bad payload"); }
+        retryLeft = 2;
+        paintLive(data);
+      }).catch(function () {
+        if (retryLeft > 0) {
+          retryLeft -= 1;
+          window.setTimeout(readStats, 10000);
+        } else {
+          paintLiveWaiting(true);
+        }
+      });
+    }
+
+    if (isRealMode()) {
+      readStats();
+      window.setInterval(readStats, PING_INTERVAL_MS);
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") { readStats(); }
+      });
+      return;
     }
 
     ping("view");
