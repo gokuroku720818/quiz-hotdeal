@@ -51,6 +51,11 @@ _NOTICE_URL_RE = re.compile(
     r"^(?:https?://)?(?:www\.)?(?:clien\.net/service/board/(?:annonce|rule)|gall\.dcinside\.com/(?:know|notice))",
     re.IGNORECASE,
 )
+# 커뮤니티 목록에 섮이면 안 되는 판매·광고 글(뽐뿌 [특가]·[핫딜] 같은 할인 공유)
+_COMMERCE_AD_RE = re.compile(
+    r"^\s*\[(?:특가|핫딜|초특가|무료배송|최저가|공동구매|쿠팡|알리|테무|역대가|할인)\b",
+    re.IGNORECASE,
+)
 _RESPONSE_SCHEMA = {
     "type": "OBJECT",
     "properties": {
@@ -327,8 +332,12 @@ def fallback_cluster_items(items: Sequence[RawItem], max_clusters: int = MAX_CLU
 
 
 def _is_community_notice(item: RawItem) -> bool:
-    """커뮤니티 고정 공지·게시판 안내 글(제목 패턴 또는 공지 게시판 URL)인지 판단한다."""
-    return bool(_NOTICE_TITLE_RE.search(item.title) or _NOTICE_URL_RE.search(item.url or ""))
+    """커뮤니티 고정 공지·게시판 안내·판매광고 글인지 판단한다."""
+    return bool(
+        _NOTICE_TITLE_RE.search(item.title)
+        or _NOTICE_URL_RE.search(item.url or "")
+        or _COMMERCE_AD_RE.search(item.title)
+    )
 
 
 def _build_community_entry(
