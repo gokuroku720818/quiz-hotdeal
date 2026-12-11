@@ -34,6 +34,8 @@
   var PING_INTERVAL_MS = 60000;
   var SKIP_PREFIXES = ["card-", "notice-"];
   var INSTALL_URL = "https://gokuroku720818.github.io/quiz-hotdeal/";
+  // 페이지에 원래 들어 있던 인피드 배너 — feed 로 목록을 다시 그릴 때 같은 자리에 살린다.
+  var dealBanners = [];
 
   function $(id) { return document.getElementById(id); }
 
@@ -228,12 +230,16 @@
   /* feed.json 에는 게이지 숫자가 따로 없고 note 문장 안에만 있다.
      "역대 최저 18,560원 → 현재 와우 18,880원은 +320원(+1.7%)" 같은 문장에서 두 값을 읽어
      미니앱과 같은 시세 게이지를 되살린다. 읽을 수 없으면 게이지를 그리지 않는다(문장은 q-hint 에 남는다). */
-  function buildGauge(note) {
-    var lowMatch = note.match(/(?:와우\s*)?역대\s*최저\s*([\d,]+)\s*원/);
-    var nowMatch = note.match(/현재(?:\s*와우|가)?\s*([\d,]+)\s*원/) || note.match(/와우\s*([\d,]+)\s*원\s*=/);
-    if (!lowMatch || !nowMatch) { return null; }
+  function buildGauge(note, deal) {
+    var lowMatch = note.match(/역대\s*최저\s*([\d,]+)\s*원/);
+    if (!lowMatch) { return null; }
     var low = toNumber(lowMatch[1]);
-    var now = toNumber(nowMatch[1]);
+    // 현재가는 feed 의 price 가 가장 정확하다. 없을 때만 note 의 '와우 X원' 을 쓴다.
+    var now = toNumber(deal && deal.price);
+    if (!now) {
+      var nowMatch = note.match(/현재(?:\s*와우|가)?\s*([\d,]+)\s*원/) || note.match(/와우\s*([\d,]+)\s*원/);
+      now = nowMatch ? toNumber(nowMatch[1]) : 0;
+    }
     if (!low || !now) { return null; }
 
     var diff = now - low;
@@ -298,7 +304,7 @@
     if (hint) { priceRow.appendChild(el("span", "lowest-flame", hint)); }
     card.appendChild(priceRow);
 
-    var gauge = buildGauge(note);
+    var gauge = buildGauge(note, deal);
     if (gauge) { card.appendChild(gauge); }
 
     if (note) { card.appendChild(el("div", "q-hint", note)); }
@@ -388,21 +394,40 @@
     if (node && stamp) { node.textContent = stamp; node.title = "feed.json 기준 시각"; }
   }
 
+  function renderDealList(deals) {
+    var list = $("dealList");
+    if (!list) { return false; }
+    var frag = document.createDocumentFragment();
+    deals.forEach(function (deal, index) {
+      frag.appendChild(buildDealCard(deal));
+      // 원래 페이지에 있던 인피드 배너(피클 알림 세팅 CTA)를 같은 자리에 되살린다.
+      if (index === 9 && dealBanners[0]) { frag.appendChild(cloneBanner(dealBanners[0])); }
+    });
+    if (dealBanners[1]) { frag.appendChild(cloneBanner(dealBanners[1])); }
+    list.textContent = "";
+    list.appendChild(frag);
+    rebindDealFilters();
+    var notice = document.querySelector("#sec-deal .notice-box strong");
+    if (notice) { notice.textContent = "오늘 검증을 통과한 " + deals.length + "건"; }
+    return true;
+  }
+
+  function cloneBanner(node) {
+    var clone = node.cloneNode(true);
+    // 원본 리스너는 복제되지 않는다 — 같은 동작(탭 이동)을 여기서 직접 묶는다.
+    clone.addEventListener("click", function () {
+      var target = $("tab-" + (clone.getAttribute("data-goto") || "pickle"));
+      if (target) { target.click(); }
+    });
+    return clone;
+  }
+
   function syncFeed() {
     fetchJson(FEED_URL).then(function (feed) {
       var deals = feedDeals(feed);
       if (!deals.length) { return; }
       if (!needsDealRender(deals, feed)) { applyFeedStamp(feed); return; }
-      var list = $("dealList");
-      if (!list) { return; }
-      var frag = document.createDocumentFragment();
-      deals.forEach(function (deal) { frag.appendChild(buildDealCard(deal)); });
-      list.textContent = "";
-      list.appendChild(frag);
-      rebindDealFilters();
-      var notice = document.querySelector("#sec-deal .notice-box strong");
-      if (notice) { notice.textContent = "오늘 검증을 통과한 " + deals.length + "건"; }
-      applyFeedStamp(feed);
+      if (renderDealList(deals)) { applyFeedStamp(feed); }
     }).catch(function () { /* 내장 HTML 유지 */ });
   }
 
@@ -723,6 +748,7 @@
 
   /* ── 부팅 ──────────────────────────────────────────────────────────── */
   function boot() {
+    dealBanners = Array.prototype.slice.call(document.querySelectorAll("#dealList .feed-banner"));
     // 페이지의 복사 버튼과 겹치지 않게, 이 스크립트가 만든 버튼(data-web)만 처리한다.
     document.addEventListener("click", function (event) {
       var target = event.target;
