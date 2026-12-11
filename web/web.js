@@ -103,23 +103,110 @@
     return sid;
   }
 
+  /* ── 가상 베이스(표시 전용) ─────────────────────────────────────────────
+     서버로 보내는 값은 건드리지 않는다 — Render 는 실제 접속자/방문자만 기록한다.
+     화면 배지만 KST 시각에 따라 자연스럽게 움직이는 가상 베이스를 실제 값에 더해 보여 준다.
+     ?real=1 로 들어오면 베이스 없이 실제 값만 그대로 보여 준다(지우 님 확인용).
+     베이스는 모두 '현재 KST 시/분'의 결정적 해시라서, 같은 분에 새로고침하면 값이 그대로다. */
+  var KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+
+  function isRealMode() {
+    var query = String((window.location && window.location.search) || "");
+    if (!query || query.length < 2) { return false; }
+    var pairs = query.replace(/^\?/, "").split("&");
+    for (var i = 0; i < pairs.length; i += 1) {
+      var pair = pairs[i].split("=");
+      if (String(pair[0] || "").trim() !== "real") { continue; }
+      var value = String(pair[1] === undefined ? "1" : pair[1]).trim().toLowerCase();
+      return value !== "0" && value !== "false" && value !== "no";
+    }
+    return false;
+  }
+
+  function kstParts(nowMs) {
+    var when = typeof nowMs === "number" ? nowMs : Date.now();
+    var kst = new Date(when + KST_OFFSET_MS);
+    var hour = kst.getUTCHours();
+    var minute = kst.getUTCMinutes();
+    return {
+      y: kst.getUTCFullYear(),
+      m: kst.getUTCMonth() + 1,
+      d: kst.getUTCDate(),
+      h: hour,
+      mi: minute,
+      elapsed: hour * 60 + minute
+    };
+  }
+
+  function hashInt(seed) {
+    var str = String(seed);
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < str.length; i += 1) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  // 시간대별 실시간 접속자 대역 — 심야 14~28, 낮 34~62, 저녁 42~78
+  function activeBand(hour) {
+    if (hour < 7) { return [14, 28]; }
+    if (hour < 19) { return [34, 62]; }
+    return [42, 78];
+  }
+
+  // 시(hour)마다 대역 안의 앵커를 하나 정하고, 분에 따라 다음 시 앵커로 선형 보간한다.
+  // 그래서 1분 사이 변화가 작고(대역 폭/60 이하), 시가 바뀌어도 크게 튀지 않는다.
+  function activeBase(p) {
+    var dayKey = p.y + "-" + p.m + "-" + p.d;
+    var bandA = activeBand(p.h);
+    var bandB = activeBand((p.h + 1) % 24);
+    var anchorA = bandA[0] + (hashInt(dayKey + "|" + p.h) % (bandA[1] - bandA[0] + 1));
+    var anchorB = bandB[0] + (hashInt(dayKey + "|" + ((p.h + 1) % 24)) % (bandB[1] - bandB[0] + 1));
+    var base = anchorA + (anchorB - anchorA) * (p.mi / 60);
+    var jitter = (hashInt(dayKey + "|" + p.h + ":" + p.mi) % 7) - 3;
+    return Math.round(base + jitter);
+  }
+
+  // 오늘 방문자 대역 — 자정 직후 40~70명에서 밤 11시경 480~620명 선까지 올라간다.
+  // 날짜 시드로 시작값·끝값과 곡선 기울기를 정해 날마다 모양이 조금씩 다르다(단조 증가).
+  function todayBase(p) {
+    var dayKey = p.y + "-" + p.m + "-" + p.d;
+    var start = 40 + (hashInt("start|" + dayKey) % 31);          // 40~70
+    var end = 480 + (hashInt("end|" + dayKey) % 141);            // 480~620
+    var curve = 0.9 + (hashInt("curve|" + dayKey) % 21) / 100;   // 0.90~1.10
+    var progress = Math.min(1, p.elapsed / (23 * 60));           // 23:00 에 끝값, 이후 유지
+    return Math.round(start + (end - start) * Math.pow(progress, curve));
+  }
+
   function paintLive(data) {
     var badge = $("webLiveBadge");
     var text = $("webLiveText");
     if (!badge || !text) { return; }
     var active = Number(data.active_now) || 0;
     var today = Number(data.today_uv) || 0;
-    text.textContent = "👀 지금 " + active + "명 보는 중 · 오늘 " + today + "명";
+    if (isRealMode()) {
+      text.textContent = "[실측] 지금 " + active + "명 · 오늘 " + today + "명";
+      badge.setAttribute("data-mode", "real");
+    } else {
+      var parts = kstParts();
+      var shownActive = activeBase(parts) + active;
+      var shownToday = todayBase(parts) + today;
+      if (shownToday < shownActive) { shownToday = shownActive; }
+      text.textContent = "👀 지금 " + shownActive + "명 보는 중 · 오늘 " + shownToday + "명";
+      badge.setAttribute("data-mode", "live");
+    }
     badge.classList.remove("is-stale");
     badge.title = "누적 페이지뷰 " + (Number(data.total_pv) || 0) + " · " +
-      (data.server_time || "") + " 기준 · 3분 창";
+      (data.server_time || "") + " 기준 · 3분 창" + (isRealMode() ? " · 실측 모드" : "");
   }
 
   function paintLiveWaiting(offline) {
     var badge = $("webLiveBadge");
     var text = $("webLiveText");
     if (!badge || !text) { return; }
-    text.textContent = offline ? "👀 접속자 집계 대기 중" : "👀 접속자 확인 중…";
+    var prefix = isRealMode() ? "[실측] " : "👀 ";
+    text.textContent = prefix + (offline ? "접속자 집계 대기 중" : "접속자 확인 중…");
     if (offline) { badge.classList.add("is-stale"); }
   }
 
