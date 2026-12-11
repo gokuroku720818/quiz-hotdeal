@@ -2,12 +2,14 @@
    설치형 앱(PWA) 조건을 채우기 위한 최소 SW 이고, 오프라인에서도 마지막으로 본 화면을 연다.
    - 같은 출처(quiz-hotdeal Pages)만 다룬다. raw.githubusercontent.com·Render API 는 브라우저가
      직접 부르게 두어 늘 최신 데이터를 받는다.
-   - 네트워크 우선, 실패하면 캐시. 캐시는 페이지·매니페스트·아이콘만 담는다(데이터 JSON 제외). */
-const CACHE_NAME = "quiz-hotdeal-web-v2";
+   - 네트워크 우선, 실패하면 캐시. 캐시는 페이지·매니페스트·아이콘만 담는다(데이터 JSON 제외).
+   - 캐시 이름을 올릴 때는 index.html 의 manifest 링크 쿼리(?v=YYYYMMDDx)도 같이 올린다.
+     설치된 PWA 가 옛 매니페스트(옛 앱 이름)를 계속 보여주지 않게 하는 짝이다. */
+const CACHE_NAME = "quiz-hotdeal-web-v3";
 const PRECACHE = [
   "./",
   "./index.html",
-  "./manifest.webmanifest",
+  "./manifest.webmanifest?v=20261212b",
   "./web/web.css",
   "./web/web.js",
   "./icons/icon-192.png",
