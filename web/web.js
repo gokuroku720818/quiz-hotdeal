@@ -220,6 +220,57 @@
     return parts.join(" · ");
   }
 
+  function toNumber(text) {
+    var n = Number(String(text || "").replace(/[^0-9]/g, ""));
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+
+  /* feed.json 에는 게이지 숫자가 따로 없고 note 문장 안에만 있다.
+     "역대 최저 18,560원 → 현재 와우 18,880원은 +320원(+1.7%)" 같은 문장에서 두 값을 읽어
+     미니앱과 같은 시세 게이지를 되살린다. 읽을 수 없으면 게이지를 그리지 않는다(문장은 q-hint 에 남는다). */
+  function buildGauge(note) {
+    var lowMatch = note.match(/(?:와우\s*)?역대\s*최저\s*([\d,]+)\s*원/);
+    var nowMatch = note.match(/현재(?:\s*와우|가)?\s*([\d,]+)\s*원/) || note.match(/와우\s*([\d,]+)\s*원\s*=/);
+    if (!lowMatch || !nowMatch) { return null; }
+    var low = toNumber(lowMatch[1]);
+    var now = toNumber(nowMatch[1]);
+    if (!low || !now) { return null; }
+
+    var diff = now - low;
+    var pct = low ? (diff / low) * 100 : 0;
+    var verdict;
+    if (diff === 0) {
+      verdict = "역대 최저 = 현재!";
+    } else if (diff < 0) {
+      verdict = "역대 최저보다 " + Math.abs(diff).toLocaleString("ko-KR") + "원↓!";
+    } else {
+      verdict = "역대 최저보다 " + diff.toLocaleString("ko-KR") + "원↑ (+" + pct.toFixed(1) + "%)";
+    }
+    var pos = diff <= 0 ? 3 : Math.min(97, 3 + Math.abs(pct) * 2.6);
+
+    var gauge = el("div", "price-gauge");
+    var head = el("div", "gauge-head");
+    head.appendChild(el("span", "", "와우 역대 최저 대비"));
+    head.appendChild(el("span", "gauge-now", verdict));
+    gauge.appendChild(head);
+
+    var track = el("div", "gauge-track");
+    track.setAttribute("role", "img");
+    track.setAttribute("aria-label", "와우 시세 비교: 역대 최저 " + low.toLocaleString("ko-KR") +
+      "원 · 현재 와우 " + now.toLocaleString("ko-KR") + "원");
+    var pin = el("span", "gauge-pin" + (diff <= 0 ? " pin-hot" : ""));
+    pin.style.left = pos.toFixed(1) + "%";
+    track.appendChild(pin);
+    gauge.appendChild(track);
+
+    var labels = el("div", "gauge-labels");
+    labels.appendChild(el("span", "", "역대 와우 최저 " + low.toLocaleString("ko-KR") + "원"));
+    labels.appendChild(el("span", "", "현재 와우 " + now.toLocaleString("ko-KR") + "원"));
+    gauge.appendChild(labels);
+    gauge.appendChild(el("div", "gauge-src", note));
+    return gauge;
+  }
+
   function buildDealCard(deal) {
     var note = String(deal.note || deal.summary || "");
     var title = String(deal.title || deal.name || "");
@@ -246,6 +297,9 @@
     var hint = unitHint(note);
     if (hint) { priceRow.appendChild(el("span", "lowest-flame", hint)); }
     card.appendChild(priceRow);
+
+    var gauge = buildGauge(note);
+    if (gauge) { card.appendChild(gauge); }
 
     if (note) { card.appendChild(el("div", "q-hint", note)); }
     var ship = shipLine(note);
@@ -690,6 +744,14 @@
     kickTrends();
     syncFeed();
     syncCards();
+
+    // 콘솔·점검용 수동 새로고침 훅(사용자 화면에는 드러나지 않는다).
+    window.quizWebSync = {
+      now: function () { syncFeed(); syncCards(); },
+      deals: function () { syncFeed(); },
+      cards: function () { syncCards(); },
+      ping: function () { initLiveCounter(); }
+    };
   }
 
   if (document.readyState === "loading") {
