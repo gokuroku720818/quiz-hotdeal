@@ -1,5 +1,5 @@
 {
-  "batch": "3차분",
+  "batch": "4차분",
   "cards": [
     {
       "annual_fee": 15000,
@@ -137,8 +137,8 @@
       "type": "신용"
     },
     {
-      "annual_fee": null,
-      "annual_fee_note": "기사 기준 연회비 10만원 이상(프리미엄 기준), 정확 금액 미확인",
+      "annual_fee": 120000,
+      "annual_fee_note": "해외겸용 120,000원 / 국내전용 115,000원",
       "benefits": [
         "최대 10만원 상당 바우처 5가지 중 1가지 선택(호텔 다이닝·신세계상품권·SK 모바일 주유권·배달의민족 상품권·9만 하나머니)",
         "더라운지 전세계 공항라운지 무료 이용(본인·가족·동반인 통합 일 3회·연 3회)",
@@ -158,8 +158,8 @@
       "issuer": "하나카드",
       "name": "JADE Classic",
       "official_url": null,
-      "prev_month_min": 0,
-      "prev_month_note": "실적없이 적립",
+      "prev_month_min": 500000,
+      "prev_month_note": "바우처·라운지 기준 50만원(기본 1% 적립은 실적 조건 없음)",
       "source_url": "https://m.card-gorilla.com/contents/detail/4252",
       "type": "신용"
     },
@@ -207,8 +207,8 @@
       "type": "신용"
     },
     {
-      "annual_fee": null,
-      "annual_fee_note": "기사 기준 연간 25만원 상당 바우처 제공 시 체감 연회비 5만원 수준, 정확 연회비 미확인",
+      "annual_fee": 300000,
+      "annual_fee_note": "국내외겸용(Amex) 300,000원",
       "benefits": [
         "연간 25만원 상당 바우처 제공(20만원권 1매+5만원권 1매)",
         "국내외 가맹점 결제금액 1천원당 1멤버십리워즈(MR) 무제한 적립",
@@ -224,7 +224,7 @@
       "issuer": "현대카드",
       "name": "American Express® Gold Card Edition2",
       "official_url": null,
-      "prev_month_min": null,
+      "prev_month_min": 500000,
       "prev_month_note": "기사 내 전월실적 금액 미기재",
       "source_url": "https://m.card-gorilla.com/contents/detail/4252",
       "type": "신용"
@@ -1084,17 +1084,175 @@
       ],
       "official_url": null,
       "source_url": "https://www.card-gorilla.com/contents/detail/3610"
+    },
+    {
+      "card_id": "nh-olbareun-flex",
+      "issuer": "NH농협카드",
+      "name": "올바른 FLEX",
+      "type": "신용",
+      "annual_fee": 10000,
+      "annual_fee_note": "국내전용 10,000원 / 해외겸용(VISA) 12,000원",
+      "prev_month_min": 300000,
+      "categories": [
+        "카페",
+        "OTT/구독",
+        "배달",
+        "문화",
+        "교통",
+        "통신",
+        "온라인쇼핑",
+        "편의점",
+        "여행/해외"
+      ],
+      "benefits": [
+        "스타벅스 50% 할인(일 1회·월 2회, 월 한도 1만원)",
+        "스트리밍 20% 할인(월 한도 5천원)",
+        "배달앱 10% 할인",
+        "영화(CGV·롯데시네마) 30% 할인(월 한도 5천원)",
+        "대중교통·통신요금 7% 할인(통합 월 한도 5천원)",
+        "온라인쇼핑·편의점 5% 할인(월 한도 5천원)",
+        "공항라운지 연 1회 무료 이용"
+      ],
+      "official_url": null,
+      "source_url": "https://benefitshub.co.kr/%eb%86%8d%ed%98%91-%ed%94%8c%eb%a0%89%ec%8a%a4-%ec%b9%b4%eb%93%9c-%ed%98%9c%ed%83%9d/"
+    },
+    {
+      "card_id": "woori-jeongseok2-pay",
+      "issuer": "우리카드",
+      "name": "카드의정석2 PAY",
+      "type": "신용",
+      "annual_fee": 22000,
+      "annual_fee_note": "실물카드 기준(모바일 단독 16,000원)",
+      "prev_month_min": 400000,
+      "categories": [
+        "간편결제",
+        "OTT/구독",
+        "배달",
+        "온라인쇼핑"
+      ],
+      "benefits": [
+        "우리WON페이 15% 할인, 네이버페이·카카오페이·토스페이 10% 할인(건당 3천원)",
+        "생활(배민·컬리·무신사·올리브영 등) 5% 할인(월 한도 3천원)",
+        "정기결제(넷플릭스·유튜브 프리미엄·티빙·디즈니+·쿠팡 와우 등) 30% 할인(월 한도 5천원)",
+        "전월실적 40만원 미만 시 간편결제 1% 기본할인",
+        "월 최대 할인 62,000원(전월실적 120만원 구간)"
+      ],
+      "official_url": null,
+      "source_url": "https://benefitshub.co.kr/%ec%9a%b0%eb%a6%ac%ec%b9%b4%eb%93%9c-%ec%b9%b4%eb%93%9c%ec%9d%98%ec%a0%95%ec%84%9d2-%ed%8e%98%ec%9d%b4/"
+    },
+    {
+      "card_id": "woori-jeongseok2-shopper",
+      "issuer": "우리카드",
+      "name": "카드의정석2 SHOPPER",
+      "type": "신용",
+      "annual_fee": 28000,
+      "prev_month_min": 500000,
+      "categories": [
+        "온라인쇼핑",
+        "마트",
+        "백화점"
+      ],
+      "benefits": [
+        "온라인쇼핑(쿠팡·네이버플러스 스토어·마켓컬리) 10% 할인",
+        "오프라인(백화점·대형마트·올리브영 등) 10% 할인",
+        "주중 온라인·주말 오프라인 결제 시 +5% 추가 할인",
+        "쇼핑 멤버십(쿠팡 와우·네이버플러스·컬리멤버스) 50% 할인(월 한도 5천원)",
+        "월 최대 할인 65,000원(전월실적 200만원 구간, 쇼핑 40만원+멤버십 1만원 기준)"
+      ],
+      "official_url": null,
+      "source_url": "https://billgeelee.co.kr/spend-guide/woori-card-jeongseok2-shopper/"
+    },
+    {
+      "card_id": "hyundai-alphabet-s",
+      "issuer": "현대카드",
+      "name": "알파벳카드S",
+      "type": "신용",
+      "annual_fee": 15000,
+      "annual_fee_note": "국내전용·해외겸용 동일 15,000원",
+      "prev_month_min": 400000,
+      "categories": [
+        "온라인쇼핑",
+        "마트",
+        "백화점",
+        "카페",
+        "편의점",
+        "교통"
+      ],
+      "benefits": [
+        "온라인몰·대형마트·슈퍼마켓·백화점·프리미엄 아울렛 10% 청구 할인",
+        "카페·편의점·대중교통 5% 청구 할인",
+        "전월실적별 월 할인한도 15,000~50,000원(120만원 구간 연간 최대 60만원)",
+        "VISA Platinum·Amex Platinum 중 선택 가능"
+      ],
+      "official_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=HCS",
+      "source_url": "https://todayissuepick.com/news/2c3cb9f0-17e0-8e3d-7810-f0486069d93d.html"
+    },
+    {
+      "card_id": "woori-jeongseok2-routine",
+      "issuer": "우리카드",
+      "name": "카드의정석2 ROUTINE",
+      "type": "신용",
+      "annual_fee": 28000,
+      "annual_fee_note": "실물카드 기준(모바일 단독 22,000원)",
+      "prev_month_min": 500000,
+      "categories": [
+        "공과금",
+        "통신",
+        "OTT/구독",
+        "간편결제"
+      ],
+      "benefits": [
+        "아파트 관리비·전기·가스요금·휴대전화 요금·학원비·렌탈 15% 할인",
+        "디지털구독·멤버십(유튜브 프리미엄·넷플릭스·디즈니+·쿠팡 와우 등) 30% 할인",
+        "온라인 간편결제 건당 1,000원 할인",
+        "해외 가맹점 1.5% 할인"
+      ],
+      "official_url": null,
+      "source_url": "https://benefitshub.co.kr/%ec%9a%b0%eb%a6%ac%ec%b9%b4%eb%93%9c-%ec%b9%b4%eb%93%9c%ec%9d%98%ec%a0%95%ec%84%9d2-%eb%a3%a8%ed%8b%b4-%ed%98%9c%ed%83%9d/"
+    },
+    {
+      "card_id": "woori-the-shopper",
+      "issuer": "우리카드",
+      "name": "THE SHOPPER",
+      "type": "신용",
+      "annual_fee": 200000,
+      "prev_month_min": 500000,
+      "categories": [
+        "온라인쇼핑",
+        "백화점",
+        "마트",
+        "OTT/구독",
+        "여행/해외"
+      ],
+      "benefits": [
+        "국내외 가맹점 기본 1% 적립(한도 없음)",
+        "쇼핑(패션·럭셔리·온라인몰) 5% 적립, 생활(라이프·간편결제·해외) 3% 적립",
+        "멤버십·OTT·AI 구독 30% 적립(특별적립 통합 월 15만점)",
+        "프리미엄 바우처 연 1회 최대 18만원(쇼핑 바우처 또는 네이버페이 포인트 15만원 중 택 1)",
+        "공항라운지 연 4회 무료(월 2회, 동반 1인 포함)",
+        "공항 주차 1만원 할인(월 2회·연 8회)"
+      ],
+      "official_url": null,
+      "source_url": "https://www.card-gorilla.com/contents/detail/4370"
     }
   ],
   "collected_at": "2026-12-11",
-  "count": 49,
-  "note": "카드고릴라 고릴라차트 기사(스테디셀러/프리미엄/K-패스/주유할인 21종, 2026-12-11 확인)에서 검증한 카드만 수록. 연회비·전월실적이 기사에 없으면 null로 두고 추정하지 않음. 체크카드 연회비는 0(연회비 없음). 전체 카탈로그(약 2,000종)는 카드사별 상세 페이지 기준으로 배치 추가 예정.",
+  "count": 55,
+  "note": "카드고릴라 고릴라차트 기사 및 카드사 공식 페이지·검증 기사(2026-12-11 확인)에서 검증한 카드만 수록. 연회비·전월실적이 확인되지 않으면 null로 두고 추정하지 않음. 체크카드 연회비는 0(연회비 없음). 전체 카탈로그(약 2,000종)는 카드사별 상세 페이지 기준으로 배치 추가 예정.",
   "sources": [
     "https://m.card-gorilla.com/contents/detail/2524",
     "https://m.card-gorilla.com/contents/detail/4252",
     "https://www.card-gorilla.com/contents/detail/4277",
     "https://www.card-gorilla.com/contents/detail/2980",
     "https://www.card-gorilla.com/contents/detail/2108",
-    "https://www.card-gorilla.com/contents/detail/3610"
+    "https://www.card-gorilla.com/contents/detail/3610",
+    "https://benefitshub.co.kr/%eb%86%8d%ed%98%91-%ed%94%8c%eb%a0%89%ec%8a%a4-%ec%b9%b4%eb%93%9c-%ed%98%9c%ed%83%9d/",
+    "https://benefitshub.co.kr/%ec%9a%b0%eb%a6%ac%ec%b9%b4%eb%93%9c-%ec%b9%b4%eb%93%9c%ec%9d%98%ec%a0%95%ec%84%9d2-%ed%8e%98%ec%9d%b4/",
+    "https://billgeelee.co.kr/spend-guide/woori-card-jeongseok2-shopper/",
+    "https://todayissuepick.com/news/2c3cb9f0-17e0-8e3d-7810-f0486069d93d.html",
+    "https://benefitshub.co.kr/%ec%9a%b0%eb%a6%ac%ec%b9%b4%eb%93%9c-%ec%b9%b4%eb%93%9c%ec%9d%98%ec%a0%95%ec%84%9d2-%eb%a3%a8%ed%8b%b4-%ed%98%9c%ed%83%9d/",
+    "https://www.card-gorilla.com/contents/detail/4370",
+    "https://www.ajd.co.kr/contents/basic-tip/detail/%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84_%EC%B9%B4%EB%93%9C_%EC%97%AC%ED%96%89%C2%B7%EC%87%BC%ED%95%91_%EA%B3%A0%EA%B8%89_%ED%98%9C%ED%83%9D_%ED%95%9C%EB%88%88%EC%97%90!-60388",
+    "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=AMGLE2&eventCode=AMZGX&back=history"
   ]
 }
