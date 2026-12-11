@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 from urllib.parse import quote
 
@@ -24,7 +25,6 @@ from scripts.trends.models import (
 GEMINI_MODELS = (
     "gemini-3.5-flash-lite",
     "gemini-flash-lite-latest",
-    "gemini-3.5-flash-lite",
     "gemini-flash-latest",
 )
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -495,6 +495,26 @@ def _finalize_community_top10(
     return result
 
 
+def _request_with_retry(
+    req: LLMRequester,
+    model: str,
+    prompt: str,
+    api_key: str,
+    attempts: int = 2,
+    pause: float = 1.5,
+) -> str:
+    """Gemini 503(과부하)·순간 타임아웃이 잦아 같은 모델을 한 번 더 시도한다."""
+    last_exc: Optional[BaseException] = None
+    for attempt in range(attempts):
+        try:
+            return req(model, prompt, api_key)
+        except Exception as exc:  # noqa: BLE001 - 다음 시도/다음 모델로 넘긴다
+            last_exc = exc
+            if attempt + 1 < attempts:
+                time.sleep(pause)
+    raise last_exc if last_exc else RuntimeError("llm_request_failed")
+
+
 def cluster_and_pick_community(
     items: Sequence[RawItem],
     api_key: str = "",
@@ -513,7 +533,7 @@ def cluster_and_pick_community(
         prompt = build_clustering_prompt(items)
         for model in GEMINI_MODELS:
             try:
-                raw = req(model, prompt, clean_key)
+                raw = _request_with_retry(req, model, prompt, clean_key)
                 cands = parse_llm_clusters_json(raw, valid_ids)
                 if cands:
                     # 상한(출처당 2개) 적용 뒤에도 LLM의 판단을 최대한 살리려고 후보를 넉넉히 받는다.
