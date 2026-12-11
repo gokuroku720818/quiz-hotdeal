@@ -534,7 +534,8 @@ def cluster_and_pick_community(
         prompt = build_clustering_prompt(items)
         for model in GEMINI_MODELS:
             try:
-                raw = _request_with_retry(req, model, prompt, clean_key)                cands = parse_llm_clusters_json(raw, valid_ids)
+                raw = _request_with_retry(req, model, prompt, clean_key)
+                cands = parse_llm_clusters_json(raw, valid_ids)
                 if cands:
                     # 상한(출처당 2개) 적용 뒤에도 LLM의 판단을 최대한 살리려고 후보를 넉넉히 받는다.
                     comm_picks = parse_llm_community_json(raw, items_by_id, limit=MAX_CLUSTERS)
