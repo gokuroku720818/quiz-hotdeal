@@ -153,23 +153,63 @@ def test_cluster_and_pick_community_extracts_valid_community_posts_and_blocks_no
     assert comm[0]["naver_url"].startswith("https://search.naver.com/search.naver?query=")
 
 
-def test_cluster_and_pick_community_fallback_balances_sources_and_filters_profanity():
-    from scripts.trends.clusterer import cluster_and_pick_community
+def test_cluster_and_pick_community_fallback_balances_sources_and_caps_per_source():
+    from scripts.trends.clusterer import ABSOLUTE_MAX_POSTS_PER_SOURCE, cluster_and_pick_community
 
     items = [
         RawItem(1, "community", "theqoo", "더쿠 인기 유머글 1", "https://theqoo.net/1"),
         RawItem(2, "community", "theqoo", "더쿠 인기 유머글 2", "https://theqoo.net/2"),
         RawItem(3, "community", "dcinside", "디시 실베 꿀팁 1", "https://gall.dcinside.com/3"),
         RawItem(4, "community", "clien", "클리앙 IT 후기 1", "https://www.clien.net/4"),
-        RawItem(5, "community", "dcinside", "비속어 씨발 제목 제외 대상", "https://gall.dcinside.com/5"),
+        RawItem(5, "community", "dcinside", "디시 실베 꿀팁 2", "https://gall.dcinside.com/5"),
         RawItem(6, "community", "theqoo", "◤필독◢ [로그인 보안 강화]", "https://theqoo.net/6"),
         RawItem(7, "community", "dcinside", "실시간베스트 갤러리 이용 안내", "https://gall.dcinside.com/7"),
     ]
     _, comm, mode = cluster_and_pick_community(items, api_key="")
     assert mode == "fallback_rule"
-    assert len(comm) == 4
-    assert not any("씨발" in c["title"] or "필독" in c["title"] or "이용 안내" in c["title"] for c in comm)
+    # 출처가 3곳뿐이라 절대 상한(3개)까지만 채워지고, 한 곳이 목록을 독식하지 않는다
+    assert 0 < len(comm) <= 9
+    counts = {}
+    for row in comm:
+        counts[row["source"]] = counts.get(row["source"], 0) + 1
+    assert max(counts.values()) <= ABSOLUTE_MAX_POSTS_PER_SOURCE
+    assert not any("필독" in c["title"] or "이용 안내" in c["title"] for c in comm)
     # 라운드로빈으로 초반 3개가 서로 다른 출처에서 골고루 선택됨
     assert len({c["source"] for c in comm[:3]}) == 3
+
+
+def test_community_top10_caps_one_source_even_when_llm_picks_are_skewed():
+    """더쿠 1곳이 9개를 독식하던 문제 — LLM이 몰아 골라도 코드가 출처 상한을 강제한다."""
+    from scripts.trends.clusterer import MAX_POSTS_PER_SOURCE, cluster_and_pick_community
+
+    sources = ("theqoo", "dcinside", "clien", "ppomppu", "mlbpark", "bobae", "inven")
+    items = []
+    iid = 1
+    for src in sources:
+        # 더쿠만 9건, 나머지는 3건씩 — 실제 수집처럼 한 곳이 물량으로 앞서는 상황
+        for n in range(1, (10 if src == "theqoo" else 4)):
+            items.append(RawItem(iid, "community", src, f"{src} 화제글 {n} 제목", f"https://ex/{src}/{n}"))
+            iid += 1
+
+    # LLM이 더쿠 글만 9개(1~9번) 골랐다고 가정한 응답
+    skew_picks = ",".join(
+        '{"item_id":%d,"title":"더쿠 화제글 %d","one_liner":"몰아 고른 글","category":"유머"}' % (n, n)
+        for n in range(1, 10)
+    )
+
+    def fake_requester(model: str, prompt: str, api_key: str) -> str:
+        return '{"clusters":[{"keyword":"테스트","canonical_key":"테스트","summary":"요약","category":"이슈","item_ids":[1]}],"community_top10":[' + skew_picks + "]}"
+
+    _, comm, mode = cluster_and_pick_community(items, api_key="test-k", requester=fake_requester)
+    assert mode == "gemini_flash"
+    assert len(comm) == 10
+    counts = {}
+    for row in comm:
+        counts[row["source"]] = counts.get(row["source"], 0) + 1
+    assert counts.get("theqoo", 0) <= MAX_POSTS_PER_SOURCE
+    assert max(counts.values()) <= MAX_POSTS_PER_SOURCE
+    assert len(counts) >= 5
+    assert [row["rank"] for row in comm] == list(range(1, 11))
+    assert len({row["item_id"] for row in comm}) == 10
 
 

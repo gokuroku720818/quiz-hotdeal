@@ -9,6 +9,7 @@ from scripts.trends.collectors import (
     parse_rss_feed,
     parse_signal_json,
 )
+from scripts.trends.models import SOURCE_LABELS
 
 
 def test_parse_google_trends_rss_and_signal_json():
@@ -97,6 +98,69 @@ def test_decode_response_bytes_fixes_iso8859_utf8_mojibake():
     truncated_utf8 = ("한겨레 속보 테스트 " * 20).encode("utf-8")[:-1]
     decoded = decode_response_bytes(truncated_utf8, declared_encoding="ISO-8859-1")
     assert "한겨레 속보 테스트" in decoded
+
+
+def test_new_community_collectors_parse_mlbpark_bobae_inven():
+    """2026-12-12 추가한 엠팍·보배드림·인벤 수집기 — 실제 HTML 구조 그대로의 표본으로 검증."""
+    mlbpark_html = (
+        '<div class="tit"><a class="txt" href="https://mlbpark.donga.com/mp/b.php?p=1&b=notice&id=202508070000001926">'
+        "[필독] 뉴스저작물 인용 관련 유의사항</a></div>"
+        '<div class="tit"><a class="txt" href="https://mlbpark.donga.com/mp/b.php?id=202612120120609522&p=1&b=bullpen&m=view">'
+        "냉정하게 육휴 폐지하는게 출산율에 더 도움되죠</a></div>"
+        '<div class="tit"><a class="txt" onclick="dataLayer.push({click_hotdeal_post})" '
+        'href="https://mlbpark.donga.com/mp/b.php?id=202612120120609519&p=1&b=bullpen&m=view">'
+        "[생활용품] <span class=\"price\">[21,900원]</span> 카본매트</a></div>"
+    )
+    bobae_html = (
+        '<td class="bsubject"><a class="bsubject" href="/view?code=best&No=1054443&vdate=">'
+        "아빠는 마을버스 기사였다.jpg</a></td>"
+        '<td class="bsubject"><a class="bsubject" href="/view?code=best&No=1054440&vdate=">'
+        "[삭제 재업] 문파들 회식날</a></td>"
+    )
+    inven_html = (
+        '<a href="https://www.inven.co.kr/board/webzine/2097/2762572">'
+        '<span class="cate" data-category="계층">계층</span>'
+        '<span class="txt">아버지가 오늘 폐암진단 받고오심</span></a>'
+        '<a href="https://www.inven.co.kr/board/webzine/2097/2762368">'
+        '<span class="cate" data-category="유머">유머</span>'
+        '<span class="txt">복싱 15년 하면서 만났던 재밌는 사람들 썰</span></a>'
+    )
+
+    def fake_fetcher(url: str, timeout: float = 8.0) -> str:
+        if "mlbpark.donga.com" in url:
+            return mlbpark_html
+        if "bobaedream.co.kr" in url:
+            return bobae_html
+        if "inven.co.kr" in url:
+            return inven_html
+        raise RuntimeError("skip")
+
+    items, statuses = collect_all(mode="pc", fetcher=fake_fetcher)
+    by_source = {}
+    for it in items:
+        by_source.setdefault(it.source, []).append(it)
+
+    assert any(st.ok and st.source == "mlbpark" for st in statuses)
+    assert any(st.ok and st.source == "bobae" for st in statuses)
+    assert any(st.ok and st.source == "inven" for st in statuses)
+
+    # 엠팍: 공지(b=notice)·핫딜 광고글(onclick)은 빠지고 불펜 게시글만 남는다
+    assert [it.title for it in by_source["mlbpark"]] == ["냉정하게 육휴 폐지하는게 출산율에 더 도움되죠"]
+    assert by_source["mlbpark"][0].url.startswith("https://mlbpark.donga.com/mp/b.php?id=")
+
+    assert [it.title for it in by_source["bobae"]][0] == "아빠는 마을버스 기사였다.jpg"
+    assert by_source["bobae"][0].url == "https://www.bobaedream.co.kr/view?code=best&No=1054443&vdate="
+
+    # 인벤: 말머리(span.cate)를 빼고 제목만
+    assert [it.title for it in by_source["inven"]] == [
+        "아버지가 오늘 폐암진단 받고오심",
+        "복싱 15년 하면서 만났던 재밌는 사람들 썰",
+    ]
+
+    source_labels = {it.source: SOURCE_LABELS.get(it.source) for it in items}
+    assert source_labels["mlbpark"] == "엠팍"
+    assert source_labels["bobae"] == "보배드림"
+    assert source_labels["inven"] == "인벤"
 
 
 def test_clien_collector_preserves_anchor_href():

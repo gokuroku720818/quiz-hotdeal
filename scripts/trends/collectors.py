@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
@@ -267,8 +268,13 @@ def parse_html_links(
     limit: int = 25,
     min_title_len: int = 2,
     require_url: bool = True,
+    title_child_selector: Optional[str] = None,
 ) -> List[RawItem]:
-    """CSS 셀렉터 목록에서 제목·링크를 추출하고 중복을 제거한다."""
+    """CSS 셀렉터 목록에서 제목·링크를 추출하고 중복을 제거한다.
+
+    `title_child_selector`를 주면 링크 안의 그 자식 요소 글자만 제목으로 쓴다
+    (예: 인벤은 `<a><span class="cate">유머</span><span class="txt">제목</span></a>`).
+    """
     if not html_text:
         return []
     soup = BeautifulSoup(html_text, "html.parser")
@@ -277,7 +283,12 @@ def parse_html_links(
 
     for selector in selectors:
         for anchor in soup.select(selector):
-            title = clean_text(anchor.get_text(" ", strip=True), max_len=150)
+            title_node = anchor
+            if title_child_selector:
+                child = anchor.select_one(title_child_selector)
+                if child is not None:
+                    title_node = child
+            title = clean_text(title_node.get_text(" ", strip=True), max_len=150)
             # 말미 댓글 수 표기 `[123]`, `(45)` 제거
             title = re.sub(r"\s*[\[(]\d+[\])]\s*$", "", title).strip()
             if len(title) < min_title_len:
@@ -325,6 +336,19 @@ def parse_youtube_trending_html(html_text: str, limit: int = 20) -> List[RawItem
         if len(items) >= limit:
             break
     return items
+
+
+def _fetch_retry(fetch: Fetcher, url: str, attempts: int = 2, pause: float = 1.2) -> str:
+    """느리거나 순간적으로 끊기는 사이트(엠팍 등)를 위해 한 번 더 시도한다."""
+    last_exc: Optional[BaseException] = None
+    for attempt in range(attempts):
+        try:
+            return fetch(url, FETCH_TIMEOUT_SECONDS)
+        except Exception as exc:  # noqa: BLE001 - 마지막 예외만 올린다
+            last_exc = exc
+            if attempt + 1 < attempts:
+                time.sleep(pause)
+    raise last_exc if last_exc else RuntimeError("fetch_failed")
 
 
 def _collect_single(
@@ -412,6 +436,48 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
             min_title_len=4,
         )
 
+    def _mlbpark() -> List[RawItem]:
+        # 엠팍 불펜(자유게시판) — 목록의 `a.txt`가 게시글 제목, 공지·광고는 b=notice 링크라 걸러진다.
+        # 핫딜 광고글은 `onclick`(click_hotdeal_post)이 달려 있어 `:not([onclick])`으로 뺀다.
+        html_text = _fetch_retry(fetch, "https://mlbpark.donga.com/mp/b.php?b=bullpen")
+        rows = parse_html_links(
+            html_text,
+            "community",
+            "mlbpark",
+            "https://mlbpark.donga.com",
+            ('a.txt:not([onclick])',),
+            limit=30,
+            min_title_len=4,
+        )
+        return [row for row in rows if "b=bullpen" in row.url][:20]
+
+    def _bobae() -> List[RawItem]:
+        # 보배드림 베스트글 — `a.bsubject`가 게시글 제목 링크다.
+        html_text = fetch("https://www.bobaedream.co.kr/list?code=best", FETCH_TIMEOUT_SECONDS)
+        return parse_html_links(
+            html_text,
+            "community",
+            "bobae",
+            "https://www.bobaedream.co.kr",
+            ("a.bsubject",),
+            limit=25,
+            min_title_len=4,
+        )[:20]
+
+    def _inven() -> List[RawItem]:
+        # 인벤 오픈이슈갤러리 — 제목 링크 안의 `span.txt`만 제목(앞의 `span.cate` 말머리 제외).
+        html_text = fetch("https://www.inven.co.kr/board/webzine/2097", FETCH_TIMEOUT_SECONDS)
+        return parse_html_links(
+            html_text,
+            "community",
+            "inven",
+            "https://www.inven.co.kr",
+            ('a[href*="/board/webzine/2097/"]',),
+            limit=30,
+            min_title_len=4,
+            title_child_selector="span.txt",
+        )[:20]
+
     def _google_news() -> List[RawItem]:
         xml = fetch("https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko", FETCH_TIMEOUT_SECONDS)
         return parse_rss_feed(xml, "news", "google_news_kr", limit=25)
@@ -489,6 +555,9 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
         ("community", "dcinside", _dcinside),
         ("community", "clien", _clien),
         ("community", "ppomppu", _ppomppu),
+        ("community", "mlbpark", _mlbpark),
+        ("community", "bobae", _bobae),
+        ("community", "inven", _inven),
         ("news", "google_news_kr", _google_news),
         ("news", "korean_rss", _korean_rss),
         ("news", "naver_ranking", _naver_ranking),
