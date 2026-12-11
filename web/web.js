@@ -551,19 +551,24 @@
 
   /* ── 2-2) 카드 혜택(cards.json) 동기화 ─────────────────────────────── */
   function wonText(value) {
+    if (value === null || value === undefined || value === "") { return null; }
     var n = Number(value);
-    if (!isFinite(n) || n <= 0) { return "없음"; }
+    if (!isFinite(n)) { return null; }
+    if (n <= 0) { return "없음"; }
+    if (n >= 10000 && n % 10000 === 0) { return (n / 10000) + "만원"; }
     return n.toLocaleString("ko-KR") + "원";
   }
 
   function manwonText(value) {
+    if (value === null || value === undefined || value === "") { return null; }
     var n = Number(value);
-    if (!isFinite(n) || n <= 0) { return "없음"; }
+    if (!isFinite(n)) { return null; }
+    if (n <= 0) { return "조건 없음"; }
     if (n >= 10000 && n % 1000 === 0) {
       var man = n / 10000;
       return (man % 1 === 0 ? String(man) : man.toFixed(1)) + "만원";
     }
-    return wonText(n);
+    return n.toLocaleString("ko-KR") + "원";
   }
 
   function cardMark(issuer) {
@@ -598,7 +603,8 @@
     node.setAttribute("data-tags", cardTags(card));
 
     var top = el("div", "cd-top");
-    var mark = el("span", "cd-mark", cardMark(card.issuer));
+    var markText = cardMark(card.issuer);
+    var mark = el("span", "cd-mark" + (markText.length >= 3 ? " sm" : ""), markText);
     mark.setAttribute("aria-hidden", "true");
     top.appendChild(mark);
     top.appendChild(el("span", "cd-issuer", card.issuer || ""));
@@ -611,16 +617,23 @@
     var meta = el("dl", "cd-meta");
     var feeRow = el("div");
     feeRow.appendChild(el("dt", "", "연회비"));
-    var feeDd = el("dd", "", wonText(card.annual_fee));
-    if (card.annual_fee_note) {
-      feeDd.appendChild(document.createTextNode(" "));
-      feeDd.appendChild(el("span", "cd-fee-note", card.annual_fee_note));
+    var feeText = wonText(card.annual_fee);
+    var feeDd;
+    if (feeText === null) {
+      feeDd = el("dd", "tbd", "상세 페이지 확인");
+    } else {
+      feeDd = el("dd", "", feeText);
+      if (card.annual_fee_note) {
+        feeDd.appendChild(document.createTextNode(" "));
+        feeDd.appendChild(el("span", "cd-fee-note", card.annual_fee_note));
+      }
     }
     feeRow.appendChild(feeDd);
     meta.appendChild(feeRow);
     var prevRow = el("div");
     prevRow.appendChild(el("dt", "", "전월실적"));
-    prevRow.appendChild(el("dd", "", manwonText(card.prev_month_min)));
+    var prevText = manwonText(card.prev_month_min);
+    prevRow.appendChild(prevText === null ? el("dd", "tbd", "상세 페이지 확인") : el("dd", "", prevText));
     meta.appendChild(prevRow);
     body.appendChild(meta);
 
@@ -630,7 +643,7 @@
     node.appendChild(body);
 
     var link = el("a", "cd-link");
-    link.href = String(card.source_url || card.official_url || "https://www.card-gorilla.com/");
+    link.href = String(card.official_url || card.source_url || "https://www.card-gorilla.com/");
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.appendChild(document.createTextNode("상세 보기 "));
@@ -662,9 +675,10 @@
     var dds = node.querySelectorAll(".cd-meta div dd");
     if (dds.length >= 2) {
       var feeText = wonText(card.annual_fee);
-      if (dds[0].textContent.indexOf(feeText) !== 0) {
-        var feeDd = el("dd", "", feeText);
-        if (card.annual_fee_note) {
+      var feeDisplay = feeText === null ? "상세 페이지 확인" : feeText;
+      if (dds[0].textContent.indexOf(feeDisplay) !== 0) {
+        var feeDd = feeText === null ? el("dd", "tbd", "상세 페이지 확인") : el("dd", "", feeText);
+        if (feeText !== null && card.annual_fee_note) {
           feeDd.appendChild(document.createTextNode(" "));
           feeDd.appendChild(el("span", "cd-fee-note", card.annual_fee_note));
         }
@@ -672,8 +686,10 @@
         changed = true;
       }
       var prevText = manwonText(card.prev_month_min);
-      if (dds[1].textContent.trim() !== prevText) {
-        dds[1].textContent = prevText;
+      var prevDisplay = prevText === null ? "상세 페이지 확인" : prevText;
+      if (dds[1].textContent.trim() !== prevDisplay || dds[1].classList.contains("tbd") !== (prevText === null)) {
+        dds[1].textContent = prevDisplay;
+        dds[1].classList.toggle("tbd", prevText === null);
         changed = true;
       }
     }
@@ -692,7 +708,7 @@
     }
 
     var link = node.querySelector(".cd-link");
-    var url = String(card.source_url || card.official_url || "");
+    var url = String(card.official_url || card.source_url || "");
     if (link && url && link.getAttribute("href") !== url) {
       link.setAttribute("href", url);
       changed = true;
@@ -700,7 +716,8 @@
     return changed;
   }
 
-  function refreshCardCounts(total) {
+  function refreshCardCounts(cards) {
+    var total = cards.length;
     var totalEl = $("cdTotal");
     if (totalEl) { totalEl.textContent = total + "종"; }
     var countEl = $("cdCount");
@@ -709,8 +726,8 @@
     if (countEl && !filtering) { countEl.textContent = total + "종"; }
 
     var counts = {};
-    Array.prototype.slice.call(document.querySelectorAll("#cdList .cd-card")).forEach(function (node) {
-      var issuer = node.getAttribute("data-issuer") || "";
+    cards.forEach(function (card) {
+      var issuer = String((card && card.issuer) || "");
       counts[issuer] = (counts[issuer] || 0) + 1;
     });
     var row = $("cdIssuerChips");
@@ -734,33 +751,33 @@
     });
   }
 
-  function syncCards() {
+  var cardsSyncState = "idle";
+
+  function syncCards(force) {
+    if (!force && (cardsSyncState === "loading" || cardsSyncState === "loaded")) { return; }
+    cardsSyncState = "loading";
     fetchJson(CARDS_URL).then(function (payload) {
       var cards = payload && Array.isArray(payload.cards) ? payload.cards : null;
-      var list = $("cdList");
-      if (!cards || !cards.length || !list) { return; }
-      var added = 0;
-      var updated = 0;
-      cards.forEach(function (card) {
-        var id = String(card.card_id || card.id || "");
-        if (!id) { return; }
-        var selector = '[data-card-id="' + id.replace(/"/g, '\\"') + '"]';
-        var node = null;
-        try { node = list.querySelector(selector); } catch (e) { node = null; }
-        if (node) {
-          if (updateCardNode(node, card)) { updated += 1; }
-        } else {
-          list.appendChild(buildCardNode(card));
-          added += 1;
-        }
-      });
-      refreshCardCounts(cards.length);
-      if (typeof window.__cdReindex === "function") { window.__cdReindex(); }
-      var banner = document.querySelector("#sec-cards .cd-banner");
-      if (banner && (added || updated)) {
-        banner.title = "cards.json 자동 반영 · 갱신 " + updated + "건 · 새 카드 " + added + "건";
+      if (!cards || !cards.length) {
+        cardsSyncState = "idle";
+        return;
       }
-    }).catch(function () { /* 내장 카드 유지 */ });
+      cardsSyncState = "loaded";
+      refreshCardCounts(cards);
+      if (typeof window.__cdReindex === "function") {
+        window.__cdReindex(cards, { build: buildCardNode, update: updateCardNode });
+      }
+      var banner = document.querySelector("#sec-cards .cd-banner");
+      if (banner) {
+        banner.title = "cards.json 자동 반영 · 전체 " + cards.length + "종";
+      }
+    }).catch(function () {
+      cardsSyncState = "idle"; /* 내장 카드 유지 */
+    });
+  }
+
+  function ensureCardsSynced() {
+    syncCards(false);
   }
 
   /* ── 2-3) 실검(trends.json) — 페이지의 실검 탭을 깨워 로드시킨다 ────── */
@@ -888,13 +905,18 @@
     registerServiceWorker();
     kickTrends();
     syncFeed();
-    syncCards();
+    // cards.json(545KB)은 초기 로드에서 받지 않고 카드 탭 최초 진입 시 지연 로드한다(R2-1).
+    window.__cdOnTabOpen = ensureCardsSynced;
+    var secCards = $("sec-cards");
+    if (secCards && secCards.classList.contains("active")) {
+      ensureCardsSynced();
+    }
 
     // 콘솔·점검용 수동 새로고침 훅(사용자 화면에는 드러나지 않는다).
     window.quizWebSync = {
-      now: function () { syncFeed(); syncCards(); },
+      now: function () { syncFeed(); syncCards(true); },
       deals: function () { syncFeed(); },
-      cards: function () { syncCards(); },
+      cards: function () { syncCards(true); },
       ping: function () { initLiveCounter(); }
     };
   }

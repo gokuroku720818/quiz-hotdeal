@@ -39,6 +39,7 @@
   border-radius: 999px;
   white-space: nowrap;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background 0.15s ease, transform 0.15s ease;
 }
 .web-topbar a.web-app-link:hover,
@@ -67,6 +68,10 @@
   animation: webLivePulse 1.8s infinite;
 }
 .web-live-badge.is-stale .web-live-dot { background: #9BA3AF; animation: none; }
+html.is-page-hidden .web-live-dot { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .web-live-dot { animation: none; }
+}
 @keyframes webLivePulse {
   0% { box-shadow: 0 0 0 0 rgba(240, 68, 82, 0.55); }
   70% { box-shadow: 0 0 0 7px rgba(240, 68, 82, 0); }
@@ -138,6 +143,7 @@
   color: var(--text-sub, #4E5968);
   font-size: 13px;
   cursor: pointer;
+  touch-action: manipulation;
 }
 .install-steps {
   list-style: none;
@@ -200,6 +206,7 @@
   background: var(--surface-sub, #F8FAFC);
   color: var(--text, #191F28);
   cursor: pointer;
+  touch-action: manipulation;
 }
 .install-btn.primary {
   background: var(--blue, #3182F6);
