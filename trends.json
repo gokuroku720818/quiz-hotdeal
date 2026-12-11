@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "updated_at": "2026-12-12T00:53:21+09:00",
+  "updated_at": "2026-12-12T00:54:58+09:00",
   "runner": "github_actions",
-  "clustering_mode": "fallback_rule",
+  "clustering_mode": "gemini_flash",
   "collected_count": 240,
   "sources_ok": [
     "google_trends",
@@ -27,10 +27,10 @@
   "items": [
     {
       "keyword": "조희대 대법원장 탄핵 논란",
-      "canonical_key": "조희대대법원장탄핵논란",
-      "summary": "국민의힘, '조희대 탄핵 반대' 현장 의총 집중 추진…해외출장 전면 금지",
+      "canonical_key": "조희대탄핵",
+      "summary": "전국법관대표회의와 대학가에서 조희대 대법원장 탄핵 소추를 두고 찬반 공방과 시국선언이 이어지는 등 정치권 파장이 확산하고 있다.",
       "category": "이슈",
-      "score": 47.43,
+      "score": 72.15,
       "burst_label": "",
       "axes": [
         "portal",
@@ -42,24 +42,24 @@
         "커뮤니티",
         "뉴스"
       ],
-      "source_count": 4,
-      "mention_count": 8,
+      "source_count": 8,
+      "mention_count": 14,
       "representative_news": {
-        "title": "국민의힘, '조희대 탄핵 반대' 현장 의총 집중 추진…해외출장 전면 금지",
-        "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008889366&plink=RSSLINK&cooper=RSSREADER",
-        "source": "SBS"
+        "title": "전국법관대표회의, 21일 임시회의 소집…‘조희대 탄핵소추’ 입장 논의",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9tTkNTeENuTzd3RDJNc2tUVlZWcS1sdHhJclRNdUI5YjhoWS1kMDRHOFBGWVNkRG1fUV9UWGJiUmp0NkFma1BoaE5xVDcyZmlIZnd0V2xnS2xZdw?oc=5",
+        "source": "경향신문"
       },
       "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%20%EB%85%BC%EB%9E%80",
       "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%20%EB%85%BC%EB%9E%80",
       "rank": 1,
-      "rank_change": 0
+      "rank_change": "NEW"
     },
     {
-      "keyword": "삼전 11% 추락할 때 20% 뛴 회사…개미들",
-      "canonical_key": "삼전11추락할때20뛴회사개미들",
-      "summary": "삼전 11% 추락할 때 20% 뛴 회사…개미들 울 때 웃은 비결은",
+      "keyword": "한준호 의원 재산 및 청문회 논란",
+      "canonical_key": "한준호논란",
+      "summary": "청와대 인선과 관련해 논란이 된 한준호 의원이 의문의 재산 신고서와 청문회 태도로 연일 정치권의 집중 공세를 받고 있다.",
       "category": "이슈",
-      "score": 41.38,
+      "score": 50.57,
       "burst_label": "NEW",
       "axes": [
         "community",
@@ -69,179 +69,52 @@
         "커뮤니티",
         "뉴스"
       ],
-      "source_count": 2,
-      "mention_count": 2,
+      "source_count": 4,
+      "mention_count": 4,
       "representative_news": {
-        "title": "삼전 11% 추락할 때 20% 뛴 회사…개미들 울 때 웃은 비결은",
-        "url": "https://n.news.naver.com/article/215/0001275943?ntype=RANKING",
-        "source": "네이버 뉴스"
+        "title": "한준호 부정 여론 커져도…청와대 내부엔 ‘인선 강행’ 기류",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ucGJxZ0hVTktMM2s1ZVpWS1EwVWptLUxDUFE5ektEeGZfbV9kcEc2R3ZiN1lFN0hTT181QTRzN1docWtUYTMycldyS2xBajI3WlBKY2JGR2M2UUtFQlhFZmRnR2hycE9lRGZN?oc=5",
+        "source": "한겨레"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%82%BC%EC%A0%84%2011%25%20%EC%B6%94%EB%9D%BD%ED%95%A0%20%EB%95%8C%2020%25%20%EB%9B%B4%20%ED%9A%8C%EC%82%AC%E2%80%A6%EA%B0%9C%EB%AF%B8%EB%93%A4",
-      "google_url": "https://www.google.com/search?q=%EC%82%BC%EC%A0%84%2011%25%20%EC%B6%94%EB%9D%BD%ED%95%A0%20%EB%95%8C%2020%25%20%EB%9B%B4%20%ED%9A%8C%EC%82%AC%E2%80%A6%EA%B0%9C%EB%AF%B8%EB%93%A4",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%9D%98%EC%9B%90%20%EC%9E%AC%EC%82%B0%20%EB%B0%8F%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EB%85%BC%EB%9E%80",
+      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%9D%98%EC%9B%90%20%EC%9E%AC%EC%82%B0%20%EB%B0%8F%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EB%85%BC%EB%9E%80",
       "rank": 2,
       "rank_change": "NEW"
     },
     {
-      "keyword": "류현진",
-      "canonical_key": "류현진",
-      "summary": "류현진",
+      "keyword": "러시아 우크라이나 공습",
+      "canonical_key": "우크라이나공습",
+      "summary": "푸틴 러시아 대통령의 회견 직후 우크라이나 전역에 대규모 미사일 공세가 가해져 사상자가 속출하고 키이우 등에서 폭발이 발생했다.",
       "category": "이슈",
-      "score": 35.75,
-      "burst_label": "",
+      "score": 50.57,
+      "burst_label": "NEW",
       "axes": [
         "portal",
-        "community"
+        "news"
       ],
       "axis_labels": [
         "포털",
-        "커뮤니티"
+        "뉴스"
       ],
       "source_count": 3,
-      "mention_count": 3,
+      "mention_count": 4,
       "representative_news": {
-        "title": "류현진",
-        "url": "https://sports.donga.com/ent/article/all/20261211/135183735/1",
-        "source": "스포츠동아"
+        "title": "푸틴 회견 끝나자 러 미사일 공세…우크라 전역서 사상자 속출",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBvbG1LVHFWc3plaGxDSjNhUEdVaEhaSWtheW1IU240Q1FWVWVIVG4wNUs4LTRaaWtFU096WnMtSkNKbXI0RjdxakM4UkpkR0JQNmp6MV9VVXV2dVMxLW9XRTFVV0VRd1E?oc=5",
+        "source": "연합뉴스TV"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%A5%98%ED%98%84%EC%A7%84",
-      "google_url": "https://www.google.com/search?q=%EB%A5%98%ED%98%84%EC%A7%84",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%9F%AC%EC%8B%9C%EC%95%84%20%EC%9A%B0%ED%81%AC%EB%9D%BC%EC%9D%B4%EB%82%98%20%EA%B3%B5%EC%8A%B5",
+      "google_url": "https://www.google.com/search?q=%EB%9F%AC%EC%8B%9C%EC%95%84%20%EC%9A%B0%ED%81%AC%EB%9D%BC%EC%9D%B4%EB%82%98%20%EA%B3%B5%EC%8A%B5",
       "rank": 3,
       "rank_change": "NEW"
     },
     {
-      "keyword": "조원태 한진칼 최대주주 복귀",
-      "canonical_key": "조원태한진칼최대주주복귀",
-      "summary": "조원태, 호반 제치고 다시 한진칼 최대주주…0.36%p 앞서",
+      "keyword": "10대 여성 밀친 20대 구속",
+      "canonical_key": "다리밀치기술",
+      "summary": "장난이라며 10대 여성을 다리 아래로 밀쳐 의식불명에 빠뜨린 20대 남성이 도주 우려로 구속됐다.",
       "category": "이슈",
-      "score": 35.75,
-      "burst_label": "",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 3,
-      "mention_count": 3,
-      "representative_news": {
-        "title": "조원태, 호반 제치고 다시 한진칼 최대주주…0.36%p 앞서",
-        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8xajJ3RUZmQlJQd01NYUUxZjJOQzBhc0xQLUhwcDNIZGZOM1RXbDVhMGUzeEtQLXFMNXZsN3hpc285bnlZMDdCZG56SlVrU1VYWU5xbmthUFM3V1U?oc=5",
-        "source": "KBS 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%EC%9B%90%ED%83%9C%20%ED%95%9C%EC%A7%84%EC%B9%BC%20%EC%B5%9C%EB%8C%80%EC%A3%BC%EC%A3%BC%20%EB%B3%B5%EA%B7%80",
-      "google_url": "https://www.google.com/search?q=%EC%A1%B0%EC%9B%90%ED%83%9C%20%ED%95%9C%EC%A7%84%EC%B9%BC%20%EC%B5%9C%EB%8C%80%EC%A3%BC%EC%A3%BC%20%EB%B3%B5%EA%B7%80",
-      "rank": 4,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "[단독] \"4달 만에 수능 1등급\" 또 'AI",
-      "canonical_key": "단독4달만에수능1등급또ai",
-      "summary": "[단독] \"4달 만에 수능 1등급\" 또 'AI 부정 논란'? 당사자 첫 인터뷰",
-      "category": "이슈",
-      "score": 29.88,
+      "score": 46.55,
       "burst_label": "NEW",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 2,
-      "mention_count": 2,
-      "representative_news": {
-        "title": "[단독] \"4달 만에 수능 1등급\" 또 'AI 부정 논란'? 당사자 첫 인터뷰",
-        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9NOWdvbnpYeWlTVmZiYzBrY2NFenUzSFBrczVFZ01raTBvdnJ4ekFOM0VxdXVhTUdaZ05xSEZUX01RTjVfN1hveVBsQVlEb2NBNGloNk13NUpvUmhSYllxT01lLU5HWENOMnc4RWpUZ0lscFU?oc=5",
-        "source": "MBC 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EB%8B%A8%EB%8F%85%5D%20%224%EB%8B%AC%20%EB%A7%8C%EC%97%90%20%EC%88%98%EB%8A%A5%201%EB%93%B1%EA%B8%89%22%20%EB%98%90%20%27AI",
-      "google_url": "https://www.google.com/search?q=%5B%EB%8B%A8%EB%8F%85%5D%20%224%EB%8B%AC%20%EB%A7%8C%EC%97%90%20%EC%88%98%EB%8A%A5%201%EB%93%B1%EA%B8%89%22%20%EB%98%90%20%27AI",
-      "rank": 5,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "강금실 '친중 논란' 청문회 공방‥\"흔들린",
-      "canonical_key": "강금실친중논란청문회공방흔들린",
-      "summary": "강금실 '친중 논란' 청문회 공방‥\"흔들린 안보관\" \"박근혜도 친중?\"",
-      "category": "이슈",
-      "score": 29.88,
-      "burst_label": "NEW",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 2,
-      "mention_count": 2,
-      "representative_news": {
-        "title": "강금실 '친중 논란' 청문회 공방‥\"흔들린 안보관\" \"박근혜도 친중?\"",
-        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBHYktVZ2p5aGhFd0F6ZDhfTXJici12U1YtR1RIV2hFQ19rYnY4dFExZHE3Qnl2MXBxZko1VjZIVm50T1ZjcDBLVkszRW53NWpQNEVCcFVxZ3E4VXYtdkVudHlsWDBvYlZrSnVtOWFrTHpCNW5ZMVpkQ9IBeEFVX3lxTE9xVXJhUkNUaTZYbGRBSm5CVmdzT0swaVVmQ0V4eFIyc3cxYk9ibjdFSXNqR01idXdIUE5Sc3FxeWd0M2NUNl81MzRRMXRZeXh6YVdzdEF0Q1d6Y2lyaXA5TU9LYVdkc2NVakJNM29lcDlvQVRKSmxzTQ?oc=5",
-        "source": "MBC 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%95%EA%B8%88%EC%8B%A4%20%27%EC%B9%9C%EC%A4%91%20%EB%85%BC%EB%9E%80%27%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EA%B3%B5%EB%B0%A9%E2%80%A5%22%ED%9D%94%EB%93%A4%EB%A6%B0",
-      "google_url": "https://www.google.com/search?q=%EA%B0%95%EA%B8%88%EC%8B%A4%20%27%EC%B9%9C%EC%A4%91%20%EB%85%BC%EB%9E%80%27%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EA%B3%B5%EB%B0%A9%E2%80%A5%22%ED%9D%94%EB%93%A4%EB%A6%B0",
-      "rank": 6,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "전북대 전남대 시국선언문",
-      "canonical_key": "전북대전남대시국선언문",
-      "summary": "전북대 전남대 시국선언문",
-      "category": "이슈",
-      "score": 25.82,
-      "burst_label": "",
-      "axes": [
-        "community"
-      ],
-      "axis_labels": [
-        "커뮤니티"
-      ],
-      "source_count": 3,
-      "mention_count": 3,
-      "representative_news": {
-        "title": "전북대 전남대 시국선언문",
-        "url": "https://theqoo.net/hot/4434526785",
-        "source": "더쿠"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%84%EB%B6%81%EB%8C%80%20%EC%A0%84%EB%82%A8%EB%8C%80%20%EC%8B%9C%EA%B5%AD%EC%84%A0%EC%96%B8%EB%AC%B8",
-      "google_url": "https://www.google.com/search?q=%EC%A0%84%EB%B6%81%EB%8C%80%20%EC%A0%84%EB%82%A8%EB%8C%80%20%EC%8B%9C%EA%B5%AD%EC%84%A0%EC%96%B8%EB%AC%B8",
-      "rank": 7,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "전쟁에서 아들 잃은 이스라엘 장군, 전쟁 끝낼",
-      "canonical_key": "전쟁에서아들잃은이스라엘장군전쟁끝낼",
-      "summary": "전쟁에서 아들 잃은 이스라엘 장군, 전쟁 끝낼 수 있을까...막 내린 네타냐후 시대",
-      "category": "이슈",
-      "score": 25.82,
-      "burst_label": "",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 3,
-      "mention_count": 3,
-      "representative_news": {
-        "title": "전쟁에서 아들 잃은 이스라엘 장군, 전쟁 끝낼 수 있을까...막 내린 네타냐후 시대",
-        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMnBqSzl1SmNfVXZjN3o2QkVqU3ZXeDVvRlRVNWpZZ010RXMzZUhocjJGMVE3QnRTX19yMU90YlNrNFUxaGZxS1RZWHBrQ01rd0VGUWY0UnBoX2VfVDRPaFd0WlFYbXlWcWhKZ3FOdGFFZzBpSWpSUkZ0eGNCOFJhSjQ4ZXZ6RWhZZHFBbldseXFSQmVBVzctNm1PRFM5Zw?oc=5",
-        "source": "조선일보"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%84%EC%9F%81%EC%97%90%EC%84%9C%20%EC%95%84%EB%93%A4%20%EC%9E%83%EC%9D%80%20%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EC%9E%A5%EA%B5%B0%2C%20%EC%A0%84%EC%9F%81%20%EB%81%9D%EB%82%BC",
-      "google_url": "https://www.google.com/search?q=%EC%A0%84%EC%9F%81%EC%97%90%EC%84%9C%20%EC%95%84%EB%93%A4%20%EC%9E%83%EC%9D%80%20%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EC%9E%A5%EA%B5%B0%2C%20%EC%A0%84%EC%9F%81%20%EB%81%9D%EB%82%BC",
-      "rank": 8,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "“장난”이라며 10대 여성 다리 아래로 밀친",
-      "canonical_key": "장난이라며10대여성다리아래로밀친",
-      "summary": "“장난”이라며 10대 여성 다리 아래로 밀친 20대 남성 구속…법원 “도주 우려”",
-      "category": "이슈",
-      "score": 24.95,
-      "burst_label": "",
       "axes": [
         "community",
         "news"
@@ -257,17 +130,44 @@
         "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ZX2tLLU1NV29uR0NfcXZsbTYyVVJIOGNRTFJ6eGszRmVXUElnMG5WN3lKS2NMdVlvblNTSldxdDNqOGFvVXVBbXRRNVY2TzNSal9VcE9LTmNDdw?oc=5",
         "source": "경향신문"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%E2%80%9C%EC%9E%A5%EB%82%9C%E2%80%9D%EC%9D%B4%EB%9D%BC%EB%A9%B0%2010%EB%8C%80%20%EC%97%AC%EC%84%B1%20%EB%8B%A4%EB%A6%AC%20%EC%95%84%EB%9E%98%EB%A1%9C%20%EB%B0%80%EC%B9%9C",
-      "google_url": "https://www.google.com/search?q=%E2%80%9C%EC%9E%A5%EB%82%9C%E2%80%9D%EC%9D%B4%EB%9D%BC%EB%A9%B0%2010%EB%8C%80%20%EC%97%AC%EC%84%B1%20%EB%8B%A4%EB%A6%AC%20%EC%95%84%EB%9E%98%EB%A1%9C%20%EB%B0%80%EC%B9%9C",
-      "rank": 9,
-      "rank_change": -7
+      "naver_url": "https://search.naver.com/search.naver?query=10%EB%8C%80%20%EC%97%AC%EC%84%B1%20%EB%B0%80%EC%B9%9C%2020%EB%8C%80%20%EA%B5%AC%EC%86%8D",
+      "google_url": "https://www.google.com/search?q=10%EB%8C%80%20%EC%97%AC%EC%84%B1%20%EB%B0%80%EC%B9%9C%2020%EB%8C%80%20%EA%B5%AC%EC%86%8D",
+      "rank": 4,
+      "rank_change": "NEW"
     },
     {
-      "keyword": "주택 1채씩 가진 남녀 결혼해도",
-      "canonical_key": "주택1채씩가진남녀결혼해도",
-      "summary": "주택 1채씩 가진 남녀 결혼해도 '무주택'…둘째 낳으면 특공 한번 더",
-      "category": "이슈",
-      "score": 22.99,
+      "keyword": "조원태 한진칼 최대주주 복귀",
+      "canonical_key": "조원태한진칼",
+      "summary": "조원태 회장이 한 달 만에 호반을 제치고 한진칼 최대주주 자리에 다시 복귀했다.",
+      "category": "경제",
+      "score": 41.38,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": {
+        "title": "조원태 한달 만에…호반 제치고 다시 한진칼 최대주주",
+        "url": "https://www.hani.co.kr/arti/economy/marketing/1291686.html",
+        "source": "한겨레"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%EC%9B%90%ED%83%9C%20%ED%95%9C%EC%A7%84%EC%B9%BC%20%EC%B5%9C%EB%8C%80%EC%A3%BC%EC%A3%BC%20%EB%B3%B5%EA%B7%80",
+      "google_url": "https://www.google.com/search?q=%EC%A1%B0%EC%9B%90%ED%83%9C%20%ED%95%9C%EC%A7%84%EC%B9%BC%20%EC%B5%9C%EB%8C%80%EC%A3%BC%EC%A3%BC%20%EB%B3%B5%EA%B7%80",
+      "rank": 5,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "머스크 AI 데이터센터 경고",
+      "canonical_key": "머스크ai경고",
+      "summary": "일론 머스크가 AI 데이터센터의 부채 위기와 자금난을 경고하면서 관련 생태계 위축 우려가 국내외 시장에 직격탄을 날리고 있다.",
+      "category": "경제",
+      "score": 33.62,
       "burst_label": "NEW",
       "axes": [
         "news"
@@ -275,66 +175,210 @@
       "axis_labels": [
         "뉴스"
       ],
-      "source_count": 1,
-      "mention_count": 2,
+      "source_count": 2,
+      "mention_count": 3,
       "representative_news": {
-        "title": "주택 1채씩 가진 남녀 결혼해도 '무주택'…둘째 낳으면 특공 한번 더",
-        "url": "https://n.news.naver.com/article/215/0001275902?ntype=RANKING",
+        "title": "머스크 \"데이터센터 부채 위기 이미 왔다\"…AI 생태계 위축 경고",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE93TFNHeDAxQmZpSzBUeGxNV1VBdG16cGdHT3JvRWV3dmlkNDlfNlR2YjFMR1pQUnNwUlJYTGVtNVQ1QTdNMmdSWmN3UjZqLV9wdU1GVFl2Q0hiZw?oc=5",
+        "source": "한국경제"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%A8%B8%EC%8A%A4%ED%81%AC%20AI%20%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B3%A0",
+      "google_url": "https://www.google.com/search?q=%EB%A8%B8%EC%8A%A4%ED%81%AC%20AI%20%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B3%A0",
+      "rank": 6,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "수능 만점자 공부법 화제",
+      "canonical_key": "수능만점자",
+      "summary": "올해 수능 만점을 기록한 학생들이 중학교 때부터 폴더폰을 사용하고 숏폼 시청을 자제하는 등 자신만의 뚜렷한 공부 비법을 공개해 주목받고 있다.",
+      "category": "생활",
+      "score": 32.15,
+      "burst_label": "",
+      "axes": [
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "커뮤니티",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "수능 만점 박준혁군 “중3부터 폴더폰 써…숏폼 시청 자제해야”",
+        "url": "https://n.news.naver.com/article/020/0003769196?ntype=RANKING",
         "source": "네이버 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A3%BC%ED%83%9D%201%EC%B1%84%EC%94%A9%20%EA%B0%80%EC%A7%84%20%EB%82%A8%EB%85%80%20%EA%B2%B0%ED%98%BC%ED%95%B4%EB%8F%84",
-      "google_url": "https://www.google.com/search?q=%EC%A3%BC%ED%83%9D%201%EC%B1%84%EC%94%A9%20%EA%B0%80%EC%A7%84%20%EB%82%A8%EB%85%80%20%EA%B2%B0%ED%98%BC%ED%95%B4%EB%8F%84",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%88%98%EB%8A%A5%20%EB%A7%8C%EC%A0%90%EC%9E%90%20%EA%B3%B5%EB%B6%80%EB%B2%95%20%ED%99%94%EC%A0%9C",
+      "google_url": "https://www.google.com/search?q=%EC%88%98%EB%8A%A5%20%EB%A7%8C%EC%A0%90%EC%9E%90%20%EA%B3%B5%EB%B6%80%EB%B2%95%20%ED%99%94%EC%A0%9C",
+      "rank": 7,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "석유 최고가격 60원 인하",
+      "canonical_key": "석유가격인하",
+      "summary": "정부가 물가 안정을 위해 석유 최고가격을 리터당 60원 내리기로 하면서 휘발유와 경유 가격이 일제히 하향 조정될 전망이다.",
+      "category": "경제",
+      "score": 30.58,
+      "burst_label": "",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": {
+        "title": "석유 최고가격 리터당 60원 인하…휘발유 1724원·경유 1713원",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOMGNLajJkUnhtc0FHbUk5RzBYQ0lSSnc3d2ZycGtaWTFZejgtTXFHMmpOUXRzRVhOX21FVWpsak85ME4wOEVYV1dfSGVqZngyMmpxZGdLTXdyeHl5LVpTUWJaczM5MmVudjYwZHBWX0dPVnJZR0lfT2NlQlRnWmxoSTBvOFJSY0NxQWc?oc=5",
+        "source": "대한민국 정책브리핑"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%84%9D%EC%9C%A0%20%EC%B5%9C%EA%B3%A0%EA%B0%80%EA%B2%A9%2060%EC%9B%90%20%EC%9D%B8%ED%95%98",
+      "google_url": "https://www.google.com/search?q=%EC%84%9D%EC%9C%A0%20%EC%B5%9C%EA%B3%A0%EA%B0%80%EA%B2%A9%2060%EC%9B%90%20%EC%9D%B8%ED%95%98",
+      "rank": 8,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "CU 고객 개인정보 유출",
+      "canonical_key": "cu정보유출",
+      "summary": "편의점 CU 고객센터에서 대규모 개인정보 유출 사고가 발생하여 관련 당국과 소비자들이 피해 규모 파악에 나섰다.",
+      "category": "IT",
+      "score": 29.88,
+      "burst_label": "NEW",
+      "axes": [
+        "portal"
+      ],
+      "axis_labels": [
+        "포털"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": null,
+      "naver_url": "https://search.naver.com/search.naver?query=CU%20%EA%B3%A0%EA%B0%9D%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C",
+      "google_url": "https://www.google.com/search?q=CU%20%EA%B3%A0%EA%B0%9D%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C",
+      "rank": 9,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "네타냐후 이스라엘 총리 퇴장",
+      "canonical_key": "네타냐후퇴장",
+      "summary": "30년간 이스라엘 정계를 이끌어온 베냐민 네타냐후 총리가 막을 내리면서 향후 중동 정세 변화에 이목이 쏠리고 있다.",
+      "category": "이슈",
+      "score": 29.88,
+      "burst_label": "NEW",
+      "axes": [
+        "news"
+      ],
+      "axis_labels": [
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": {
+        "title": "전쟁에서 아들 잃은 이스라엘 장군, 전쟁 끝낼 수 있을까...막 내린 네타냐후 시대",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMnBqSzl1SmNfVXZjN3o2QkVqU3ZXeDVvRlRVNWpZZ010RXMzZUhocjJGMVE3QnRTX19yMU90YlNrNFUxaGZxS1RZWHBrQ01rd0VGUWY0UnBoX2VfVDRPaFd0WlFYbXlWcWhKZ3FOdGFFZzBpSWpSUkZ0eGNCOFJhSjQ4ZXZ6RWhZZHFBbldseXFSQmVBVzctNm1PRFM5Zw?oc=5",
+        "source": "조선일보"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%84%A4%ED%83%80%EB%83%90%ED%9B%84%20%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EC%B4%9D%EB%A6%AC%20%ED%87%B4%EC%9E%A5",
+      "google_url": "https://www.google.com/search?q=%EB%84%A4%ED%83%80%EB%83%90%ED%9B%84%20%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%EC%B4%9D%EB%A6%AC%20%ED%87%B4%EC%9E%A5",
       "rank": 10,
       "rank_change": "NEW"
     }
   ],
   "community_top10": [
     {
-      "item_id": 18,
-      "title": "네페 49원",
-      "one_liner": "",
+      "item_id": 58,
+      "title": "인생 목표가 결혼인 사람이랑은 친구 못하겠음",
+      "one_liner": "결혼관을 두고 극명하게 갈리는 가치관에 공감 폭발한 글.",
       "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4434599474",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%84%A4%ED%8E%98%2049%EC%9B%90",
+      "url": "https://theqoo.net/hot/4434514453",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B8%EC%83%9D%20%EB%AA%A9%ED%91%9C%EA%B0%80%20%EA%B2%B0%ED%98%BC%EC%9D%B8%20%EC%82%AC%EB%9E%8C%EC%9D%B4%EB%9E%91%EC%9D%80%20%EC%B9%9C%EA%B5%AC%20%EB%AA%BB%ED%95%98%EA%B2%A0%EC%9D%8C",
       "rank": 1
     },
     {
+      "item_id": 71,
+      "title": "순채 영상 따라한 맛피자 영상 댓글에 긁힌 맛피자 ㅋㅋ",
+      "one_liner": "요리사 맛피자의 찌질(?)한 댓글 반응에 네티즌들 폭소.",
+      "category": "유머",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4434475057",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%88%9C%EC%B1%84%20%EC%98%81%EC%83%81%20%EB%94%B0%EB%9D%BC%ED%95%9C%20%EB%A7%9B%ED%94%BC%EC%9E%90%20%EC%98%81%EC%83%81%20%EB%8C%93%EA%B8%80%EC%97%90%20%EA%B8%81%ED%9E%8C%20%EB%A7%9B%ED%94%BC%EC%9E%90%20%E3%85%8B%E3%85%8B",
+      "rank": 2
+    },
+    {
+      "item_id": 146,
+      "title": "국장 투자자 엿 먹이는 어제자 이재명 발언.txt",
+      "one_liner": "국내 주식 투자자들 속 뒤집어지게 만든 정치권 발언 논란.",
+      "category": "이슈",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10220492",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B5%AD%EC%9E%A5%20%ED%88%AC%EC%9E%90%EC%9E%90%20%EC%97%BF%20%EB%A8%B9%EC%9D%B4%EB%8A%94%20%EC%96%B4%EC%A0%9C%EC%9E%90%20%EC%9D%B4%EC%9E%AC%EB%AA%85%20%EB%B0%9C%EC%96%B8.txt",
+      "rank": 3
+    },
+    {
+      "item_id": 200,
+      "title": "싱글벙글 대전 멘헤라 국밥집",
+      "one_liner": "정신나간 컨셉과 멘헤라 감성이 가득한 대전 국밥집 근황.",
+      "category": "유머",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486870&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%8B%B1%EA%B8%80%EB%B2%99%EA%B8%80%20%EB%8C%80%EC%A0%84%20%EB%A9%98%ED%97%A4%EB%9D%BC%20%EA%B5%AD%EB%B0%A5%EC%A7%91",
+      "rank": 4
+    },
+    {
+      "item_id": 174,
+      "title": "육휴 비롯한 여자들 얌체짓 짜증나는 이유",
+      "one_liner": "직장 내 육아휴직 제도를 둘러싼 날것 그대로의 팽팽한 갑론을박.",
+      "category": "이슈",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612120120609570&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=kakao.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9C%A1%ED%9C%B4%20%EB%B9%84%EB%A1%AF%ED%95%9C%20%EC%97%AC%EC%9E%90%EB%93%A4%20%EC%96%8C%EC%B2%B4%EC%A7%93%20%EC%A7%9C%EC%A6%9D%EB%82%98%EB%8A%94%20%EC%9D%B4%EC%9C%A0",
+      "rank": 5
+    },
+    {
+      "item_id": 210,
+      "title": "우리학교 시국선언문 개웃김 ㅋㅋㅋㅋㅋㅋ",
+      "one_liner": "대학가 시국선언문 내용 중 범상치 않은 드립력에 터진 커뮤니티.",
+      "category": "유머",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486856&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9A%B0%EB%A6%AC%ED%95%99%EA%B5%90%20%EC%8B%9C%EA%B5%AD%EC%84%A0%EC%96%B8%EB%AC%B8%20%EA%B0%9C%EC%9B%83%EA%B9%80%20%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B",
+      "rank": 6
+    },
+    {
+      "item_id": 228,
+      "title": "안녕하세요. 버러지새기야",
+      "one_liner": "보배드림 정치 게시판에서 벌어진 거친 난장판과 욕설 폭격.",
+      "category": "이슈",
+      "source": "bobae",
+      "source_label": "보배드림",
+      "url": "https://www.bobaedream.co.kr/view?code=best&No=1054436&vdate=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EB%B2%84%EB%9F%AC%EC%A7%80%EC%83%88%EA%B8%B0%EC%95%BC",
+      "rank": 7
+    },
+    {
       "item_id": 98,
-      "title": "가만 보면 민주당은 줘도 못먹는거 같아요.",
+      "title": "저기 아래 대학들 시국 선언문 총학명의 아니네요 ㄷㄷㄷ.txt",
       "one_liner": "",
       "category": "이슈",
       "source": "clien",
       "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19306525?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%80%EB%A7%8C%20%EB%B3%B4%EB%A9%B4%20%EB%AF%BC%EC%A3%BC%EB%8B%B9%EC%9D%80%20%EC%A4%98%EB%8F%84%20%EB%AA%BB%EB%A8%B9%EB%8A%94%EA%B1%B0%20%EA%B0%99%EC%95%84%EC%9A%94.",
-      "rank": 2
+      "url": "https://www.clien.net/service/board/park/19306526?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%80%EA%B8%B0%20%EC%95%84%EB%9E%98%20%EB%8C%80%ED%95%99%EB%93%A4%20%EC%8B%9C%EA%B5%AD%20%EC%84%A0%EC%96%B8%EB%AC%B8%20%EC%B4%9D%ED%95%99%EB%AA%85%EC%9D%98%20%EC%95%84%EB%8B%88%EB%84%A4%EC%9A%94%20%E3%84%B7%E3%84%B7%E3%84%B7.txt",
+      "rank": 8
     },
     {
-      "item_id": 128,
-      "title": "[야갤] 싱글벙글 가톨릭대 22학번 시국선언문",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486872&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%95%BC%EA%B0%A4%5D%20%EC%8B%B1%EA%B8%80%EB%B2%99%EA%B8%80%20%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%2022%ED%95%99%EB%B2%88%20%EC%8B%9C%EA%B5%AD%EC%84%A0%EC%96%B8%EB%AC%B8",
-      "rank": 3
-    },
-    {
-      "item_id": 174,
-      "title": "류현진은 배현진 어떻게 만났죠?",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "mlbpark",
-      "source_label": "엠팍",
-      "url": "https://mlbpark.donga.com/mp/b.php?id=202612120120609609&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%A5%98%ED%98%84%EC%A7%84%EC%9D%80%20%EB%B0%B0%ED%98%84%EC%A7%84%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%A7%8C%EB%82%AC%EC%A3%A0%3F",
-      "rank": 4
-    },
-    {
-      "item_id": 210,
+      "item_id": 124,
       "title": "[특가] 유그린 160W 초고속 충전기($31), 200W GaN($40)/무료 2",
       "one_liner": "",
       "category": "이슈",
@@ -342,61 +386,17 @@
       "source_label": "뽐뿌",
       "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&no=108388",
       "naver_url": "https://search.naver.com/search.naver?query=%5B%ED%8A%B9%EA%B0%80%5D%20%EC%9C%A0%EA%B7%B8%EB%A6%B0%20160W%20%EC%B4%88%EA%B3%A0%EC%86%8D%20%EC%B6%A9%EC%A0%84%EA%B8%B0%28%2431%29%2C%20200W%20GaN%28%2440%29/%EB%AC%B4%EB%A3%8C%202",
-      "rank": 5
-    },
-    {
-      "item_id": 225,
-      "title": "아빠는 마을버스 기사였다.jpg",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1054443&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%95%84%EB%B9%A0%EB%8A%94%20%EB%A7%88%EC%9D%84%EB%B2%84%EC%8A%A4%20%EA%B8%B0%EC%82%AC%EC%98%80%EB%8B%A4.jpg",
-      "rank": 6
-    },
-    {
-      "item_id": 22,
-      "title": "20대 남성이 10대 여성 던져 떨어뜨린 다리 높이...; (피해자 의식불명)",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4434563406",
-      "naver_url": "https://search.naver.com/search.naver?query=20%EB%8C%80%20%EB%82%A8%EC%84%B1%EC%9D%B4%2010%EB%8C%80%20%EC%97%AC%EC%84%B1%20%EB%8D%98%EC%A0%B8%20%EB%96%A8%EC%96%B4%EB%9C%A8%EB%A6%B0%20%EB%8B%A4%EB%A6%AC%20%EB%86%92%EC%9D%B4...%3B%20%28%ED%94%BC%ED%95%B4%EC%9E%90%20%EC%9D%98%EC%8B%9D%EB%B6%88%EB%AA%85%29",
-      "rank": 7
-    },
-    {
-      "item_id": 101,
-      "title": "하드웨어 가격이 싸져서 개인도 AI PC굴릴 날이 빨리 왔으면 좋겠네요",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19306524?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%98%EB%93%9C%EC%9B%A8%EC%96%B4%20%EA%B0%80%EA%B2%A9%EC%9D%B4%20%EC%8B%B8%EC%A0%B8%EC%84%9C%20%EA%B0%9C%EC%9D%B8%EB%8F%84%20AI%20PC%EA%B5%B4%EB%A6%B4%20%EB%82%A0%EC%9D%B4%20%EB%B9%A8%EB%A6%AC%20%EC%99%94%EC%9C%BC%EB%A9%B4%20%EC%A2%8B%EA%B2%A0%EB%84%A4%EC%9A%94",
-      "rank": 8
-    },
-    {
-      "item_id": 130,
-      "title": "[싱갤] 싱글벙글 대전 멘헤라 국밥집",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=486870&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%8B%B1%EA%B0%A4%5D%20%EC%8B%B1%EA%B8%80%EB%B2%99%EA%B8%80%20%EB%8C%80%EC%A0%84%20%EB%A9%98%ED%97%A4%EB%9D%BC%20%EA%B5%AD%EB%B0%A5%EC%A7%91",
       "rank": 9
     },
     {
-      "item_id": 176,
-      "title": "KBS1에 큐브 역대 GOAT급 미녀 출연",
+      "item_id": 154,
+      "title": "크보 12구단 되면 외인 몇명이 좋을까요???",
       "one_liner": "",
       "category": "이슈",
       "source": "mlbpark",
       "source_label": "엠팍",
-      "url": "https://mlbpark.donga.com/mp/b.php?id=202612120120609606&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
-      "naver_url": "https://search.naver.com/search.naver?query=KBS1%EC%97%90%20%ED%81%90%EB%B8%8C%20%EC%97%AD%EB%8C%80%20GOAT%EA%B8%89%20%EB%AF%B8%EB%85%80%20%EC%B6%9C%EC%97%B0",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612120120609612&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%81%AC%EB%B3%B4%2012%EA%B5%AC%EB%8B%A8%20%EB%90%98%EB%A9%B4%20%EC%99%B8%EC%9D%B8%20%EB%AA%87%EB%AA%85%EC%9D%B4%20%EC%A2%8B%EC%9D%84%EA%B9%8C%EC%9A%94%3F%3F%3F",
       "rank": 10
     }
   ]
