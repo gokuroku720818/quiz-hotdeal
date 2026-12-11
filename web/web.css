@@ -1,0 +1,233 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   quiz-hotdeal 웹버전(GitHub Pages) 전용 스타일
+   미니앱 index.html 의 스타일은 그대로 두고, 웹에서만 필요한 것만 얹는다.
+   - .web-topbar   : 최상단 배너(미니앱 안내 + 실시간 접속자 + 홈 화면 추가)
+   - .install-*    : 홈 화면 추가 안내 모달
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* ── 최상단 배너 ─────────────────────────────────────────────────────── */
+.web-topbar {
+  position: relative;
+  z-index: 40;
+  background: linear-gradient(100deg, #1B64DA 0%, #3182F6 52%, #4593FC 100%);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06);
+}
+.web-topbar-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.web-topbar a.web-app-link,
+.web-topbar button.web-install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  padding: 5px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.web-topbar a.web-app-link:hover,
+.web-topbar button.web-install-btn:hover { background: rgba(255, 255, 255, 0.28); }
+.web-topbar a.web-app-link:active,
+.web-topbar button.web-install-btn:active { transform: scale(0.98); }
+.web-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0B4FBE;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 1px 6px rgba(11, 79, 190, 0.18);
+}
+.web-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #F04452;
+  flex: none;
+  animation: webLivePulse 1.8s infinite;
+}
+.web-live-badge.is-stale .web-live-dot { background: #9BA3AF; animation: none; }
+@keyframes webLivePulse {
+  0% { box-shadow: 0 0 0 0 rgba(240, 68, 82, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(240, 68, 82, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(240, 68, 82, 0); }
+}
+.web-topbar-note {
+  font-weight: 500;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.86);
+}
+@media (max-width: 520px) {
+  .web-topbar-inner { padding: 8px 12px; font-size: 11.5px; gap: 6px; }
+  .web-topbar-note { display: none; }
+  .web-live-badge { padding: 4px 9px; font-size: 11px; }
+  .web-topbar a.web-app-link,
+  .web-topbar button.web-install-btn { padding: 4px 9px; }
+}
+
+/* ── 히어로 빠른 메뉴의 설치 버튼(기존 .hero-quick-btn 모양 유지) ─────── */
+.hero-quick-btn.is-web-only { color: var(--blue); }
+
+/* ── 홈 화면 추가 안내 모달 ──────────────────────────────────────────── */
+.install-modal[hidden] { display: none; }
+.install-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(15, 23, 42, 0.52);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.install-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--surface, #fff);
+  color: var(--text, #191F28);
+  border: 1px solid var(--border, #E5E8EB);
+  border-radius: 20px;
+  padding: 22px 20px 18px;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.28);
+}
+.install-card h2 {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.install-sub {
+  font-size: 12.5px;
+  color: var(--text-sub, #4E5968);
+  margin-bottom: 14px;
+}
+.install-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border, #E5E8EB);
+  background: var(--surface-sub, #F8FAFC);
+  color: var(--text-sub, #4E5968);
+  font-size: 13px;
+  cursor: pointer;
+}
+.install-steps {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.install-steps li {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-sub, #4E5968);
+  background: var(--surface-sub, #F8FAFC);
+  border: 1px solid var(--border, #E5E8EB);
+  border-radius: 12px;
+  padding: 9px 11px;
+}
+.install-steps li strong { color: var(--text, #191F28); }
+.install-key {
+  display: inline-block;
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text, #191F28);
+  background: #fff;
+  border: 1px solid var(--border, #E5E8EB);
+  border-radius: 6px;
+  padding: 1px 5px;
+  margin: 0 1px;
+}
+.install-url-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #0F172A;
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.install-url-row code {
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: #D7E4FF;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+.install-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.install-btn {
+  flex: 1 1 150px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border, #E5E8EB);
+  background: var(--surface-sub, #F8FAFC);
+  color: var(--text, #191F28);
+  cursor: pointer;
+}
+.install-btn.primary {
+  background: var(--blue, #3182F6);
+  border-color: transparent;
+  color: #fff;
+}
+.install-btn:active { transform: scale(0.99); }
+.install-note {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--text-muted, #6B7684);
+  text-align: center;
+}
+
+/* ── 웹버전에서만 보이는 작은 안내/배지 ──────────────────────────────── */
+.web-sync-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted, #6B7684);
+  margin: 2px 2px 10px;
+}
+.web-sync-note .web-sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #059669;
+  flex: none;
+}
+.web-sync-note.is-offline .web-sync-dot { background: #F04452; }

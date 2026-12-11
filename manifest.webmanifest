@@ -1,0 +1,57 @@
+{
+  "name": "오늘의 퀴즈 & 핫딜 — 실검·쿠팡핫딜",
+  "short_name": "퀴즈핫딜",
+  "description": "실시간 검색어·커뮤글 TOP10, 역대급 쿠팡 핫딜, 자동화 불가 알짜, 카드 혜택 검색기를 한 화면에.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html?src=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#F4F6FA",
+  "theme_color": "#3182F6",
+  "categories": ["shopping", "news", "finance"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "실검·커뮤 TOP10",
+      "short_name": "실검",
+      "url": "./index.html?tab=trends"
+    },
+    {
+      "name": "쿠팡 핫딜",
+      "short_name": "핫딜",
+      "url": "./index.html?tab=deal"
+    },
+    {
+      "name": "카드 혜택 검색기",
+      "short_name": "카드",
+      "url": "./index.html?tab=cards"
+    },
+    {
+      "name": "피클 알림 설정",
+      "short_name": "알림",
+      "url": "./index.html?tab=pickle"
+    }
+  ]
+}

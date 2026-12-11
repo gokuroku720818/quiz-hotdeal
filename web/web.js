@@ -1,0 +1,700 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   quiz-hotdeal 웹버전(GitHub Pages) 전용 스크립트
+
+   미니앱 HTML 은 피클 앱 샌드박스(외부 fetch 차단)를 전제로 만들어져 있어, 핫딜·카드가
+   파일에 정적으로 박혀 있고 갱신하려면 새로 빌드해야 한다. 웹버전은 그 제약이 없으므로
+   이 파일 하나가 세 가지를 더한다.
+
+   1) 실시간 접속자 배지 — 익명 sid 를 만들어 페이지 로드 때 한 번(ev=view), 이후 60초마다
+      (ev=beat) Render 의 /api/quiz-analytics/ping 을 부른다. 콜드 스타트(첫 응답 50초)일 수
+      있어 실패하면 10초 간격으로 두 번 더 시도하고, 그래도 안 되면 배지만 '대기 중'으로 둔다.
+   2) 데이터 자동 동기화 — feed.json(핫딜)과 cards.json(카드 혜택)을 페이지 로드 때 직접
+      받아 화면과 다르면 다시 그린다. 실패하면 내장된 HTML 을 그대로 둔다(폴백).
+      · 핫딜: #dealList 의 카드를 feed.json `hotdeals` 로 다시 그리고 필터 칩(전체/역대급 대란/
+        로켓배송/로켓직구/신박·인기템)을 새 카드에 다시 묶는다. `card-`·`notice-` 접두 항목은
+        카드 혜택·공지라 핫딜 목록에서 뺀다(미니앱 프롬프트와 같은 규칙).
+      · 카드: 기존 카드는 제자리에서 값만 갱신하고(검색 인덱스가 살아 있게), 새 카드는 뒤에
+        덧붙인다. 새로 붙은 카드는 화면에는 보이지만 페이지의 검색 인덱스에는 다음 빌드부터
+        들어간다 — 카테고리·카드사 칩은 이벤트 위임이라 새 카드에도 그대로 동작한다.
+   3) 홈 화면 추가(PWA) — manifest·service worker 는 저장소에 따로 있고, 여기서는
+      beforeinstallprompt 를 잡아 두었다가 '설치' 팝업을 띄우고, 지원하지 않는 브라우저
+      (iOS Safari·PC 등)에는 단계별 안내 모달과 주소 복사 버튼을 보여 준다.
+
+   이 파일의 요청은 모두 공개 읽기/공개 집계다. 쿠키·인증 정보를 보내지 않는다.
+   ───────────────────────────────────────────────────────────────────────── */
+(function () {
+  "use strict";
+
+  var RAW_BASE = "https://raw.githubusercontent.com/gokuroku720818/quiz-hotdeal/main/";
+  var FEED_URL = RAW_BASE + "feed.json";
+  var CARDS_URL = RAW_BASE + "cards.json";
+  var ANALYTICS_PING = "https://ai-debate-room-us.onrender.com/api/quiz-analytics/ping";
+  var ANALYTICS_STATS = "https://ai-debate-room-us.onrender.com/api/quiz-analytics/stats";
+  var SID_KEY = "quiz_web_sid_v1";
+  var PING_INTERVAL_MS = 60000;
+  var SKIP_PREFIXES = ["card-", "notice-"];
+  var INSTALL_URL = "https://gokuroku720818.github.io/quiz-hotdeal/";
+
+  function $(id) { return document.getElementById(id); }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) { node.className = cls; }
+    if (text !== undefined && text !== null) { node.textContent = String(text); }
+    return node;
+  }
+
+  function fetchJson(url) {
+    var sep = url.indexOf("?") >= 0 ? "&" : "?";
+    var busted = url + sep + "t=" + Math.floor(Date.now() / 60000);
+    return fetch(busted, { mode: "cors", cache: "no-store", credentials: "omit" }).then(function (res) {
+      if (!res.ok) { throw new Error("HTTP " + res.status); }
+      return res.json();
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text) {
+    try {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "readonly");
+      area.style.position = "fixed";
+      area.style.top = "-1000px";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      document.body.removeChild(area);
+    } catch (e) { /* 복사 실패는 화면 문구로만 알린다 */ }
+  }
+
+  /* ── 1) 실시간 접속자 배지 ─────────────────────────────────────────── */
+  function makeSid() {
+    var random = "";
+    try {
+      if (window.crypto && window.crypto.getRandomValues) {
+        var buf = new Uint8Array(12);
+        window.crypto.getRandomValues(buf);
+        for (var i = 0; i < buf.length; i += 1) {
+          random += ("0" + buf[i].toString(16)).slice(-2);
+        }
+      }
+    } catch (e) { /* 아래 폴백 */ }
+    if (!random) { random = String(Date.now()) + String(Math.random()).slice(2); }
+    return "w" + random.replace(/[^A-Za-z0-9]/g, "").slice(0, 30);
+  }
+
+  function readSid() {
+    try {
+      var saved = window.localStorage.getItem(SID_KEY);
+      if (saved && /^[A-Za-z0-9_.:-]{6,64}$/.test(saved)) { return saved; }
+    } catch (e) { /* 저장소가 막혀도 집계는 계속 */ }
+    var sid = makeSid();
+    try { window.localStorage.setItem(SID_KEY, sid); } catch (e) { /* 무시 */ }
+    return sid;
+  }
+
+  function paintLive(data) {
+    var badge = $("webLiveBadge");
+    var text = $("webLiveText");
+    if (!badge || !text) { return; }
+    var active = Number(data.active_now) || 0;
+    var today = Number(data.today_uv) || 0;
+    text.textContent = "👀 지금 " + active + "명 보는 중 · 오늘 " + today + "명";
+    badge.classList.remove("is-stale");
+    badge.title = "누적 페이지뷰 " + (Number(data.total_pv) || 0) + " · " +
+      (data.server_time || "") + " 기준 · 3분 창";
+  }
+
+  function paintLiveWaiting(offline) {
+    var badge = $("webLiveBadge");
+    var text = $("webLiveText");
+    if (!badge || !text) { return; }
+    text.textContent = offline ? "👀 접속자 집계 대기 중" : "👀 접속자 확인 중…";
+    if (offline) { badge.classList.add("is-stale"); }
+  }
+
+  function initLiveCounter() {
+    if (!$("webLiveBadge")) { return; }
+    var sid = readSid();
+    var retryLeft = 2;
+
+    function ping(event) {
+      var body = JSON.stringify({ sid: sid, page: "quiz-hotdeal", ev: event });
+      fetch(ANALYTICS_PING, {
+        method: "POST",
+        mode: "cors",
+        cache: "no-store",
+        credentials: "omit",
+        keepalive: true,
+        headers: { "Content-Type": "application/json" },
+        body: body
+      }).then(function (res) {
+        if (!res.ok) { throw new Error("HTTP " + res.status); }
+        return res.json();
+      }).then(function (data) {
+        if (!data || data.ok === false) { throw new Error("bad payload"); }
+        retryLeft = 2;
+        paintLive(data);
+      }).catch(function () {
+        if (retryLeft > 0) {
+          retryLeft -= 1;
+          window.setTimeout(function () { ping(event); }, 10000);
+        } else {
+          paintLiveWaiting(true);
+        }
+      });
+    }
+
+    ping("view");
+    window.setInterval(function () { ping("beat"); }, PING_INTERVAL_MS);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") { ping("beat"); }
+    });
+  }
+
+  /* ── 2-1) 핫딜(feed.json) 동기화 ───────────────────────────────────── */
+  function normTitle(value) {
+    return String(value || "")
+      .toLowerCase()
+      .replace(/\s+/g, "")
+      .replace(/[\[\](){}<>·,.\-–—&+×*'"`~!?/|:;_]/g, "");
+  }
+
+  function looseSame(a, b) {
+    if (!a || !b) { return false; }
+    if (a === b) { return true; }
+    var short = a.length <= b.length ? a : b;
+    var long = a.length <= b.length ? b : a;
+    return long.indexOf(short.slice(0, Math.min(12, short.length))) >= 0;
+  }
+
+  function feedDeals(feed) {
+    var list = feed && feed.hotdeals;
+    if (!Array.isArray(list)) { return []; }
+    return list.filter(function (deal) {
+      if (!deal || typeof deal !== "object") { return false; }
+      var id = String(deal.id || "");
+      for (var i = 0; i < SKIP_PREFIXES.length; i += 1) {
+        if (id.indexOf(SKIP_PREFIXES[i]) === 0) { return false; }
+      }
+      return Boolean(deal.title || deal.name);
+    });
+  }
+
+  function dealTags(deal) {
+    var text = [deal.tag, deal.title, deal.note, deal.summary].join(" ");
+    var tags = [];
+    if (deal.hot) { tags.push("hot"); }
+    if (/로켓직구/.test(text)) { tags.push("rocketglobal"); }
+    if (/로켓배송|로켓/.test(text)) { tags.push("rocket"); }
+    if (/신박|인기템/.test(text)) { tags.push("curious"); }
+    if (!tags.length) { tags.push("rocket"); }
+    return tags.join(" ");
+  }
+
+  function tierText(deal, note) {
+    if (!deal.hot) { return ""; }
+    if (/최저\s*=\s*현재/.test(note)) { return "🔥🔥 역대 최저 = 현재"; }
+    if (/역대\s*최저/.test(note)) { return "🔥🔥 역대 최저급"; }
+    return "🔥🔥 역대급 대란";
+  }
+
+  function unitHint(note) {
+    var match = note.match(/(\d[\d,]*원\s*\/\s*[^\s·,()]{1,6})/);
+    if (!match) { return ""; }
+    return "🔥 " + match[1].replace(/\s+/g, "") + " 동종 최저";
+  }
+
+  function shipLine(note) {
+    var parts = note.split(" · ").filter(function (part) {
+      return /^(🚚|⚠️|📦)/.test(part);
+    });
+    return parts.join(" · ");
+  }
+
+  function buildDealCard(deal) {
+    var note = String(deal.note || deal.summary || "");
+    var title = String(deal.title || deal.name || "");
+    var card = el("article", "card");
+    card.setAttribute("data-tags", dealTags(deal));
+    card.setAttribute("data-deal-id", String(deal.id || ""));
+
+    var head = el("div", "card-head");
+    var headLeft = el("div");
+    var tier = tierText(deal, note);
+    if (tier) {
+      headLeft.appendChild(el("span", "badge badge-tier t1", tier));
+    }
+    headLeft.appendChild(el("span", "badge badge-deal", String(deal.tag || "핫딜")));
+    head.appendChild(headLeft);
+    card.appendChild(head);
+
+    card.appendChild(el("div", "q-title", title));
+
+    var priceRow = el("div", "deal-price-row");
+    if (deal.discount) { priceRow.appendChild(el("span", "deal-discount", deal.discount)); }
+    if (deal.price) { priceRow.appendChild(el("span", "deal-price", deal.price)); }
+    if (deal.originPrice) { priceRow.appendChild(el("span", "deal-origin", deal.originPrice)); }
+    var hint = unitHint(note);
+    if (hint) { priceRow.appendChild(el("span", "lowest-flame", hint)); }
+    card.appendChild(priceRow);
+
+    if (note) { card.appendChild(el("div", "q-hint", note)); }
+    var ship = shipLine(note);
+    if (ship && ship !== note) { card.appendChild(el("div", "ship-note", ship)); }
+
+    var url = String(deal.partners_url || deal.origin_url || "");
+    if (url) {
+      var actions = el("div", "deal-actions");
+      var link = el("a", "deal-link", "🛒 쿠팡 특가 보러가기");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      actions.appendChild(link);
+      var copy = el("button", "deal-copy-btn", "🔗 복사");
+      copy.type = "button";
+      copy.setAttribute("data-url", url);
+      copy.setAttribute("data-web", "1");
+      actions.appendChild(copy);
+      card.appendChild(actions);
+    }
+    return card;
+  }
+
+  function renderedDealTitles() {
+    var list = $("dealList");
+    if (!list) { return []; }
+    return Array.prototype.slice.call(list.querySelectorAll("article.card .q-title"))
+      .map(function (node) { return normTitle(node.textContent); })
+      .filter(Boolean);
+  }
+
+  function needsDealRender(deals, feed) {
+    var list = $("dealList");
+    if (!list) { return false; }
+    if (!list.querySelector("article.card")) { return true; }
+    var rendered = renderedDealTitles();
+    if (rendered.length !== deals.length) { return true; }
+    for (var i = 0; i < deals.length; i += 1) {
+      var target = normTitle(deals[i].title || deals[i].name);
+      var matched = rendered.some(function (current) { return looseSame(current, target); });
+      if (!matched) { return true; }
+    }
+    // 제목이 모두 같아도 피드 기준 시각이 다르면 가격·문구가 바뀐 것이라 다시 그린다.
+    var stampNode = $("updatedAt");
+    var pageStamp = stampNode ? String(stampNode.textContent || "").trim() : "";
+    var feedStamp = String(feed.updated_at || feed.data_updated_at || "").trim();
+    return Boolean(feedStamp && pageStamp && feedStamp !== pageStamp);
+  }
+
+  function rebindDealFilters() {
+    var row = $("dealFilters");
+    var list = $("dealList");
+    if (!row || !list) { return; }
+    var fresh = row.cloneNode(true);
+    row.parentNode.replaceChild(fresh, row);
+
+    var cards = Array.prototype.slice.call(list.querySelectorAll("article.card"));
+    var matches = function (card, filter) {
+      return (card.getAttribute("data-tags") || "").split(/\s+/).indexOf(filter) >= 0;
+    };
+    Array.prototype.slice.call(fresh.querySelectorAll(".chip")).forEach(function (chip) {
+      var filter = chip.getAttribute("data-filter") || "all";
+      var base = chip.dataset.baseLabel || String(chip.textContent || "").trim();
+      chip.dataset.baseLabel = base;
+      var count = filter === "all" ? cards.length : cards.filter(function (card) {
+        return matches(card, filter);
+      }).length;
+      chip.textContent = base + " " + count;
+      chip.addEventListener("click", function () {
+        Array.prototype.slice.call(fresh.querySelectorAll(".chip")).forEach(function (other) {
+          var active = other === chip;
+          other.classList.toggle("on", active);
+          other.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        cards.forEach(function (card) {
+          card.style.display = (filter === "all" || matches(card, filter)) ? "" : "none";
+        });
+      });
+    });
+    fresh.style.display = cards.length ? "" : "none";
+  }
+
+  function applyFeedStamp(feed) {
+    var stamp = String(feed.updated_at || feed.data_updated_at || "").trim();
+    var node = $("updatedAt");
+    if (node && stamp) { node.textContent = stamp; node.title = "feed.json 기준 시각"; }
+  }
+
+  function syncFeed() {
+    fetchJson(FEED_URL).then(function (feed) {
+      var deals = feedDeals(feed);
+      if (!deals.length) { return; }
+      if (!needsDealRender(deals, feed)) { applyFeedStamp(feed); return; }
+      var list = $("dealList");
+      if (!list) { return; }
+      var frag = document.createDocumentFragment();
+      deals.forEach(function (deal) { frag.appendChild(buildDealCard(deal)); });
+      list.textContent = "";
+      list.appendChild(frag);
+      rebindDealFilters();
+      var notice = document.querySelector("#sec-deal .notice-box strong");
+      if (notice) { notice.textContent = "오늘 검증을 통과한 " + deals.length + "건"; }
+      applyFeedStamp(feed);
+    }).catch(function () { /* 내장 HTML 유지 */ });
+  }
+
+  /* ── 2-2) 카드 혜택(cards.json) 동기화 ─────────────────────────────── */
+  function wonText(value) {
+    var n = Number(value);
+    if (!isFinite(n) || n <= 0) { return "없음"; }
+    return n.toLocaleString("ko-KR") + "원";
+  }
+
+  function manwonText(value) {
+    var n = Number(value);
+    if (!isFinite(n) || n <= 0) { return "없음"; }
+    if (n >= 10000 && n % 1000 === 0) {
+      var man = n / 10000;
+      return (man % 1 === 0 ? String(man) : man.toFixed(1)) + "만원";
+    }
+    return wonText(n);
+  }
+
+  function cardMark(issuer) {
+    var name = String(issuer || "").trim();
+    if (/^KB/.test(name)) { return "KB"; }
+    if (/^NH/.test(name)) { return "NH"; }
+    if (/^BC/.test(name)) { return "BC"; }
+    if (/^IBK/.test(name)) { return "IBK"; }
+    return name.slice(0, 1) || "💳";
+  }
+
+  function cardTags(card) {
+    var tags = Array.isArray(card.categories) ? card.categories.slice() : [];
+    var text = (card.benefits || []).join(" ");
+    if (/주유/.test(text) && tags.indexOf("주유") < 0) { tags.push("주유"); }
+    if (/대중교통|버스|지하철/.test(text) && tags.indexOf("대중교통") < 0) { tags.push("대중교통"); }
+    if (/카페|커피/.test(text) && tags.indexOf("카페") < 0) { tags.push("카페"); }
+    if (/쇼핑/.test(text) && tags.indexOf("쇼핑") < 0) { tags.push("쇼핑"); }
+    var premium = Number(card.annual_fee) >= 200000 || tags.indexOf("여행/해외") >= 0 || /마일리지/.test(text);
+    if (premium && tags.indexOf("premium") < 0) { tags.push("premium"); }
+    var type = String(card.type || "신용");
+    if (tags.indexOf(type) < 0) { tags.push(type); }
+    return tags.join("|");
+  }
+
+  function buildCardNode(card) {
+    var type = String(card.type || "신용");
+    var node = el("article", "cd-card");
+    node.setAttribute("data-card-id", String(card.card_id || card.id || ""));
+    node.setAttribute("data-issuer", String(card.issuer || ""));
+    node.setAttribute("data-type", type);
+    node.setAttribute("data-tags", cardTags(card));
+
+    var top = el("div", "cd-top");
+    var mark = el("span", "cd-mark", cardMark(card.issuer));
+    mark.setAttribute("aria-hidden", "true");
+    top.appendChild(mark);
+    top.appendChild(el("span", "cd-issuer", card.issuer || ""));
+    top.appendChild(el("span", "cd-type " + (type === "체크" ? "check" : "credit"), type));
+    node.appendChild(top);
+
+    node.appendChild(el("h3", "cd-name", card.name || ""));
+
+    var body = el("div", "cd-body");
+    var meta = el("dl", "cd-meta");
+    var feeRow = el("div");
+    feeRow.appendChild(el("dt", "", "연회비"));
+    var feeDd = el("dd", "", wonText(card.annual_fee));
+    if (card.annual_fee_note) {
+      feeDd.appendChild(document.createTextNode(" "));
+      feeDd.appendChild(el("span", "cd-fee-note", card.annual_fee_note));
+    }
+    feeRow.appendChild(feeDd);
+    meta.appendChild(feeRow);
+    var prevRow = el("div");
+    prevRow.appendChild(el("dt", "", "전월실적"));
+    prevRow.appendChild(el("dd", "", manwonText(card.prev_month_min)));
+    meta.appendChild(prevRow);
+    body.appendChild(meta);
+
+    var benefits = el("ul", "cd-benefits");
+    (card.benefits || []).forEach(function (benefit) { benefits.appendChild(el("li", "", benefit)); });
+    body.appendChild(benefits);
+    node.appendChild(body);
+
+    var link = el("a", "cd-link");
+    link.href = String(card.source_url || card.official_url || "https://www.card-gorilla.com/");
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.appendChild(document.createTextNode("상세 보기 "));
+    var arrow = el("span", "", "↗");
+    arrow.setAttribute("aria-hidden", "true");
+    link.appendChild(arrow);
+    node.appendChild(link);
+    return node;
+  }
+
+  function updateCardNode(node, card) {
+    var changed = false;
+    var type = String(card.type || "신용");
+
+    var nameEl = node.querySelector(".cd-name");
+    if (nameEl && card.name && nameEl.textContent.trim() !== String(card.name).trim()) {
+      nameEl.textContent = card.name;
+      changed = true;
+    }
+
+    var typeEl = node.querySelector(".cd-type");
+    if (typeEl && typeEl.textContent.trim() !== type) {
+      typeEl.textContent = type;
+      typeEl.className = "cd-type " + (type === "체크" ? "check" : "credit");
+      node.setAttribute("data-type", type);
+      changed = true;
+    }
+
+    var dds = node.querySelectorAll(".cd-meta div dd");
+    if (dds.length >= 2) {
+      var feeText = wonText(card.annual_fee);
+      if (dds[0].textContent.indexOf(feeText) !== 0) {
+        var feeDd = el("dd", "", feeText);
+        if (card.annual_fee_note) {
+          feeDd.appendChild(document.createTextNode(" "));
+          feeDd.appendChild(el("span", "cd-fee-note", card.annual_fee_note));
+        }
+        dds[0].parentNode.replaceChild(feeDd, dds[0]);
+        changed = true;
+      }
+      var prevText = manwonText(card.prev_month_min);
+      if (dds[1].textContent.trim() !== prevText) {
+        dds[1].textContent = prevText;
+        changed = true;
+      }
+    }
+
+    var benefitList = node.querySelector(".cd-benefits");
+    if (benefitList && Array.isArray(card.benefits)) {
+      var before = benefitList.textContent;
+      benefitList.textContent = "";
+      card.benefits.forEach(function (benefit) { benefitList.appendChild(el("li", "", benefit)); });
+      if (benefitList.textContent !== before) { changed = true; }
+    }
+
+    var tags = cardTags(card);
+    if (node.getAttribute("data-tags") !== tags) {
+      node.setAttribute("data-tags", tags);
+    }
+
+    var link = node.querySelector(".cd-link");
+    var url = String(card.source_url || card.official_url || "");
+    if (link && url && link.getAttribute("href") !== url) {
+      link.setAttribute("href", url);
+      changed = true;
+    }
+    return changed;
+  }
+
+  function refreshCardCounts(total) {
+    var totalEl = $("cdTotal");
+    if (totalEl) { totalEl.textContent = total + "종"; }
+    var countEl = $("cdCount");
+    var resetBtn = $("cdReset");
+    var filtering = resetBtn && !resetBtn.hidden;
+    if (countEl && !filtering) { countEl.textContent = total + "종"; }
+
+    var counts = {};
+    Array.prototype.slice.call(document.querySelectorAll("#cdList .cd-card")).forEach(function (node) {
+      var issuer = node.getAttribute("data-issuer") || "";
+      counts[issuer] = (counts[issuer] || 0) + 1;
+    });
+    var row = $("cdIssuerChips");
+    if (!row) { return; }
+    Array.prototype.slice.call(row.querySelectorAll(".chip[data-cd-issuer]")).forEach(function (chip) {
+      var issuer = chip.getAttribute("data-cd-issuer");
+      if (issuer === "all") { return; }
+      var number = chip.querySelector(".cd-chip-n");
+      if (number) { number.textContent = String(counts[issuer] || 0); }
+    });
+    // 처음 보는 카드사는 칩이 없어 걸러 볼 수 없으니 뒤에 하나 붙인다(클릭은 이벤트 위임).
+    Object.keys(counts).forEach(function (issuer) {
+      if (!issuer) { return; }
+      if (row.querySelector('.chip[data-cd-issuer="' + issuer.replace(/"/g, '\\"') + '"]')) { return; }
+      var chip = el("button", "chip cd-chip-sm", issuer + " ");
+      chip.type = "button";
+      chip.setAttribute("data-cd-issuer", issuer);
+      chip.setAttribute("aria-pressed", "false");
+      chip.appendChild(el("span", "cd-chip-n", String(counts[issuer])));
+      row.appendChild(chip);
+    });
+  }
+
+  function syncCards() {
+    fetchJson(CARDS_URL).then(function (payload) {
+      var cards = payload && Array.isArray(payload.cards) ? payload.cards : null;
+      var list = $("cdList");
+      if (!cards || !cards.length || !list) { return; }
+      var added = 0;
+      var updated = 0;
+      cards.forEach(function (card) {
+        var id = String(card.card_id || card.id || "");
+        if (!id) { return; }
+        var selector = '[data-card-id="' + id.replace(/"/g, '\\"') + '"]';
+        var node = null;
+        try { node = list.querySelector(selector); } catch (e) { node = null; }
+        if (node) {
+          if (updateCardNode(node, card)) { updated += 1; }
+        } else {
+          list.appendChild(buildCardNode(card));
+          added += 1;
+        }
+      });
+      refreshCardCounts(cards.length);
+      var banner = document.querySelector("#sec-cards .cd-banner");
+      if (banner && (added || updated)) {
+        banner.title = "cards.json 자동 반영 · 갱신 " + updated + "건 · 새 카드 " + added + "건";
+      }
+    }).catch(function () { /* 내장 카드 유지 */ });
+  }
+
+  /* ── 2-3) 실검(trends.json) — 페이지의 실검 탭을 깨워 로드시킨다 ────── */
+  function kickTrends() {
+    var tab = $("tab-trends");
+    if (!tab) { return; }
+    try { tab.click(); } catch (e) { /* 무시 */ }
+  }
+
+  /* ── 3) 홈 화면 추가(PWA) ──────────────────────────────────────────── */
+  var deferredPrompt = null;
+
+  function openInstallModal() {
+    var modal = $("installModal");
+    if (!modal) { return; }
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    var close = $("installClose");
+    if (close) { close.focus(); }
+  }
+
+  function closeInstallModal() {
+    var modal = $("installModal");
+    if (!modal) { return; }
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function requestInstall() {
+    if (deferredPrompt) {
+      try {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function () { deferredPrompt = null; }).catch(function () {});
+      } catch (e) { deferredPrompt = null; }
+      return;
+    }
+    openInstallModal();
+  }
+
+  function initInstall() {
+    window.addEventListener("beforeinstallprompt", function (event) {
+      event.preventDefault();
+      deferredPrompt = event;
+      var native = $("installNativeBtn");
+      if (native) { native.hidden = false; }
+    });
+    window.addEventListener("appinstalled", function () {
+      deferredPrompt = null;
+      closeInstallModal();
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll("[data-install-trigger]")).forEach(function (btn) {
+      btn.addEventListener("click", function () { requestInstall(); });
+    });
+
+    var close = $("installClose");
+    if (close) { close.addEventListener("click", closeInstallModal); }
+    var modal = $("installModal");
+    if (modal) {
+      modal.addEventListener("click", function (event) {
+        if (event.target === modal) { closeInstallModal(); }
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !modal.hidden) { closeInstallModal(); }
+      });
+    }
+
+    var native = $("installNativeBtn");
+    if (native) {
+      native.addEventListener("click", function () {
+        if (!deferredPrompt) { return; }
+        try { deferredPrompt.prompt(); } catch (e) { /* 무시 */ }
+        deferredPrompt.userChoice.then(function () { deferredPrompt = null; }).catch(function () {});
+      });
+    }
+
+    var copyBtn = $("installCopyBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var label = copyBtn.textContent;
+        copyText(INSTALL_URL).then(function () {
+          copyBtn.textContent = "✅ 주소 복사 완료!";
+          window.setTimeout(function () { copyBtn.textContent = label; }, 1600);
+        });
+      });
+    }
+
+    var urlField = $("installUrl");
+    if (urlField) { urlField.textContent = INSTALL_URL; }
+
+    if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) {
+      Array.prototype.slice.call(document.querySelectorAll("[data-install-trigger]")).forEach(function (btn) {
+        if (btn.classList.contains("web-install-btn")) { btn.textContent = "📲 앱으로 실행 중"; }
+      });
+    }
+  }
+
+  function registerServiceWorker() {
+    if (!("serviceWorker" in navigator) || window.location.protocol !== "https:") { return; }
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () { /* 설치 프롬프트는 SW 없이도 안내 모달로 대체 */ });
+    });
+  }
+
+  /* ── 부팅 ──────────────────────────────────────────────────────────── */
+  function boot() {
+    // 페이지의 복사 버튼과 겹치지 않게, 이 스크립트가 만든 버튼(data-web)만 처리한다.
+    document.addEventListener("click", function (event) {
+      var target = event.target;
+      var btn = target && target.closest ? target.closest(".deal-copy-btn[data-web]") : null;
+      if (!btn) { return; }
+      var url = btn.getAttribute("data-url") || "";
+      if (!url) { return; }
+      event.preventDefault();
+      var label = btn.textContent;
+      copyText(url).then(function () {
+        btn.textContent = "✅ 복사됨!";
+        window.setTimeout(function () { btn.textContent = label; }, 1600);
+      });
+    });
+
+    initLiveCounter();
+    initInstall();
+    registerServiceWorker();
+    kickTrends();
+    syncFeed();
+    syncCards();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
