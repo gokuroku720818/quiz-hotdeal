@@ -209,11 +209,8 @@
     return "🔥🔥 역대급 대란";
   }
 
-  function unitHint(note) {
-    var match = note.match(/(\d[\d,]*원\s*\/\s*[^\s·,()]{1,6})/);
-    if (!match) { return ""; }
-    return "🔥 " + match[1].replace(/\s+/g, "") + " 동종 최저";
-  }
+  /* 단위 가격(원/개·원/매)은 note 안에서 '비교 대상'의 가격인 경우가 많아(예: 단품 9,240원/250g)
+     이 딜의 단가로 오해될 수 있다. 그래서 카드의 불꽃 단가 표시는 만들지 않고, 문장은 q-hint 에 그대로 둔다. */
 
   function shipLine(note) {
     var parts = note.split(" · ").filter(function (part) {
@@ -273,8 +270,18 @@
     labels.appendChild(el("span", "", "역대 와우 최저 " + low.toLocaleString("ko-KR") + "원"));
     labels.appendChild(el("span", "", "현재 와우 " + now.toLocaleString("ko-KR") + "원"));
     gauge.appendChild(labels);
-    gauge.appendChild(el("div", "gauge-src", note));
+    gauge.appendChild(el("div", "gauge-src", gaugeSourceLine(note)));
     return gauge;
+  }
+
+  function gaugeSourceLine(note) {
+    var parts = note.split(" · ");
+    var picked = parts.filter(function (part) {
+      return /역대|시세|정가|와우|현재/.test(part);
+    }).slice(0, 2);
+    if (!picked.length) { picked = parts.slice(0, 2); }
+    var line = picked.join(" · ");
+    return line.length > 120 ? line.slice(0, 118) + "…" : line;
   }
 
   function buildDealCard(deal) {
@@ -300,8 +307,6 @@
     if (deal.discount) { priceRow.appendChild(el("span", "deal-discount", deal.discount)); }
     if (deal.price) { priceRow.appendChild(el("span", "deal-price", deal.price)); }
     if (deal.originPrice) { priceRow.appendChild(el("span", "deal-origin", deal.originPrice)); }
-    var hint = unitHint(note);
-    if (hint) { priceRow.appendChild(el("span", "lowest-flame", hint)); }
     card.appendChild(priceRow);
 
     var gauge = buildGauge(note, deal);
