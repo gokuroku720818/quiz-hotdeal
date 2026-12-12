@@ -212,4 +212,22 @@ def test_community_top20_caps_one_source_even_when_llm_picks_are_skewed():
     assert [row["rank"] for row in comm] == list(range(1, 21))
     assert len({row["item_id"] for row in comm}) == 20
 
+def test_community_top20_fills_20_even_when_only_three_sources_collect():
+    """수집이 막힌 날(출처 3곳)에도 커뮤 20건을 채우고, 한 곳이 독식하지 않게 라운드로빈으로 퍼뜨린다."""
+    from scripts.trends.clusterer import cluster_and_pick_community
 
+    items = []
+    iid = 1
+    for src in ("theqoo", "dcinside", "clien"):
+        for n in range(1, 9):
+            items.append(RawItem(iid, "community", src, f"{src} 화제글 {n}", f"https://ex/{src}/{n}"))
+            iid += 1
+
+    _, comm, mode = cluster_and_pick_community(items, api_key="")
+    assert mode == "fallback_rule"
+    assert len(comm) == 20
+    counts = {}
+    for row in comm:
+        counts[row["source"]] = counts.get(row["source"], 0) + 1
+    assert set(counts) == {"theqoo", "dcinside", "clien"}
+    assert max(counts.values()) - min(counts.values()) <= 1

@@ -495,7 +495,9 @@ def _finalize_community_top(
         used_ids.add(iid)
         counts[src] = counts.get(src, 0) + 1
 
-    for cap in (MAX_POSTS_PER_SOURCE, ABSOLUTE_MAX_POSTS_PER_SOURCE):
+    # 1차 3건 → 2차 4건 → 마지막은 상한 없이(라운드로빈이라 균등하게 퍼진다).
+    # 수집이 막힌 커뮤니티가 있어 출처가 4곳뿐인 날에도 20건을 채우기 위한 마지막 단계다.
+    for cap in (MAX_POSTS_PER_SOURCE, ABSOLUTE_MAX_POSTS_PER_SOURCE, 0):
         if len(result) >= limit:
             break
         extra = fallback_community_top(
