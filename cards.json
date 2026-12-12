@@ -1,9 +1,9 @@
 {
- "batch": "14차분 (상세 보완 진행 중: KB·하나·우리·IBK)",
+ "batch": "14차분 (상세 보완 진행 중: KB·하나·우리·IBK·신한)",
  "cards": [
   {
    "annual_fee": 15000,
-   "annual_fee_note": "해외겸용 기준",
+   "annual_fee_note": "국내전용 15,000원 / 해외겸용(VISA) 18,000원",
    "benefits": [
     "공과금(전기요금·도시가스요금·통신요금) 10% 할인",
     "편의점·병원/약국·세탁소 10% 할인(TIME)",
@@ -26,7 +26,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://m.card-gorilla.com/contents/detail/2524",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 5000,
@@ -279,8 +280,8 @@
    "status": "current"
   },
   {
-   "annual_fee": null,
-   "annual_fee_note": "기사 내 연회비 미기재",
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용 7,000원 기준(해외겸용 미확인)",
    "benefits": [
     "대중교통 10% 할인",
     "간편결제로 국내 온/오프라인 결제 시 5% 할인",
@@ -300,10 +301,11 @@
    "issuer": "신한카드",
    "name": "신한 모두의카드",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "prev_month_note": "기사 내 전월실적 금액 미기재",
    "source_url": "https://www.card-gorilla.com/contents/detail/4277",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": null,
@@ -332,8 +334,8 @@
    "type": "신용"
   },
   {
-   "annual_fee": null,
-   "annual_fee_note": "기사 내 연회비 미기재",
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 기준(해외겸용 미확인)",
    "benefits": [
     "대중교통 30% 할인(모바일티머니 앱에 등록 후 할인 적용)",
     "고속/시외버스·따릉이·킥보드·택시 20% 할인(티머니GO 서비스 이용 시)",
@@ -349,10 +351,11 @@
    "issuer": "신한카드",
    "name": "티머니 Pay & GO 신한카드",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "prev_month_note": "기사 내 전월실적 금액 미기재",
    "source_url": "https://www.card-gorilla.com/contents/detail/4277",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 6000,
@@ -499,10 +502,11 @@
    "issuer": "신한카드",
    "name": "K-패스 신한카드 체크",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "prev_month_note": "기사 내 전월실적 금액 미기재",
    "source_url": "https://www.card-gorilla.com/contents/detail/4277",
-   "type": "체크"
+   "type": "체크",
+   "status": "current"
   },
   {
    "card_id": "kb-cheongchun-talk",
@@ -577,7 +581,8 @@
     "편의점·카페·택시 5% 할인, 롯데시네마 5천원 할인"
    ],
    "official_url": null,
-   "source_url": "https://www.card-gorilla.com/contents/detail/2980"
+   "source_url": "https://www.card-gorilla.com/contents/detail/2980",
+   "status": "current"
   },
   {
    "card_id": "kb-goodday-olym",
@@ -681,7 +686,9 @@
     "일본 3대 편의점 5%·베트남 롯데마트/그랩 5%·미국 스타벅스 5% 할인"
    ],
    "official_url": null,
-   "source_url": "https://www.card-gorilla.com/contents/detail/2108"
+   "source_url": "https://www.card-gorilla.com/contents/detail/2108",
+   "annual_fee_note": "체크카드 연회비 없음",
+   "status": "current"
   },
   {
    "card_id": "naverpay-money-card",
@@ -894,8 +901,8 @@
    "issuer": "신한카드",
    "name": "신한카드 RPM+ Platinum+",
    "type": "신용",
-   "annual_fee": null,
-   "prev_month_min": null,
+   "annual_fee": 32000,
+   "prev_month_min": 500000,
    "categories": [
     "주유"
    ],
@@ -904,7 +911,9 @@
     "전국 차량정비소 및 타이어 샵 1~5% 적립"
    ],
    "official_url": null,
-   "source_url": "https://www.card-gorilla.com/contents/detail/3610"
+   "source_url": "https://www.card-gorilla.com/contents/detail/3610",
+   "annual_fee_note": "국내전용 32,000원 / 해외겸용 35,000원",
+   "status": "current"
   },
   {
    "card_id": "shinhan-mypick-travel",
@@ -922,7 +931,8 @@
     "스피드메이트 엔진오일 교환 2만5천원 할인"
    ],
    "official_url": null,
-   "source_url": "https://www.card-gorilla.com/contents/detail/3610"
+   "source_url": "https://www.card-gorilla.com/contents/detail/3610",
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-digiroca-auto",
@@ -938,7 +948,8 @@
     "주유 리터당 최대 150원 캐시백(월 최대 5만원 캐시백)"
    ],
    "official_url": null,
-   "source_url": "https://www.card-gorilla.com/contents/detail/3610"
+   "source_url": "https://www.card-gorilla.com/contents/detail/3610",
+   "status": "active_unverified"
   },
   {
    "card_id": "samsung-taptap-drive",
@@ -1083,7 +1094,8 @@
     "별도 주유할인한도 적용"
    ],
    "official_url": null,
-   "source_url": "https://www.card-gorilla.com/contents/detail/3610"
+   "source_url": "https://www.card-gorilla.com/contents/detail/3610",
+   "status": "active_unverified"
   },
   {
    "card_id": "hana-jade-prime",
@@ -1380,7 +1392,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card-hub.kakaopay.com/cards/663b4a4f73086072c9d9551b",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 15000,
@@ -8868,7 +8881,8 @@
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-11%EB%B2%88%EA%B0%80-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-951",
    "type": "신용",
-   "prev_month_note": "전월실적 조건 없음"
+   "prev_month_note": "전월실적 조건 없음",
+   "status": "current"
   },
   {
    "annual_fee": 16000,
@@ -8890,11 +8904,12 @@
    "official_url": null,
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-CU-Npay-1336",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
-   "annual_fee": 35000,
-   "annual_fee_note": "해외겸용 35,000원",
+   "annual_fee": 32000,
+   "annual_fee_note": "국내전용 32,000원 / 해외겸용 35,000원",
    "benefits": [
     "생활 필수 10개 영역 중 5개 선택, 5% 할인",
     "2만원 이상 결제 시 1천원 미만 잔돈 할인 (Coin-Save)",
@@ -8913,7 +8928,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-Cube-Platinum-1076",
-   "type": "신용"
+   "type": "신용",
+   "status": "discontinued"
   },
   {
    "annual_fee": 15000,
@@ -8933,7 +8949,8 @@
    "official_url": null,
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-GS-ALL-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-1117",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 12000,
@@ -8957,7 +8974,8 @@
    "official_url": null,
    "prev_month_min": 200000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-GS%EA%B1%B4%EC%84%A4%EB%B3%B5%EC%A7%80-Big-Plus-GS%EC%B9%BC%ED%85%8D%EC%8A%A4-Smart-357",
-   "type": "신용"
+   "type": "신용",
+   "status": "active_unverified"
   },
   {
    "annual_fee": 8000,
@@ -8982,7 +9000,8 @@
    "official_url": null,
    "prev_month_min": 200000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-GS%ED%8C%A8%EB%B0%80%EB%A6%AC-GS%EC%B9%BC%ED%85%8D%EC%8A%A4-LOVE-358",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 5000,
@@ -9001,7 +9020,8 @@
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-HI-PHARM-1337",
    "type": "신용",
-   "prev_month_note": "전월실적 조건 없음"
+   "prev_month_note": "전월실적 조건 없음",
+   "status": "current"
   },
   {
    "annual_fee": 30000,
@@ -9023,7 +9043,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-Hi-Point-MyShop-Platinum-1024",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 15000,
@@ -9041,7 +9062,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-IKEA-Family-with-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-1045",
-   "type": "신용"
+   "type": "신용",
+   "status": "active_unverified"
   },
   {
    "annual_fee": 27000,
@@ -9063,7 +9085,8 @@
    "official_url": null,
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-IKEA-for-Business-with-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-1339",
-   "type": "신용"
+   "type": "신용",
+   "status": "active_unverified"
   },
   {
    "annual_fee": 7000,
@@ -9083,7 +9106,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-K-%ED%8C%A8%EC%8A%A4-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-52",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 15000,
@@ -9100,7 +9124,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-KT-%EA%B0%80%EC%A1%B1%EB%A7%8C%EC%A1%B1-DC-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-1126",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 22000,
@@ -9118,7 +9143,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-KT-%EA%B0%80%EC%A1%B1%EB%A7%8C%EC%A1%B1-%ED%95%A0%EB%B6%80-1059",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 17000,
@@ -9139,7 +9165,8 @@
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-Lpay-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-531",
    "type": "신용",
-   "prev_month_note": "전월실적 조건 없음"
+   "prev_month_note": "전월실적 조건 없음",
+   "status": "current"
   },
   {
    "annual_fee": 27000,
@@ -9160,7 +9187,8 @@
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-Lesson-Platinum-1341",
    "type": "신용",
-   "prev_month_note": "전월실적 조건 없음"
+   "prev_month_note": "전월실적 조건 없음",
+   "status": "discontinued"
   },
   {
    "annual_fee": 22000,
@@ -9185,7 +9213,8 @@
    "official_url": null,
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-LG-U-Bora-Big-Plus-128",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 22000,
@@ -9204,7 +9233,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-LG-U-%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%94%8C%EB%9E%9C-Plus-1088",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 25000,
@@ -9224,7 +9254,8 @@
    "official_url": null,
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-LGECOM-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-1167",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 22000,
@@ -9242,7 +9273,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-LG%EC%A0%84%EC%9E%90-The-%EA%B5%AC%EB%8F%85%EC%BC%80%EC%96%B4-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-1174",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 7000,
@@ -9266,7 +9298,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-LG%EC%A0%84%EC%9E%90-%EA%B5%AC%EB%8F%85%EC%95%A0-GS%EC%B9%BC%ED%85%8D%EC%8A%A4-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-Shine-141",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 22000,
@@ -9283,7 +9316,8 @@
    "official_url": null,
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-LG%ED%97%AC%EB%A1%9C%EB%B9%84%EC%A0%84-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-1340",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 8000,
@@ -9309,7 +9343,8 @@
    "official_url": null,
    "prev_month_min": 200000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-LOVE-55",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 50000,
@@ -9331,10 +9366,11 @@
    "issuer": "신한카드",
    "name": "LOVE Platinum#",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-LOVE-Platinum-359",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음"
+   "prev_month_note": "혜택별 실적 조건 있음",
+   "status": "discontinued"
   },
   {
    "annual_fee": 1000,
@@ -9354,11 +9390,12 @@
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-My-TeenS-1342",
    "type": "신용",
-   "prev_month_note": "전월실적 조건 없음"
+   "prev_month_note": "전월실적 조건 없음",
+   "status": "current"
   },
   {
-   "annual_fee": 15000,
-   "annual_fee_note": "국내전용 15,000원 / 해외겸용 18,000원",
+   "annual_fee": 47000,
+   "annual_fee_note": "국내전용 47,000원 / 해외겸용(Master) 50,000원",
    "benefits": [
     "실적 조건 및 한도 없이 할인 — 국내 1% · 해외 2% 결제일 할인",
     "5만원 이상 결제 건 — 국내 2~3개월 무이자 할부"
@@ -9373,7 +9410,8 @@
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-Simple-Plan-1345",
    "type": "신용",
-   "prev_month_note": "전월실적 조건 없음"
+   "prev_month_note": "전월실적 조건 없음",
+   "status": "current"
   },
   {
    "annual_fee": 22000,
@@ -9398,10 +9436,11 @@
    "issuer": "신한카드",
    "name": "Simple Platinum # Splendor Plus",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-Simple-Platinum-Splendor-Plus-361",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음"
+   "prev_month_note": "혜택별 실적 조건 있음",
+   "status": "current"
   },
   {
    "annual_fee": 22000,
@@ -9419,11 +9458,12 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-SKT-T%EB%9D%BC%EC%9D%B4%ED%8A%B8-984",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
-   "annual_fee": 30000,
-   "annual_fee_note": "국내전용 30,000원 / 해외겸용 33,000원",
+   "annual_fee": 50000,
+   "annual_fee_note": "국내전용 50,000원 기준(해외겸용 미확인)",
    "benefits": [
     "주유, 온라인쇼핑, 배달 특별 적립 — 국내/외 이용금액 최대 5% SOL포인트 적립",
     "넷플릭스, 유튜브 프리미엄, 쿠팡 와우 등 — OTT·멤버십 최대 월 1만5천 SOL포인트 적립",
@@ -9441,7 +9481,8 @@
    "official_url": null,
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-SOL-Plan-360",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 97000,
@@ -9460,10 +9501,11 @@
    "issuer": "신한카드",
    "name": "The CLASSIC-S",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-The-CLASSIC-S-1082",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음"
+   "prev_month_note": "혜택별 실적 조건 있음",
+   "status": "current"
   },
   {
    "annual_fee": 197000,
@@ -9482,10 +9524,11 @@
    "issuer": "신한카드",
    "name": "The CLASSIC-V",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-The-CLASSIC-V-1349",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음"
+   "prev_month_note": "혜택별 실적 조건 있음",
+   "status": "current"
   },
   {
    "annual_fee": 20000,
@@ -9504,10 +9547,11 @@
    "issuer": "신한카드",
    "name": "The PET",
    "official_url": null,
-   "prev_month_min": 0,
+   "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-The-PET-1350",
    "type": "신용",
-   "prev_month_note": "전월실적 조건 없음"
+   "prev_month_note": "전월실적 조건 없음",
+   "status": "current"
   },
   {
    "annual_fee": 200000,
@@ -9527,10 +9571,11 @@
    "issuer": "신한카드",
    "name": "The Premium PET",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-The-Premium-PET-1351",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음"
+   "prev_month_note": "혜택별 실적 조건 있음",
+   "status": "current"
   },
   {
    "annual_fee": 22000,
@@ -9549,7 +9594,8 @@
    "prev_month_min": null,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-ZIN-%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-1352",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음"
+   "prev_month_note": "혜택별 실적 조건 있음",
+   "status": "current"
   },
   {
    "annual_fee": 7000,
@@ -9571,7 +9617,8 @@
    "official_url": null,
    "prev_month_min": 200000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EA%B2%BD%EA%B8%B0%EB%8F%84-%EA%B3%B5%EB%AC%B4%EC%9B%90-%EB%B3%B5%EC%A7%80-GS%EC%B9%BC%ED%85%8D%EC%8A%A4-Shine-362",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 8000,
@@ -9596,7 +9643,8 @@
    "official_url": null,
    "prev_month_min": 200000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EA%B5%90%EC%A7%81%EC%9B%90%EB%B3%B5%EC%A7%80-LOVE-77",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 0,
@@ -9619,7 +9667,8 @@
    "official_url": null,
    "prev_month_min": 200000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EA%B5%AD%EB%B0%A9%EB%B3%B5%EC%A7%80-Big-Plus-GS%EC%B9%BC%ED%85%8D%EC%8A%A4-95",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 7000,
@@ -9638,7 +9687,8 @@
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EB%84%A4%EC%9D%B4%EB%B2%84%ED%8E%98%EC%9D%B4-%EB%9D%BC%EC%9D%B8%ED%94%84%EB%A0%8C%EC%A6%88-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-974",
    "type": "신용",
-   "prev_month_note": "전월실적 조건 없음"
+   "prev_month_note": "전월실적 조건 없음",
+   "status": "current"
   },
   {
    "annual_fee": 12000,
@@ -9657,10 +9707,11 @@
    "issuer": "신한카드",
    "name": "마이 홈플러스 신용카드",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EB%A7%88%EC%9D%B4-%ED%99%88%ED%94%8C%EB%9F%AC%EC%8A%A4-%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C-889",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음"
+   "prev_month_note": "혜택별 실적 조건 있음",
+   "status": "current"
   },
   {
    "annual_fee": 12000,
@@ -9680,7 +9731,8 @@
    "prev_month_min": null,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EB%A7%88%EC%9D%B4%ED%99%88%ED%94%8C%EB%9F%AC%EC%8A%A4-74",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음"
+   "prev_month_note": "혜택별 실적 조건 있음",
+   "status": "active_unverified"
   },
   {
    "annual_fee": 12000,
@@ -9703,7 +9755,8 @@
    "official_url": null,
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%8B%A0%EC%84%B8%EA%B3%84-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-71",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 5000,
@@ -9722,7 +9775,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%8B%A0%ED%95%9C-%ED%96%87%EC%82%B4%EB%A1%A0%EC%B9%B4%EB%93%9C-1074",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 9000,
@@ -9741,7 +9795,8 @@
    "official_url": null,
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%8B%A0%ED%95%9C-%ED%9B%84%EB%B6%88-%EA%B8%B0%ED%9B%84%EB%8F%99%ED%96%89-%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C-156",
-   "type": "신용"
+   "type": "신용",
+   "status": "discontinued"
   },
   {
    "annual_fee": 30000,
@@ -9758,10 +9813,11 @@
    "issuer": "신한카드",
    "name": "Biz Plan",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-Biz-Plan-1175",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음"
+   "prev_month_note": "혜택별 실적 조건 있음",
+   "status": "current"
   },
   {
    "annual_fee": 30000,
@@ -9780,11 +9836,12 @@
    "official_url": null,
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-Deep-Making-904",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
-   "annual_fee": 15000,
-   "annual_fee_note": "국내전용·해외겸용 동일 15,000원",
+   "annual_fee": 50000,
+   "annual_fee_note": "국내전용/해외겸용(Master) 50,000원",
    "benefits": [
     "카페, 음식점, 편의점, 배달앱 — Time Plan 10% 할인",
     "Daily Plan 할인",
@@ -9807,7 +9864,8 @@
    "official_url": null,
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-Discount-Plan-1147",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 19000,
@@ -9826,7 +9884,8 @@
    "official_url": null,
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-EVerywhere-916",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 19000,
@@ -9847,7 +9906,8 @@
    "official_url": null,
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-KaPick-130",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 47000,
@@ -9871,7 +9931,8 @@
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-Simple-Plan-1346",
    "type": "신용",
-   "prev_month_note": "전월실적 조건 없음"
+   "prev_month_note": "전월실적 조건 없음",
+   "status": "current"
   },
   {
    "annual_fee": 27000,
@@ -9891,7 +9952,8 @@
    "official_url": null,
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-SOL%ED%8A%B8%EB%9E%98%EB%B8%94-1171",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 100000,
@@ -9914,10 +9976,11 @@
    "issuer": "신한카드",
    "name": "The CLASSIC-Y",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-The-CLASSIC-Y-35",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음"
+   "prev_month_note": "혜택별 실적 조건 있음",
+   "status": "current"
   },
   {
    "annual_fee": 0,
@@ -9938,10 +10001,11 @@
    "issuer": "신한카드",
    "name": "경차사랑 Life",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EA%B2%BD%EC%B0%A8%EC%82%AC%EB%9E%91-Life-921",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음"
+   "prev_month_note": "혜택별 실적 조건 있음",
+   "status": "current"
   },
   {
    "annual_fee": 0,
@@ -9962,10 +10026,11 @@
    ],
    "issuer": "신한카드",
    "name": "국민행복",
-   "official_url": null,
+   "official_url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200235_2207.html",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EA%B5%AD%EB%AF%BC%ED%96%89%EB%B3%B5-51",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 10000,
@@ -9984,10 +10049,11 @@
    "issuer": "신한카드",
    "name": "신협 Simple +",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%8B%A0%ED%98%91-Simple-363",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음"
+   "prev_month_note": "혜택별 실적 조건 있음",
+   "status": "current"
   },
   {
    "annual_fee": 5000,
@@ -10005,10 +10071,11 @@
    "issuer": "신한카드",
    "name": "아름다운",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%95%84%EB%A6%84%EB%8B%A4%EC%9A%B4-1353",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음"
+   "prev_month_note": "혜택별 실적 조건 있음",
+   "status": "discontinued"
   },
   {
    "annual_fee": 16000,
@@ -10031,7 +10098,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%95%8C%EB%A6%AC%EC%9D%B5%EC%8A%A4%ED%94%84%EB%A0%88%EC%8A%A4-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-1173",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 35000,
@@ -10054,7 +10122,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%9C%84%EB%B2%84%EC%8A%A4-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9CBTS-364",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 35000,
@@ -10074,7 +10143,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%9C%84%EB%B2%84%EC%8A%A4-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9CENHYPEN-1355",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 35000,
@@ -10094,7 +10164,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%9C%84%EB%B2%84%EC%8A%A4-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9CSEVENTEEN-1356",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 35000,
@@ -10114,10 +10185,11 @@
    "issuer": "신한카드",
    "name": "위버스 신한카드(TXT)",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%9C%84%EB%B2%84%EC%8A%A4-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9CTXT-365",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음"
+   "prev_month_note": "혜택별 실적 조건 있음",
+   "status": "current"
   },
   {
    "annual_fee": 18000,
@@ -10136,7 +10208,8 @@
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%B9%B4%EC%B9%B4%EC%98%A4%EB%B1%85%ED%81%AC-%EC%A4%8D%EC%A4%8D-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-1168",
    "type": "신용",
-   "prev_month_note": "전월실적 조건 없음"
+   "prev_month_note": "전월실적 조건 없음",
+   "status": "current"
   },
   {
    "annual_fee": 15000,
@@ -10164,7 +10237,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%ED%86%A0%EC%8A%A4-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-MrLife-908",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 15000,
@@ -10187,7 +10261,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%ED%86%A0%EC%8A%A4-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-YOLO-4",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 27000,
@@ -10208,7 +10283,8 @@
    "official_url": null,
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%ED%86%A0%EC%8A%A4%EC%9B%90-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-891",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 1000,
@@ -10226,7 +10302,8 @@
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%ED%86%A0%EC%8A%A4%ED%8E%98%EC%9D%B4-%ED%94%8C%EB%9F%AC%EC%8A%A4-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-1589",
    "type": "신용",
-   "prev_month_note": "전월실적 조건 없음"
+   "prev_month_note": "전월실적 조건 없음",
+   "status": "current"
   },
   {
    "annual_fee": 10000,
@@ -10246,7 +10323,8 @@
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%ED%8C%9C%EC%8A%A4%EB%84%B7-1357",
    "type": "신용",
-   "prev_month_note": "전월실적 조건 없음"
+   "prev_month_note": "전월실적 조건 없음",
+   "status": "current"
   },
   {
    "annual_fee": 20000,
@@ -10271,7 +10349,8 @@
    "official_url": null,
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%ED%94%84%EB%A0%88%EB%94%A7%EB%A9%A4%EB%B2%84%EC%8B%AD-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-1358",
-   "type": "신용"
+   "type": "신용",
+   "status": "current"
   },
   {
    "annual_fee": 500000,
@@ -14891,7 +14970,8 @@
    "prev_month_min": 0,
    "prev_month_note": "기본 혜택 전월실적 없음, 특화 혜택은 전월 20만원 이상 시 적용",
    "source_url": "https://visualbank.io/cards/shinhan/deep-dream-check/",
-   "type": "체크"
+   "type": "체크",
+   "status": "current"
   },
   {
    "annual_fee": 0,
@@ -14911,7 +14991,8 @@
    "prev_month_min": 0,
    "prev_month_note": "기본 혜택 전월실적 없음, 특화 혜택은 전월 30만원 이상 시 적용",
    "source_url": "https://visualbank.io/cards/shinhan/kakaopay-check/",
-   "type": "체크"
+   "type": "체크",
+   "status": "current"
   },
   {
    "annual_fee": 0,
@@ -14929,7 +15010,8 @@
    "official_url": null,
    "prev_month_min": 300000,
    "source_url": "https://visualbank.io/cards/shinhan/kookmin-haengbok-check/",
-   "type": "체크"
+   "type": "체크",
+   "status": "current"
   },
   {
    "annual_fee": 0,
@@ -14946,10 +15028,11 @@
    "issuer": "신한카드",
    "name": "신한카드 SOL트립앤J 체크",
    "official_url": null,
-   "prev_month_min": 0,
+   "prev_month_min": 300000,
    "prev_month_note": "기본 혜택 전월실적 없음, 특화 혜택은 전월 30만원 이상 시 적용",
    "source_url": "https://visualbank.io/cards/shinhan/sol-trip-and-j-check/",
-   "type": "체크"
+   "type": "체크",
+   "status": "current"
   },
   {
    "annual_fee": 0,
@@ -14970,7 +15053,8 @@
    "prev_month_min": 0,
    "prev_month_note": "기본 혜택 전월실적 없음, 특화 혜택은 전월 30만원 이상 시 적용",
    "source_url": "https://visualbank.io/cards/shinhan/sol-trip-and-shop-check/",
-   "type": "체크"
+   "type": "체크",
+   "status": "current"
   },
   {
    "annual_fee": 0,
@@ -23719,8 +23803,8 @@
    "name": "(대전신세계 엑스포점)신세계 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 12000,
+   "annual_fee_note": "국내전용 12,000원 기준(해외겸용 미확인)",
    "prev_month_min": null,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
@@ -23731,27 +23815,27 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-916e687b",
    "name": "119 소방사랑 GS칼텍스 신한카드 Big Plus",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용 7,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "주유 GS칼텍스 리터당 60~100원 정액 할인",
+    "대중교통 3~7% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "제휴/복지"
+    "주유",
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-c115f61e",
@@ -23760,12 +23844,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 0.1% 포인트 적립",
+    "온라인쇼핑 11번가 0.5% 포인트 적립"
    ],
    "categories": [
-    "쇼핑/마트"
+    "전가맹점",
+    "온라인쇼핑"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -23780,12 +23866,10 @@
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "개인택시운송사업자 유가보조금 지원"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "사업자"
+    "개인택시운송사업자"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -23809,25 +23893,25 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-60210706",
    "name": "경동나비엔 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 18000,
+   "annual_fee_note": "국내전용 18,000원 / 해외겸용(VISA) 21,000원",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "경동나비엔 구독요금 자동납부 월 최대 2만원 결제일 할인(전월30만 1.3만/70만 1.6만/150만 2만원)"
    ],
    "categories": [
-    "쇼핑/마트"
+    "경동나비엔"
    ],
-   "official_url": null,
+   "official_url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1236945_2207.html",
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-67b6681f",
@@ -23836,12 +23920,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 10% 할인"
    ],
    "categories": [
-    "제휴/복지"
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -23852,40 +23936,38 @@
    "name": "공무원연금복지 GS칼텍스 신한카드 Shine",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용 7,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 600000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "주유 GS칼텍스 리터당 60~100원 정액 할인",
+    "대중교통 3~7% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "제휴/복지"
+    "주유",
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-3307177b",
    "name": "공무원연금복지 SK에너지 신한카드 Oiling",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용 7,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "SK에너지 주유 리터당 할인(Oiling 기본 혜택)"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "제휴/복지"
+    "SK에너지"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-3dfa86cb",
@@ -23896,11 +23978,10 @@
    "annual_fee_note": "카드바라 목록 기준",
    "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "렌탈·구독료 교육비 할인 (구간별 금액은 카드사 상품 안내에서 확인)"
    ],
    "categories": [
-    "제휴/복지",
-    "렌탈/교육"
+    "렌탈·구독료"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -23924,46 +24005,47 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-726f519a",
    "name": "국세청 신한카드 GS칼텍스 Shine",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용 7,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "주유 GS칼텍스 리터당 60~100원 정액 할인",
+    "대중교통 3~7% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "제휴/복지"
+    "주유",
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-823aeedc",
    "name": "국세청 신한카드 Lady",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용 7,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "외식 아웃백·서가앤쿡 20% 할인",
+    "쇼핑 롯데마트 5% 할인"
    ],
    "categories": [
-    "제휴/복지",
-    "생활/적립"
+    "외식",
+    "쇼핑"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-61779eb7",
@@ -23972,12 +24054,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 10% 할인"
    ],
    "categories": [
-    "지역"
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -23988,92 +24070,94 @@
    "name": "네스프레소 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 100000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 5% 할인"
    ],
    "categories": [
-    "배달/외식",
-    "카페"
+    "편의점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-f7847be1",
    "name": "네이버페이 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 27000,
+   "annual_fee_note": "국내전용 27,000원 / 해외겸용(VISA) 30,000원",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "네이버페이 포인트 적립"
    ],
    "categories": [
-    "기타"
+    "네이버페이"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-3dfc1b05",
    "name": "넥센타이어 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "렌탈·구독료 타이어 렌탈료 월 1만 3천원~2만원 할인 (전월실적 30만원부터)"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지"
+    "렌탈·구독료"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-8b91aa07",
    "name": "노란우산 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 10000,
+   "annual_fee_note": "국내전용 10,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "병원·약국 5% 할인",
+    "대중교통 5% 할인"
    ],
    "categories": [
-    "사업자"
+    "병원·약국",
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-b01e39a6",
    "name": "다이소 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 10000,
+   "annual_fee_note": "국내전용 10,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "카페 파리바게뜨·뚜레쥬르 10% 할인",
+    "쇼핑 다이소 30% 할인"
    ],
    "categories": [
-    "쇼핑/마트"
+    "카페",
+    "쇼핑"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-fa62e307",
@@ -24091,62 +24175,63 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-4548f131",
    "name": "대덕e로움 신한카드 S-Choice 체크",
    "issuer": "신한카드",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 10% 할인(선택형 S-Choice 공통)"
    ],
    "categories": [
-    "지역"
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-d480aef6",
    "name": "대한간호협회 신한카드 RN",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 22000,
+   "annual_fee_note": "국내전용 22,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "교육·육아 20,000원 정액 할인",
+    "주유 GS칼텍스 리터당 40원 정액 할인"
    ],
    "categories": [
-    "제휴/복지"
+    "교육·육아",
+    "주유"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-11ae83d6",
    "name": "더본 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 10000,
+   "annual_fee_note": "국내전용 10,000원 / 해외겸용(VISA) 13,000원",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "더본코리아 브랜드 할인"
    ],
    "categories": [
-    "배달/외식",
-    "카페"
+    "더본코리아"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-bba0922c",
@@ -24165,43 +24250,46 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-127738f9",
    "name": "더한섬 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "마일리지 최대 3% 포인트 적립"
    ],
    "categories": [
-    "쇼핑/마트"
+    "마일리지"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-fa84e9fc",
    "name": "더한섬 신한카드 플래티늄",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 97000,
+   "annual_fee_note": "국내전용 97,000원 / 해외겸용(Mastercard) 100,000원",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "더한섬닷컴·EQL·한섬직영매장 5% 결제일 할인",
+    "특별 적립처 5% 한섬마일리지 적립",
+    "연 1회 Gift Option(한섬마일리지 10만P 또는 더플러스 멤버십)"
    ],
    "categories": [
-    "쇼핑/마트"
+    "특별",
+    "연"
    ],
-   "official_url": null,
+   "official_url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1236039_2207.html",
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-6a44a45f",
@@ -24210,12 +24298,13 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "배달앱 땡겨요 10% 포인트 적립",
+    "카페 스타벅스 2% 포인트 적립"
    ],
    "categories": [
-    "배달/외식",
+    "배달앱",
     "카페"
    ],
    "official_url": null,
@@ -24229,13 +24318,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 포인트 0.2% 적립"
    ],
    "categories": [
-    "배달/외식",
-    "카페"
+    "전가맹점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -24246,56 +24334,60 @@
    "name": "땡겨요 플러스 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 20000,
+   "annual_fee_note": "국내전용 20,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "배달앱 땡겨요 20% 할인",
+    "대형마트 10% 할인"
    ],
    "categories": [
-    "배달/외식",
-    "카페"
+    "배달앱",
+    "대형마트"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-c01eeadf",
    "name": "롯데마트 맥스 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 17000,
+   "annual_fee_note": "국내전용 17,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대형마트 롯데마트 5% 할인",
+    "쇼핑 12% 할인"
    ],
    "categories": [
-    "쇼핑/마트"
+    "대형마트",
+    "쇼핑"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-dfb1f5e3",
    "name": "리디 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 10000,
+   "annual_fee_note": "국내전용 10,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "OTT·디지털구독 리디 20% 할인",
+    "쇼핑 10% 할인"
    ],
    "categories": [
-    "통신/구독",
-    "문화/스포츠"
+    "OTT·디지털구독",
+    "쇼핑"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-d974c749",
@@ -24304,13 +24396,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "OTT·디지털구독 리디 10% 할인",
+    "영화·문화 CGV·롯데시네마·메가박스 10% 할인"
    ],
    "categories": [
-    "통신/구독",
-    "문화/스포츠"
+    "OTT·디지털구독",
+    "영화·문화"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -24321,18 +24414,20 @@
    "name": "메가쇼핑 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 12000,
+   "annual_fee_note": "국내전용 12,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대형마트 1% 포인트 적립",
+    "전가맹점 적립 0.5% 포인트 적립"
    ],
    "categories": [
-    "쇼핑/마트"
+    "대형마트",
+    "전가맹점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-dfcf1c4e",
@@ -24341,12 +24436,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대형마트 0.5% 포인트 적립",
+    "전가맹점 적립 0.1% 포인트 적립"
    ],
    "categories": [
-    "쇼핑/마트"
+    "대형마트",
+    "전가맹점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -24357,36 +24454,38 @@
    "name": "메리어트 본보이 더 베스트 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 264000,
+   "annual_fee_note": "국내전용 264,000원 / 해외겸용(VISA) 267,000원",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "호텔리워드 적립",
+    "호텔 엘리트 멤버십"
    ],
    "categories": [
-    "여행/항공"
+    "호텔리워드",
+    "호텔"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-4362fa26",
    "name": "모바일 Tmoney 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 10000,
+   "annual_fee_note": "국내전용(UnionPay) 10,000원 / 해외겸용(Master) 13,000원",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "모바일 티머니 교통 혜택"
    ],
    "categories": [
-    "기타"
+    "모바일"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-affbebab",
@@ -24395,12 +24494,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "해외 1.2% 캐시백",
+    "온라인쇼핑 쿠팡·티몬 9% 캐시백"
    ],
    "categories": [
-    "쇼핑/마트"
+    "해외",
+    "온라인쇼핑"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -24413,13 +24514,14 @@
    "type": "신용",
    "annual_fee": 12000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "배달앱 배달의민족 5% 할인",
+    "전가맹점 적립 1% 할인 (배달의민족 제외)"
    ],
    "categories": [
-    "배달/외식",
-    "카페"
+    "배달앱",
+    "전가맹점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -24430,18 +24532,18 @@
    "name": "베베쿡 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 20000,
+   "annual_fee_note": "국내전용 20,000원 / 해외겸용(VISA) 23,000원",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "베베쿡 할인"
    ],
    "categories": [
-    "제휴/복지"
+    "베베쿡"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-5b19c7e1",
@@ -24450,12 +24552,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "버스, 지하철, 택시 10% 할인"
    ],
    "categories": [
-    "지역"
+    "버스,"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -24466,20 +24568,20 @@
    "name": "부산가족사랑 GS칼텍스 신한카드 Shine",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 12000,
+   "annual_fee_note": "국내전용 12,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "GS칼텍스 리터당 80원 할인",
+    "생활서비스 5% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "지역"
+    "GS칼텍스",
+    "생활서비스"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-7b63f8e6",
@@ -24488,13 +24590,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전월실적/적립포인트 제한없이 포인트 적립"
    ],
    "categories": [
-    "지역",
-    "생활/적립"
+    "전월실적/적립포인트"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -24507,14 +24608,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "Deep Dream 체크 포인트 적립(아동수당 연계)"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "지역"
+    "Deep"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -24525,18 +24624,18 @@
    "name": "세라젬 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "렌탈·구독료 렌탈료 월 1만 3천원~2만원 할인 (전월실적 30만원부터)"
    ],
    "categories": [
-    "쇼핑/마트"
+    "렌탈·구독료"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-64062d64",
@@ -24545,13 +24644,14 @@
    "type": "신용",
    "annual_fee": 20000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전기차 충전 10% 할인",
+    "자동차 10% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지"
+    "전기차",
+    "자동차"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -24562,46 +24662,48 @@
    "name": "스카이라이프 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 18000,
+   "annual_fee_note": "국내전용 18,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "통신 최대 20,000원 정액 할인"
    ],
    "categories": [
-    "통신/구독",
-    "문화/스포츠"
+    "통신"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-dd82dc10",
    "name": "스타벅스 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 30000,
+   "annual_fee_note": "국내전용/해외겸용(Mastercard) 30,000원",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "스타벅스 이용금액 1만원당 별 리워드 최대 5개 적립",
+    "국내외 가맹점 이용금액당 별 리워드 적립",
+    "구독서비스 결제 시 별 리워드 적립"
    ],
    "categories": [
-    "배달/외식",
-    "카페"
+    "스타벅스",
+    "국내외",
+    "구독서비스"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-089144ac",
    "name": "스타벅스 신한카드 체크",
    "issuer": "신한카드",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
    "prev_month_min": null,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
@@ -24612,25 +24714,27 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-9f099afb",
    "name": "스타필드 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 17000,
+   "annual_fee_note": "국내전용 17,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "백화점 스타필드 10% 할인",
+    "편의점 스타벅스·이마트24·이마트·트레이더스 외 5% 할인"
    ],
    "categories": [
-    "쇼핑/마트"
+    "백화점",
+    "편의점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-cf719762",
@@ -24639,12 +24743,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "백화점 스타벅스·신세계백화점 2,000원 정액 할인"
    ],
    "categories": [
-    "쇼핑/마트"
+    "백화점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -24668,34 +24772,36 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-bf5c9ef1",
    "name": "신세계 The BLOSSOM 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 45000,
+   "annual_fee_note": "국내전용 45,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "백화점 SSG.COM·신세계백화점 최대 7% 할인",
+    "대형마트 이마트·트레이더스·SSG.COM 5% 할인"
    ],
    "categories": [
-    "쇼핑/마트"
+    "백화점",
+    "대형마트"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-09a9710d",
    "name": "신세계사이먼 프리미엄 아울렛 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 20000,
+   "annual_fee_note": "국내전용 20,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -24705,16 +24811,16 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-be089d38",
    "name": "신세계사이먼 프리미엄 아울렛 신한카드(유미어스)",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 20000,
+   "annual_fee_note": "국내전용 20,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -24724,7 +24830,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-452af1e9",
@@ -24733,12 +24839,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 0.3% 포인트 적립",
+    "통신 SKT·KT·LG U+ 1.7% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "전가맹점",
+    "통신"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -24751,13 +24859,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "온라인쇼핑 11번가·요기요·넷플릭스·GS SHOP 외 5% 할인",
+    "편의점 스타벅스·이디야·GS25·CU 외 5% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지"
+    "온라인쇼핑",
+    "편의점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -24768,18 +24877,18 @@
    "name": "신한금융그룹 패밀리 신한 S-Choice 체크",
    "issuer": "신한카드",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 10% 할인(선택형 S-Choice 공통)"
    ],
    "categories": [
-    "제휴/복지"
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-20ae2548",
@@ -24798,16 +24907,16 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-2c6db261",
    "name": "신한라이프 THE PRIDE PLUS 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 25000,
+   "annual_fee_note": "국내전용 25,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 700000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -24816,7 +24925,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-5361b17c",
@@ -24834,26 +24943,28 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-3897272e",
    "name": "신한카드 구독 좋아요",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 / 해외겸용(VISA) 18,000원",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "디지털 구독 정기결제 할인",
+    "이동통신·아파트관리비·도시가스·전기요금 건별 1천원 할인",
+    "생활서비스 할인"
    ],
    "categories": [
-    "통신/구독",
-    "문화/스포츠"
+    "디지털",
+    "생활서비스"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-1e9515df",
@@ -24862,14 +24973,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 100000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 20% 캐시백",
+    "편의점 CU 10% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "지역"
+    "대중교통",
+    "편의점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -24880,20 +24991,20 @@
    "name": "신한카드 나라사랑카드 체크(유나)",
    "issuer": "신한카드",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 100000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 20% 캐시백",
+    "편의점 CU 10% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "지역"
+    "대중교통",
+    "편의점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-def39839",
@@ -24920,12 +25031,14 @@
    "type": "신용",
    "annual_fee": 17000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 최대 0.5% 캐시백",
+    "OTT·디지털구독 넷플릭스·유튜브프리미엄 최대 10,000원 정액 할인"
    ],
    "categories": [
-    "생활/적립"
+    "전가맹점",
+    "OTT·디지털구독"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -24938,12 +25051,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 최대 0.3% 캐시백"
    ],
    "categories": [
-    "생활/적립"
+    "전가맹점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -24954,40 +25067,43 @@
    "name": "신한카드 아이행복",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "연회비 없음",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "보육료·유아학비 바우처 결제",
+    "병원/약국 5% 할인",
+    "이마트·홈플러스·롯데마트 5% 할인",
+    "온라인몰·이동통신·도시가스 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "생활/적립"
+    "보육료·유아학비",
+    "병원/약국"
    ],
-   "official_url": null,
+   "official_url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188270_2207.html",
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-f6ec84b2",
    "name": "신한카드 아이행복 체크",
    "issuer": "신한카드",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "보육료·유아학비 바우처 결제",
+    "병원/약국 5% 할인",
+    "할인점·온라인몰·이동통신 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "생활/적립"
+    "보육료·유아학비",
+    "병원/약국"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-f6f40424",
@@ -24996,13 +25112,12 @@
    "type": "신용",
    "annual_fee": 20000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "알뜰폰요금 할인 월 최대 1만 5천원"
    ],
    "categories": [
-    "통신/구독",
-    "문화/스포츠"
+    "알뜰폰요금"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25013,18 +25128,20 @@
    "name": "신한카드 주거래 신용",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 0.7% 포인트 적립",
+    "해외 1.3% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "전가맹점",
+    "해외"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-925da1b4",
@@ -25033,12 +25150,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 0.3% 포인트 적립",
+    "해외 0.7% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "전가맹점",
+    "해외"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25049,14 +25168,16 @@
    "name": "신한카드 집",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": 15000,
-   "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "annual_fee": 12000,
+   "annual_fee_note": "국내전용 12,000원 / 해외겸용 15,000원",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "공과금·월세 5,000원 정액 할인",
+    "대형마트 1% 할인"
    ],
    "categories": [
-    "생활/적립"
+    "공과금·월세",
+    "대형마트"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25071,10 +25192,12 @@
    "annual_fee_note": "카드바라 목록 기준",
    "prev_month_min": 100000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 투썸플레이스·이디야·파리바게뜨·GS25 외 2% 포인트 적립",
+    "카페 5% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "편의점",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25087,12 +25210,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 100000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 투썸플레이스·이디야·파리바게뜨·GS25 외 2% 포인트 적립",
+    "카페 5% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "편의점",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25103,57 +25228,60 @@
    "name": "신한카드 처음 체크(냐한남자)",
    "issuer": "신한카드",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 100000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 투썸플레이스·이디야·파리바게뜨·GS25 외 2% 포인트 적립",
+    "카페 5% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "편의점",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-2ca35023",
    "name": "신한카드 치과위생사 Lady",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용 7,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대형마트 롯데마트 5% 할인",
+    "뷰티·피트니스 박승철헤어스투디오·박준뷰티랩 20% 할인"
    ],
    "categories": [
-    "제휴/복지",
-    "생활/적립"
+    "대형마트",
+    "뷰티·피트니스"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-0e290dc8",
    "name": "신한카드 치과위생사협회 빅플러스 GS칼텍스",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용 7,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "주유 GS칼텍스 리터당 60~100원 정액 할인",
+    "대중교통 3~7% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "제휴/복지"
+    "주유",
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-cd285cd5",
@@ -25162,12 +25290,14 @@
    "type": "신용",
    "annual_fee": 15000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 최대 0.9% 할인",
+    "해외 0.5% 할인"
    ],
    "categories": [
-    "생활/적립"
+    "전가맹점",
+    "해외"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25180,12 +25310,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 최대 0.3% 할인",
+    "해외 0.2% 할인"
    ],
    "categories": [
-    "생활/적립"
+    "전가맹점",
+    "해외"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25196,18 +25328,20 @@
    "name": "신한카드 플리(산리오캐릭터즈)",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 최대 0.9% 할인",
+    "해외 0.5% 할인"
    ],
    "categories": [
-    "생활/적립"
+    "전가맹점",
+    "해외"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-70570e94",
@@ -25216,12 +25350,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 최대 0.3% 할인",
+    "해외 0.2% 할인"
    ],
    "categories": [
-    "생활/적립"
+    "전가맹점",
+    "해외"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25234,16 +25370,16 @@
    "type": "신용",
    "annual_fee": 15000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "일상 생활비 카테고리 할인"
    ],
    "categories": [
-    "생활/적립"
+    "일상"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "current"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-d2b8d765",
@@ -25252,13 +25388,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 100000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "하이패스 통행료 할인(상세 요율 미확인)"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지"
+    "하이패스"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25271,12 +25406,14 @@
    "type": "신용",
    "annual_fee": 30000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 0.2% 포인트 적립",
+    "대형마트 3~10% 포인트 적립"
    ],
    "categories": [
-    "지역"
+    "전가맹점",
+    "대형마트"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25299,7 +25436,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-2d2c0ae2",
@@ -25318,7 +25455,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-7b627d1f",
@@ -25327,12 +25464,14 @@
    "type": "신용",
    "annual_fee": 49000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "마일리지 1,000원당 1마일 마일리지 적립",
+    "여행·항공 1,000원당 1마일 마일리지 적립"
    ],
    "categories": [
-    "여행/항공"
+    "마일리지",
+    "여행·항공"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25343,15 +25482,16 @@
    "name": "신한카드 Air Platinum#",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": 40000,
-   "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "annual_fee": 37000,
+   "annual_fee_note": "국내전용 37,000원 / 해외겸용 40,000원",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "여행·항공 대한항공 1,000원당 0.667마일 마일리지 적립",
+    "자동차 2% 포인트 적립"
    ],
    "categories": [
-    "여행/항공",
-    "프리미엄"
+    "여행·항공",
+    "자동차"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25374,7 +25514,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-d08835e0",
@@ -25394,43 +25534,45 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-70a75e60",
    "name": "신한카드 Applus",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 / 해외겸용(Master) 18,000원",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "애플 기기·구독 제휴 혜택"
    ],
    "categories": [
-    "기타"
+    "애플"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-ad1134b4",
    "name": "신한카드 B.Big(삑)",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": 13000,
-   "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "annual_fee": 10000,
+   "annual_fee_note": "국내전용 10,000원 / 해외겸용 13,000원",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 KTX 10% 할인",
+    "영화·문화 CGV·메가박스 최대 4,000원 정액 할인"
    ],
    "categories": [
-    "기타"
+    "대중교통",
+    "영화·문화"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "current"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-5800e27a",
@@ -25439,12 +25581,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "체인지업 포인트 적립(상세 요율 미확인)"
    ],
    "categories": [
-    "생활/적립"
+    "체인지업"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25455,18 +25597,18 @@
    "name": "신한카드 D-day",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 18000,
+   "annual_fee_note": "국내전용/해외겸용(VISA) 18,000원",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "요일별 지정 영역 5% 마이신한포인트 적립(월 최대 3만 포인트)"
    ],
    "categories": [
-    "생활/적립"
+    "요일별"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-cabe5187",
@@ -25475,16 +25617,16 @@
    "type": "신용",
    "annual_fee": null,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전월실적·적립한도 제한 없이 0.7~0.8% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "전월실적·적립한도"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-7ad761bf",
@@ -25493,12 +25635,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전월실적/한도 없이 기본 0.2% 적립, DREAM 영역 최대 1.0% 적립"
    ],
    "categories": [
-    "생활/적립"
+    "전월실적/한도"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25522,27 +25664,27 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-f105612e",
    "name": "신한카드 Deep Oil (배민커넥트)",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 10000,
+   "annual_fee_note": "국내전용 10,000원 / 해외겸용(Master) 13,000원",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "자동차 스피드메이트 10% 할인",
+    "주유 SK에너지·GS칼텍스·S-OIL·HD현대오일뱅크 10% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "배달/외식"
+    "자동차",
+    "주유"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-7b8970be",
@@ -25561,7 +25703,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-fabc80dc",
@@ -25570,7 +25712,7 @@
    "type": "신용",
    "annual_fee": 33000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -25589,12 +25731,14 @@
    "type": "신용",
    "annual_fee": 20000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "공과금·월세 7,000포인트 포인트 정액 적립",
+    "OTT·디지털구독 6,000포인트 포인트 정액 적립"
    ],
    "categories": [
-    "생활/적립"
+    "공과금·월세",
+    "OTT·디지털구독"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25607,12 +25751,14 @@
    "type": "신용",
    "annual_fee": 27000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "공과금·월세 7,000포인트 포인트 정액 적립",
+    "OTT·디지털구독 6,000포인트 포인트 정액 적립"
    ],
    "categories": [
-    "생활/적립"
+    "공과금·월세",
+    "OTT·디지털구독"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25623,14 +25769,18 @@
    "name": "신한카드 Deep Store",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": 16000,
-   "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "annual_fee": 13000,
+   "annual_fee_note": "국내전용 13,000원 / 해외겸용(Master) 16,000원",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "생활쇼핑 가맹점 최대 15% 할인",
+    "커피/제과점 10% 할인",
+    "주말 10% 할인"
    ],
    "categories": [
-    "생활/적립"
+    "생활쇼핑",
+    "커피/제과점",
+    "주말"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25641,14 +25791,18 @@
    "name": "신한카드 Deep Store(우리먹거리)",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": 16000,
-   "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "annual_fee": 13000,
+   "annual_fee_note": "국내전용 13,000원 / 해외겸용 16,000원(기본형 기준, 변형 개별 확인 필요)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "생활쇼핑 가맹점 최대 15% 할인",
+    "커피/제과점 10% 할인",
+    "주말 10% 할인"
    ],
    "categories": [
-    "생활/적립"
+    "생활쇼핑",
+    "커피/제과점",
+    "주말"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25661,12 +25815,14 @@
    "type": "신용",
    "annual_fee": 20000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "최다 이용 5개 영역 자동 2% 적립",
+    "My Pick 단골 가맹점 3·6·9번째 이용 시 1천P 적립"
    ],
    "categories": [
-    "생활/적립"
+    "최다",
+    "My"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25679,31 +25835,32 @@
    "type": "신용",
    "annual_fee": 15000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "음식점·배달앱 할인(이츠모아)"
    ],
    "categories": [
-    "배달/외식",
-    "카페"
+    "음식점·배달앱"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "current"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-249c5760",
    "name": "신한카드 Edu",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": 23000,
-   "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "annual_fee": 20000,
+   "annual_fee_note": "국내전용 20,000원 / 해외겸용 23,000원",
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "교육·육아 5~10% 캐시백",
+    "대형마트 이마트·홈플러스·롯데마트 1% 캐시백"
    ],
    "categories": [
-    "렌탈/교육"
+    "교육·육아",
+    "대형마트"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25716,13 +25873,14 @@
    "type": "신용",
    "annual_fee": 40000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "교육·육아 3~10% 캐시백",
+    "통신 1% 캐시백"
    ],
    "categories": [
-    "렌탈/교육",
-    "생활/적립"
+    "교육·육아",
+    "통신"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25733,19 +25891,22 @@
    "name": "신한카드 EV",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 12000,
+   "annual_fee_note": "국내전용(UnionPay) 12,000원 / 해외겸용(Master) 15,000원",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전기차 충전요금 30~50% 결제일 할인",
+    "생활 업종 10% 결제일 할인",
+    "하이패스 요금 10% 캐시백"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지"
+    "전기차",
+    "생활",
+    "하이패스"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-c3b81a79",
@@ -25763,7 +25924,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-f9f65297",
@@ -25781,7 +25942,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-71e6a17f",
@@ -25799,7 +25960,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-f4db8b5b",
@@ -25817,7 +25978,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-ac691de0",
@@ -25835,7 +25996,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-70eb7c1c",
@@ -25853,7 +26014,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-68ff671b",
@@ -25862,12 +26023,14 @@
    "type": "신용",
    "annual_fee": 22000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "해외 1% 할인",
+    "전가맹점 적립 0.7% 포인트 적립"
    ],
    "categories": [
-    "여행/항공"
+    "해외",
+    "전가맹점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25880,12 +26043,13 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통·통신요금·편의점·카페·영화 캐시백",
+    "생활서비스 최대 5천원 캐시백"
    ],
    "categories": [
-    "생활/적립"
+    "생활서비스"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25898,12 +26062,13 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통·통신요금·편의점·카페·영화 캐시백",
+    "생활서비스 최대 5천원 캐시백"
    ],
    "categories": [
-    "생활/적립"
+    "생활서비스"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25916,12 +26081,13 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통·통신요금·편의점·카페·영화 캐시백",
+    "생활서비스 최대 5천원 캐시백"
    ],
    "categories": [
-    "생활/적립"
+    "생활서비스"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25934,12 +26100,13 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통·통신요금·편의점·카페·영화 캐시백",
+    "생활서비스 최대 5천원 캐시백"
    ],
    "categories": [
-    "생활/적립"
+    "생활서비스"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25952,12 +26119,13 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통·통신요금·편의점·카페·영화 캐시백",
+    "생활서비스 최대 5천원 캐시백"
    ],
    "categories": [
-    "생활/적립"
+    "생활서비스"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -25986,14 +26154,16 @@
    "name": "신한카드 Hi-Point Plan",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": 20000,
-   "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "annual_fee": 50000,
+   "annual_fee_note": "국내전용 50,000원 / 해외겸용(Master/VISA) 53,000원",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 최대 2% 포인트 적립",
+    "주유 올리브영 30,000포인트 포인트 정액 적립"
    ],
    "categories": [
-    "생활/적립"
+    "전가맹점",
+    "주유"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26016,7 +26186,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-8976431a",
@@ -26035,7 +26205,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-eb6c96d8",
@@ -26044,16 +26214,16 @@
    "type": "신용",
    "annual_fee": 20000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "통신요금 자동납부 월 최대 1만원 결제일 할인",
+    "카카오페이 1만원 이상 결제 시 일 최대 300원 캐시백"
    ],
    "categories": [
-    "통신/구독",
-    "문화/스포츠",
-    "생활/적립"
+    "통신요금",
+    "카카오페이"
    ],
-   "official_url": null,
+   "official_url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1231144_2207.html",
    "source_url": "https://cardtyranno.com/cards-shinhan",
    "status": "current"
   },
@@ -26073,7 +26243,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-3c014ce5",
@@ -26091,7 +26261,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-f546e154",
@@ -26100,13 +26270,14 @@
    "type": "신용",
    "annual_fee": 27000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "할부 최대 40,000원 정액 할인",
+    "주유 리터당 80원 정액 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지"
+    "할부",
+    "주유"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26117,18 +26288,20 @@
    "name": "신한카드 My TeenS(포차코)",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 1000,
+   "annual_fee_note": "국내전용 1,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "GS25 행사상품 할인 및 GS&POINT 적립",
+    "이용금액별 GS25 기프티콘 서비스"
    ],
    "categories": [
-    "생활/적립"
+    "GS25",
+    "이용금액별"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-b8ef5164",
@@ -26137,12 +26310,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "해외 1.3% 포인트 적립"
    ],
    "categories": [
-    "여행/항공"
+    "해외"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26155,12 +26328,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "해외 1.3% 포인트 적립"
    ],
    "categories": [
-    "여행/항공"
+    "해외"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26175,10 +26348,12 @@
    "annual_fee_note": "카드바라 목록 기준",
    "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 GS25·CU·세븐일레븐·이마트24 10% 포인트 적립",
+    "카페 10% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "편의점",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26189,36 +26364,40 @@
    "name": "신한카드 Pick E 체크 캐릭터형(가비지타임)",
    "issuer": "신한카드",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 GS25·CU·세븐일레븐·이마트24 10% 포인트 적립",
+    "카페 10% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "편의점",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-e1323dca",
    "name": "신한카드 Pick E 체크 캐릭터형(신의탑)",
    "issuer": "신한카드",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 GS25·CU·세븐일레븐·이마트24 10% 포인트 적립",
+    "카페 10% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "편의점",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-164996c3",
@@ -26227,12 +26406,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 GS25·CU·세븐일레븐·이마트24 10% 포인트 적립",
+    "카페 10% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "편의점",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26243,36 +26424,40 @@
    "name": "신한카드 Pick E 체크 캐릭터형(하리보)",
    "issuer": "신한카드",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 GS25·CU·세븐일레븐·이마트24 10% 포인트 적립",
+    "카페 10% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "편의점",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-c9843546",
    "name": "신한카드 Pick E 체크(깨댕이)",
    "issuer": "신한카드",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 GS25·CU·세븐일레븐·이마트24 10% 포인트 적립",
+    "카페 10% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "편의점",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-79154a67",
@@ -26283,10 +26468,12 @@
    "annual_fee_note": "카드바라 목록 기준",
    "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 GS25·CU·세븐일레븐·이마트24 10% 포인트 적립",
+    "카페 10% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "편의점",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26297,18 +26484,20 @@
    "name": "신한카드 Pick I 체크 캐릭터형(가비지타임)",
    "issuer": "신한카드",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 GS25·CU·세븐일레븐·이마트24 10% 포인트 적립",
+    "카페 10% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "편의점",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-a037be0d",
@@ -26317,12 +26506,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 GS25·CU·세븐일레븐·이마트24 10% 포인트 적립",
+    "카페 10% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "편의점",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26335,12 +26526,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 GS25·CU·세븐일레븐·이마트24 10% 포인트 적립",
+    "카페 10% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "편의점",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26351,32 +26544,36 @@
    "name": "신한카드 Pick I 체크(눙눙이)",
    "issuer": "신한카드",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 GS25·CU·세븐일레븐·이마트24 10% 포인트 적립",
+    "카페 10% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "편의점",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-488dcc02",
    "name": "신한카드 Point Plan",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": 20000,
-   "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "annual_fee": 30000,
+   "annual_fee_note": "국내전용 30,000원 / 해외겸용 33,000원",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "해외 1% 포인트 적립",
+    "배달앱 배달의민족·요기요·땡겨요 1,000포인트 포인트 정액 적립"
    ],
    "categories": [
-    "생활/적립"
+    "해외",
+    "배달앱"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26389,12 +26586,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "일상생활비 0.2~1% 적립"
    ],
    "categories": [
-    "생활/적립"
+    "일상생활비"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26407,12 +26604,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "일상생활비 0.2~1% 적립"
    ],
    "categories": [
-    "생활/적립"
+    "일상생활비"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26425,12 +26622,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "일상생활비 0.2~1% 적립"
    ],
    "categories": [
-    "생활/적립"
+    "일상생활비"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26443,14 +26640,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "일상생활비 0.2~1% 적립"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "생활/적립"
+    "일상생활비"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26461,94 +26656,100 @@
    "name": "신한카드 Point Plan(산리오캐릭터즈)",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 20000,
+   "annual_fee_note": "국내전용 30,000원 / 해외겸용 33,000원",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "해외 1% 포인트 적립",
+    "배달앱 배달의민족·요기요·땡겨요 1,000포인트 포인트 정액 적립"
    ],
    "categories": [
-    "생활/적립"
+    "해외",
+    "배달앱"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-84aee421",
    "name": "신한카드 Point Plan(서울시다둥이행복카드)",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 20000,
+   "annual_fee_note": "국내전용 30,000원 / 해외겸용 33,000원",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "해외 1% 포인트 적립",
+    "배달앱 배달의민족·요기요·땡겨요 1,000포인트 포인트 정액 적립"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "생활/적립"
+    "해외",
+    "배달앱"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-61e1733e",
    "name": "신한카드 Point Plan+(그린)",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 30000,
+   "annual_fee_note": "국내전용 30,000원 / 해외겸용 33,000원",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "해외 1% 포인트 적립",
+    "배달앱 배달의민족·요기요·땡겨요 1,000포인트 포인트 정액 적립"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "생활/적립"
+    "해외",
+    "배달앱"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-d6eb16ed",
    "name": "신한카드 Puzzle",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 / 해외겸용(Master) 18,000원",
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "국내 및 해외 이용금액 0.6% 적립",
+    "간편결제 이용 시 0.1% 추가 적립",
+    "선택 서비스팩 추가 적립"
    ],
    "categories": [
-    "생활/적립"
+    "국내",
+    "간편결제",
+    "선택"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-7c12ae94",
    "name": "신한카드 S-Choice (LG/GS/LS/LIG 패밀리카드) 체크",
    "issuer": "신한카드",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 10% 할인(선택형 S-Choice 공통)"
    ],
    "categories": [
-    "제휴/복지"
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-47d08f7b",
@@ -26557,12 +26758,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 10% 할인(선택형 S-Choice 공통)"
    ],
    "categories": [
-    "기타"
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26575,12 +26776,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 0.2% 포인트 적립",
+    "외식 5% 할인"
    ],
    "categories": [
-    "기타"
+    "전가맹점",
+    "외식"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26593,12 +26796,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 0.2% 포인트 적립",
+    "외식 5% 할인"
    ],
    "categories": [
-    "제휴/복지"
+    "전가맹점",
+    "외식"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26611,12 +26816,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 0.2% 포인트 적립",
+    "외식 5% 할인"
    ],
    "categories": [
-    "기타"
+    "전가맹점",
+    "외식"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26629,13 +26836,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 0.2% 포인트 적립",
+    "외식 5% 할인"
    ],
    "categories": [
-    "배달/외식",
-    "카페"
+    "전가맹점",
+    "외식"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26646,14 +26854,16 @@
    "name": "신한카드 Shopping",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": 23000,
-   "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "annual_fee": 20000,
+   "annual_fee_note": "국내전용 20,000원 / 해외겸용(VISA) 23,000원",
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "온라인쇼핑 GS SHOP 10% 할인",
+    "대형마트 이마트·홈플러스·롯데마트 10% 할인"
    ],
    "categories": [
-    "쇼핑/마트"
+    "온라인쇼핑",
+    "대형마트"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26664,37 +26874,40 @@
    "name": "신한카드 Simple Platinum#",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 27000,
+   "annual_fee_note": "국내전용 27,000원 / 해외겸용(VISA/JCB) 30,000원",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전 가맹점 1% 캐시백"
    ],
    "categories": [
-    "프리미엄",
-    "생활/적립"
+    "전"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "current"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-0b0aaa33",
    "name": "신한카드 Simple+",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 10000,
+   "annual_fee_note": "국내전용 10,000원 / 해외겸용(Master/VISA) 13,000원",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전 가맹점 0.7% 캐시백",
+    "이동통신 자동이체 추가 0.7% 캐시백",
+    "Coin-Save 잔돈 할인"
    ],
    "categories": [
-    "생활/적립"
+    "전",
+    "이동통신",
+    "Coin-Save"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-6ad2bbd2",
@@ -26703,13 +26916,13 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "버스·지하철 10% 캐시백",
+    "통신·마트·음식점·병원/약국 10% 캐시백"
    ],
    "categories": [
-    "여행/항공",
-    "생활/적립"
+    "버스·지하철"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26722,13 +26935,13 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "버스·지하철 10% 캐시백",
+    "통신·마트·음식점·병원/약국 10% 캐시백"
    ],
    "categories": [
-    "여행/항공",
-    "생활/적립"
+    "버스·지하철"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26741,13 +26954,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "해외 이용 캐시백(SOL글로벌 계열, 상세 요율 미확인)"
    ],
    "categories": [
-    "여행/항공",
-    "생활/적립"
+    "해외"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26760,13 +26972,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "해외 이용 캐시백(SOL글로벌 계열, 상세 요율 미확인)"
    ],
    "categories": [
-    "여행/항공",
-    "생활/적립"
+    "해외"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26807,7 +27018,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-a2fcced7",
@@ -26825,7 +27036,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-129be81e",
@@ -26843,80 +27054,87 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-f80163fa",
    "name": "신한카드 The BEST-XO",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 297000,
+   "annual_fee_note": "포인트형 국내전용 297,000원/해외겸용 300,000원, 스카이패스형 국내전용 317,000원/해외겸용 320,000원",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "여행·항공 대한항공 1,000원당 0.333마일 마일리지 적립",
+    "할부 1% 포인트 적립"
    ],
    "categories": [
-    "프리미엄"
+    "여행·항공",
+    "할부"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-50860c20",
    "name": "신한카드 The BEST+",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 295000,
+   "annual_fee_note": "국내전용 295,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "여행·항공 대한항공·아시아나 1,000원당 1마일 마일리지 적립",
+    "뷰티·피트니스 10,000원 정액 할인"
    ],
    "categories": [
-    "프리미엄"
+    "여행·항공",
+    "뷰티·피트니스"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-0c2e2dd6",
    "name": "신한카드 The CLASSIC Air",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 147000,
+   "annual_fee_note": "국내전용 147,000원 / 해외겸용(AMEX) 150,000원",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "항공마일리지 적립",
+    "동반자 라운지 입장"
    ],
    "categories": [
-    "여행/항공",
-    "프리미엄"
+    "항공마일리지",
+    "동반자"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-2793f7e6",
    "name": "신한카드 The CLASSIC NEO",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 117000,
+   "annual_fee_note": "국내전용 117,000원 / 해외겸용(Master) 120,000원",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "여행·항공 3% 포인트 적립",
+    "온라인쇼핑 쿠팡 2% 포인트 적립"
    ],
    "categories": [
-    "프리미엄"
+    "여행·항공",
+    "온라인쇼핑"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-c5121a98",
@@ -26934,7 +27152,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-52db2325",
@@ -26952,25 +27170,25 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-448386f0",
    "name": "신한카드 Unboxing",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 32000,
+   "annual_fee_note": "국내전용 32,000원 / 해외겸용(AMEX Platinum) 35,000원",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "언박싱 쇼핑 혜택"
    ],
    "categories": [
-    "생활/적립"
+    "언박싱"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-1ce06f79",
@@ -26979,12 +27197,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 최대 5% 포인트 적립",
+    "해외 1.3% 포인트 적립"
    ],
    "categories": [
-    "여행/항공"
+    "대중교통",
+    "해외"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -26997,12 +27217,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 최대 5% 포인트 적립",
+    "해외 1.3% 포인트 적립"
    ],
    "categories": [
-    "여행/항공"
+    "대중교통",
+    "해외"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -27015,12 +27237,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 최대 5% 포인트 적립",
+    "해외 1.3% 포인트 적립"
    ],
    "categories": [
-    "여행/항공"
+    "대중교통",
+    "해외"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -27033,12 +27257,14 @@
    "type": "신용",
    "annual_fee": 23000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "OTT·디지털구독 30% 포인트 적립",
+    "카페 10% 포인트 적립"
    ],
    "categories": [
-    "생활/적립"
+    "OTT·디지털구독",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -27049,18 +27275,18 @@
    "name": "신한카드 YOLO",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 20% 할인"
    ],
    "categories": [
-    "생활/적립"
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-24989a52",
@@ -27079,16 +27305,16 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-56a410b9",
    "name": "신한투자증권 알파 플러스 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 22000,
+   "annual_fee_note": "국내전용 22,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -27097,7 +27323,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-2ef4a7cb",
@@ -27106,7 +27332,7 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -27122,54 +27348,58 @@
    "name": "싱가포르항공 크리스플라이어 더 베스트 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 247000,
+   "annual_fee_note": "국내전용 247,000원 / 해외겸용(Master) 250,000원",
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "항공마일리지 적립",
+    "항공사 엘리트 멤버십"
    ],
    "categories": [
-    "여행/항공"
+    "항공마일리지",
+    "항공사"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-1c29e804",
    "name": "아디다스 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 27000,
+   "annual_fee_note": "국내전용 27,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 1% 포인트 적립",
+    "뷰티·피트니스 올리브영 5% 할인"
    ],
    "categories": [
-    "쇼핑/마트"
+    "전가맹점",
+    "뷰티·피트니스"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-9b0891aa",
    "name": "아모레퍼시픽 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 17000,
+   "annual_fee_note": "국내전용 17,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "뷰티·피트니스 아모레퍼시픽 12% 포인트 적립"
    ],
    "categories": [
-    "쇼핑/마트"
+    "뷰티·피트니스"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-2c1cf6a2",
@@ -27187,25 +27417,25 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-996c8cae",
    "name": "아시아나 신한카드 Air 1.5",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 43000,
+   "annual_fee_note": "국내전용 43,000원 / 해외겸용(Master Platinum) 45,000원",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "아시아나클럽 마일리지 적립"
    ],
    "categories": [
-    "여행/항공"
+    "아시아나클럽"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-d44a6f49",
@@ -27231,9 +27461,9 @@
    "name": "에스원 안심 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 500000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -27242,26 +27472,29 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-18dd6f1f",
    "name": "여댕냥 PET 신한카드 Point Plan",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 20000,
+   "annual_fee_note": "국내전용 20,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "일상생활비 0.5~3% 적립",
+    "주말 외식비 포인트 적립",
+    "정기결제 자동납부 포인트 적립"
    ],
    "categories": [
-    "제휴/복지",
-    "생활/적립"
+    "일상생활비",
+    "주말",
+    "정기결제"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-4d83e537",
@@ -27270,13 +27503,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "일상생활비 0.2~1% 적립"
    ],
    "categories": [
-    "제휴/복지",
-    "생활/적립"
+    "일상생활비"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -27287,18 +27519,18 @@
    "name": "오아시스 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 20000,
+   "annual_fee_note": "국내전용 20,000원 / 해외겸용(Master) 23,000원",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "오아시스마켓 할인"
    ],
    "categories": [
-    "쇼핑/마트"
+    "오아시스마켓"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-8bb4f605",
@@ -27318,45 +27550,47 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-d9ea3d1f",
    "name": "요기요 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 24000,
+   "annual_fee_note": "국내전용 24,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "배달앱 요기요 20% 할인",
+    "OTT·디지털구독 넷플릭스·유튜브프리미엄 15% 할인"
    ],
    "categories": [
-    "배달/외식",
-    "카페"
+    "배달앱",
+    "OTT·디지털구독"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-8f48b7ab",
    "name": "요기요 신한카드 체크",
    "issuer": "신한카드",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "배달앱 요기요 15% 할인",
+    "카페 이디야 10% 할인"
    ],
    "categories": [
-    "배달/외식",
+    "배달앱",
     "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-d06c990c",
@@ -27374,7 +27608,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-65232d4f",
@@ -27385,11 +27619,12 @@
    "annual_fee_note": "카드바라 목록 기준",
    "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "뷰티·피트니스 박승철헤어스투디오 20% 할인",
+    "외식 아웃백·불고기브라더스 20% 할인"
    ],
    "categories": [
-    "통신/구독",
-    "문화/스포츠"
+    "뷰티·피트니스",
+    "외식"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -27400,18 +27635,18 @@
    "name": "이마트 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 18000,
+   "annual_fee_note": "국내전용 18,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대형마트 이마트·트레이더스·노브랜드 최대 50,000원 정액 할인"
    ],
    "categories": [
-    "쇼핑/마트"
+    "대형마트"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-1472a9a9",
@@ -27430,7 +27665,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-3112c705",
@@ -27456,9 +27691,9 @@
    "name": "장애인 통합복지 신한카드 Lady",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "연회비 없음",
+   "prev_month_min": 300000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -27469,7 +27704,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-6d649987",
@@ -27496,19 +27731,20 @@
    "name": "제주신화월드 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "백화점 최대 15,000원 정액 할인",
+    "대형마트 이마트·홈플러스·롯데마트 10% 할인"
    ],
    "categories": [
-    "여행/항공",
-    "지역"
+    "백화점",
+    "대형마트"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-d46a45c0",
@@ -27528,25 +27764,25 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-72be728c",
    "name": "쥬비스 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 22000,
+   "annual_fee_note": "국내전용 22,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "할부 최대 40,000원 정액 할인"
    ],
    "categories": [
-    "제휴/복지"
+    "할부"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-8b3a24f8",
@@ -27555,12 +27791,12 @@
    "type": "신용",
    "annual_fee": 20000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "온라인쇼핑 15% 포인트 적립"
    ],
    "categories": [
-    "쇼핑/마트"
+    "온라인쇼핑"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -27571,19 +27807,18 @@
    "name": "청년동행 신한카드 B.Big(삑)",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 10000,
+   "annual_fee_note": "국내전용 10,000원 / 해외겸용(VISA) 13,000원",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통·생활 할인(B.Big 기본 혜택)"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지"
+    "대중교통·생활"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-90bef946",
@@ -27594,12 +27829,10 @@
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "Deep Dream 체크 포인트 적립(청년동행 연계)"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "생활/적립"
+    "Deep"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -27612,7 +27845,7 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -27630,46 +27863,45 @@
    "name": "청호나이스 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "렌탈·구독료 렌탈료 월 1만 2천원~3만원 할인 (전월실적 30만원부터)"
    ],
    "categories": [
-    "쇼핑/마트",
-    "렌탈/교육"
+    "렌탈·구독료"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-b1f0ce79",
    "name": "카카오뱅크 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 / 해외겸용(VISA/Master) 18,000원",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "카카오뱅크 연계 캐시백"
    ],
    "categories": [
-    "기타"
+    "카카오뱅크"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-06b12a63",
    "name": "카카오뱅크 신한카드 Time",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -27678,7 +27910,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-bc036d11",
@@ -27687,12 +27919,14 @@
    "type": "신용",
    "annual_fee": 20000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "OTT·디지털구독 네이버플러스·쿠팡 50% 할인",
+    "온라인쇼핑 네이버페이·카카오페이·신한 SOL페이 10% 할인"
    ],
    "categories": [
-    "기타"
+    "OTT·디지털구독",
+    "온라인쇼핑"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -27705,12 +27939,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "쇼핑 카카오페이 2% 포인트 적립",
+    "카페 5% 포인트 적립"
    ],
    "categories": [
-    "기타"
+    "쇼핑",
+    "카페"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -27723,12 +27959,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "쇼핑 카카오페이 2% 포인트 적립",
+    "편의점 5% 포인트 적립"
    ],
    "categories": [
-    "기타"
+    "쇼핑",
+    "편의점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -27750,43 +27988,45 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-0c831187",
    "name": "캐리어 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 30000,
+   "annual_fee_note": "국내전용 30,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "공과금·월세 최대 30,000원 정액 할인"
    ],
    "categories": [
-    "쇼핑/마트"
+    "공과금·월세"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-9e6ebebb",
    "name": "컬리 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 17000,
+   "annual_fee_note": "국내전용 17,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "온라인쇼핑 마켓컬리 7% 포인트 적립",
+    "OTT·디지털구독 마켓컬리 1,900원 정액 할인"
    ],
    "categories": [
-    "쇼핑/마트"
+    "온라인쇼핑",
+    "OTT·디지털구독"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-842b32db",
@@ -27795,13 +28035,12 @@
    "type": "신용",
    "annual_fee": 27000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "렌탈·구독료 렌탈료 월 1만 3천원~3만원 할인 (전월실적 30만원부터)"
    ],
    "categories": [
-    "쇼핑/마트",
-    "렌탈/교육"
+    "렌탈·구독료"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -27812,37 +28051,38 @@
    "name": "코웨이라이프솔루션 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 20000,
+   "annual_fee_note": "국내전용 20,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "렌탈·구독료 렌탈료 할인 (구간별 금액은 카드사 상품 안내에서 확인)"
    ],
    "categories": [
-    "쇼핑/마트",
-    "렌탈/교육"
+    "렌탈·구독료"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-2259631c",
    "name": "탑마트 보너스포인트 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대형마트 1.5% 포인트 적립",
+    "전가맹점 적립 0.5% 포인트 적립"
    ],
    "categories": [
-    "쇼핑/마트"
+    "대형마트",
+    "전가맹점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-20a94cb0",
@@ -27867,9 +28107,9 @@
    "name": "탑마트 보너스포인트 Plus 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 30000,
+   "annual_fee_note": "국내전용 30,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -27878,26 +28118,27 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-997af4a1",
    "name": "투썸플레이스 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 22000,
+   "annual_fee_note": "국내전용 22,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "카페 투썸플레이스 30% 할인",
+    "대중교통 5% 할인"
    ],
    "categories": [
-    "배달/외식",
-    "카페"
+    "카페",
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-137b3b6a",
@@ -27906,13 +28147,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "카페 투썸플레이스 20% 캐시백",
+    "OTT·디지털구독 1,000원 정액 할인"
    ],
    "categories": [
-    "배달/외식",
-    "카페"
+    "카페",
+    "OTT·디지털구독"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -27923,27 +28165,29 @@
    "name": "파인애플 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 12000,
+   "annual_fee_note": "국내전용 12,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "영화·문화 2,000원 정액 할인",
+    "뷰티·피트니스 박준뷰티랩 20% 할인"
    ],
    "categories": [
-    "기타"
+    "영화·문화",
+    "뷰티·피트니스"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-b1f398fe",
    "name": "하이마트 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 25000,
+   "annual_fee_note": "국내전용 25,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 500000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -27952,7 +28196,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-de7ae154",
@@ -27970,26 +28214,27 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-17cbf88f",
    "name": "한화이글스 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 20000,
+   "annual_fee_note": "국내전용 20,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "영화·문화 5,000원 정액 할인",
+    "전가맹점 적립 0.7% 캐시백"
    ],
    "categories": [
-    "통신/구독",
-    "문화/스포츠"
+    "영화·문화",
+    "전가맹점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-12ff7856",
@@ -28000,11 +28245,12 @@
    "annual_fee_note": "카드바라 목록 기준",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "주유 리터당 40원 정액 할인",
+    "자동차 0.5% 포인트 적립"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지"
+    "주유",
+    "자동차"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -28034,9 +28280,9 @@
    "name": "AK PLAZA 신한카드 Plus",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -28045,25 +28291,27 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-40f6b68b",
    "name": "BC 부자되세요 홈쇼핑 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용 7,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "카페 파리바게뜨·뚜레쥬르·던킨 15% 할인",
+    "온라인쇼핑 CJ온스타일·GS SHOP·NS홈쇼핑·롯데홈쇼핑 외 6% 할인"
    ],
    "categories": [
-    "쇼핑/마트"
+    "카페",
+    "온라인쇼핑"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-f6195ae4",
@@ -28072,12 +28320,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "뷰티·피트니스 올리브영 10% 캐시백",
+    "영화·문화 CGV 최대 7,000원 정액 할인"
    ],
    "categories": [
-    "기타"
+    "뷰티·피트니스",
+    "영화·문화"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -28088,18 +28338,20 @@
    "name": "CJ ONE 프리즘 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 20000,
+   "annual_fee_note": "국내전용 20,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "뷰티·피트니스 올리브영 10% 포인트 적립",
+    "영화·문화 뚜레쥬르·CGV·빕스 30% 포인트 적립"
    ],
    "categories": [
-    "기타"
+    "뷰티·피트니스",
+    "영화·문화"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-c3bfba78",
@@ -28119,26 +28371,27 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-5dd67b1f",
    "name": "E1 LPG 화물복지 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "연회비 없음(화물복지 유류구매카드)",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "E1 충전금액 1% 결제일 할인",
+    "화물자동차 유가보조금 지원"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지"
+    "E1",
+    "화물자동차"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-e074936d",
@@ -28156,7 +28409,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-6f6d6e3f",
@@ -28165,14 +28418,14 @@
    "type": "신용",
    "annual_fee": 20000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 0.2% 포인트 적립",
+    "대중교통 1,000원 정액 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "생활/적립"
+    "전가맹점",
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -28195,7 +28448,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-ae10e0f8",
@@ -28206,10 +28459,12 @@
    "annual_fee_note": "카드바라 목록 기준",
    "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 CU 5% 할인",
+    "통신 10% 캐시백"
    ],
    "categories": [
-    "기타"
+    "편의점",
+    "통신"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -28224,10 +28479,12 @@
    "annual_fee_note": "카드바라 목록 기준",
    "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점 GS25 10% 포인트 적립",
+    "온라인쇼핑 GS SHOP 5% 포인트 적립"
    ],
    "categories": [
-    "기타"
+    "편의점",
+    "온라인쇼핑"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -28249,25 +28506,25 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-52d460fa",
    "name": "GS Prime 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 / 해외겸용(VISA) 18,000원",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "GS리테일 제휴 할인"
    ],
    "categories": [
-    "기타"
+    "GS리테일"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-e054e217",
@@ -28285,7 +28542,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-fbd69ea0",
@@ -28312,38 +28569,40 @@
    "name": "GS칼텍스 신한카드 Shine",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용 7,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "주유 GS칼텍스 리터당 60~100원 정액 할인",
+    "대중교통 3~7% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지"
+    "주유",
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-09b4cfe5",
    "name": "GS칼텍스 LPG 화물복지 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "연회비 없음(화물복지 유류구매카드)",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "GS칼텍스 LPG충전소 리터당 40원 결제일 할인",
+    "화물자동차 유가보조금 지원"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지"
+    "GS칼텍스",
+    "화물자동차"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-66f25109",
@@ -28352,12 +28611,12 @@
    "type": "신용",
    "annual_fee": 30000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "일본 3.5%·해외 2%·국내 1% 적립"
    ],
    "categories": [
-    "여행/항공"
+    "일본"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -28380,7 +28639,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-919120f8",
@@ -28399,26 +28658,27 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-8c24b5d7",
    "name": "HD현대오일뱅크 LPG 화물복지 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "연회비 없음(화물복지 유류구매카드)",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "HD현대오일뱅크 LPG 리터당 22원, 화물우대 LPG충전소 리터당 37원 할인",
+    "화물자동차 유가보조금 지원"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지"
+    "HD현대오일뱅크",
+    "화물자동차"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-5db33aa9",
@@ -28429,10 +28689,12 @@
    "annual_fee_note": "카드바라 목록 기준",
    "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "영화·문화 CGV·롯데시네마 최대 5,000원 정액 할인",
+    "통신 LG U+ 5% 할인"
    ],
    "categories": [
-    "기타"
+    "영화·문화",
+    "통신"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -28443,20 +28705,22 @@
    "name": "K-패스 신한카드(경남패스)",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용 7,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 10% 할인",
+    "간편결제 2% 할인",
+    "생활부문 2% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "지역"
+    "대중교통",
+    "간편결제",
+    "생활부문"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-3ff6f701",
@@ -28465,14 +28729,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 10% 할인",
+    "편의점 올리브영 2% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "지역"
+    "대중교통",
+    "편의점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -28483,20 +28747,22 @@
    "name": "K-패스 신한카드(이응패스)",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용 7,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 10% 할인",
+    "간편결제 2% 할인",
+    "생활부문 2% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "지역"
+    "대중교통",
+    "간편결제",
+    "생활부문"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-08a2e928",
@@ -28505,14 +28771,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 10% 할인",
+    "편의점 올리브영 2% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "지역"
+    "대중교통",
+    "편의점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -28525,12 +28791,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 0.2% 포인트 적립",
+    "외식 5% 할인"
    ],
    "categories": [
-    "기타"
+    "전가맹점",
+    "외식"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -28560,19 +28828,18 @@
    "name": "KBO제휴 신한카드 MY KBO",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 11000,
+   "annual_fee_note": "국내전용(UnionPay) 11,000원 / 해외겸용(Master) 14,000원",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "KBO 구단 제휴 혜택"
    ],
    "categories": [
-    "통신/구독",
-    "문화/스포츠"
+    "KBO"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-aec9a471",
@@ -28581,13 +28848,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "통신 KT 최대 5,000원 정액 할인",
+    "편의점 GS25 5% 캐시백"
    ],
    "categories": [
-    "통신/구독",
-    "문화/스포츠"
+    "통신",
+    "편의점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -28598,19 +28866,18 @@
    "name": "KT 으랏차차 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 36000,
+   "annual_fee_note": "국내전용 36,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "통신 최대 33,000원 정액 할인"
    ],
    "categories": [
-    "통신/구독",
-    "문화/스포츠"
+    "통신"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-654e3de6",
@@ -28619,12 +28886,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전가맹점 적립 0.1% 포인트 적립",
+    "대중교통 0.5% 포인트 적립"
    ],
    "categories": [
-    "기타"
+    "전가맹점",
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -28635,9 +28904,9 @@
    "name": "LF SQUARE 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 10000,
+   "annual_fee_note": "국내전용 10,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -28646,7 +28915,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-c7820dbe",
@@ -28665,7 +28934,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-13c5ce9e",
@@ -28684,7 +28953,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-0c825cae",
@@ -28703,7 +28972,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-794f566c",
@@ -28722,15 +28991,15 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-9e9d6a61",
    "name": "LG BEST 모바일 Gold 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 22000,
+   "annual_fee_note": "국내전용 22,000원 기준(해외겸용 미확인)",
    "prev_month_min": null,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
@@ -28740,15 +29009,15 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-cc7d0f46",
    "name": "LG BEST SHOP 486 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 22000,
+   "annual_fee_note": "국내전용 22,000원 기준(해외겸용 미확인)",
    "prev_month_min": null,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
@@ -28758,16 +29027,16 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-efeea542",
    "name": "LG U+ 사장님 통할인 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 35000,
+   "annual_fee_note": "국내전용 35,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 700000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -28778,7 +29047,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-00111cd1",
@@ -28798,7 +29067,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-1e090304",
@@ -28817,7 +29086,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-dde7d83d",
@@ -28837,7 +29106,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-89b03053",
@@ -28856,15 +29125,15 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-6b4e81e0",
    "name": "LG전자 The 베스트케어 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 30000,
+   "annual_fee_note": "국내전용 30,000원 기준(해외겸용 미확인)",
    "prev_month_min": null,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
@@ -28874,26 +29143,25 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-2eee713c",
    "name": "LG트윈스 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 10000,
+   "annual_fee_note": "국내전용 10,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "영화·문화 3,000원 정액 할인"
    ],
    "categories": [
-    "통신/구독",
-    "문화/스포츠"
+    "영화·문화"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-6fc67d5c",
@@ -28902,13 +29170,14 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "영화·문화 3,000원 정액 할인",
+    "배달앱 쿠팡이츠·배달의민족·요기요·땡겨요 최대 5% 포인트 적립"
    ],
    "categories": [
-    "통신/구독",
-    "문화/스포츠"
+    "영화·문화",
+    "배달앱"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -28919,8 +29188,8 @@
    "name": "Mercedes-Benz Avantgarde 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 77000,
+   "annual_fee_note": "국내전용 77,000원 기준(해외겸용 미확인)",
    "prev_month_min": null,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
@@ -28930,15 +29199,15 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-68562239",
    "name": "New LG전자 베스트샵 PLUS 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 10000,
+   "annual_fee_note": "국내전용 10,000원 기준(해외겸용 미확인)",
    "prev_month_min": null,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
@@ -28948,26 +29217,27 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-b1667a56",
    "name": "New T 우주 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 18000,
+   "annual_fee_note": "국내전용 18,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "OTT·디지털구독 100% 할인",
+    "배달앱 10% 할인"
    ],
    "categories": [
-    "통신/구독",
-    "문화/스포츠"
+    "OTT·디지털구독",
+    "배달앱"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-97c66136",
@@ -28976,12 +29246,14 @@
    "type": "신용",
    "annual_fee": 17000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "공과금·월세 1.5% 포인트 적립",
+    "전가맹점 적립 1% 포인트 적립"
    ],
    "categories": [
-    "사업자"
+    "공과금·월세",
+    "전가맹점"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -29004,7 +29276,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-07af2664",
@@ -29023,7 +29295,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-50fa1d27",
@@ -29042,15 +29314,15 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-1ebb89c7",
    "name": "S-OIL LPG 화물복지 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 0,
+   "annual_fee_note": "연회비 없음 추정 금지 - 카드모아 공식 확인 표기라 미확정",
    "prev_month_min": null,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
@@ -29061,7 +29333,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "current"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-be0f6695",
@@ -29072,11 +29344,12 @@
    "annual_fee_note": "카드바라 목록 기준",
    "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "주유 GS칼텍스·HD현대오일뱅크 리터당 70원 정액 할인",
+    "자동차 0.5% 포인트 적립"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지"
+    "주유",
+    "자동차"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -29118,26 +29391,27 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-c86b5328",
    "name": "SK LPG 화물복지 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "연회비 없음(화물복지 유류구매카드)",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "SK LPG 리터당 20원 결제일 할인, 화물우대충전소 리터당 15원 현장할인 추가",
+    "화물자동차 유가보조금 지원"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지"
+    "SK",
+    "화물자동차"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-bf2e3444",
@@ -29156,7 +29430,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-1602ebdc",
@@ -29175,16 +29449,16 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-8bfce66f",
    "name": "SK브로드밴드 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 27000,
+   "annual_fee_note": "국내전용 27,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 300000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -29194,7 +29468,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-e36f49d2",
@@ -29213,7 +29487,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-8837aea3",
@@ -29222,12 +29496,12 @@
    "type": "신용",
    "annual_fee": 25000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "렌탈·구독료 렌탈료 월 1만 2천원~2만 5천원 할인 (전월실적 30만원부터)"
    ],
    "categories": [
-    "기타"
+    "렌탈·구독료"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -29250,7 +29524,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-190e81ce",
@@ -29259,7 +29533,7 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -29286,7 +29560,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-427b9508",
@@ -29295,12 +29569,12 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "일상생활비 0.2~1% 적립"
    ],
    "categories": [
-    "생활/적립"
+    "일상생활비"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
@@ -29311,9 +29585,9 @@
    "name": "SOL메이트 신한카드 SOL Plan+",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": 50000,
-   "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "annual_fee": 30000,
+   "annual_fee_note": "국내전용 30,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 400000,
    "benefits": [
     "혜택 상세 미수집 · 출처 링크에서 확인 필요"
    ],
@@ -29341,45 +29615,45 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-a0f4a8d7",
    "name": "SRT GS칼텍스 신한카드 Shine",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용 7,000원 기준(해외겸용 미확인)",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "주유 GS칼텍스 리터당 60~100원 정액 할인",
+    "대중교통 3~7% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지"
+    "주유",
+    "대중교통"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-769f34f1",
    "name": "T우주 신한카드",
    "issuer": "신한카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 / 해외겸용(Master) 18,000원",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "T우주 구독 할인"
    ],
    "categories": [
-    "통신/구독",
-    "문화/스포츠"
+    "T우주"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-a94194fa",
@@ -29397,7 +29671,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-b7ebede7",
@@ -29415,7 +29689,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-shinhan",
-   "status": "unknown"
+   "status": "active_unverified"
   },
   {
    "card_id": "shinhan-7bbc4b47",
@@ -29426,34 +29700,34 @@
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "O2O 플랫폼 할인"
    ],
    "categories": [
-    "기타"
+    "O2O"
    ],
    "official_url": null,
    "source_url": "https://card.ambitstock.com/issuers/shinhan/",
-   "status": "current"
+   "status": "discontinued"
   },
   {
    "card_id": "shinhan-a636be9d",
    "name": "신한 이응패스 여민전 K-패스 체크카드",
    "issuer": "신한카드",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대중교통 10% 할인",
+    "편의점 올리브영 2% 할인"
    ],
    "categories": [
-    "교통/주유",
-    "정책/복지",
-    "지역"
+    "대중교통",
+    "편의점"
    ],
    "official_url": null,
    "source_url": "https://www.xn--hu1bkkk2mi9o9ti.kr/shinhan-card-modoocard-guide/",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "shinhan-e58d2c61",
@@ -29462,12 +29736,14 @@
    "type": "신용",
    "annual_fee": 7000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "쇼핑 6% 할인",
+    "외식 20% 할인"
    ],
    "categories": [
-    "쇼핑/마트"
+    "쇼핑",
+    "외식"
    ],
    "official_url": null,
    "source_url": "https://card.ambitstock.com/issuers/shinhan/",
@@ -41659,7 +41935,7 @@
  ],
  "collected_at": "2026-12-12",
  "count": 2124,
- "note": "2026-12-12 상세 보완 진행 중: KB·하나·우리·IBK 혜택·연회비·전월실적·발급상태를 공식/비교 출처로 보완했다. 나머지 발급사는 순차 반영한다. 확인 불가 값은 추정하지 않고 null/미수집으로 유지한다.",
+ "note": "2026-12-12 상세 보완 진행 중: KB·하나·우리·IBK·신한 혜택·연회비·전월실적·발급상태를 공식/비교 출처로 보완했다. 나머지 발급사는 순차 반영한다. 확인 불가 값은 추정하지 않고 null/미수집으로 유지한다.",
  "sources": [
   "https://m.card-gorilla.com/contents/detail/2524",
   "https://m.card-gorilla.com/contents/detail/4252",
