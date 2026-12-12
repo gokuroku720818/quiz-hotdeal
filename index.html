@@ -1647,14 +1647,16 @@
   }
 
   /* ── 💳 카드 혜택 검색기 ───────────────────────────────────────────── */
-  /* 탭이 5개가 되어 한 칸이 좁아진다 — 좁은 화면에서는 글자를 줄여 두 줄로 접히게 둔다. */
-  .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  /* 2026-12-12: 탭 6칸(핫딜·실검·커뮤·알짜·카드·깃허브) — 라벨을 짧게 두고 좁은 화면에서는 글자를 더 줄인다. */
+  .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   @media (max-width: 420px) {
     .tab-btn { font-size: 11px; padding: 6px 2px; }
   }
   @media (max-width: 360px) {
     .tab-btn { font-size: 10.5px; letter-spacing: -0.02em; }
   }
+  /* 실검·커뮤는 상단 탭(2번·3번)이 보기를 고르므로, 패널 안 서브탭 줄은 숨긴다(2026-12-12). */
+  .trends-subtabs { display: none; }
 
   .cd-head { margin-bottom: 10px; }
   .cd-title {
@@ -1989,14 +1991,15 @@
   </header>
 
   <nav class="tabs" role="tablist" aria-label="콘텐츠 탭">
-    <button type="button" id="tab-trends" class="tab-btn active" role="tab" aria-selected="true" aria-controls="sec-trends" tabindex="0" data-tab="trends"><span class="tab-ico" aria-hidden="true">📈</span><span class="tab-txt">실검·커뮤 TOP10</span></button>
-    <button type="button" id="tab-deal" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-deal" tabindex="-1" data-tab="deal"><span class="tab-ico" aria-hidden="true">🔥</span><span class="tab-txt">쿠팡 핫딜</span></button>
-    <button type="button" id="tab-alzza" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-alzza" tabindex="-1" data-tab="alzza"><span class="tab-ico" aria-hidden="true">💎</span><span class="tab-txt">자동화불가 알짜</span></button>
-    <button type="button" id="tab-cards" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-cards" tabindex="-1" data-tab="cards"><span class="tab-ico" aria-hidden="true">💳</span><span class="tab-txt">카드 검색기</span></button>
-    <button type="button" id="tab-github" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-github" tabindex="-1" data-tab="github"><span class="tab-ico" aria-hidden="true">⭐</span><span class="tab-txt">깃허브 TOP5</span></button>
+    <button type="button" id="tab-deal" class="tab-btn active" role="tab" aria-selected="true" aria-controls="sec-deal" tabindex="0" data-tab="deal"><span class="tab-ico" aria-hidden="true">🔥</span><span class="tab-txt">핫딜</span></button>
+    <button type="button" id="tab-trends" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-trends" tabindex="-1" data-tab="trends"><span class="tab-ico" aria-hidden="true">📈</span><span class="tab-txt">실검</span></button>
+    <button type="button" id="tab-comm" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-trends" tabindex="-1" data-tab="comm"><span class="tab-ico" aria-hidden="true">💬</span><span class="tab-txt">커뮤</span></button>
+    <button type="button" id="tab-alzza" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-alzza" tabindex="-1" data-tab="alzza"><span class="tab-ico" aria-hidden="true">💎</span><span class="tab-txt">알짜</span></button>
+    <button type="button" id="tab-cards" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-cards" tabindex="-1" data-tab="cards"><span class="tab-ico" aria-hidden="true">💳</span><span class="tab-txt">카드</span></button>
+    <button type="button" id="tab-github" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-github" tabindex="-1" data-tab="github"><span class="tab-ico" aria-hidden="true">⭐</span><span class="tab-txt">깃허브</span></button>
   </nav>
 
-  <section class="section active" id="sec-trends" role="tabpanel" aria-labelledby="tab-trends">
+  <section class="section" id="sec-trends" role="tabpanel" aria-labelledby="tab-trends">
     <div class="trends-subtabs" role="tablist" aria-label="실시간 트렌드 보기 전환">
       <button type="button" id="subtab-keywords" class="trends-subtab-btn active" role="tab" aria-selected="true" data-subtab="keywords">🔥 실시간 검색어 TOP 10</button>
       <button type="button" id="subtab-community" class="trends-subtab-btn" role="tab" aria-selected="false" data-subtab="community">💬 핫한 커뮤글 TOP 10</button>
@@ -2431,7 +2434,7 @@
     </div>
   </section>
 
-  <section class="section" id="sec-deal" role="tabpanel" aria-labelledby="tab-deal">
+  <section class="section active" id="sec-deal" role="tabpanel" aria-labelledby="tab-deal">
     <div class="affiliate-banner" role="note" aria-label="쿠팡 파트너스 대가성 문구">
       <span class="affiliate-banner-badge" aria-hidden="true">📢</span>
       <p class="affiliate-banner-text">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -5210,6 +5213,8 @@
   }
 
   function switchTab(name) {
+    // 상단 탭(2026-12-12): 핫딜 → 실검 → 커뮤. '커뮤'는 실검과 같은 패널(#sec-trends)의 다른 보기다.
+    var sectionName = name === "comm" ? "trends" : name;
     var on = document.querySelector('button[data-tab="' + name + '"]');
     if (!on) { return; }
     document.querySelectorAll("button[data-tab]").forEach(function (b) {
@@ -5221,10 +5226,11 @@
       }
     });
     document.querySelectorAll(".section").forEach(function (sec) {
-      sec.classList.toggle("active", sec.id === "sec-" + name);
+      sec.classList.toggle("active", sec.id === "sec-" + sectionName);
     });
-    if (name === "trends" && !trendsLoadedOnce) {
-      loadTrends(false);
+    if (name === "trends" || name === "comm") {
+      switchTrendsSubtab(name === "comm" ? "community" : "keywords");
+      if (!trendsLoadedOnce) { loadTrends(false); }
     }
     if (name === "cards" && typeof window.__cdOnTabOpen === "function") {
       window.__cdOnTabOpen();
@@ -5241,9 +5247,9 @@
     }
   }
 
-  // 기본 활성 탭은 실시간 검색어·커뮤글(trends)이다. 탭 상태를 저장하지 않으므로
-  // 새로고침·재실행해도 첫 화면에는 항상 실검·커뮤 TOP10이 뜬다.
-  var DEFAULT_TAB = "trends";
+  // 기본 활성 탭은 쿠팡 핫딜(deal)이다(2026-12-12 지우 님 지시: 핫딜 → 실검 → 커뮤).
+  // 탭 상태를 저장하지 않으므로 새로고침·재실행해도 첫 화면에는 항상 핫딜이 뜬다.
+  var DEFAULT_TAB = "deal";
   function initDefaultTab() {
     var current = document.querySelector(".tabs .tab-btn.active");
     if (current && current.getAttribute("data-tab") === DEFAULT_TAB) { return; }
@@ -5925,6 +5931,6 @@
 </div>
 <!-- 스크립트 주소에 버전을 붙여 둔다: Pages 가 max-age=600 으로 캐시해, 배포 뒤에도 브라우저가
      옛 web.js 를 최대 10분 계속 쓰는 일을 막는다. web.js 를 고치면 이 v 값도 같이 올린다. -->
-<script src="./web/web.js?v=20261212d"></script>
+<script src="./web/web.js?v=20261212e"></script>
 </body>
 </html>

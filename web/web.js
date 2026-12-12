@@ -781,10 +781,16 @@
   }
 
   /* ── 2-3) 실검(trends.json) — 페이지의 실검 탭을 깨워 로드시킨다 ────── */
+  /* 2026-12-12: 첫 화면은 핫딜 탭이다. 실검 탭을 눌러 데이터를 받게 한 뒤,
+     곧바로 기본 탭(핫딜)으로 되돌려 화면이 실검에 머무르지 않게 한다. */
   function kickTrends() {
     var tab = $("tab-trends");
     if (!tab) { return; }
     try { tab.click(); } catch (e) { /* 무시 */ }
+    var defaultTab = $("tab-deal");
+    if (defaultTab) {
+      try { defaultTab.click(); } catch (e) { /* 무시 */ }
+    }
   }
 
   /* ── 3) 홈 화면 추가(PWA) ──────────────────────────────────────────── */
