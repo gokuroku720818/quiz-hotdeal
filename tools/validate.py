@@ -190,6 +190,28 @@ def validate_feed_json(report: ValidationReport) -> dict | None:
                 report.fail(f"feed.json: hotdeals[{idx}] ({did}) render_static=True but no render object")
             if not URL_RE.match(str(d.get("partners_url") or "")):
                 report.fail(f"feed.json: hotdeals[{idx}] ({did}) render_static=True but partners_url invalid")
+            # User rule 2026-12-12: every published hotdeal must carry price-history
+            # gauge data (min/avg/max labels + render.gauge). gauge: null is banned.
+            gauge = (d.get("render") or {}).get("gauge") if isinstance(d.get("render"), dict) else None
+            if not isinstance(gauge, dict):
+                report.fail(
+                    f"feed.json: hotdeals[{idx}] ({did}) render.gauge required "
+                    "(price-history gauge mandatory, gauge: null banned)"
+                )
+            else:
+                for field in ("head_title", "head_now", "aria_label", "pin_left", "src"):
+                    if not str(gauge.get(field) or "").strip():
+                        report.fail(f"feed.json: hotdeals[{idx}] ({did}) render.gauge.{field} required")
+                labels = gauge.get("labels")
+                if (
+                    not isinstance(labels, list)
+                    or len(labels) != 3
+                    or any(not str(label or "").strip() for label in labels)
+                ):
+                    report.fail(
+                        f"feed.json: hotdeals[{idx}] ({did}) render.gauge.labels must be "
+                        "3 non-empty labels (min/avg/max)"
+                    )
         elif not d.get("render_exclude_reason"):
             report.warn(f"feed.json: hotdeals[{idx}] ({did}) render_static=False without render_exclude_reason")
 

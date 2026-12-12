@@ -24,6 +24,7 @@
 1. **feed**: `render_static`(bool)+`render` 객체(배지·flame·gauge 구조화 필드·hint·ship_note·detail_toggle·title 오버라이드)를 feed.json에 역추출 마이그레이션 완료. 렌더러 vs 기존 48장 바이트 대조: 루트·1번방은 엔티티 정규화(`'`·`&`)만, 2번방은 구형 마크업(h3.q-title·del.deal-origin) 정규화 추가 — 전부 보이는 차이 없음(CSS 실측). card-* 3건은 `render_static: false`+제외 사유 명시. 핫딜 추가·수정·하차는 feed.json만 고치고 `python3 tools/build.py --sections feed` 실행 후 validate 통과시켜 한 커밋으로 푸시한다. FALLBACK_FEED는 DOM 미실측이라 휴면 유지. 퀴즈 기능은 2026-12-12 제거됨(feed.json quizzes 키·빌드/검증 퀴즈 코드 삭제, validate가 재유입 차단).
 2. **cards**: 미니앱 cards-data는 별도 파일 `cards-data.js`로 분리됐다(2026-12-12, `tools/build_cards_data.py`가 `cards.json`에서 생성, 위치 배열 레코드·URL 필드 제외로 1.6MB→약 0.8MB, 카드 탭 첫 진입 시 지연 로딩). HTML 인라인 `GEN:CARDS_DATA` 마커는 여전히 삽입 금지. `cards.json` 수정 시 생성기를 다시 돌려 두 `cards-data.js`를 같은 커밋에 포함한다(validate.py가 불일치 시 푸시 차단). 루트 정적 카드 55장 빌드는 Phase 2 유지.
 3. 연회비/전월실적 미확인 값은 `null` 유지. 추정 금지 (validate.py가 타입·플레이스홀더 검사).
+4. **시세 그래프 필수 (2026-12-12 대표님 지시)**: 게시되는 모든 핫딜(`render_static: true`)은 시세 그래프 데이터(최저·평균·최고 라벨 + `render.gauge`의 head_title/head_now/aria_label/pin_left/labels[3]/src)를 반드시 단다. `gauge: null` 게시는 금지하며 validate.py가 누락 시 푸시를 차단한다. 시세 실측이 안 되면 게시하지 않는다(추정 금지). 카드 리워드 등 `render_static: false` 제외 건은 대상이 아니다.
 
 ## 2. 푸시 경로 (승인 카드 0회)
 
