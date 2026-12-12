@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>🔥 오늘의 실시간검색어 &amp; 커뮤니티베스트탑20</title>
+<title>🔥 오늘의 실시간검색어 &amp; 커뮤니티베스트탑20 (2번방)</title>
 <style>
   :root {
     --bg: #F4F6FA;
@@ -11,18 +11,20 @@
     --surface-sub: #F8FAFC;
     --text: #191F28;
     --text-sub: #4E5968;
-    --text-muted: #6B7684;
+    --text-muted: #596573; /* 흰 배경 5.9:1 — WCAG AA */
     --border: #E5E8EB;
-    --blue: #3182F6;
+    --blue: #1B64DA;        /* 파랑 글자/배지 — 4.8:1 이상 */
+    --blue-solid: #1B64DA;  /* 흰 글자를 얹는 채움 배경 — 5.4:1 */
     --blue-bg: #EBF3FE;
-    --red: #F04452;
+    --red: #C81E2E;         /* 빨강 글자/배지 — 5.0:1 이상 */
+    --red-solid: #C81E2E;   /* 흰 글자를 얹는 채움 배경 — 5.7:1 */
     --red-bg: #FEECEE;
-    --green: #059669;
+    --green: #047857;
     --green-solid: #047857;
     --green-bg: #ECFDF5;
-    --amber: #D97706;
+    --amber: #9A4D00;       /* 연한 노랑 배경 위 5.5:1 */
     --amber-bg: #FEF3C7;
-    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --shadow: 0 1px 6px rgba(15, 23, 42, 0.05);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -34,19 +36,34 @@
       --text-muted: #9BA3AF;
       --border: #2C313C;
       --blue: #4593FC;
+      --blue-solid: #2A6AD6; /* 다크에서도 흰 글자 5.0:1 */
       --blue-bg: rgba(49, 130, 246, 0.16);
       --red: #FF5C6C;
+      --red-solid: #C81E2E;
       --red-bg: rgba(240, 68, 82, 0.16);
       --green: #34D399;
       --green-solid: #047857;
       --green-bg: rgba(16, 185, 129, 0.16);
       --amber: #FBBF24;
       --amber-bg: rgba(245, 158, 11, 0.16);
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+      --shadow: 0 1px 8px rgba(0, 0, 0, 0.28);
     }
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* 스크린리더 전용 텍스트 */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  [hidden] { display: none !important; }
   button, a, summary, input, .chip, .tab-btn, .cd-more-btn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   html, body {
@@ -98,8 +115,6 @@
     height: 7px;
     border-radius: 50%;
     background: var(--blue);
-    /* 2026-12-12 성능: 상시 도는 pulse 애니메이션은 웹뷰에서 매 프레임 합성·페인트를 부른다.
-       정지한 점으로 두어도 'LIVE' 표시는 그대로 읽힌다. */
   }
   .updated-at {
     font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
@@ -136,13 +151,13 @@
   }
   .tab-badge {
     position: absolute;
-    top: -3px;
-    right: 2px;
-    font-size: 9px;
+    top: 2px;
+    right: 3px;
+    font-size: 10px;
     font-weight: 800;
     line-height: 1;
     color: #fff;
-    background: var(--red);
+    background: var(--red-solid);
     border-radius: 999px;
     padding: 3px 5px;
     box-shadow: 0 1px 4px rgba(240, 68, 82, 0.4);
@@ -153,13 +168,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     border: none;
     background: transparent;
     color: var(--text-sub);
     font-family: inherit;
     font-size: 12px;
     font-weight: 700;
+    min-height: 52px;
     padding: 7px 3px;
     border-radius: 10px;
     cursor: pointer;
@@ -178,8 +194,11 @@
   }
   .tab-txt { display: block; line-height: 15px; padding-top: 3px; }
   .tab-btn.active {
-    background: var(--blue);
+    background: var(--blue-solid);
     color: #fff;
+  }
+  @media (max-width: 420px) {
+    .tab-btn { font-size: 11px; padding: 6px 2px; }
   }
 
   .section { display: none; }
@@ -283,13 +302,14 @@
   }
   .badge-tier.t1 {
     color: #fff;
-    background: linear-gradient(100deg, #FF2D55 0%, #FF7A18 58%, #FFC300 100%);
-    /* 2026-12-12 성능: 여러 겹 그림자 + 무한 애니메이션(15개 동시) → 한 겹 그림자로 */
-    box-shadow: 0 1px 3px rgba(200, 60, 20, 0.35);
+    /* 흰 글자 대비 4.5:1 이상 (WCAG AA) — 밝은 노랑 끝을 어둡게 조정 */
+    background: linear-gradient(100deg, #C81E36 0%, #C2410C 58%, #A16207 100%);
+    box-shadow: 0 0 0 1px rgba(255, 120, 0, 0.35), 0 1px 4px rgba(255, 77, 28, 0.4);
   }
   .badge-tier.t2 {
     color: #fff;
-    background: linear-gradient(100deg, #EA580C 0%, #D97706 100%);
+    /* 흰 글자 대비 5.2:1 이상 (WCAG AA) */
+    background: linear-gradient(100deg, #C2410C 0%, #9A3412 100%);
     box-shadow: 0 2px 8px rgba(234, 88, 12, 0.32);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
   }
@@ -298,16 +318,33 @@
     background: var(--blue-bg);
     box-shadow: inset 0 0 0 1px rgba(49, 130, 246, 0.28);
   }
-  /* 2026-12-12 성능: 15개 요소가 동시에 돌던 flameGlow 무한 애니메이션 제거(정지 배지). */
   @media (prefers-reduced-motion: reduce) {
     .badge-tier.t1,
     .lowest-flame,
     .live-dot { animation: none; }
-    .to-top { transition: none; }
+    .to-top,
+    .toast,
+    .tab-btn,
+    .deal-link,
+    .deal-copy-btn,
+    .full-btn,
+    .gh-apply-btn,
+    .gh-ask-btn,
+    .chip,
+    .gh-jump-btn,
+    .feed-banner,
+    .card { transition: none; }
+    .deal-link:active,
+    .deal-copy-btn:active,
+    .full-btn:active,
+    .gh-ask-btn:active,
+    .chip:active,
+    .gh-jump-btn:active,
+    .feed-banner:active { transform: none; }
   }
   .card.tier-card-1 {
     border-color: rgba(255, 96, 40, 0.55);
-    box-shadow: 0 1px 6px rgba(255, 90, 20, 0.14);
+    box-shadow: 0 1px 6px rgba(255, 90, 20, 0.16);
   }
 
   /* ── 역대최저 불꽃 강조 ────────────────────── */
@@ -319,10 +356,10 @@
     font-size: 11px;
     font-weight: 800;
     color: #fff;
-    background: linear-gradient(95deg, #FF3B30 0%, #FF8A00 100%);
+    background: linear-gradient(95deg, #C81E1E 0%, #C2410C 100%);
     padding: 2px 8px;
     border-radius: 999px;
-    box-shadow: 0 1px 2px rgba(150, 50, 0, 0.3);
+    box-shadow: 0 1px 4px rgba(255, 100, 0, 0.45);
     white-space: nowrap;
   }
 
@@ -485,7 +522,7 @@
     display: block;
     text-align: center;
     text-decoration: none;
-    background: var(--red);
+    background: var(--red-solid);
     color: #fff;
     border-radius: 11px;
     padding: 12px;
@@ -500,7 +537,9 @@
     color: var(--text);
     font-family: inherit;
     border-radius: 11px;
-    padding: 0 14px;
+    /* '🔗 복사' ↔ '복사됨 ✓' 로 글자가 바뀌어도 폭이 흔들리지 않게 고정 */
+    min-width: 82px;
+    padding: 0 12px;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -553,12 +592,15 @@
     width: 13px;
     height: 13px;
     border-color: #FF4D1C;
-    box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.22), 0 0 12px rgba(255, 90, 31, 0.75);
+    box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.3), 0 1px 4px rgba(255, 90, 31, 0.5);
   }
   .gauge-labels {
     display: flex;
     justify-content: space-between;
-    font-size: 10.5px;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    font-size: 11.5px;
+    line-height: 1.4;
     color: var(--text-muted);
     margin-top: 5px;
   }
@@ -633,6 +675,47 @@
     color: var(--text);
   }
 
+  /* 2번 탭 첫 화면 확보용 - 추가 팁 접기 */
+  .notice-details {
+    margin-top: 8px;
+    border-top: 1px dashed var(--border);
+    padding-top: 2px;
+  }
+  .notice-details > summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    word-break: keep-all;
+  }
+  .notice-details > summary::-webkit-details-marker { display: none; }
+  .notice-details > summary::after {
+    /* 스크린리더가 화살표 글자를 읽지 않도록 텍스트 대신 CSS 삼각형 */
+    content: "";
+    flex-shrink: 0;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid var(--text-muted);
+    margin-left: 2px;
+  }
+  .notice-details[open] > summary::after {
+    border-top: none;
+    border-bottom: 5px solid var(--text-muted);
+  }
+  .notice-details .notice-points {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 4px;
+  }
+
   .notice-key {
     flex: 0 0 auto;
     line-height: 1.5;
@@ -648,8 +731,9 @@
     white-space: pre-wrap;
     word-break: break-word;
     margin: 10px 0 12px;
-    user-select: all;
-    -webkit-user-select: all;
+    /* user-select: all 은 모바일에서 스크롤 터치마다 전체 선택 팝업을 띄운다 — 상단 복사 버튼이 따로 있으니 일반 선택으로 */
+    user-select: text;
+    -webkit-user-select: text;
   }
   .full-btn {
     width: 100%;
@@ -665,17 +749,18 @@
     transition: background 0.15s, transform 0.08s;
   }
   .full-btn:active { transform: scale(0.985); }
-  .full-btn.copied { background: var(--blue); }
+  .full-btn.copied { background: var(--blue-solid); }
 
   .toast {
     position: fixed;
     left: 50%;
-    bottom: calc(20px + env(safe-area-inset-bottom));
+    /* 맨 위로 버튼(높이 44px·bottom 18px)과 겹치지 않게 그 위로 띄운다 */
+    bottom: calc(74px + env(safe-area-inset-bottom));
     transform: translateX(-50%) translateY(16px);
     background: rgba(25, 31, 40, 0.94);
     color: #fff;
     border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
     font-size: 13px;
     font-weight: 600;
     padding: 10px 16px;
@@ -702,7 +787,7 @@
     border: 1px solid var(--border);
     font-weight: 600;
   }
-  .cb-card { border-left: 3px solid var(--blue); }
+  .cb-card { border-left: 3px solid var(--blue); contain-intrinsic-size: auto 330px; }
   .cb-amount {
     display: flex;
     align-items: center;
@@ -721,7 +806,7 @@
     font-size: 10.5px;
     font-weight: 800;
     color: #fff;
-    background: var(--blue);
+    background: var(--blue-solid);
     border-radius: 999px;
     padding: 2px 8px;
     white-space: nowrap;
@@ -740,7 +825,7 @@
   /* D-7 이내 마감 임박 강조 */
   .cb-dday.urgent {
     color: #fff;
-    background: var(--red);
+    background: var(--red-solid);
     box-shadow: 0 2px 8px rgba(240, 68, 82, 0.35);
   }
   .cb-card.deadline-soon {
@@ -756,7 +841,7 @@
     opacity: 0.62;
     border-left-color: var(--border);
   }
-  .cb-card .deal-link { background: var(--blue); }
+  .cb-card .deal-link { background: var(--blue-solid); }
   .cb-note {
     font-size: 11.5px;
     color: var(--text-muted);
@@ -832,6 +917,10 @@
     color: var(--text);
     text-decoration: none;
     word-break: break-all;
+    /* 글자 높이만큼만 잡히던 탭 영역을 44px로 넓힘(레이아웃은 음수 마진으로 상쇄) */
+    display: inline-block;
+    padding: 11px 0;
+    margin: -11px 0;
   }
   .gh-repo-link:hover { text-decoration: underline; }
   .gh-badge {
@@ -894,13 +983,14 @@
     width: 100%;
     border: none;
     border-radius: 10px;
-    background: var(--blue);
+    background: var(--blue-solid);
     color: #fff;
     font-family: inherit;
     font-size: 13px;
     font-weight: 700;
     padding: 11px 10px;
     line-height: 1.35;
+    min-height: 44px;
     letter-spacing: -0.01em;
     word-break: keep-all;
     cursor: pointer;
@@ -919,6 +1009,7 @@
     font-weight: 600;
     padding: 10px;
     line-height: 1.35;
+    min-height: 44px;
     word-break: keep-all;
     cursor: pointer;
     transition: background 0.15s, color 0.15s, border-color 0.15s;
@@ -942,7 +1033,6 @@
     gap: 6px;
     margin-top: 12px;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     padding-bottom: 2px;
   }
@@ -972,7 +1062,13 @@
     margin-top: 20px;
     padding-top: 18px;
     border-top: 1px dashed var(--border);
-    scroll-margin-top: 100px;
+    scroll-margin-top: 116px; /* 스티키 탭바(≈97px)를 넘겨 제목이 가리지 않게 */
+  }
+  /* 필터 바로 아래 첫 블록은 위 점선·여백을 걷어 첫 화면을 살린다 */
+  #gh-sec-trending {
+    margin-top: 6px;
+    padding-top: 4px;
+    border-top: none;
   }
   .gh-block-head { margin-bottom: 12px; }
   .gh-block-title {
@@ -999,7 +1095,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.24);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
     padding: 12px;
     display: flex;
     flex-direction: column;
@@ -1026,7 +1122,7 @@
   .copy-fallback-close {
     align-self: flex-end;
     border: none;
-    background: var(--blue);
+    background: var(--blue-solid);
     color: #fff;
     font-family: inherit;
     font-size: 12.5px;
@@ -1034,6 +1130,10 @@
     padding: 8px 16px;
     border-radius: 8px;
     cursor: pointer;
+  }
+  .copy-fallback-text:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
   }
   .gh-btn {
     display: inline-block;
@@ -1060,12 +1160,14 @@
     display: flex;
     gap: 6px;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     margin: 0 0 12px;
     padding-bottom: 2px;
   }
   .filter-row::-webkit-scrollbar { display: none; }
+  /* 1번 탭 칩이 5개(전체·대란·로켓·로켓직구·신박템)라 390px에서 마지막 칩이 가로 스크롤에 숨어
+     발견되지 않는다 — 이 줄만 두 줄로 접어 모든 칩을 보이게 한다 */
+  #dealFilters { flex-wrap: wrap; row-gap: 6px; }
   .chip {
     flex: 0 0 auto;
     border: 1px solid var(--border);
@@ -1082,11 +1184,62 @@
     transition: background 0.15s, color 0.15s, border-color 0.15s;
   }
   .chip:active { transform: scale(0.97); }
+  .chip[hidden] { display: none !important; }
+  /* 390px에서 칩이 잘려 보이지 않도록 좁은 화면은 두 줄로 흘린다 */
+  @media (max-width: 480px) {
+    #alzzaFilters,
+    #ghFilters {
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
+  }
   .chip.on {
     background: var(--text);
     color: var(--bg);
     border-color: var(--text);
   }
+
+  /* ── 터치 타겟 최소 44px 확보 또는 여백 확대 ── */
+  .chip,
+  .gh-jump-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .gh-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
+    margin: -8px -6px;
+  }
+  .copy-fallback-close { min-height: 44px; }
+
+  /* ── 필터 결과 0건 안내 ─────────────────── */
+  .empty-state {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    padding: 22px 16px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.55;
+    font-weight: 600;
+    color: var(--text-sub);
+    word-break: keep-all;
+  }
+  .empty-state strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .empty-state span { display: block; }
 
   /* ── 인피드 3번 탭 유도 배너 ───────────────── */
   .feed-banner {
@@ -1120,7 +1273,7 @@
   }
   .feed-banner .fb-cta {
     display: inline-block;
-    background: var(--red);
+    background: var(--red-solid);
     color: #fff;
     font-size: 11.5px;
     font-weight: 800;
@@ -1172,7 +1325,7 @@
     font-size: 15px;
     padding: 14px 12px;
     margin-bottom: 12px;
-    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28);
+    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
   }
   .prompt-details {
     margin: 4px 0 10px;
@@ -1196,18 +1349,23 @@
   }
   .prompt-details > summary::-webkit-details-marker { display: none; }
   .prompt-details > summary::after {
-    content: "▾";
-    font-size: 11px;
-    color: var(--text-muted);
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid var(--text-muted);
     flex-shrink: 0;
   }
-  .prompt-details[open] > summary::after { content: "▴"; }
+  .prompt-details[open] > summary::after {
+    border-top: none;
+    border-bottom: 5px solid var(--text-muted);
+  }
   .prompt-details .prompt-pre {
     margin: 0 0 12px;
     font-size: 12px;
     max-height: 320px;
     overflow: auto;
-    -webkit-overflow-scrolling: touch;
   }
 
   /* ── 맨 위로 이동 플로팅 버튼 ───────────────── */
@@ -1225,18 +1383,22 @@
     font-size: 17px;
     font-weight: 800;
     line-height: 1;
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
     cursor: pointer;
     z-index: 110;
     opacity: 0;
     transform: translateY(12px) scale(0.9);
     pointer-events: none;
-    transition: opacity 0.2s, transform 0.2s;
+    /* 숨김 상태에서는 스크린리더·키보드 포커스에도 잡히지 않게 visibility까지 내린다 */
+    visibility: hidden;
+    transition: opacity 0.2s, transform 0.2s, visibility 0s linear 0.2s;
   }
   .to-top.show {
     opacity: 1;
     transform: none;
     pointer-events: auto;
+    visibility: visible;
+    transition: opacity 0.2s, transform 0.2s, visibility 0s linear 0s;
   }
 
   /* ── 대시보드 시간 밑 빠른 버튼 구역 (피클 알림설정 등) ── */
@@ -1611,7 +1773,7 @@
   .room-switch {
     background: var(--blue-bg);
     border: 1px solid var(--border);
-    border-left: 4px solid var(--blue);
+    border-left: 4px solid var(--blue-solid);
     border-radius: 14px;
     padding: 12px 13px 13px;
     margin-bottom: 14px;
@@ -1647,14 +1809,15 @@
     text-decoration: none;
     word-break: keep-all;
     color: #FFFFFF;
+    background: var(--blue-solid);
+    box-shadow: 0 2px 6px rgba(27, 100, 218, 0.22);
   }
-  .room-btn-2 { background: var(--blue); box-shadow: 0 2px 6px rgba(27, 100, 218, 0.22); }
+  .room-btn-2 { background: var(--blue-solid); box-shadow: 0 2px 6px rgba(27, 100, 218, 0.22); }
   .room-btn:active { transform: translateY(1px); }
   @media (max-width: 360px) {
     .room-switch-guide { font-size: 12px; }
     .room-btn { font-size: 11.8px; padding: 8px 3px; }
   }
-  .trend-card[hidden] { display: none !important; }
   /* 핫딜 0건 안내 */
   .deal-empty {
     grid-column: 1 / -1;
@@ -2074,7 +2237,7 @@
     <div class="hero-quick-bar" role="toolbar" aria-label="빠른 메뉴">
       <button type="button" id="tab-pickle" class="hero-quick-btn" role="tab" aria-selected="false" aria-controls="sec-pickle" tabindex="0" data-tab="pickle" aria-label="피클 알림설정"><span class="hq-ico" aria-hidden="true">🤖</span><span class="hq-lbl">알림설정</span></button>
     </div>
-    <h1>🔥 오늘의 실시간검색어 &amp; 커뮤니티베스트탑20</h1>
+    <h1>🔥 오늘의 실시간검색어 &amp; 커뮤니티베스트탑20 (2번방)</h1>
     <p class="hero-desc">역대급 쿠팡 핫딜 · 실시간 검색어 · 직접 챙기는 알짜를 한 화면에.</p>
   </header>
 
@@ -2087,6 +2250,7 @@
     <button type="button" id="tab-github" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-github" tabindex="-1" data-tab="github"><span class="tab-ico" aria-hidden="true">⭐</span><span class="tab-txt">깃허브</span></button>
   </nav>
 
+  <main>
   <section class="section" id="sec-trends" role="tabpanel" aria-labelledby="tab-trends">
     <div class="trends-subtabs" role="tablist" aria-label="실시간 트렌드 보기 전환">
       <button type="button" id="subtab-keywords" class="trends-subtab-btn active" role="tab" aria-selected="true" data-subtab="keywords">🔥 실시간 검색어 TOP 10</button>
@@ -2108,69 +2272,91 @@
         <div class="trend-row">
           <div class="trend-main">
             <span class="trend-rank rank1">1</span>
-            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9B%90%EC%A3%BC%20%EA%B5%AC%EA%B8%80%20%EB%B3%B8%EC%82%AC%20%EC%9E%85%EC%82%AC" target="_blank" rel="noopener noreferrer">이원주 구글 본사 입사</a>
+            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%20%EC%97%B0%EB%B0%A9%EC%A0%95%EB%B6%80%20%EC%85%A7%EB%8B%A4%EC%9A%B4%20%EB%AA%A8%EB%A9%B4" target="_blank" rel="noopener noreferrer">미국 연방정부 셧다운 모면</a>
           </div>
           <div class="trend-badges">
-            <span class="trend-change is-new">NEW</span>
+            <span class="trend-change is-up">&#9650;9</span>
+            <span class="trend-burst">🔥 급상승</span>
             <span class="trend-cat">경제</span>
           </div>
         </div>
-        <p class="trend-summary">이재용 삼성전자 회장의 장녀 이원주 씨가 미국 실리콘밸리 구글 본사에 데이터 사이언티스트로 입사한 것으로 확인됐다.</p>
+        <p class="trend-summary">미 상원이 임시예산안을 극적으로 통과시키면서 연방정부 셧다운 사태를 일단 모면하게 되었다.</p>
         <div class="trend-axes">
           <span class="trend-axis-chip">포털</span>
-          <span class="trend-axis-chip">커뮤니티</span>
           <span class="trend-axis-chip">뉴스</span>
           <span class="trend-axis-chip count">4곳 교차</span>
         </div>
-        <a class="trend-news" href="https://n.news.naver.com/article/081/0003708330?ntype=RANKING" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[네이버 뉴스]</span>이재용 딸 이원주, 구글 본사 입사… ‘美국적포기’ 아들 이지호는 중동 파병 자원</a>
+        <a class="trend-news" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE9MTEJBQjlFejNrQi14VmR2ekp1WDg2bDliYThreDJPalVFU2twejFKaEFNd1VIaHJWZnZGUWo5SEtsa0FwaGdQRDl4UXF0dDhTS21tMXRPdHJfdw?oc=5" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[경향신문]</span>미 상원, 임시예산안 통과···연방정부 셧다운 일단 모면</a>
         <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9B%90%EC%A3%BC%20%EA%B5%AC%EA%B8%80%20%EB%B3%B8%EC%82%AC%20%EC%9E%85%EC%82%AC" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
-          <a class="trend-link-btn" href="https://www.google.com/search?q=%EC%9D%B4%EC%9B%90%EC%A3%BC%20%EA%B5%AC%EA%B8%80%20%EB%B3%B8%EC%82%AC%20%EC%9E%85%EC%82%AC" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
+          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%20%EC%97%B0%EB%B0%A9%EC%A0%95%EB%B6%80%20%EC%85%A7%EB%8B%A4%EC%9A%B4%20%EB%AA%A8%EB%A9%B4" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
+          <a class="trend-link-btn" href="https://www.google.com/search?q=%EB%AF%B8%EA%B5%AD%20%EC%97%B0%EB%B0%A9%EC%A0%95%EB%B6%80%20%EC%85%A7%EB%8B%A4%EC%9A%B4%20%EB%AA%A8%EB%A9%B4" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
         </div>
       </article>
       <article class="trend-card" data-set="keywords">
         <div class="trend-row">
           <div class="trend-main">
             <span class="trend-rank top3">2</span>
-            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%ED%92%80%EB%AC%B4%EC%9B%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C" target="_blank" rel="noopener noreferrer">풀무원 개인정보 유출</a>
+            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%ED%92%80%EB%AC%B4%EC%9B%90%2057%EB%A7%8C%EB%AA%85%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C" target="_blank" rel="noopener noreferrer">풀무원 57만명 개인정보 유출</a>
           </div>
           <div class="trend-badges">
             <span class="trend-change is-new">NEW</span>
             <span class="trend-cat">경제</span>
           </div>
         </div>
-        <p class="trend-summary">풀무원에서 고객 57만 명의 개인정보와 공동현관 비밀번호까지 유출되는 사고가 발생해 경찰과 관계 당국이 경위에 나섰다.</p>
+        <p class="trend-summary">풀무원 고객 57만 명의 개인정보가 유출되었으며 공동현관 비밀번호까지 포함되어 있어 아파트 단지 등 보안 비상이 걸렸다.</p>
         <div class="trend-axes">
           <span class="trend-axis-chip">포털</span>
-          <span class="trend-axis-chip">커뮤니티</span>
           <span class="trend-axis-chip">뉴스</span>
-          <span class="trend-axis-chip count">5곳 교차</span>
+          <span class="trend-axis-chip count">3곳 교차</span>
         </div>
-        <a class="trend-news" href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9CUnNoRTFVRGxHaURJNWYxTmR1TzQ3RlFfZXhpV09GWVVBQUQzekIzUGtsVmN1Y3hRLWdnYXRNMExBci1wM2Z4Vy1td0FlY0VKVUNsZ2dKb3c3UlJ6Sld3d0FjVFBfaC16MVU0S3QybWF1TkVzSVHSAXZBVV95cUxPclUtZjlBY0RRRUo3UUt4QW1iQWdTLTdBUE1FUUJJbjd6S09sMEdKaXZQbll2VElsYTl5dURkaDdUaXpNMFBpLWpfZDBjYmp4ZmFlQldyQ2JvaUd3RDZkZjl4UHVEODV2enZjV1VqdTdsM2p1Q0dR?oc=5" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[MBC 뉴스]</span>풀무원도 고객 개인정보 유출‥공동 현관 비밀번호까지 털려</a>
+        <a class="trend-news" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE94WDdyUEFRTTNtaUw2VTRpbHBBRFFDWnBVY3lKbHBmYjNuNzdsTno3QTZTdklNUWp1aDJxR1JieXdWYVRVMWh1V2NaaVJpNnlpOXJ4bWlaWkViT0E?oc=5" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[KBS 뉴스]</span>풀무원 고객 57만 명 개인정보 유출…공동현관 비밀번호 5,800명 털려</a>
         <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%ED%92%80%EB%AC%B4%EC%9B%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
-          <a class="trend-link-btn" href="https://www.google.com/search?q=%ED%92%80%EB%AC%B4%EC%9B%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
+          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%ED%92%80%EB%AC%B4%EC%9B%90%2057%EB%A7%8C%EB%AA%85%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
+          <a class="trend-link-btn" href="https://www.google.com/search?q=%ED%92%80%EB%AC%B4%EC%9B%90%2057%EB%A7%8C%EB%AA%85%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
         </div>
       </article>
       <article class="trend-card" data-set="keywords">
         <div class="trend-row">
           <div class="trend-main">
             <span class="trend-rank top3">3</span>
-            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5" target="_blank" rel="noopener noreferrer">조희대 대법원장 탄핵</a>
+            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EB%B0%80%EC%9B%8C%ED%82%A4%20%EC%9D%B4%EC%8A%AC%EB%9E%8C%20%EC%82%AC%EC%9B%90%20%EC%B4%9D%EA%B2%A9" target="_blank" rel="noopener noreferrer">밀워키 이슬람 사원 총격</a>
           </div>
           <div class="trend-badges">
-            <span class="trend-change is-up">&#9650;5</span>
+            <span class="trend-change is-new">NEW</span>
             <span class="trend-cat">이슈</span>
           </div>
         </div>
-        <p class="trend-summary">국민의힘이 조희대 대법원장 탄핵 소추에 반발하며 장외투쟁에 돌입했고, 여야 간의 거센 공방과 찬반 여론전이 확산하고 있다.</p>
+        <p class="trend-summary">미국 밀워키의 한 이슬람 사원에서 나치 방탄복을 입은 청년이 무슬림을 겨냥해 총격을 가해 사상자가 발생했다.</p>
+        <div class="trend-axes">
+          <span class="trend-axis-chip">포털</span>
+          <span class="trend-axis-chip">뉴스</span>
+          <span class="trend-axis-chip count">2곳 교차</span>
+        </div>
+        <a class="trend-news" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YVDVTV2FhNFFDbEQ1TjJsT3kwdXdCUmtRaGg0VDFoRjJIdzhlcE1ISUd2ek1XQkJxcU1jRFo2N3VoVGtMTnBBQUxwMFZzbEhhYUlrN3locktndw?oc=5" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[경향신문]</span>‘나치 방탄복’ 입고 총 쏘며 주차장 진입···미 밀워키서 무슬림 겨냥 총격, 21세 청년 사망·19세 용의자도 숨져</a>
+        <div class="trend-actions">
+          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%EB%B0%80%EC%9B%8C%ED%82%A4%20%EC%9D%B4%EC%8A%AC%EB%9E%8C%20%EC%82%AC%EC%9B%90%20%EC%B4%9D%EA%B2%A9" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
+          <a class="trend-link-btn" href="https://www.google.com/search?q=%EB%B0%80%EC%9B%8C%ED%82%A4%20%EC%9D%B4%EC%8A%AC%EB%9E%8C%20%EC%82%AC%EC%9B%90%20%EC%B4%9D%EA%B2%A9" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
+        </div>
+      </article>
+      <article class="trend-card" data-set="keywords">
+        <div class="trend-row">
+          <div class="trend-main">
+            <span class="trend-rank">4</span>
+            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5" target="_blank" rel="noopener noreferrer">조희대 대법원장 탄핵</a>
+          </div>
+          <div class="trend-badges">
+            <span class="trend-change is-down">&#9660;1</span>
+            <span class="trend-cat">이슈</span>
+          </div>
+        </div>
+        <p class="trend-summary">정치권을 중심으로 조희대 대법원장 탄핵 소추를 둘러싼 공방이 격화되는 가운데 학생들과 시민단체들의 시국선언이 이어지고 있다.</p>
         <div class="trend-axes">
           <span class="trend-axis-chip">포털</span>
           <span class="trend-axis-chip">커뮤니티</span>
           <span class="trend-axis-chip">뉴스</span>
-          <span class="trend-axis-chip count">6곳 교차</span>
+          <span class="trend-axis-chip count">5곳 교차</span>
         </div>
-        <a class="trend-news" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFBWZzlid1p6eXdjWFdKdUpMM2NUNTlzNGx3bUF3M1ZZTGhVX0NUWFptZ1ZBV0I0bHFCZzdvM2JVQ1JSM2dqN2ZmLTh5Z1JTVWxuZ3FnNk1FS3pNeWhVd1E?oc=5" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[YTN]</span>헌재, &#x27;탄핵심판&#x27; 본격 착수...변호사가 예측한 시나리오 [이슈톺]</a>
+        <a class="trend-news" href="https://n.news.naver.com/article/081/0003708333?ntype=RANKING" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[네이버 뉴스]</span>고등학생들도 시국선언 “권력 눈치 안 보고 판결하겠나”… 대구과학고 총학생회, ‘조희대 탄핵’에 목소리</a>
         <div class="trend-actions">
           <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
           <a class="trend-link-btn" href="https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
@@ -2179,185 +2365,309 @@
       <article class="trend-card" data-set="keywords">
         <div class="trend-row">
           <div class="trend-main">
-            <span class="trend-rank">4</span>
-            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%9D%98%EC%9B%90%20%EB%85%BC%EB%9E%80" target="_blank" rel="noopener noreferrer">한준호 의원 논란</a>
-          </div>
-          <div class="trend-badges">
-            <span class="trend-change is-down">&#9660;2</span>
-            <span class="trend-cat">이슈</span>
-          </div>
-        </div>
-        <p class="trend-summary">한준호 의원을 둘러싼 라면 관련 풍자 밈 확산과 외교 경력 검증 공방 등 후보자 적합성 논란이 정치권에서 이어지고 있다.</p>
-        <div class="trend-axes">
-          <span class="trend-axis-chip">포털</span>
-          <span class="trend-axis-chip">뉴스</span>
-          <span class="trend-axis-chip count">5곳 교차</span>
-        </div>
-        <a class="trend-news" href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE9oRThGaVloXzJqdHozZFBYYS1KdXpJZldRTmx0dHp1cDQwX3RLeTdDNWJxQS1ScXVtTFNNTlRzY2xDdFp6WHVqSm5EWXdvZnFFNW0ybE9n?oc=5" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[매일경제]</span>“라면 끓이기는 ‘면 조직 연화 공정’”…한준호 논란에 풍자 밈 확산</a>
-        <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%9D%98%EC%9B%90%20%EB%85%BC%EB%9E%80" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
-          <a class="trend-link-btn" href="https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%9D%98%EC%9B%90%20%EB%85%BC%EB%9E%80" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
-        </div>
-      </article>
-      <article class="trend-card" data-set="keywords">
-        <div class="trend-row">
-          <div class="trend-main">
             <span class="trend-rank">5</span>
-            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EA%B9%80%EC%9A%B0%EB%B9%88%20%ED%99%9C%EB%8F%99%20%EB%B3%B5%EA%B7%80" target="_blank" rel="noopener noreferrer">김우빈 활동 복귀</a>
-          </div>
-          <div class="trend-badges">
-            <span class="trend-change is-new">NEW</span>
-            <span class="trend-cat">연예</span>
-          </div>
-        </div>
-        <p class="trend-summary">배우 김우빈이 주요 포털 실검과 트렌드 상위에 오르며 차기작과 근황에 대한 대중의 뜨거운 관심을 모으고 있다.</p>
-        <div class="trend-axes">
-          <span class="trend-axis-chip">포털</span>
-          <span class="trend-axis-chip count">2곳 교차</span>
-        </div>
-        <a class="trend-news" href="https://www.chosun.com/entertainments/broadcast/2026/12/12/GVSDAZRXMRTGENDBMQ3TOMZSGQ/" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[조선일보]</span>김우빈</a>
-        <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%EA%B9%80%EC%9A%B0%EB%B9%88%20%ED%99%9C%EB%8F%99%20%EB%B3%B5%EA%B7%80" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
-          <a class="trend-link-btn" href="https://www.google.com/search?q=%EA%B9%80%EC%9A%B0%EB%B9%88%20%ED%99%9C%EB%8F%99%20%EB%B3%B5%EA%B7%80" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
-        </div>
-      </article>
-      <article class="trend-card" data-set="keywords">
-        <div class="trend-row">
-          <div class="trend-main">
-            <span class="trend-rank">6</span>
-            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EB%B0%A9%ED%83%84%EC%86%8C%EB%85%84%EB%8B%A8%20%ED%88%AC%EC%96%B4%20%EB%A7%A4%EC%B6%9C%201%EC%A1%B0" target="_blank" rel="noopener noreferrer">방탄소년단 투어 매출 1조</a>
-          </div>
-          <div class="trend-badges">
-            <span class="trend-change is-new">NEW</span>
-            <span class="trend-cat">연예</span>
-          </div>
-        </div>
-        <p class="trend-summary">그룹 방탄소년단이 한국 가수 최초로 월드 투어 매출 1조 원을 돌파하며 글로벌 영향력을 다시 한번 입증했다.</p>
-        <div class="trend-axes">
-          <span class="trend-axis-chip">포털</span>
-          <span class="trend-axis-chip count">2곳 교차</span>
-        </div>
-        <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%EB%B0%A9%ED%83%84%EC%86%8C%EB%85%84%EB%8B%A8%20%ED%88%AC%EC%96%B4%20%EB%A7%A4%EC%B6%9C%201%EC%A1%B0" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
-          <a class="trend-link-btn" href="https://www.google.com/search?q=%EB%B0%A9%ED%83%84%EC%86%8C%EB%85%84%EB%8B%A8%20%ED%88%AC%EC%96%B4%20%EB%A7%A4%EC%B6%9C%201%EC%A1%B0" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
-        </div>
-      </article>
-      <article class="trend-card" data-set="keywords">
-        <div class="trend-row">
-          <div class="trend-main">
-            <span class="trend-rank">7</span>
-            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EB%84%A4%ED%83%80%EB%83%90%ED%9B%84%20%EC%8B%A4%EA%B0%81%20%EB%B0%8F%20%EC%A4%91%EB%8F%99%20%EC%A0%95%EC%84%B8" target="_blank" rel="noopener noreferrer">네타냐후 실각 및 중동 정세</a>
-          </div>
-          <div class="trend-badges">
-            <span class="trend-change is-new">NEW</span>
-            <span class="trend-cat">이슈</span>
-          </div>
-        </div>
-        <p class="trend-summary">장기 집권하던 네타냐후 체제가 막을 내리면서 이스라엘 정계와 중동 국제 유가 시장에 큰 폭의 변화와 파장이 일고 있다.</p>
-        <div class="trend-axes">
-          <span class="trend-axis-chip">뉴스</span>
-          <span class="trend-axis-chip count">1곳 교차</span>
-        </div>
-        <a class="trend-news" href="https://news.google.com/rss/articles/CBMingFBVV95cUxOMnBqSzl1SmNfVXZjN3o2QkVqU3ZXeDVvRlRVNWpZZ010RXMzZUhocjJGMVE3QnRTX19yMU90YlNrNFUxaGZxS1RZWHBrQ01rd0VGUWY0UnBoX2VfVDRPaFd0WlFYbXlWcWhKZ3FOdGFFZzBpSWpSUkZ0eGNCOFJhSjQ4ZXZ6RWhZZHFBbldseXFSQmVBVzctNm1PRFM5Zw?oc=5" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[조선일보]</span>전쟁에서 아들 잃은 이스라엘 장군, 전쟁 끝낼 수 있을까...막 내린 네타냐후 시대</a>
-        <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%EB%84%A4%ED%83%80%EB%83%90%ED%9B%84%20%EC%8B%A4%EA%B0%81%20%EB%B0%8F%20%EC%A4%91%EB%8F%99%20%EC%A0%95%EC%84%B8" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
-          <a class="trend-link-btn" href="https://www.google.com/search?q=%EB%84%A4%ED%83%80%EB%83%90%ED%9B%84%20%EC%8B%A4%EA%B0%81%20%EB%B0%8F%20%EC%A4%91%EB%8F%99%20%EC%A0%95%EC%84%B8" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
-        </div>
-      </article>
-      <article class="trend-card" data-set="keywords">
-        <div class="trend-row">
-          <div class="trend-main">
-            <span class="trend-rank">8</span>
-            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EC%84%B8%EA%B3%84%20%EC%B5%9C%EA%B3%A0%EB%A0%B9%EC%9E%90%20%EB%B3%84%EC%84%B8" target="_blank" rel="noopener noreferrer">세계 최고령자 별세</a>
-          </div>
-          <div class="trend-badges">
-            <span class="trend-change is-down">&#9660;4</span>
-            <span class="trend-cat">생활</span>
-          </div>
-        </div>
-        <p class="trend-summary">세계 최고령자로 기네스에 올랐던 에설 케이터럼이 117세를 일기로 별세하며 평생의 삶과 장수 비결이 재조명되고 있다.</p>
-        <div class="trend-axes">
-          <span class="trend-axis-chip">뉴스</span>
-          <span class="trend-axis-chip count">2곳 교차</span>
-        </div>
-        <a class="trend-news" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1JdlpjRjNnZE5vR0ZFa01HajJfaXVkVUVYazFKUXV5cHdHa2hjUUxqQzFORnM4R1dtYXY1anBCU0JzcXVDXzVpZG10c2sycWpoLTVFU2NDWXZvQQ?oc=5" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[경향신문]</span>‘세계 최고령자’ 에설 케이터럼, 117세로 별세…“상대방 말 듣고 나서 내 하고 싶은 대로”</a>
-        <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%EC%84%B8%EA%B3%84%20%EC%B5%9C%EA%B3%A0%EB%A0%B9%EC%9E%90%20%EB%B3%84%EC%84%B8" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
-          <a class="trend-link-btn" href="https://www.google.com/search?q=%EC%84%B8%EA%B3%84%20%EC%B5%9C%EA%B3%A0%EB%A0%B9%EC%9E%90%20%EB%B3%84%EC%84%B8" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
-        </div>
-      </article>
-      <article class="trend-card" data-set="keywords">
-        <div class="trend-row">
-          <div class="trend-main">
-            <span class="trend-rank">9</span>
-            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EC%9A%B0%ED%81%AC%EB%9D%BC%EC%9D%B4%EB%82%98%20%ED%9C%B4%EC%A0%84%20%ED%98%91%EC%83%81" target="_blank" rel="noopener noreferrer">우크라이나 휴전 협상</a>
-          </div>
-          <div class="trend-badges">
-            <span class="trend-change is-new">NEW</span>
-            <span class="trend-cat">이슈</span>
-          </div>
-        </div>
-        <p class="trend-summary">트럼프의 휴전안에 대해 우크라이나와 러시아 양국이 연말 휴전 가능성에 지지 입장을 표명하며 평화 협상 기대감이 커졌다.</p>
-        <div class="trend-axes">
-          <span class="trend-axis-chip">뉴스</span>
-          <span class="trend-axis-chip count">2곳 교차</span>
-        </div>
-        <a class="trend-news" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFBoY1I2S1NOT1ZlLVZuR2RHLWpqNFRFalcyNjZ2SkdpU1VLSHdYTkc2cXhoRTNvY1h1eFE5Yk9adEJmdThDbzE2eE1qUU9PT0xTTjdLbUZ4TzZaVlNIM2fSAWNBVV95cUxOQndNWkI4dVNqZ1BnU29tOUZqWFB2VzFoTzFQU1BzRG1lY2V3aDBiLTRESHRYd1hBY1pfNXVzXzhDQWRsdjdQQjRZUlZiUDROSHFDYmtLNUtpWnhSbGwzVzVwR0U?oc=5" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[BBC]</span>&#x27;연말 휴전 성사될까?&#x27;, 우크라이나와 러시아, 트럼프 휴전안에 지지 표명</a>
-        <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%EC%9A%B0%ED%81%AC%EB%9D%BC%EC%9D%B4%EB%82%98%20%ED%9C%B4%EC%A0%84%20%ED%98%91%EC%83%81" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
-          <a class="trend-link-btn" href="https://www.google.com/search?q=%EC%9A%B0%ED%81%AC%EB%9D%BC%EC%9D%B4%EB%82%98%20%ED%9C%B4%EC%A0%84%20%ED%98%91%EC%83%81" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
-        </div>
-      </article>
-      <article class="trend-card" data-set="keywords">
-        <div class="trend-row">
-          <div class="trend-main">
-            <span class="trend-rank">10</span>
-            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%20%EC%85%A7%EB%8B%A4%EC%9A%B4%20%EC%9E%84%EC%8B%9C%EC%98%88%EC%82%B0%EC%95%88" target="_blank" rel="noopener noreferrer">미국 셧다운 임시예산안</a>
+            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9E%AC%EC%9A%A9%20%EC%9E%A5%EB%85%80%20%EC%9D%B4%EC%9B%90%EC%A3%BC%20%EA%B5%AC%EA%B8%80%20%EC%9E%85%EC%82%AC" target="_blank" rel="noopener noreferrer">이재용 장녀 이원주 구글 입사</a>
           </div>
           <div class="trend-badges">
             <span class="trend-change is-new">NEW</span>
             <span class="trend-cat">경제</span>
           </div>
         </div>
-        <p class="trend-summary">미국 연방정부의 셧다운을 막기 위한 임시예산안 처리를 두고 의회 내 줄다리기와 막판 협상이 급물살을 타고 있다.</p>
+        <p class="trend-summary">이재용 삼성전자 회장의 장녀 이원주 씨가 미국 실리콘밸리 구글 본사에 데이터 사이언티스트로 입사해 화제를 모으고 있다.</p>
+        <div class="trend-axes">
+          <span class="trend-axis-chip">커뮤니티</span>
+          <span class="trend-axis-chip">뉴스</span>
+          <span class="trend-axis-chip count">2곳 교차</span>
+        </div>
+        <a class="trend-news" href="https://n.news.naver.com/article/057/0001982349?ntype=RANKING" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[네이버 뉴스]</span>이재용 장녀 이원주, 구글 데이터 사이언티스트로 입사…미국 본사 출근</a>
+        <div class="trend-actions">
+          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9E%AC%EC%9A%A9%20%EC%9E%A5%EB%85%80%20%EC%9D%B4%EC%9B%90%EC%A3%BC%20%EA%B5%AC%EA%B8%80%20%EC%9E%85%EC%82%AC" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
+          <a class="trend-link-btn" href="https://www.google.com/search?q=%EC%9D%B4%EC%9E%AC%EC%9A%A9%20%EC%9E%A5%EB%85%80%20%EC%9D%B4%EC%9B%90%EC%A3%BC%20%EA%B5%AC%EA%B8%80%20%EC%9E%85%EC%82%AC" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
+        </div>
+      </article>
+      <article class="trend-card" data-set="keywords">
+        <div class="trend-row">
+          <div class="trend-main">
+            <span class="trend-rank">6</span>
+            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EA%B0%95%EA%B8%88%EC%8B%A4%20%EA%B5%AD%EC%A0%95%EC%9B%90%EC%9E%A5%20%ED%9B%84%EB%B3%B4%EC%9E%90%20%EC%B2%AD%EB%AC%B8%ED%9A%8C" target="_blank" rel="noopener noreferrer">강금실 국정원장 후보자 청문회</a>
+          </div>
+          <div class="trend-badges">
+            <span class="trend-change is-new">NEW</span>
+            <span class="trend-cat">이슈</span>
+          </div>
+        </div>
+        <p class="trend-summary">강금실 국정원장 후보자를 둘러싼 인사청문회와 자질 검증 공방이 정치권 안팎에서 치열하게 전개되고 있다.</p>
+        <div class="trend-axes">
+          <span class="trend-axis-chip">뉴스</span>
+          <span class="trend-axis-chip count">2곳 교차</span>
+        </div>
+        <a class="trend-news" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9Ma0t6WlFKcHBQUTB5Q1FBNGVDTTBnRzFjckVxTDRZVWlsWkJidVdTN0FEUE9lazRWMGxON3d3WnhZMXBYQTNlWUVkMnJlZXR1SzhlbERNdnd0ZmttaWfSAWNBVV95cUxOR2NlcERuUVNNOGhJeEoyY0NIZnhtZWRZZnlnV1VhVWFfSDB1VzVCOWtUS29Vby0xNHZoZHBTQWpRTXR6WkZla0ZxX3prSFNqZ3dNWXJnVXVsWE5OdWhkUmdvVVk?oc=5" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[BBC]</span>강금실 국정원장 후보자는 누구? 첫 여성 법무장관부터 인사청문회까지</a>
+        <div class="trend-actions">
+          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%EA%B0%95%EA%B8%88%EC%8B%A4%20%EA%B5%AD%EC%A0%95%EC%9B%90%EC%9E%A5%20%ED%9B%84%EB%B3%B4%EC%9E%90%20%EC%B2%AD%EB%AC%B8%ED%9A%8C" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
+          <a class="trend-link-btn" href="https://www.google.com/search?q=%EA%B0%95%EA%B8%88%EC%8B%A4%20%EA%B5%AD%EC%A0%95%EC%9B%90%EC%9E%A5%20%ED%9B%84%EB%B3%B4%EC%9E%90%20%EC%B2%AD%EB%AC%B8%ED%9A%8C" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
+        </div>
+      </article>
+      <article class="trend-card" data-set="keywords">
+        <div class="trend-row">
+          <div class="trend-main">
+            <span class="trend-rank">7</span>
+            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EB%84%A5%EC%8A%A8%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8%20%EC%86%8C%EC%8B%9D" target="_blank" rel="noopener noreferrer">넥슨라이브 업데이트 소식</a>
+          </div>
+          <div class="trend-badges">
+            <span class="trend-change is-new">NEW</span>
+            <span class="trend-cat">IT</span>
+          </div>
+        </div>
+        <p class="trend-summary">넥슨 주요 게임들의 라이브 방송과 대규모 업데이트 예고 소식이 유저들 사이에서 화제다.</p>
         <div class="trend-axes">
           <span class="trend-axis-chip">포털</span>
-          <span class="trend-axis-chip count">1곳 교차</span>
+          <span class="trend-axis-chip count">2곳 교차</span>
+        </div>
+        <a class="trend-news" href="https://www.koreadaily.com/article/20261210153603470" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[미주중앙일보]</span>넥슨라이브</a>
+        <div class="trend-actions">
+          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%EB%84%A5%EC%8A%A8%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8%20%EC%86%8C%EC%8B%9D" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
+          <a class="trend-link-btn" href="https://www.google.com/search?q=%EB%84%A5%EC%8A%A8%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8%20%EC%86%8C%EC%8B%9D" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
+        </div>
+      </article>
+      <article class="trend-card" data-set="keywords">
+        <div class="trend-row">
+          <div class="trend-main">
+            <span class="trend-rank">8</span>
+            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EC%A0%95%EC%A7%80%EC%84%A0%20%EC%85%B0%ED%94%84%20%ED%99%94%EC%A0%9C" target="_blank" rel="noopener noreferrer">정지선 셰프 화제</a>
+          </div>
+          <div class="trend-badges">
+            <span class="trend-change is-new">NEW</span>
+            <span class="trend-cat">연예</span>
+          </div>
+        </div>
+        <p class="trend-summary">유명 셰프 정지선 관련 소식이 포털 검색어 상위에 오르며 대중의 이목을 사로잡았다.</p>
+        <div class="trend-axes">
+          <span class="trend-axis-chip">포털</span>
+          <span class="trend-axis-chip count">2곳 교차</span>
+        </div>
+        <a class="trend-news" href="https://www.hankyung.com/article/2026121258037" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[한국경제]</span>정지선</a>
+        <div class="trend-actions">
+          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%EC%A0%95%EC%A7%80%EC%84%A0%20%EC%85%B0%ED%94%84%20%ED%99%94%EC%A0%9C" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
+          <a class="trend-link-btn" href="https://www.google.com/search?q=%EC%A0%95%EC%A7%80%EC%84%A0%20%EC%85%B0%ED%94%84%20%ED%99%94%EC%A0%9C" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
+        </div>
+      </article>
+      <article class="trend-card" data-set="keywords">
+        <div class="trend-row">
+          <div class="trend-main">
+            <span class="trend-rank">9</span>
+            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%ED%98%88%EA%B4%80%EC%A2%85%20%EC%A6%9D%EC%83%81%20%EB%B0%8F%20%EC%A0%95%EB%B3%B4" target="_blank" rel="noopener noreferrer">혈관종 증상 및 정보</a>
+          </div>
+          <div class="trend-badges">
+            <span class="trend-change is-new">NEW</span>
+            <span class="trend-cat">생활</span>
+          </div>
+        </div>
+        <p class="trend-summary">포털 실시간 검색어에 오르며 많은 이들의 관심을 끌고 있는 혈관종의 원인과 치료 정보에 대한 관심이 집중됐다.</p>
+        <div class="trend-axes">
+          <span class="trend-axis-chip">포털</span>
+          <span class="trend-axis-chip count">2곳 교차</span>
         </div>
         <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%20%EC%85%A7%EB%8B%A4%EC%9A%B4%20%EC%9E%84%EC%8B%9C%EC%98%88%EC%82%B0%EC%95%88" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
-          <a class="trend-link-btn" href="https://www.google.com/search?q=%EB%AF%B8%EA%B5%AD%20%EC%85%A7%EB%8B%A4%EC%9A%B4%20%EC%9E%84%EC%8B%9C%EC%98%88%EC%82%B0%EC%95%88" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
+          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%ED%98%88%EA%B4%80%EC%A2%85%20%EC%A6%9D%EC%83%81%20%EB%B0%8F%20%EC%A0%95%EB%B3%B4" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
+          <a class="trend-link-btn" href="https://www.google.com/search?q=%ED%98%88%EA%B4%80%EC%A2%85%20%EC%A6%9D%EC%83%81%20%EB%B0%8F%20%EC%A0%95%EB%B3%B4" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
+        </div>
+      </article>
+      <article class="trend-card" data-set="keywords">
+        <div class="trend-row">
+          <div class="trend-main">
+            <span class="trend-rank">10</span>
+            <a class="trend-keyword" href="https://search.naver.com/search.naver?query=%EC%A0%95%EC%B2%AD%EB%9E%98%20%EC%A7%80%EB%8F%84%EB%B6%80%20%EB%B9%84%ED%8C%90%20%EB%B0%9C%EC%96%B8" target="_blank" rel="noopener noreferrer">정청래 지도부 비판 발언</a>
+          </div>
+          <div class="trend-badges">
+            <span class="trend-change is-new">NEW</span>
+            <span class="trend-cat">이슈</span>
+          </div>
+        </div>
+        <p class="trend-summary">더불어민주당 이재명 대표의 화합 당부에도 불구하고 정청래 의원이 지도부를 향해 쓴소리를 내뱉으며 내부 마찰이 노출됐다.</p>
+        <div class="trend-axes">
+          <span class="trend-axis-chip">커뮤니티</span>
+          <span class="trend-axis-chip">뉴스</span>
+          <span class="trend-axis-chip count">2곳 교차</span>
+        </div>
+        <a class="trend-news" href="https://news.google.com/rss/articles/CBMid0FVX3lxTE1mZGdaTEQwLXpqRFpWWE1VRm5OVVZRS3dfUW5aWjBqbi10bnREWHdSa3JNemxXbEVsLTV3S1ZFMldtUHNvemJ5LTdENDExc1R0VXhOZmdPMnBaellqbWMxYWVVYWZ2Mk1zRU85NFhuZ0pabVlSSV800gFmQVVfeXFMUEpZcHc4WG8wNnJaVVhqbVVmOE9tajJwM0xUeGFmUkUxWnVEZFlhaGNaTUJvNkM3V2twREdiSUdMODB2SmRtdmJXbzI4RWhnaXJ0RzA3S3hpUzFJblRWU1oxcXFNN0t3?oc=5" target="_blank" rel="noopener noreferrer"><span class="trend-news-src">[동아일보]</span>李 ‘화합 당부’ 나흘 만에 지도부 비판한 정청래…“뭔가 잘못돼서 바꾸잔 것”</a>
+        <div class="trend-actions">
+          <a class="trend-link-btn primary" href="https://search.naver.com/search.naver?query=%EC%A0%95%EC%B2%AD%EB%9E%98%20%EC%A7%80%EB%8F%84%EB%B6%80%20%EB%B9%84%ED%8C%90%20%EB%B0%9C%EC%96%B8" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>
+          <a class="trend-link-btn" href="https://www.google.com/search?q=%EC%A0%95%EC%B2%AD%EB%9E%98%20%EC%A7%80%EB%8F%84%EB%B6%80%20%EB%B9%84%ED%8C%90%20%EB%B0%9C%EC%96%B8" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>
         </div>
       </article>
       <article class="trend-card" data-set="community" hidden>
         <div class="trend-row">
           <div class="trend-main">
             <span class="trend-rank rank1">1</span>
-            <a class="trend-keyword" href="https://theqoo.net/hot/4434784571" target="_blank" rel="noopener noreferrer">역대급으로 아슬아슬하다는 대한민국 근황</a>
+            <a class="trend-keyword" href="https://gall.dcinside.com/board/view/?id=dcbest&amp;no=487223&amp;_dcbest=1&amp;page=1" target="_blank" rel="noopener noreferrer">인스타 보는데 이게 뭐노 ㅋㅋㅋ</a>
           </div>
           <div class="trend-badges">
-            <span class="trend-cat">이슈</span>
+            <span class="trend-cat">유머</span>
           </div>
         </div>
-        <p class="trend-summary">요즘 국내 분위기가 역대급으로 쫄깃하고 아슬아슬하다는 반응</p>
+        <p class="trend-summary">인스타그램 보다가 현타 온 도파민 폭발 상황</p>
         <div class="trend-axes">
-          <span class="comm-src-chip src-theqoo">더쿠</span>
+          <span class="comm-src-chip src-dcinside">디시인사이드</span>
         </div>
         <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://theqoo.net/hot/4434784571" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+          <a class="trend-link-btn primary" href="https://gall.dcinside.com/board/view/?id=dcbest&amp;no=487223&amp;_dcbest=1&amp;page=1" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
         </div>
       </article>
       <article class="trend-card" data-set="community" hidden>
         <div class="trend-row">
           <div class="trend-main">
             <span class="trend-rank top3">2</span>
-            <a class="trend-keyword" href="https://theqoo.net/hot/4434694104" target="_blank" rel="noopener noreferrer">결혼 못해서 굿하는 45세</a>
+            <a class="trend-keyword" href="https://gall.dcinside.com/board/view/?id=dcbest&amp;no=487215&amp;_dcbest=1&amp;page=1" target="_blank" rel="noopener noreferrer">실트점) 이건 제대로된 암컷이다.</a>
           </div>
           <div class="trend-badges">
             <span class="trend-cat">유머</span>
           </div>
         </div>
-        <p class="trend-summary">결혼을 못 해 결국 굿까지 하게 되었다는 45세의 충격 사연</p>
+        <p class="trend-summary">실시간 트렌드에 올라온 자극적인 드립</p>
+        <div class="trend-axes">
+          <span class="comm-src-chip src-dcinside">디시인사이드</span>
+        </div>
+        <div class="trend-actions">
+          <a class="trend-link-btn primary" href="https://gall.dcinside.com/board/view/?id=dcbest&amp;no=487215&amp;_dcbest=1&amp;page=1" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+        </div>
+      </article>
+      <article class="trend-card" data-set="community" hidden>
+        <div class="trend-row">
+          <div class="trend-main">
+            <span class="trend-rank top3">3</span>
+            <a class="trend-keyword" href="https://gall.dcinside.com/board/view/?id=dcbest&amp;no=487221&amp;_dcbest=1&amp;page=1" target="_blank" rel="noopener noreferrer">싱글벙글 아내가 의심스러워서 조사를 부탁한 남편</a>
+          </div>
+          <div class="trend-badges">
+            <span class="trend-cat">이슈</span>
+          </div>
+        </div>
+        <p class="trend-summary">아내 뒷조사 맡겼다가 충격받은 남편 이야기</p>
+        <div class="trend-axes">
+          <span class="comm-src-chip src-dcinside">디시인사이드</span>
+        </div>
+        <div class="trend-actions">
+          <a class="trend-link-btn primary" href="https://gall.dcinside.com/board/view/?id=dcbest&amp;no=487221&amp;_dcbest=1&amp;page=1" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+        </div>
+      </article>
+      <article class="trend-card" data-set="community" hidden>
+        <div class="trend-row">
+          <div class="trend-main">
+            <span class="trend-rank">4</span>
+            <a class="trend-keyword" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10221428" target="_blank" rel="noopener noreferrer">진급 누락하자 흑화해버린 대리</a>
+          </div>
+          <div class="trend-badges">
+            <span class="trend-cat">생활</span>
+          </div>
+        </div>
+        <p class="trend-summary">회사에서 진급 밀린 대리의 매운맛 복수극</p>
+        <div class="trend-axes">
+          <span class="comm-src-chip src-ppomppu">뽐뿌</span>
+        </div>
+        <div class="trend-actions">
+          <a class="trend-link-btn primary" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10221428" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+        </div>
+      </article>
+      <article class="trend-card" data-set="community" hidden>
+        <div class="trend-row">
+          <div class="trend-main">
+            <span class="trend-rank">5</span>
+            <a class="trend-keyword" href="https://theqoo.net/hot/4434613374" target="_blank" rel="noopener noreferrer">신라호텔 크리스마스 케이크 가격이 무려 60만원 ㄷㄷ</a>
+          </div>
+          <div class="trend-badges">
+            <span class="trend-cat">이슈</span>
+          </div>
+        </div>
+        <p class="trend-summary">입이 떡 벌어지는 초고가 호텔 케이크 논란</p>
+        <div class="trend-axes">
+          <span class="comm-src-chip src-theqoo">더쿠</span>
+        </div>
+        <div class="trend-actions">
+          <a class="trend-link-btn primary" href="https://theqoo.net/hot/4434613374" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+        </div>
+      </article>
+      <article class="trend-card" data-set="community" hidden>
+        <div class="trend-row">
+          <div class="trend-main">
+            <span class="trend-rank">6</span>
+            <a class="trend-keyword" href="https://theqoo.net/hot/4434655899" target="_blank" rel="noopener noreferrer">댓글 약 5천개달린 동생 결혼식 가기위한 141kg 여성 다이어트</a>
+          </div>
+          <div class="trend-badges">
+            <span class="trend-cat">생활</span>
+          </div>
+        </div>
+        <p class="trend-summary">압도적인 댓글 수와 엄청난 스토리를 가진 다이어트 썰</p>
+        <div class="trend-axes">
+          <span class="comm-src-chip src-theqoo">더쿠</span>
+        </div>
+        <div class="trend-actions">
+          <a class="trend-link-btn primary" href="https://theqoo.net/hot/4434655899" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+        </div>
+      </article>
+      <article class="trend-card" data-set="community" hidden>
+        <div class="trend-row">
+          <div class="trend-main">
+            <span class="trend-rank">7</span>
+            <a class="trend-keyword" href="https://mlbpark.donga.com/mp/b.php?id=202612120120615762&amp;p=1&amp;b=bullpen&amp;m=view&amp;select=&amp;query=&amp;subselect=&amp;subquery=&amp;user=&amp;site=donga.com" target="_blank" rel="noopener noreferrer">우울해서 국수 삶은 여자친구.jpg</a>
+          </div>
+          <div class="trend-badges">
+            <span class="trend-cat">유머</span>
+          </div>
+        </div>
+        <p class="trend-summary">여자친구의 독특하고 엉뚱한 우울증 극복법</p>
+        <div class="trend-axes">
+          <span class="comm-src-chip src-mlbpark">엠팍</span>
+        </div>
+        <div class="trend-actions">
+          <a class="trend-link-btn primary" href="https://mlbpark.donga.com/mp/b.php?id=202612120120615762&amp;p=1&amp;b=bullpen&amp;m=view&amp;select=&amp;query=&amp;subselect=&amp;subquery=&amp;user=&amp;site=donga.com" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+        </div>
+      </article>
+      <article class="trend-card" data-set="community" hidden>
+        <div class="trend-row">
+          <div class="trend-main">
+            <span class="trend-rank">8</span>
+            <a class="trend-keyword" href="https://mlbpark.donga.com/mp/b.php?id=202612120120615759&amp;p=1&amp;b=bullpen&amp;m=view&amp;select=&amp;query=&amp;subselect=&amp;subquery=&amp;user=&amp;site=donga.com" target="_blank" rel="noopener noreferrer">친구가 결국 이혼했네요</a>
+          </div>
+          <div class="trend-badges">
+            <span class="trend-cat">이슈</span>
+          </div>
+        </div>
+        <p class="trend-summary">주변 친구의 충격적인 파경 소식과 뒷이야기</p>
+        <div class="trend-axes">
+          <span class="comm-src-chip src-mlbpark">엠팍</span>
+        </div>
+        <div class="trend-actions">
+          <a class="trend-link-btn primary" href="https://mlbpark.donga.com/mp/b.php?id=202612120120615759&amp;p=1&amp;b=bullpen&amp;m=view&amp;select=&amp;query=&amp;subselect=&amp;subquery=&amp;user=&amp;site=donga.com" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+        </div>
+      </article>
+      <article class="trend-card" data-set="community" hidden>
+        <div class="trend-row">
+          <div class="trend-main">
+            <span class="trend-rank">9</span>
+            <a class="trend-keyword" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1054598&amp;vdate=" target="_blank" rel="noopener noreferrer">남편을 성폭행으로 신고했는데 검사 결과 남의 DNA가 ㄷ..</a>
+          </div>
+          <div class="trend-badges">
+            <span class="trend-cat">이슈</span>
+          </div>
+        </div>
+        <p class="trend-summary">막장 드라마보다 더 매운맛인 실제 사건 반전</p>
+        <div class="trend-axes">
+          <span class="comm-src-chip src-bobae">보배드림</span>
+        </div>
+        <div class="trend-actions">
+          <a class="trend-link-btn primary" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1054598&amp;vdate=" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+        </div>
+      </article>
+      <article class="trend-card" data-set="community" hidden>
+        <div class="trend-row">
+          <div class="trend-main">
+            <span class="trend-rank">10</span>
+            <a class="trend-keyword" href="https://theqoo.net/hot/4434694104" target="_blank" rel="noopener noreferrer">결혼 못해서 굿하는 45세..jpg</a>
+          </div>
+          <div class="trend-badges">
+            <span class="trend-cat">유머</span>
+          </div>
+        </div>
+        <p class="trend-summary">결혼이 너무 하고 싶어 굿까지 해버린 45세 썰</p>
         <div class="trend-axes">
           <span class="comm-src-chip src-theqoo">더쿠</span>
         </div>
@@ -2368,242 +2678,80 @@
       <article class="trend-card" data-set="community" hidden>
         <div class="trend-row">
           <div class="trend-main">
-            <span class="trend-rank top3">3</span>
-            <a class="trend-keyword" href="https://theqoo.net/hot/4434667254" target="_blank" rel="noopener noreferrer">재판 졌다고 네가 뭘 알아 XXX…악성민원 앓는 판사들</a>
-          </div>
-          <div class="trend-badges">
-            <span class="trend-cat">이슈</span>
-          </div>
-        </div>
-        <p class="trend-summary">재판 결과에 불복해 판사들에게 쏟아지는 도를 넘은 악성 민원 실태</p>
-        <div class="trend-axes">
-          <span class="comm-src-chip src-theqoo">더쿠</span>
-        </div>
-        <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://theqoo.net/hot/4434667254" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
-        </div>
-      </article>
-      <article class="trend-card" data-set="community" hidden>
-        <div class="trend-row">
-          <div class="trend-main">
-            <span class="trend-rank">4</span>
-            <a class="trend-keyword" href="https://www.clien.net/service/board/park/19306800?od=T31&amp;po=0&amp;category=0&amp;groupCd=" target="_blank" rel="noopener noreferrer">아스트라6.3의 웹툰 그리기 녹화 영상</a>
-          </div>
-          <div class="trend-badges">
-            <span class="trend-cat">IT</span>
-          </div>
-        </div>
-        <p class="trend-summary">각종 커뮤니티에서 순식간에 퍼져나간 최신 AI 웹툰 제작 녹화 영상</p>
-        <div class="trend-axes">
-          <span class="comm-src-chip src-clien">클리앙</span>
-        </div>
-        <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://www.clien.net/service/board/park/19306800?od=T31&amp;po=0&amp;category=0&amp;groupCd=" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
-        </div>
-      </article>
-      <article class="trend-card" data-set="community" hidden>
-        <div class="trend-row">
-          <div class="trend-main">
-            <span class="trend-rank">5</span>
-            <a class="trend-keyword" href="https://gall.dcinside.com/board/view/?id=dcbest&amp;no=487210&amp;_dcbest=1&amp;page=1" target="_blank" rel="noopener noreferrer">조선시대에 태어난 최후의 인류 사망</a>
-          </div>
-          <div class="trend-badges">
-            <span class="trend-cat">유머</span>
-          </div>
-        </div>
-        <p class="trend-summary">싱글벙글 갤러리를 뒤집어놓은 조선시대 출생자 사망 관련 드립</p>
-        <div class="trend-axes">
-          <span class="comm-src-chip src-dcinside">디시인사이드</span>
-        </div>
-        <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://gall.dcinside.com/board/view/?id=dcbest&amp;no=487210&amp;_dcbest=1&amp;page=1" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
-        </div>
-      </article>
-      <article class="trend-card" data-set="community" hidden>
-        <div class="trend-row">
-          <div class="trend-main">
-            <span class="trend-rank">6</span>
-            <a class="trend-keyword" href="https://gall.dcinside.com/board/view/?id=dcbest&amp;no=487190&amp;_dcbest=1&amp;page=1" target="_blank" rel="noopener noreferrer">와들와들 미국, 쿠바 침공 임박</a>
-          </div>
-          <div class="trend-badges">
-            <span class="trend-cat">이슈</span>
-          </div>
-        </div>
-        <p class="trend-summary">국제 정세 긴장감을 유발하며 커뮤니티를 달군 미국과 쿠바 관련 썰</p>
-        <div class="trend-axes">
-          <span class="comm-src-chip src-dcinside">디시인사이드</span>
-        </div>
-        <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://gall.dcinside.com/board/view/?id=dcbest&amp;no=487190&amp;_dcbest=1&amp;page=1" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
-        </div>
-      </article>
-      <article class="trend-card" data-set="community" hidden>
-        <div class="trend-row">
-          <div class="trend-main">
-            <span class="trend-rank">7</span>
-            <a class="trend-keyword" href="https://gall.dcinside.com/board/view/?id=dcbest&amp;no=487164&amp;_dcbest=1&amp;page=1" target="_blank" rel="noopener noreferrer">외국인 재산분할 반반 됨 판례도 있구만</a>
-          </div>
-          <div class="trend-badges">
-            <span class="trend-cat">이슈</span>
-          </div>
-        </div>
-        <p class="trend-summary">주식갤러리에서 화제가 된 국제결혼 및 재산분할 관련 실제 판례</p>
-        <div class="trend-axes">
-          <span class="comm-src-chip src-dcinside">디시인사이드</span>
-        </div>
-        <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://gall.dcinside.com/board/view/?id=dcbest&amp;no=487164&amp;_dcbest=1&amp;page=1" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
-        </div>
-      </article>
-      <article class="trend-card" data-set="community" hidden>
-        <div class="trend-row">
-          <div class="trend-main">
-            <span class="trend-rank">8</span>
-            <a class="trend-keyword" href="https://mlbpark.donga.com/mp/b.php?id=202612120120614988&amp;p=1&amp;b=bullpen&amp;m=view&amp;select=&amp;query=&amp;subselect=&amp;subquery=&amp;user=&amp;site=donga.com" target="_blank" rel="noopener noreferrer">기가막힌 결혼 전 여자 멘트</a>
-          </div>
-          <div class="trend-badges">
-            <span class="trend-cat">이슈</span>
-          </div>
-        </div>
-        <p class="trend-summary">엠팍에서 폭발적인 반응을 얻은 결혼을 앞둔 여자의 레전드 발언</p>
-        <div class="trend-axes">
-          <span class="comm-src-chip src-mlbpark">엠팍</span>
-        </div>
-        <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://mlbpark.donga.com/mp/b.php?id=202612120120614988&amp;p=1&amp;b=bullpen&amp;m=view&amp;select=&amp;query=&amp;subselect=&amp;subquery=&amp;user=&amp;site=donga.com" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
-        </div>
-      </article>
-      <article class="trend-card" data-set="community" hidden>
-        <div class="trend-row">
-          <div class="trend-main">
-            <span class="trend-rank">9</span>
-            <a class="trend-keyword" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10221272" target="_blank" rel="noopener noreferrer">미얀마 여자가 원하는 남자</a>
-          </div>
-          <div class="trend-badges">
-            <span class="trend-cat">이슈</span>
-          </div>
-        </div>
-        <p class="trend-summary">뽐뿌에서 논란과 호기심을 동시에 불러일으킨 미얀마 여성의 이상형 조건</p>
-        <div class="trend-axes">
-          <span class="comm-src-chip src-ppomppu">뽐뿌</span>
-        </div>
-        <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10221272" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
-        </div>
-      </article>
-      <article class="trend-card" data-set="community" hidden>
-        <div class="trend-row">
-          <div class="trend-main">
-            <span class="trend-rank">10</span>
-            <a class="trend-keyword" href="https://www.inven.co.kr/board/webzine/2097/2762600" target="_blank" rel="noopener noreferrer">결국 터지고만 순채씨 매장 근황</a>
-          </div>
-          <div class="trend-badges">
-            <span class="trend-cat">유머</span>
-          </div>
-        </div>
-        <p class="trend-summary">인벤에서 화제 폭발한 이삭토스트 순채효과 매장의 실제 매출 근황</p>
-        <div class="trend-axes">
-          <span class="comm-src-chip src-inven">인벤</span>
-        </div>
-        <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://www.inven.co.kr/board/webzine/2097/2762600" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
-        </div>
-      </article>
-      <article class="trend-card" data-set="community" hidden>
-        <div class="trend-row">
-          <div class="trend-main">
             <span class="trend-rank">11</span>
-            <a class="trend-keyword" href="https://www.inven.co.kr/board/webzine/2097/2762706" target="_blank" rel="noopener noreferrer">파혼하자고 하자 술먹고 죽인 여자</a>
+            <a class="trend-keyword" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1054572&amp;vdate=" target="_blank" rel="noopener noreferrer">(ㅇㅎ) 대기업 때려치고 왁싱샵 차린 21살 사장님</a>
           </div>
           <div class="trend-badges">
             <span class="trend-cat">이슈</span>
           </div>
         </div>
-        <p class="trend-summary">인벤을 충격에 빠뜨린 극단적인 파혼 관련 살인 사건 소식</p>
+        <p class="trend-summary">파격적인 인생 노선 변경을 선택한 젊은 사장</p>
         <div class="trend-axes">
-          <span class="comm-src-chip src-inven">인벤</span>
+          <span class="comm-src-chip src-bobae">보배드림</span>
         </div>
         <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://www.inven.co.kr/board/webzine/2097/2762706" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+          <a class="trend-link-btn primary" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1054572&amp;vdate=" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
         </div>
       </article>
       <article class="trend-card" data-set="community" hidden>
         <div class="trend-row">
           <div class="trend-main">
             <span class="trend-rank">12</span>
-            <a class="trend-keyword" href="https://www.clien.net/service/board/park/19306799?od=T31&amp;po=0&amp;category=0&amp;groupCd=" target="_blank" rel="noopener noreferrer">김민석은 조희대 탄핵으로 본인 사퇴 무마하려 하네요</a>
+            <a class="trend-keyword" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10221280" target="_blank" rel="noopener noreferrer">동양인 살해한 흑인 근황</a>
           </div>
           <div class="trend-badges">
             <span class="trend-cat">이슈</span>
           </div>
         </div>
-        <p class="trend-summary">클리앙에서 정치권의 이슈 물타기를 정조준하며 비판한 게시글</p>
+        <p class="trend-summary">공분과 분노를 자아내는 흉악범의 현재 상황</p>
         <div class="trend-axes">
-          <span class="comm-src-chip src-clien">클리앙</span>
+          <span class="comm-src-chip src-ppomppu">뽐뿌</span>
         </div>
         <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://www.clien.net/service/board/park/19306799?od=T31&amp;po=0&amp;category=0&amp;groupCd=" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+          <a class="trend-link-btn primary" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10221280" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
         </div>
       </article>
       <article class="trend-card" data-set="community" hidden>
         <div class="trend-row">
           <div class="trend-main">
             <span class="trend-rank">13</span>
-            <a class="trend-keyword" href="https://mlbpark.donga.com/mp/b.php?id=202612120120615018&amp;p=1&amp;b=bullpen&amp;m=view&amp;select=&amp;query=&amp;subselect=&amp;subquery=&amp;user=&amp;site=donga.com" target="_blank" rel="noopener noreferrer">한일연방은 일본애들이 반대해서 안됩니다</a>
+            <a class="trend-keyword" href="https://www.ppomppu.co.kr/zboard/view.php?id=stock&amp;no=467427" target="_blank" rel="noopener noreferrer">요즘 투자자들 상태..jpg</a>
           </div>
           <div class="trend-badges">
-            <span class="trend-cat">유머</span>
+            <span class="trend-cat">이슈</span>
           </div>
         </div>
-        <p class="trend-summary">MLBPARK에서 벌어진 한일 연방설에 대한 뼈 때리는 현실 유머</p>
+        <p class="trend-summary">장을 떠나 정신 놓아버린 개미들의 비참한 현실</p>
         <div class="trend-axes">
-          <span class="comm-src-chip src-mlbpark">엠팍</span>
+          <span class="comm-src-chip src-ppomppu">뽐뿌</span>
         </div>
         <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://mlbpark.donga.com/mp/b.php?id=202612120120615018&amp;p=1&amp;b=bullpen&amp;m=view&amp;select=&amp;query=&amp;subselect=&amp;subquery=&amp;user=&amp;site=donga.com" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+          <a class="trend-link-btn primary" href="https://www.ppomppu.co.kr/zboard/view.php?id=stock&amp;no=467427" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
         </div>
       </article>
       <article class="trend-card" data-set="community" hidden>
         <div class="trend-row">
           <div class="trend-main">
             <span class="trend-rank">14</span>
-            <a class="trend-keyword" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10221379" target="_blank" rel="noopener noreferrer">약사가 알려주는 약국 발작버튼</a>
+            <a class="trend-keyword" href="https://mlbpark.donga.com/mp/b.php?id=202612120120615786&amp;p=1&amp;b=bullpen&amp;m=view&amp;select=&amp;query=&amp;subselect=&amp;subquery=&amp;user=&amp;site=donga.com" target="_blank" rel="noopener noreferrer">이게 뭐여 ㅋㅋㅋ</a>
           </div>
           <div class="trend-badges">
-            <span class="trend-cat">유머</span>
+            <span class="trend-cat">스포츠</span>
           </div>
         </div>
-        <p class="trend-summary">약사 커뮤니티 유저들을 단숨에 킹받게 만드는 약국의 실제 발작 포인트</p>
+        <p class="trend-summary">스포츠 경기 중 터진 황당하고 웃긴 순간</p>
         <div class="trend-axes">
-          <span class="comm-src-chip src-ppomppu">뽐뿌</span>
+          <span class="comm-src-chip src-mlbpark">엠팍</span>
         </div>
         <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10221379" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+          <a class="trend-link-btn primary" href="https://mlbpark.donga.com/mp/b.php?id=202612120120615786&amp;p=1&amp;b=bullpen&amp;m=view&amp;select=&amp;query=&amp;subselect=&amp;subquery=&amp;user=&amp;site=donga.com" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
         </div>
       </article>
       <article class="trend-card" data-set="community" hidden>
         <div class="trend-row">
           <div class="trend-main">
             <span class="trend-rank">15</span>
-            <a class="trend-keyword" href="https://www.inven.co.kr/board/webzine/2097/2762556" target="_blank" rel="noopener noreferrer">왁싱샵 사장님 근황</a>
-          </div>
-          <div class="trend-badges">
-            <span class="trend-cat">유머</span>
-          </div>
-        </div>
-        <p class="trend-summary">인벤에서 자극적인 썸네일과 내용으로 조회수를 쓸어 담은 왁싱샵 근황</p>
-        <div class="trend-axes">
-          <span class="comm-src-chip src-inven">인벤</span>
-        </div>
-        <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://www.inven.co.kr/board/webzine/2097/2762556" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
-        </div>
-      </article>
-      <article class="trend-card" data-set="community" hidden>
-        <div class="trend-row">
-          <div class="trend-main">
-            <span class="trend-rank">16</span>
-            <a class="trend-keyword" href="https://www.clien.net/service/board/park/19306801?od=T31&amp;po=0&amp;category=0&amp;groupCd=" target="_blank" rel="noopener noreferrer">풀무원 개인정보 유출</a>
+            <a class="trend-keyword" href="https://www.clien.net/service/board/park/19306818?od=T31&amp;po=0&amp;category=0&amp;groupCd=" target="_blank" rel="noopener noreferrer">대법원장 탄핵 건을 보면서 견제와 개입은 종이 한 장 차이인걸 다시한 번 느낍니다</a>
           </div>
           <div class="trend-badges">
             <span class="trend-cat">이슈</span>
@@ -2613,48 +2761,65 @@
           <span class="comm-src-chip src-clien">클리앙</span>
         </div>
         <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://www.clien.net/service/board/park/19306801?od=T31&amp;po=0&amp;category=0&amp;groupCd=" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+          <a class="trend-link-btn primary" href="https://www.clien.net/service/board/park/19306818?od=T31&amp;po=0&amp;category=0&amp;groupCd=" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+        </div>
+      </article>
+      <article class="trend-card" data-set="community" hidden>
+        <div class="trend-row">
+          <div class="trend-main">
+            <span class="trend-rank">16</span>
+            <a class="trend-keyword" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1054589&amp;vdate=" target="_blank" rel="noopener noreferrer">나도오빠라해주라 입니다</a>
+          </div>
+          <div class="trend-badges">
+            <span class="trend-cat">이슈</span>
+          </div>
+        </div>
+        <div class="trend-axes">
+          <span class="comm-src-chip src-bobae">보배드림</span>
+        </div>
+        <div class="trend-actions">
+          <a class="trend-link-btn primary" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1054589&amp;vdate=" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
         </div>
       </article>
       <article class="trend-card" data-set="community" hidden>
         <div class="trend-row">
           <div class="trend-main">
             <span class="trend-rank">17</span>
-            <a class="trend-keyword" href="https://mlbpark.donga.com/mp/b.php?id=202612120120615021&amp;p=1&amp;b=bullpen&amp;m=view&amp;select=&amp;query=&amp;subselect=&amp;subquery=&amp;user=&amp;site=donga.com" target="_blank" rel="noopener noreferrer">정우영 배구는 별로네요</a>
+            <a class="trend-keyword" href="https://www.clien.net/service/board/park/19306817?od=T31&amp;po=0&amp;category=0&amp;groupCd=" target="_blank" rel="noopener noreferrer">대한항공 T2 라운지는 컵라면이 없네요.</a>
           </div>
           <div class="trend-badges">
             <span class="trend-cat">이슈</span>
           </div>
         </div>
         <div class="trend-axes">
-          <span class="comm-src-chip src-mlbpark">엠팍</span>
+          <span class="comm-src-chip src-clien">클리앙</span>
         </div>
         <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://mlbpark.donga.com/mp/b.php?id=202612120120615021&amp;p=1&amp;b=bullpen&amp;m=view&amp;select=&amp;query=&amp;subselect=&amp;subquery=&amp;user=&amp;site=donga.com" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+          <a class="trend-link-btn primary" href="https://www.clien.net/service/board/park/19306817?od=T31&amp;po=0&amp;category=0&amp;groupCd=" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
         </div>
       </article>
       <article class="trend-card" data-set="community" hidden>
         <div class="trend-row">
           <div class="trend-main">
             <span class="trend-rank">18</span>
-            <a class="trend-keyword" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10221272" target="_blank" rel="noopener noreferrer">미얀마 여자가 원하는 남자</a>
+            <a class="trend-keyword" href="https://www.clien.net/service/board/park/19306816?od=T31&amp;po=0&amp;category=0&amp;groupCd=" target="_blank" rel="noopener noreferrer">애초에 삼하 레버리지 무리수는 왜 두었나 모르겠습니다</a>
           </div>
           <div class="trend-badges">
             <span class="trend-cat">이슈</span>
           </div>
         </div>
         <div class="trend-axes">
-          <span class="comm-src-chip src-ppomppu">뽐뿌</span>
+          <span class="comm-src-chip src-clien">클리앙</span>
         </div>
         <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10221272" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+          <a class="trend-link-btn primary" href="https://www.clien.net/service/board/park/19306816?od=T31&amp;po=0&amp;category=0&amp;groupCd=" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
         </div>
       </article>
       <article class="trend-card" data-set="community" hidden>
         <div class="trend-row">
           <div class="trend-main">
             <span class="trend-rank">19</span>
-            <a class="trend-keyword" href="https://theqoo.net/hot/4434769277" target="_blank" rel="noopener noreferrer">우는 안세영과 같이 우는 기자들ㅠㅠ</a>
+            <a class="trend-keyword" href="https://theqoo.net/hot/4434784571" target="_blank" rel="noopener noreferrer">역대급으로 아슬아슬하다는 대한민국 근황.jpg</a>
           </div>
           <div class="trend-badges">
             <span class="trend-cat">이슈</span>
@@ -2664,30 +2829,31 @@
           <span class="comm-src-chip src-theqoo">더쿠</span>
         </div>
         <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://theqoo.net/hot/4434769277" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+          <a class="trend-link-btn primary" href="https://theqoo.net/hot/4434784571" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
         </div>
       </article>
       <article class="trend-card" data-set="community" hidden>
         <div class="trend-row">
           <div class="trend-main">
             <span class="trend-rank">20</span>
-            <a class="trend-keyword" href="https://www.clien.net/service/board/park/19306798?od=T31&amp;po=0&amp;category=0&amp;groupCd=" target="_blank" rel="noopener noreferrer">우습게 보이는 순간 권력누수가 발생합니다</a>
+            <a class="trend-keyword" href="https://gall.dcinside.com/board/view/?id=dcbest&amp;no=487238&amp;_dcbest=1&amp;page=1" target="_blank" rel="noopener noreferrer">[싱갤] ㅅㄱㅂㄱ 기성품안쓰는 백선생의 피자</a>
           </div>
           <div class="trend-badges">
             <span class="trend-cat">이슈</span>
           </div>
         </div>
         <div class="trend-axes">
-          <span class="comm-src-chip src-clien">클리앙</span>
+          <span class="comm-src-chip src-dcinside">디시인사이드</span>
         </div>
         <div class="trend-actions">
-          <a class="trend-link-btn primary" href="https://www.clien.net/service/board/park/19306798?od=T31&amp;po=0&amp;category=0&amp;groupCd=" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
+          <a class="trend-link-btn primary" href="https://gall.dcinside.com/board/view/?id=dcbest&amp;no=487238&amp;_dcbest=1&amp;page=1" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>
         </div>
       </article>
     </div>
   </section>
 
   <section class="section active" id="sec-deal" role="tabpanel" aria-labelledby="tab-deal">
+    <h2 class="sr-only">쿠팡 핫딜</h2>
     <div class="affiliate-banner" role="note" aria-label="쿠팡 파트너스 대가성 문구">
       <span class="affiliate-banner-badge" aria-hidden="true">📢</span>
       <p class="affiliate-banner-text">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -2743,7 +2909,7 @@
       </article>
       <article class="card" data-tags="hot rocket">
         <div class="card-head"><div><span class="badge badge-tier t1">🔥🔥 62%↓ · 역대 최저가</span><span class="badge badge-deal">생활가전 · 캡슐커피머신</span></div></div>
-        <div class="q-title">돌체구스토 지니오S 베이직 캡슐 커피머신 9784 화이트</div>
+        <h3 class="q-title">돌체구스토 지니오S 베이직 캡슐 커피머신 9784 화이트</h3>
         <div class="deal-price-row"><span class="deal-discount">62%</span><span class="deal-price">48,900원</span><span class="deal-origin">129,000원</span><span class="lowest-flame">🔥🔥 관측 역대최저보다 6.1%↓ · 캡슐머신 최저가</span></div>
         <div class="price-gauge">
           <div class="gauge-head"><span>로우차트 시세 (와우가 3주)</span><span class="gauge-now">와우 역대 최저!</span></div>
@@ -2781,8 +2947,8 @@
       </article>
       <article class="card" data-tags="rocket">
         <div class="card-head"><div><span class="badge badge-tier t2">🔥 67%↓ · 100ml당 187원 동종 최저</span><span class="badge badge-deal">식품 · 차음료</span></div></div>
-        <div class="q-title">맑은내일 양파껍질차 500ml × 24개</div>
-        <div class="deal-price-row"><span class="deal-discount">67%</span><span class="deal-price">22,420원</span><span class="deal-origin">69,600원</span><span class="lowest-flame">🔥 100ml당 187원 · 음료 최저 단가</span></div>
+        <h3 class="q-title">맑은내일 양파껍질차 500ml × 24개</h3>
+        <div class="deal-price-row"><span class="deal-discount">67%</span><span class="deal-price">22,420원</span><del class="deal-origin"><span class="sr-only">정가 </span>69,600원</del><span class="lowest-flame">🔥 100ml당 187원 · 음료 최저 단가</span></div>
         <div class="price-gauge">
           <div class="gauge-head"><span>일반가 시세 (랭킹박스 14일)</span><span class="gauge-now">14일 최저보다 7,380원↓!</span></div>
           <div class="gauge-track" role="img" aria-label="시세 게이지: 최저 29,800원 · 평균 32,644원 · 최고 34,500원 · 현재 와우 22,420원"><span class="gauge-pin pin-hot" style="left: 3.0%"></span></div>
@@ -2800,7 +2966,7 @@
       </article>
       <article class="card" data-tags="hot rocket">
         <div class="card-head"><div><span class="badge badge-tier t1">🔥🔥 50.6%↓ · 역대 최저가</span><span class="badge badge-deal">식품 · 단백질바</span></div></div>
-        <div class="q-title">곰곰 단백질바 600g</div>
+        <h3>곰곰 단백질바 600g</h3>
         <div class="deal-price-row"><span class="deal-discount">50.6%</span><span class="deal-price">9,830원</span><span class="deal-origin">19,900원</span><span class="lowest-flame">🔥🔥 100g당 1,638원 · 동종 최저 단가</span></div>
         <div class="price-gauge">
           <div class="gauge-head"><span>와우가 시세 (일반가 9회 기록)</span><span class="gauge-now">와우 역대 최저!</span></div>
@@ -2819,7 +2985,7 @@
       </article>
       <article class="card" data-tags="hot">
         <div class="card-head"><div><span class="badge badge-tier t1">🔥🔥 역대 최저 (시세 9회)</span><span class="badge badge-deal">식품 · 탄산음료</span></div></div>
-        <div class="q-title">환타 제로 오렌지 350ml × 24캔</div>
+        <h3 class="q-title">환타 제로 오렌지 350ml × 24캔</h3>
         <div class="deal-price-row"><span class="deal-discount">49.4%</span><span class="deal-price">11,890원</span><span class="deal-origin">23,500원</span><span class="lowest-flame">🔥🔥 캔당 496원 · 1L당 1,415원 최저</span></div>
         <div class="price-gauge">
           <div class="gauge-head"><span>와우가 시세 (일반가 9회 기록)</span><span class="gauge-now">와우 역대 최저!</span></div>
@@ -2838,8 +3004,8 @@
       </article>
       <article class="card" data-tags="hot">
         <div class="card-head"><div><span class="badge badge-tier t1">🔥🔥 역대 최저</span><span class="badge badge-deal">식품 · 그래놀라</span></div></div>
-        <div class="q-title">포스트 크랜베리 아몬드 그래놀라 500g × 2개</div>
-        <div class="deal-price-row"><span class="deal-discount">54.2%</span><span class="deal-price">8,160원</span><span class="deal-origin">17,800원</span><span class="lowest-flame">🔥🔥 봉당 4,080원 · kg당 8,160원 최저</span></div>
+        <h3 class="q-title">포스트 크랜베리 아몬드 그래놀라 500g × 2개</h3>
+        <div class="deal-price-row"><span class="deal-discount">54.2%</span><span class="deal-price">8,160원</span><del class="deal-origin"><span class="sr-only">정가 </span>17,800원</del><span class="lowest-flame">🔥🔥 봉당 4,080원 · kg당 8,160원 최저</span></div>
         <div class="price-gauge">
           <div class="gauge-head"><span>일반가 시세 (최근 2회)</span><span class="gauge-now">현재 역대 최저!</span></div>
           <div class="gauge-track" role="img" aria-label="시세 비교: 일반가 9,600원(2회) · 현재 와우 8,160원"><span class="gauge-pin pin-hot" style="left: 3.0%"></span></div>
@@ -2857,18 +3023,18 @@
       </article>
       <article class="card" data-tags="hot rocket">
         <div class="card-head"><div><span class="badge badge-tier t1">🔥🔥 역대 최저 (시세 6회)</span><span class="badge badge-deal">식품 · 통조림</span></div></div>
-        <div class="q-title">칼보 스페인산 올리브오일 참치캔 195g × 6캔</div>
-        <div class="deal-price-row"><span class="deal-discount">56.7%</span><span class="deal-price">12,960원</span><span class="deal-origin">29,960원</span><span class="lowest-flame">🔥🔥 캔당 2,160원 · g당 11.1원 최저</span></div>
+        <h3 class="q-title">칼보 스페인산 올리브오일 참치캔 195g × 6캔</h3>
+        <div class="deal-price-row"><span class="deal-discount">56.7%</span><span class="deal-price">12,960원</span><del class="deal-origin"><span class="sr-only">정가 </span>29,960원</del><span class="lowest-flame">🔥🔥 캔당 2,160원 · g당 11.1원 최저</span></div>
         <div class="price-gauge">
           <div class="gauge-head"><span>일반가 시세 (최근 6회)</span><span class="gauge-now">시세 최저보다 2,020원↓!</span></div>
           <div class="gauge-track" role="img" aria-label="시세 게이지: 최저 14,980원 · 평균 16,875원 · 최고 17,960원 · 현재 와우 12,960원"><span class="gauge-pin pin-hot" style="left: 3.0%"></span></div>
           <div class="gauge-labels"><span>최저 14,980원</span><span>평균 16,875원</span><span>최고 17,960원</span></div>
         </div>
         <div class="deal-detail">
-          <div class="q-hint">정가 29,960원 · 56.7%↓ · 일반 15,960원 → 와우 12,960원(-18.8%) · 캔당 2,160원 · g당 11.1원 · 195g×3p×2(총 6캔·1,170g) · 일반가 시세 14,980~17,960원 · 상품번호 9595377472</div>
+          <div class="q-hint">정가 29,960원 · 56.7%↓ · 일반 15,960원 → 와우 12,960원(-18.8%) · 캔당 2,160원 · g당 11.1원 · 195g×3p×2(총 6캔·1,170g) · 구매 옵션 “2개” 선택(기본 1개 8,710원과 다름) · 일반가 시세 14,980~17,960원 · 상품번호 9595377472</div>
           <button type="button" class="deal-more" aria-expanded="false">상세 보기</button>
         </div>
-        <div class="ship-note">🚚 재고 있음 · 12/13(일) 새벽 7시 전 도착 · 로켓</div>
+        <div class="ship-note">🚚 재고 있음 · 구매 옵션 “2개” 선택(기본 1개 8,710원과 다름) · 12/13(일) 새벽 7시 전 도착 · 로켓</div>
         <div class="deal-actions">
           <a class="deal-link" href="https://link.coupang.com/a/jphCkYYiLA" target="_blank" rel="noopener noreferrer">🛒 쿠팡 특가 보러가기</a>
           <button type="button" class="deal-copy-btn" data-url="https://link.coupang.com/a/jphCkYYiLA">🔗 복사</button>
@@ -2876,8 +3042,8 @@
       </article>
       <article class="card" data-tags="hot rocket">
         <div class="card-head"><div><span class="badge badge-tier t1">🔥🔥 역대 최저 (시세 7회)</span><span class="badge badge-deal">식품 · 우유</span></div></div>
-        <div class="q-title">배스킨라빈스 베리베리 스트로베리 우유 190ml × 24개</div>
-        <div class="deal-price-row"><span class="deal-discount">40.9%</span><span class="deal-price">11,170원</span><span class="deal-origin">18,900원</span><span class="lowest-flame">🔥🔥 개당 465원 · 1L당 2,450원</span></div>
+        <h3 class="q-title">배스킨라빈스 베리베리 스트로베리 우유 190ml × 24개</h3>
+        <div class="deal-price-row"><span class="deal-discount">40.9%</span><span class="deal-price">11,170원</span><del class="deal-origin"><span class="sr-only">정가 </span>18,900원</del><span class="lowest-flame">🔥🔥 개당 465원 · 1L당 2,450원</span></div>
         <div class="price-gauge">
           <div class="gauge-head"><span>일반가 시세 (최근 7회)</span><span class="gauge-now">와우 역대 최저!</span></div>
           <div class="gauge-track" role="img" aria-label="시세 비교: 일반가 최저 14,170원(=현재) · 최고 15,900원 · 평균 미상 · 현재 와우 11,170원"><span class="gauge-pin pin-hot" style="left: 3.0%"></span></div>
@@ -2895,7 +3061,7 @@
       </article>
       <article class="card" data-tags="hot rocket">
         <div class="card-head"><div><span class="badge badge-tier t2">💧 100ml당 383원 동종 최저</span><span class="badge badge-deal">로켓배송 · 생활/유아</span></div></div>
-        <div class="q-title">네이쳐러브메레 식기 세정제 유아세제 500ml × 12개</div>
+        <h3 class="q-title">네이쳐러브메레 식기 세정제 유아세제 500ml × 12개</h3>
         <div class="deal-price-row"><span class="deal-price">22,980원</span><span class="lowest-flame">🔥🔥 개당 1,915원 · 100ml당 383원 동종 최저</span></div>
         <div class="price-gauge">
           <div class="gauge-head"><span>시세 참고 (로우차트 12개 · 헤이딜 91일)</span><span class="gauge-now">12개 최저 기록 = 현재가</span></div>
@@ -2920,18 +3086,28 @@
   </section>
 
   <section class="section" id="sec-alzza" role="tabpanel" aria-labelledby="tab-alzza">
+    <h2 class="sr-only">자동화불가 알짜</h2>
     <div class="notice-box">
       💎 <strong>2026년 12월 11일 기준 진행 중</strong>인 카드·페이 알짜 <strong>총 12건</strong>만 골랐어요. 10원짜리 퀴즈는 빼고, <strong>수백 원~수십만 원</strong>이 들어오는 것만 담았습니다. 위에서부터 <strong>마감 임박·혜택 큰 순서</strong>로 놓았어요. 모두 <strong>본인 인증·발급이 필요해 피클이 대신 못 해주는</strong> 것들이라, 앱에 직접 들어가 응모해야 혜택이 들어와요. 놓치면 0원이니 결제 전에 마감과 조건을 한 번 더 확인하세요.
       <span class="notice-tip">🔗 여기 링크는 <strong>추천인(레퍼럴) 링크가 아니라 카드사·페이 공식 직링크</strong>예요. 이 링크로 발급받는다고 누가 추천인으로 가입되는 게 절대 아니고, 저는 추천인 수당을 한 푼도 받지 않습니다. 그냥 매달 새로 나온 카드테크 중 제일 좋은 것만 직접 발굴해서 올려요.</span>
-      <div class="notice-points">
+      <details class="notice-details">
+        <summary>⚠️ 다른 사람 추천인 코드 주의 · 6개월 풍차돌리기 팁 보기</summary>
+        <div class="notice-points">
         <div class="notice-point"><span class="notice-key" aria-hidden="true">⚠️</span><span><strong>다른 사람 추천인 코드는 넣지 마세요.</strong> 발급하면서 타인 추천인을 입력하면 <strong>카드테크 혜택이 오히려 줄어듭니다</strong>. 카드테크 리워드가 추천인 몫으로 갈아치워지거나 중복 적용이 막히거든요. 위 링크로 코드 없이 그냥 발급하는 게 제일 이득이에요.</span></div>
         <div class="notice-point"><span class="notice-key" aria-hidden="true">💡</span><span><strong>카드테크는 6개월 주기 풍차돌리기가 정답이에요.</strong> 기간이 끝나면 해지하고 다음 카드로 갈아타야 리워드를 계속 받는데, 해지 시기를 까먹으면 그대로 손해입니다. 내 피클한테 「이거 참여할 건데 쓸 만큼만 쓰고 해지 일정 잡아줘」 해두면 <strong>해지 알람</strong>이 와서 까먹지 않고 <strong>효율 100%</strong>로 카드테크를 돌릴 수 있어요. 귀찮은 풍차돌리기가 알람 하나로 해결되니 한 번은 꼭 해볼 만합니다.</span></div>
       </div>
+      </details>
+    </div>
+    <div class="filter-row" id="alzzaFilters" role="group" aria-label="알짜 분류 필터">
+      <button type="button" class="chip on" aria-pressed="true" data-filter="all">전체</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="card">💳 카드 발급</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="app">📱 앱·간편결제</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="auto">🔁 자동납부·기타</button>
     </div>
     <div class="grid two-col" id="alzzaList">
-      <article class="card cb-card">
+      <article class="card cb-card" data-kind="card">
         <div class="card-head"><div><span class="badge badge-cb">네이버페이</span><span class="badge badge-host">KB국민카드 신용</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">KB국민 신용카드, 20만원 쓰고 16만원 + 마케팅 동의 3만원</div>
+        <h3 class="q-title">KB국민 신용카드, 20만원 쓰고 16만원 + 마케팅 동의 3만원</h3>
         <div class="cb-amount"><span class="cb-kind">카드 발급</span>최대 103만원 (기본 19만원)</div>
         <div class="q-hint">응모하고 2027-01-15까지 20만원 결제(<strong>KB Pay 1만원 이상 포함</strong>)하면 16만원, 마케팅 동의하면 3만원 더. 구간별 최대 30만원·해외 최대 50만원·생활요금 자동납부 4만원이 추가로 붙어요.</div>
         <div class="deal-actions">
@@ -2940,9 +3116,9 @@
         </div>
         <div class="cb-note">응모 12/31까지, 결제 2027-01-15까지. 직전 6개월(6/1~11/30) KB국민 신용카드 결제 이력이 없는 온라인 발급 고객만. 포인트는 2027-02-28 이내, 자동납부 몫은 2027-03-05 이내 지급.</div>
       </article>
-      <article class="card cb-card">
+      <article class="card cb-card" data-kind="card">
         <div class="card-head"><div><span class="badge badge-cb">네이버페이</span><span class="badge badge-host">롯데카드 신용</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">롯데카드, 30만원 쓰고 최대 24만원 받기</div>
+        <h3 class="q-title">롯데카드, 30만원 쓰고 최대 24만원 받기</h3>
         <div class="cb-amount"><span class="cb-kind">카드 발급</span>최대 97만원 (기본 23만원)</div>
         <div class="q-hint">응모하고 2027-01-10까지 30만원 결제하면 <strong>AMEX는 23만원</strong>(그 외 브랜드는 15만원) 네이버페이 포인트 쿠폰. 리볼빙 신청 1만원, 해외 최대 60만원, 멤버십 3만원, 롯데백화점몰 10만원 쿠폰까지.</div>
         <div class="deal-actions">
@@ -2951,9 +3127,9 @@
         </div>
         <div class="cb-note">응모 12/31, 결제 2027-01-10까지. 직전 6개월 롯데 개인 신용카드 결제 이력이 없어야 하고, 같은 달 다른 롯데 이벤트에 응모하면 이 이벤트에서는 빠져요. 포인트는 2027-01-31 LMS 쿠폰.</div>
       </article>
-      <article class="card cb-card">
+      <article class="card cb-card" data-kind="card">
         <div class="card-head"><div><span class="badge badge-cb">카카오페이</span><span class="badge badge-host">신한카드 KaPick</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">신한카드 KaPick, 33만원 쓰고 25만원 카드값 차감</div>
+        <h3 class="q-title">신한카드 KaPick, 33만원 쓰고 25만원 카드값 차감</h3>
         <div class="cb-amount"><span class="cb-kind">카드 발급</span>최대 79만원 (기본 25만원)</div>
         <div class="q-hint">카카오페이 카드연구소에서 응모 → <strong>마케팅 전체 동의</strong> → 2027-01-31까지 33만원 결제하면 25만원이 2월 말 이후 카드대금에서 자동 차감돼요. 생활요금 정기결제 4만원, 해외 최대 50만원(VISA)이 더 붙어요.</div>
         <div class="deal-actions">
@@ -2962,9 +3138,9 @@
         </div>
         <div class="cb-note">응모 12/31, 이용 2027-01-31까지. 직전 6개월(6/1~11/30) 신한 개인신용카드 이용·탈회 이력이 없고, 2022년 이후 신한 이벤트 수혜 이력이 없는 분만. 연회비 국내 1.9만·해외겸용 2.2만원.</div>
       </article>
-      <article class="card cb-card">
+      <article class="card cb-card" data-kind="card">
         <div class="card-head"><div><span class="badge badge-cb">네이버페이</span><span class="badge badge-host">현대카드 ZERO Edition3</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">현대카드 ZERO Edition3, 20만원 쓰고 20만원</div>
+        <h3 class="q-title">현대카드 ZERO Edition3, 20만원 쓰고 20만원</h3>
         <div class="cb-amount"><span class="cb-kind">카드 발급</span>최대 71.5만원 (기본 20만원)</div>
         <div class="q-hint">응모하고 2027-01-31까지 20만원 결제하면 네이버페이 포인트 20만원. 해외 결제 최대 50만원, 생활요금 정기결제 최대 1.5만원이 더 붙어요. <strong>Visa 브랜드 카드만</strong> 대상이에요.</div>
         <div class="deal-actions">
@@ -2973,9 +3149,9 @@
         </div>
         <div class="cb-note">응모 12/31, 결제 2027-01-31까지. 직전 6개월(6/1~11/30) 현대카드 결제 이력이 없고, 홈페이지·앱에서 Visa 대상 카드를 보유해야 해요. 연회비 1.5만원, 포인트는 2027년 2월 중순 LMS 쿠폰.</div>
       </article>
-      <article class="card cb-card">
+      <article class="card cb-card" data-kind="card">
         <div class="card-head"><div><span class="badge badge-cb">카카오페이</span><span class="badge badge-host">삼성카드 제휴</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">카카오페이신용카드, 25만원 쓰고 19만원 캐시백</div>
+        <h3 class="q-title">카카오페이신용카드, 25만원 쓰고 19만원 캐시백</h3>
         <div class="cb-amount"><span class="cb-kind">카드 발급</span>최대 53만원 (기본 19만원)</div>
         <div class="q-hint">카카오페이 메인 → 카드발급 → '이번달 캐시백받기'에서 <strong>응모</strong>하고 1/31까지 25만원 결제. 여기에 해외 30만원 캐시백·생활요금 2만원·휴대폰알림 1만원 상품권이 더 붙어요.</div>
         <div class="deal-actions">
@@ -2984,9 +3160,9 @@
         </div>
         <div class="cb-note">최근 6개월(6/1~11/30) 삼성카드 결제·탈회 이력이 없어야 대상, 마케팅 전체 동의 필수. 캐시백은 2027-02-17 이후 카드대금 차감.</div>
       </article>
-      <article class="card cb-card">
+      <article class="card cb-card" data-kind="card">
         <div class="card-head"><div><span class="badge badge-cb">카카오페이</span><span class="badge badge-host">하나카드 MOVING</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">하나카드, 간편결제 '할부' 35만원 쓰고 20만원 상당</div>
+        <h3 class="q-title">하나카드, 간편결제 '할부' 35만원 쓰고 20만원 상당</h3>
         <div class="cb-amount"><span class="cb-kind">카드 발급</span>최대 24만원 (기본 20만원 상당)</div>
         <div class="q-hint">응모하고 2027-01-31까지 <strong>간편결제로 '할부' 35만원</strong> 결제하면 15만원 캐시백 + 카카오페이 5만원 쿠폰. <strong>일시불은 조건 미충족</strong>이에요. 생활요금 2만·정기구독 1만·리볼빙 1만원 추가.</div>
         <div class="deal-actions">
@@ -2995,9 +3171,9 @@
         </div>
         <div class="cb-note">응모 12/31, 이용 2027-01-31, 지급 2027-03-31 이내. 직전 6개월(6/1~11/30) 하나 신용카드 결제 이력이 없고 2024-01-01 이후 이용유도 프로모션 수혜가 없어야 해요. 카드론·현금서비스 동의 유지 필수.</div>
       </article>
-      <article class="card cb-card">
+      <article class="card cb-card" data-kind="app">
         <div class="card-head"><div><span class="badge badge-cb">우리카드</span><span class="badge badge-host">카드의정석2 PAY</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">MERRY PAY-MAS! 12월 한정 최대 17만원 캐시백</div>
+        <h3 class="q-title">MERRY PAY-MAS! 12월 한정 최대 17만원 캐시백</h3>
         <div class="cb-amount"><span class="cb-kind">앱 응모</span>최대 17만원 캐시백</div>
         <div class="q-hint">카드의정석2 PAY가 있으면 <strong>우리카드 앱에서 응모만</strong> 하면 끝. 우리WON페이 200만원 → 4만원, 간편결제(네이버·카카오·토스페이) → 4만원, 크리스마스 고액결제(12/17~27) → 4만원, 해외결제 → 5만원.</div>
         <div class="deal-actions">
@@ -3006,9 +3182,9 @@
         </div>
         <div class="cb-note">응모 필수, 4개 이벤트 중복 가능. 지급은 2027년 2월, 혜택 정보 전체 수신 동의 유지 필요.</div>
       </article>
-      <article class="card cb-card">
+      <article class="card cb-card" data-kind="card">
         <div class="card-head"><div><span class="badge badge-cb">네이버페이</span><span class="badge badge-host">IBK기업은행 신용</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">IBK기업은행, 간편결제 섞어 20만원 쓰고 9만원</div>
+        <h3 class="q-title">IBK기업은행, 간편결제 섞어 20만원 쓰고 9만원</h3>
         <div class="cb-amount"><span class="cb-kind">카드 발급</span>최대 12.5만원 (기본 9만원)</div>
         <div class="q-hint">응모하고 2027-01-31까지 20만원 결제(<strong>간편결제 1만원 이상 포함</strong>)하면 9만원 네이버페이 포인트. 생활요금 자동납부를 신청하면 항목당 5천원씩 최대 3.5만원 더 붙어요.</div>
         <div class="deal-actions">
@@ -3017,9 +3193,9 @@
         </div>
         <div class="cb-note">응모 12/31까지, 포인트는 2027-02-28경 LMS 쿠폰. 마케팅 동의와 IBK카드앱 가입·로그인을 지급일까지 유지해야 하고, 직전 6개월 IBK 신용카드 결제 이력이 없어야 대상.</div>
       </article>
-      <article class="card cb-card">
+      <article class="card cb-card" data-kind="app">
         <div class="card-head"><div><span class="badge badge-cb">토스</span><span class="badge badge-host">페이스페이</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">페이스페이 얼굴결제하면 결제액 20% 적립</div>
+        <h3 class="q-title">페이스페이 얼굴결제하면 결제액 20% 적립</h3>
         <div class="cb-amount"><span class="cb-kind">얼굴 등록</span>하루 2,000원 · 30일 최대 6만원</div>
         <div class="q-hint">토스 앱 → 전체 → <strong>Pay → 페이스페이 → 얼굴 등록</strong> 후, 앱의 '페이스페이 혜택' 화면에서 대상인지 확인하고 참여하기를 누르세요. 참여일부터 30일간 편의점·카페 등 토스 프론트 매장 결제액의 20%가 적립돼요.</div>
         <div class="deal-actions">
@@ -3028,9 +3204,9 @@
         </div>
         <div class="cb-note">신규 이용자와 일부 기존 이용자만 대상(토스 앱에서 확인). GS25 30%·CU 40% 등 매장 혜택과는 중복되지 않고 유리한 쪽만 적용.</div>
       </article>
-      <article class="card cb-card">
+      <article class="card cb-card" data-kind="auto">
         <div class="card-head"><div><span class="badge badge-cb">네이버페이</span><span class="badge badge-host">DB손해보험</span></div><span class="cb-dday" data-deadline="2026-12-14T23:59:00+09:00" data-label="~12/14">~12/14</span></div>
-        <div class="q-title">자동차보험 갱신하고 네이버페이 최대 3만원 적립</div>
+        <h3 class="q-title">자동차보험 갱신하고 네이버페이 최대 3만원 적립</h3>
         <div class="cb-amount"><span class="cb-kind">본인 갱신</span>최대 3만원 적립</div>
         <div class="q-hint">DB손해보험 다이렉트에서 <strong>갱신 가입</strong>하고 결제수단을 네이버페이로 골라 30만원 이상 결제하면 1% 적립(최대 2만원) 포함 최대 3만원이 쌓여요. 12월 갱신 시즌이면 그냥 지나치기 아까운 혜택.</div>
         <div class="deal-actions">
@@ -3039,9 +3215,9 @@
         </div>
         <div class="cb-note">12/8~12/14, 실명인증 기준 1인 1회. 포인트는 2027-02-15 지급, 보험사 자체 결제 혜택과 중복 불가.</div>
       </article>
-      <article class="card cb-card">
+      <article class="card cb-card" data-kind="card">
         <div class="card-head"><div><span class="badge badge-cb">KB국민카드</span><span class="badge badge-host">체크카드</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">KB국민 체크카드 발급하고 3만원 쓰면 3만원 캐시백</div>
+        <h3 class="q-title">KB국민 체크카드 발급하고 3만원 쓰면 3만원 캐시백</h3>
         <div class="cb-amount"><span class="cb-kind">카드 발급</span>3만원 캐시백 (연회비 0원)</div>
         <div class="q-hint">12월 안에 이벤트 페이지에서 <strong>체크카드 신규 발급</strong> → 1/10까지 3만원만 쓰면 3만원을 1/29에 출금계좌로 돌려줘요. 사실상 100% 환급이라 이번 달 조건이 가장 단순한 카드 이벤트예요.</div>
         <div class="deal-actions">
@@ -3050,9 +3226,9 @@
         </div>
         <div class="cb-note">이벤트 페이지를 통해 발급해야만 인정. 상품권·선불카드 충전·카카오톡 선물하기·현금IC·후불교통은 3만원 실적에서 제외.</div>
       </article>
-      <article class="card cb-card">
+      <article class="card cb-card" data-kind="auto">
         <div class="card-head"><div><span class="badge badge-cb">네이버페이</span><span class="badge badge-host">LG U+</span></div><span class="cb-dday" data-deadline="2027-01-27T23:59:00+09:00" data-label="~1/27">~1/27</span></div>
-        <div class="q-title">LG U+ 통신비 첫 자동납부하면 3,000원 적립</div>
+        <h3 class="q-title">LG U+ 통신비 첫 자동납부하면 3,000원 적립</h3>
         <div class="cb-amount"><span class="cb-kind">자동납부 등록</span>3,000원 적립</div>
         <div class="q-hint">네이버페이 '통신요금 납부하기'에서 <strong>LG U+ 자동납부를 등록</strong>하고, 1/27까지 5만원 이상 첫 자동결제가 성공하면 1/29에 3,000원이 들어와요. 한 번 등록해두면 매달 자동으로 빠져나가 편해요.</div>
         <div class="deal-actions">
@@ -3069,10 +3245,12 @@
   </section>
 
   <section class="section" id="sec-pickle" role="tabpanel" aria-labelledby="tab-pickle">
-    <!-- ── 미니앱 사용요청 방 안내: 1번방 정원 마감 → 2번방으로 ── -->
+    <h2 class="sr-only">피클 자동알림 설정</h2>
+    <!-- ── 미니앱 사용요청 방 안내: 1번방 정원 마감 → 2번방으로 (알림설정 탭 안에만) ── -->
     <section class="room-switch" aria-label="미니앱 사용요청 방 안내">
       <p class="room-switch-guide">🚫 1번방 정원이 마감되었습니다! 혹시 내 미니앱 추가하고 싶으시면 아래 2번방으로 들어와서 신청해 주세요</p>
       <div class="room-switch-btns">
+        <!-- ROOM_2_URL -->
         <a class="room-btn room-btn-2" href="https://pickle.com/m/_MaKwkkTzfxY0bg52Vm4SQ"><span>2번방으로</span><span>미니앱 사용요청</span></a>
       </div>
     </section>
@@ -3082,7 +3260,7 @@
         <span class="badge badge-pickle">팔로워용 자동화</span>
         <span class="time-tag">핫딜 + 매주 깃허브·AI 소식</span>
       </div>
-      <div class="q-title">내 피클 AI한테 역대급 쿠팡 핫딜 + 매주 월요일 깃허브·AI 소식 알림 맡기기</div>
+      <h3 class="q-title">내 피클 AI한테 역대급 쿠팡 핫딜 + 매주 월요일 깃허브·AI 소식 알림 맡기기</h3>
       <p class="q-hint">아래 프롬프트를 내 피클 AI 채팅창에 그대로 붙여넣으면, 퀴즈·카드 알람은 빼고 ①할인율 50% 이상 진짜 역대급 쿠팡 핫딜은 1시간마다 ②깃허브 트렌딩·스타 변동 &amp; 최신 AI 기술 소식은 <strong>매주 월요일</strong> 한 번 모아서 조용히 알려줘요. 세팅을 마치면 테스트 1건을 실제로 보내 연결까지 확인해요.</p>
 
       <div class="reward-pill">🔔 퀴즈·카드 알람 없음 · 50%↑ 역대급 쿠팡 핫딜 + 매주 월요일 깃허브·AI 소식</div>
@@ -3321,7 +3499,7 @@
               <div class="gh-rank-name"><span class="gh-rank">2</span><a class="gh-repo-link" href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener noreferrer">elementalsouls/Claude-BugHunter</a></div>
               <span class="gh-badge gh-badge-dev">개발자용</span>
             </div>
-            <div class="gh-stars">⭐ 총 36,618개 · 이달 +31,033개 · Python</div>
+            <div class="gh-stars">⭐ 총 36,584개 · 이달 +31,033개 · Python</div>
             <p class="gh-desc">코딩 AI(Claude Code)에 보안 취약점 점검과 모의 해킹(레드팀) 능력을 한 번에 붙여주는 85종 보안 스킬 묶음입니다.</p>
             <div class="gh-meta-box">
               <div class="gh-meta-row"><strong>내 피클 적용:</strong> 전문 보안 점검·개발 환경용 도구라 일반 피클 일상 활용에는 맞지 않습니다.</div>
@@ -3374,7 +3552,7 @@
               <div class="gh-rank-name"><span class="gh-rank">5</span><a class="gh-repo-link" href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">anthropics/skills</a></div>
               <span class="gh-badge gh-badge-ok">가능</span>
             </div>
-            <div class="gh-stars">⭐ 총 205,781개 · 이달 +17,676개 · Python</div>
+            <div class="gh-stars">⭐ 총 205,762개 · 이달 +17,676개 · Python</div>
             <p class="gh-desc">Anthropic이 공개한 공식 AI 비서용 ‘스킬(Agent Skills)’ 모음으로, 문서 처리·업무 자동화 지침을 표준 형식으로 정리해 둔 저장소입니다.</p>
             <div class="gh-meta-box">
               <div class="gh-meta-row"><strong>내 피클 적용:</strong> 피클이 반복 작업을 배울 때 쓰는 지침 구조와 같아, 나만의 반복 루틴이나 프롬프트 규칙을 만들 때 직접 참고할 수 있습니다.</div>
@@ -3485,19 +3663,19 @@
       </div>
     </div>
   </section>
+  </main>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite">복사했어요!</div>
+<div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<button type="button" class="to-top" id="toTop" aria-label="맨 위로 이동">↑</button>
+<button type="button" class="to-top" id="toTop" aria-label="맨 위로 이동" aria-hidden="true" tabindex="-1">↑</button>
 
 <script>
 (function () {
   var DEFAULT_META = {
     updatedAt: "2026-12-12 08:33 KST"
   };
-
-  var FALLBACK_TRENDS = {"version":2,"updated_at":"2026-12-12T15:03:36+09:00","runner":"github_actions","clustering_mode":"gemini_flash","collected_count":240,"sources_ok":["google_trends","nate_issue","signal_bz","bobae","clien","dcinside","inven","mlbpark","ppomppu","theqoo","google_news_kr","korean_rss","naver_ranking","x_trends_kr"],"sources_failed":["fmkorea","youtube_kr"],"items":[{"keyword":"이원주 구글 본사 입사","canonical_key":"이원주구글입사","summary":"이재용 삼성전자 회장의 장녀 이원주 씨가 미국 실리콘밸리 구글 본사에 데이터 사이언티스트로 입사한 것으로 확인됐다.","category":"경제","score":81.99,"burst_label":"NEW","axes":["portal","community","news"],"axis_labels":["포털","커뮤니티","뉴스"],"source_count":4,"mention_count":7,"representative_news":{"title":"이재용 딸 이원주, 구글 본사 입사… ‘美국적포기’ 아들 이지호는 중동 파병 자원","url":"https://n.news.naver.com/article/081/0003708330?ntype=RANKING","source":"네이버 뉴스"},"naver_url":"https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9B%90%EC%A3%BC%20%EA%B5%AC%EA%B8%80%20%EB%B3%B8%EC%82%AC%20%EC%9E%85%EC%82%AC","google_url":"https://www.google.com/search?q=%EC%9D%B4%EC%9B%90%EC%A3%BC%20%EA%B5%AC%EA%B8%80%20%EB%B3%B8%EC%82%AC%20%EC%9E%85%EC%82%AC","rank":1,"rank_change":"NEW"},{"keyword":"풀무원 개인정보 유출","canonical_key":"풀무원정보유출","summary":"풀무원에서 고객 57만 명의 개인정보와 공동현관 비밀번호까지 유출되는 사고가 발생해 경찰과 관계 당국이 경위에 나섰다.","category":"경제","score":78.65,"burst_label":"NEW","axes":["portal","community","news"],"axis_labels":["포털","커뮤니티","뉴스"],"source_count":5,"mention_count":6,"representative_news":{"title":"풀무원도 고객 개인정보 유출‥공동 현관 비밀번호까지 털려","url":"https://news.google.com/rss/articles/CBMidkFVX3lxTE9CUnNoRTFVRGxHaURJNWYxTmR1TzQ3RlFfZXhpV09GWVVBQUQzekIzUGtsVmN1Y3hRLWdnYXRNMExBci1wM2Z4Vy1td0FlY0VKVUNsZ2dKb3c3UlJ6Sld3d0FjVFBfaC16MVU0S3QybWF1TkVzSVHSAXZBVV95cUxPclUtZjlBY0RRRUo3UUt4QW1iQWdTLTdBUE1FUUJJbjd6S09sMEdKaXZQbll2VElsYTl5dURkaDdUaXpNMFBpLWpfZDBjYmp4ZmFlQldyQ2JvaUd3RDZkZjl4UHVEODV2enZjV1VqdTdsM2p1Q0dR?oc=5","source":"MBC 뉴스"},"naver_url":"https://search.naver.com/search.naver?query=%ED%92%80%EB%AC%B4%EC%9B%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C","google_url":"https://www.google.com/search?q=%ED%92%80%EB%AC%B4%EC%9B%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C","rank":2,"rank_change":"NEW"},{"keyword":"조희대 대법원장 탄핵","canonical_key":"조희대탄핵","summary":"국민의힘이 조희대 대법원장 탄핵 소추에 반발하며 장외투쟁에 돌입했고, 여야 간의 거센 공방과 찬반 여론전이 확산하고 있다.","category":"이슈","score":39.64,"burst_label":"","axes":["portal","community","news"],"axis_labels":["포털","커뮤니티","뉴스"],"source_count":6,"mention_count":12,"representative_news":{"title":"헌재, '탄핵심판' 본격 착수...변호사가 예측한 시나리오 [이슈톺]","url":"https://news.google.com/rss/articles/CBMiXkFVX3lxTFBWZzlid1p6eXdjWFdKdUpMM2NUNTlzNGx3bUF3M1ZZTGhVX0NUWFptZ1ZBV0I0bHFCZzdvM2JVQ1JSM2dqN2ZmLTh5Z1JTVWxuZ3FnNk1FS3pNeWhVd1E?oc=5","source":"YTN"},"naver_url":"https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5","google_url":"https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5","rank":3,"rank_change":5},{"keyword":"한준호 의원 논란","canonical_key":"한준호논란","summary":"한준호 의원을 둘러싼 라면 관련 풍자 밈 확산과 외교 경력 검증 공방 등 후보자 적합성 논란이 정치권에서 이어지고 있다.","category":"이슈","score":32.03,"burst_label":"","axes":["portal","news"],"axis_labels":["포털","뉴스"],"source_count":5,"mention_count":7,"representative_news":{"title":"“라면 끓이기는 ‘면 조직 연화 공정’”…한준호 논란에 풍자 밈 확산","url":"https://news.google.com/rss/articles/CBMiVkFVX3lxTE9oRThGaVloXzJqdHozZFBYYS1KdXpJZldRTmx0dHp1cDQwX3RLeTdDNWJxQS1ScXVtTFNNTlRzY2xDdFp6WHVqSm5EWXdvZnFFNW0ybE9n?oc=5","source":"매일경제"},"naver_url":"https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%9D%98%EC%9B%90%20%EB%85%BC%EB%9E%80","google_url":"https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%9D%98%EC%9B%90%20%EB%85%BC%EB%9E%80","rank":4,"rank_change":-2},{"keyword":"김우빈 활동 복귀","canonical_key":"김우빈","summary":"배우 김우빈이 주요 포털 실검과 트렌드 상위에 오르며 차기작과 근황에 대한 대중의 뜨거운 관심을 모으고 있다.","category":"연예","score":29.88,"burst_label":"NEW","axes":["portal"],"axis_labels":["포털"],"source_count":2,"mention_count":2,"representative_news":{"title":"김우빈","url":"https://www.chosun.com/entertainments/broadcast/2026/12/12/GVSDAZRXMRTGENDBMQ3TOMZSGQ/","source":"조선일보"},"naver_url":"https://search.naver.com/search.naver?query=%EA%B9%80%EC%9A%B0%EB%B9%88%20%ED%99%9C%EB%8F%99%20%EB%B3%B5%EA%B7%80","google_url":"https://www.google.com/search?q=%EA%B9%80%EC%9A%B0%EB%B9%88%20%ED%99%9C%EB%8F%99%20%EB%B3%B5%EA%B7%80","rank":5,"rank_change":"NEW"},{"keyword":"방탄소년단 투어 매출 1조","canonical_key":"방탄소년단매출","summary":"그룹 방탄소년단이 한국 가수 최초로 월드 투어 매출 1조 원을 돌파하며 글로벌 영향력을 다시 한번 입증했다.","category":"연예","score":29.88,"burst_label":"NEW","axes":["portal"],"axis_labels":["포털"],"source_count":2,"mention_count":2,"representative_news":null,"naver_url":"https://search.naver.com/search.naver?query=%EB%B0%A9%ED%83%84%EC%86%8C%EB%85%84%EB%8B%A8%20%ED%88%AC%EC%96%B4%20%EB%A7%A4%EC%B6%9C%201%EC%A1%B0","google_url":"https://www.google.com/search?q=%EB%B0%A9%ED%83%84%EC%86%8C%EB%85%84%EB%8B%A8%20%ED%88%AC%EC%96%B4%20%EB%A7%A4%EC%B6%9C%201%EC%A1%B0","rank":6,"rank_change":"NEW"},{"keyword":"네타냐후 실각 및 중동 정세","canonical_key":"네타냐후실각","summary":"장기 집권하던 네타냐후 체제가 막을 내리면서 이스라엘 정계와 중동 국제 유가 시장에 큰 폭의 변화와 파장이 일고 있다.","category":"이슈","score":22.99,"burst_label":"NEW","axes":["news"],"axis_labels":["뉴스"],"source_count":1,"mention_count":2,"representative_news":{"title":"전쟁에서 아들 잃은 이스라엘 장군, 전쟁 끝낼 수 있을까...막 내린 네타냐후 시대","url":"https://news.google.com/rss/articles/CBMingFBVV95cUxOMnBqSzl1SmNfVXZjN3o2QkVqU3ZXeDVvRlRVNWpZZ010RXMzZUhocjJGMVE3QnRTX19yMU90YlNrNFUxaGZxS1RZWHBrQ01rd0VGUWY0UnBoX2VfVDRPaFd0WlFYbXlWcWhKZ3FOdGFFZzBpSWpSUkZ0eGNCOFJhSjQ4ZXZ6RWhZZHFBbldseXFSQmVBVzctNm1PRFM5Zw?oc=5","source":"조선일보"},"naver_url":"https://search.naver.com/search.naver?query=%EB%84%A4%ED%83%80%EB%83%90%ED%9B%84%20%EC%8B%A4%EA%B0%81%20%EB%B0%8F%20%EC%A4%91%EB%8F%99%20%EC%A0%95%EC%84%B8","google_url":"https://www.google.com/search?q=%EB%84%A4%ED%83%80%EB%83%90%ED%9B%84%20%EC%8B%A4%EA%B0%81%20%EB%B0%8F%20%EC%A4%91%EB%8F%99%20%EC%A0%95%EC%84%B8","rank":7,"rank_change":"NEW"},{"keyword":"세계 최고령자 별세","canonical_key":"최고령자별세","summary":"세계 최고령자로 기네스에 올랐던 에설 케이터럼이 117세를 일기로 별세하며 평생의 삶과 장수 비결이 재조명되고 있다.","category":"생활","score":11.22,"burst_label":"","axes":["news"],"axis_labels":["뉴스"],"source_count":2,"mention_count":2,"representative_news":{"title":"‘세계 최고령자’ 에설 케이터럼, 117세로 별세…“상대방 말 듣고 나서 내 하고 싶은 대로”","url":"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1JdlpjRjNnZE5vR0ZFa01HajJfaXVkVUVYazFKUXV5cHdHa2hjUUxqQzFORnM4R1dtYXY1anBCU0JzcXVDXzVpZG10c2sycWpoLTVFU2NDWXZvQQ?oc=5","source":"경향신문"},"naver_url":"https://search.naver.com/search.naver?query=%EC%84%B8%EA%B3%84%20%EC%B5%9C%EA%B3%A0%EB%A0%B9%EC%9E%90%20%EB%B3%84%EC%84%B8","google_url":"https://www.google.com/search?q=%EC%84%B8%EA%B3%84%20%EC%B5%9C%EA%B3%A0%EB%A0%B9%EC%9E%90%20%EB%B3%84%EC%84%B8","rank":8,"rank_change":-4},{"keyword":"우크라이나 휴전 협상","canonical_key":"우크라휴전","summary":"트럼프의 휴전안에 대해 우크라이나와 러시아 양국이 연말 휴전 가능성에 지지 입장을 표명하며 평화 협상 기대감이 커졌다.","category":"이슈","score":10.38,"burst_label":"","axes":["news"],"axis_labels":["뉴스"],"source_count":2,"mention_count":2,"representative_news":{"title":"'연말 휴전 성사될까?', 우크라이나와 러시아, 트럼프 휴전안에 지지 표명","url":"https://news.google.com/rss/articles/CBMiXkFVX3lxTFBoY1I2S1NOT1ZlLVZuR2RHLWpqNFRFalcyNjZ2SkdpU1VLSHdYTkc2cXhoRTNvY1h1eFE5Yk9adEJmdThDbzE2eE1qUU9PT0xTTjdLbUZ4TzZaVlNIM2fSAWNBVV95cUxOQndNWkI4dVNqZ1BnU29tOUZqWFB2VzFoTzFQU1BzRG1lY2V3aDBiLTRESHRYd1hBY1pfNXVzXzhDQWRsdjdQQjRZUlZiUDROSHFDYmtLNUtpWnhSbGwzVzVwR0U?oc=5","source":"BBC"},"naver_url":"https://search.naver.com/search.naver?query=%EC%9A%B0%ED%81%AC%EB%9D%BC%EC%9D%B4%EB%82%98%20%ED%9C%B4%EC%A0%84%20%ED%98%91%EC%83%81","google_url":"https://www.google.com/search?q=%EC%9A%B0%ED%81%AC%EB%9D%BC%EC%9D%B4%EB%82%98%20%ED%9C%B4%EC%A0%84%20%ED%98%91%EC%83%81","rank":9,"rank_change":"NEW"},{"keyword":"미국 셧다운 임시예산안","canonical_key":"미국셧다운","summary":"미국 연방정부의 셧다운을 막기 위한 임시예산안 처리를 두고 의회 내 줄다리기와 막판 협상이 급물살을 타고 있다.","category":"경제","score":3.93,"burst_label":"","axes":["portal"],"axis_labels":["포털"],"source_count":1,"mention_count":1,"representative_news":null,"naver_url":"https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%20%EC%85%A7%EB%8B%A4%EC%9A%B4%20%EC%9E%84%EC%8B%9C%EC%98%88%EC%82%B0%EC%95%88","google_url":"https://www.google.com/search?q=%EB%AF%B8%EA%B5%AD%20%EC%85%A7%EB%8B%A4%EC%9A%B4%20%EC%9E%84%EC%8B%9C%EC%98%88%EC%82%B0%EC%95%88","rank":10,"rank_change":"NEW"}],"community_top20":[{"item_id":18,"title":"역대급으로 아슬아슬하다는 대한민국 근황","one_liner":"요즘 국내 분위기가 역대급으로 쫄깃하고 아슬아슬하다는 반응","category":"이슈","source":"theqoo","source_label":"더쿠","url":"https://theqoo.net/hot/4434784571","naver_url":"https://search.naver.com/search.naver?query=%EC%97%AD%EB%8C%80%EA%B8%89%EC%9C%BC%EB%A1%9C%20%EC%95%84%EC%8A%AC%EC%95%84%EC%8A%AC%ED%95%98%EB%8B%A4%EB%8A%94%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EA%B7%BC%ED%99%A9","rank":1},{"item_id":38,"title":"결혼 못해서 굿하는 45세","one_liner":"결혼을 못 해 결국 굿까지 하게 되었다는 45세의 충격 사연","category":"유머","source":"theqoo","source_label":"더쿠","url":"https://theqoo.net/hot/4434694104","naver_url":"https://search.naver.com/search.naver?query=%EA%B2%B0%ED%98%BC%20%EB%AA%BB%ED%95%B4%EC%84%9C%20%EA%B5%BF%ED%95%98%EB%8A%94%2045%EC%84%B8","rank":2},{"item_id":54,"title":"재판 졌다고 네가 뭘 알아 XXX…악성민원 앓는 판사들","one_liner":"재판 결과에 불복해 판사들에게 쏟아지는 도를 넘은 악성 민원 실태","category":"이슈","source":"theqoo","source_label":"더쿠","url":"https://theqoo.net/hot/4434667254","naver_url":"https://search.naver.com/search.naver?query=%EC%9E%AC%ED%8C%90%20%EC%A1%8C%EB%8B%A4%EA%B3%A0%20%EB%84%A4%EA%B0%80%20%EB%AD%98%20%EC%95%8C%EC%95%84%20XXX%E2%80%A6%EC%95%85%EC%84%B1%EB%AF%BC%EC%9B%90%20%EC%95%93%EB%8A%94%20%ED%8C%90%EC%82%AC%EB%93%A4","rank":3},{"item_id":101,"title":"아스트라6.3의 웹툰 그리기 녹화 영상","one_liner":"각종 커뮤니티에서 순식간에 퍼져나간 최신 AI 웹툰 제작 녹화 영상","category":"IT","source":"clien","source_label":"클리앙","url":"https://www.clien.net/service/board/park/19306800?od=T31&po=0&category=0&groupCd=","naver_url":"https://search.naver.com/search.naver?query=%EC%95%84%EC%8A%A4%ED%8A%B8%EB%9D%BC6.3%EC%9D%98%20%EC%9B%B9%ED%88%B0%20%EA%B7%B8%EB%A6%AC%EA%B8%B0%20%EB%85%B9%ED%99%94%20%EC%98%81%EC%83%81","rank":4},{"item_id":126,"title":"조선시대에 태어난 최후의 인류 사망","one_liner":"싱글벙글 갤러리를 뒤집어놓은 조선시대 출생자 사망 관련 드립","category":"유머","source":"dcinside","source_label":"디시인사이드","url":"https://gall.dcinside.com/board/view/?id=dcbest&no=487210&_dcbest=1&page=1","naver_url":"https://search.naver.com/search.naver?query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%EC%97%90%20%ED%83%9C%EC%96%B4%EB%82%9C%20%EC%B5%9C%ED%9B%84%EC%9D%98%20%EC%9D%B8%EB%A5%98%20%EC%82%AC%EB%A7%9D","rank":5},{"item_id":144,"title":"와들와들 미국, 쿠바 침공 임박","one_liner":"국제 정세 긴장감을 유발하며 커뮤니티를 달군 미국과 쿠바 관련 썰","category":"이슈","source":"dcinside","source_label":"디시인사이드","url":"https://gall.dcinside.com/board/view/?id=dcbest&no=487190&_dcbest=1&page=1","naver_url":"https://search.naver.com/search.naver?query=%EC%99%80%EB%93%A4%EC%99%80%EB%93%A4%20%EB%AF%B8%EA%B5%AD%2C%20%EC%BF%A0%EB%B0%94%20%EC%B9%A8%EA%B3%B5%20%EC%9E%84%EB%B0%95","rank":6},{"item_id":170,"title":"외국인 재산분할 반반 됨 판례도 있구만","one_liner":"주식갤러리에서 화제가 된 국제결혼 및 재산분할 관련 실제 판례","category":"이슈","source":"dcinside","source_label":"디시인사이드","url":"https://gall.dcinside.com/board/view/?id=dcbest&no=487164&_dcbest=1&page=1","naver_url":"https://search.naver.com/search.naver?query=%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EC%9E%AC%EC%82%B0%EB%B6%84%ED%95%A0%20%EB%B0%98%EB%B0%98%20%EB%90%A8%20%ED%8C%90%EB%A1%80%EB%8F%84%20%EC%9E%88%EA%B5%AC%EB%A7%8C","rank":7},{"item_id":188,"title":"기가막힌 결혼 전 여자 멘트","one_liner":"엠팍에서 폭발적인 반응을 얻은 결혼을 앞둔 여자의 레전드 발언","category":"이슈","source":"mlbpark","source_label":"엠팍","url":"https://mlbpark.donga.com/mp/b.php?id=202612120120614988&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com","naver_url":"https://search.naver.com/search.naver?query=%EA%B8%B0%EA%B0%80%EB%A7%89%ED%9E%8C%20%EA%B2%B0%ED%98%BC%20%EC%A0%84%20%EC%97%AC%EC%9E%90%20%EB%A9%98%ED%8A%B8","rank":8},{"item_id":210,"title":"미얀마 여자가 원하는 남자","one_liner":"뽐뿌에서 논란과 호기심을 동시에 불러일으킨 미얀마 여성의 이상형 조건","category":"이슈","source":"ppomppu","source_label":"뽐뿌","url":"https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10221272","naver_url":"https://search.naver.com/search.naver?query=%EB%AF%B8%EC%96%80%EB%A7%88%20%EC%97%AC%EC%9E%90%EA%B0%80%20%EC%9B%90%ED%95%98%EB%8A%94%20%EB%82%A8%EC%9E%90","rank":9},{"item_id":226,"title":"결국 터지고만 순채씨 매장 근황","one_liner":"인벤에서 화제 폭발한 이삭토스트 순채효과 매장의 실제 매출 근황","category":"유머","source":"inven","source_label":"인벤","url":"https://www.inven.co.kr/board/webzine/2097/2762600","naver_url":"https://search.naver.com/search.naver?query=%EA%B2%B0%EA%B5%AD%20%ED%84%B0%EC%A7%80%EA%B3%A0%EB%A7%8C%20%EC%88%9C%EC%B1%84%EC%94%A8%20%EB%A7%A4%EC%9E%A5%20%EA%B7%BC%ED%99%A9","rank":10},{"item_id":240,"title":"파혼하자고 하자 술먹고 죽인 여자","one_liner":"인벤을 충격에 빠뜨린 극단적인 파혼 관련 살인 사건 소식","category":"이슈","source":"inven","source_label":"인벤","url":"https://www.inven.co.kr/board/webzine/2097/2762706","naver_url":"https://search.naver.com/search.naver?query=%ED%8C%8C%ED%98%BC%ED%95%98%EC%9E%90%EA%B3%A0%20%ED%95%98%EC%9E%90%20%EC%88%A0%EB%A8%B9%EA%B3%A0%20%EC%A3%BD%EC%9D%B8%20%EC%97%AC%EC%9E%90","rank":11},{"item_id":104,"title":"김민석은 조희대 탄핵으로 본인 사퇴 무마하려 하네요","one_liner":"클리앙에서 정치권의 이슈 물타기를 정조준하며 비판한 게시글","category":"이슈","source":"clien","source_label":"클리앙","url":"https://www.clien.net/service/board/park/19306799?od=T31&po=0&category=0&groupCd=","naver_url":"https://search.naver.com/search.naver?query=%EA%B9%80%EB%AF%BC%EC%84%9D%EC%9D%80%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%EC%9C%BC%EB%A1%9C%20%EB%B3%B8%EC%9D%B8%20%EC%82%AC%ED%87%B4%20%EB%AC%B4%EB%A7%88%ED%95%98%EB%A0%A4%20%ED%95%98%EB%84%A4%EC%9A%94","rank":12},{"item_id":176,"title":"한일연방은 일본애들이 반대해서 안됩니다","one_liner":"MLBPARK에서 벌어진 한일 연방설에 대한 뼈 때리는 현실 유머","category":"유머","source":"mlbpark","source_label":"엠팍","url":"https://mlbpark.donga.com/mp/b.php?id=202612120120615018&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com","naver_url":"https://search.naver.com/search.naver?query=%ED%95%9C%EC%9D%BC%EC%97%B0%EB%B0%A9%EC%9D%80%20%EC%9D%BC%EB%B3%B8%EC%95%A0%EB%93%A4%EC%9D%B4%20%EB%B0%98%EB%8C%80%ED%95%B4%EC%84%9C%20%EC%95%88%EB%90%A9%EB%8B%88%EB%8B%A4","rank":13},{"item_id":214,"title":"약사가 알려주는 약국 발작버튼","one_liner":"약사 커뮤니티 유저들을 단숨에 킹받게 만드는 약국의 실제 발작 포인트","category":"유머","source":"ppomppu","source_label":"뽐뿌","url":"https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10221379","naver_url":"https://search.naver.com/search.naver?query=%EC%95%BD%EC%82%AC%EA%B0%80%20%EC%95%8C%EB%A0%A4%EC%A3%BC%EB%8A%94%20%EC%95%BD%EA%B5%AD%20%EB%B0%9C%EC%9E%91%EB%B2%84%ED%8A%BC","rank":14},{"item_id":232,"title":"왁싱샵 사장님 근황","one_liner":"인벤에서 자극적인 썸네일과 내용으로 조회수를 쓸어 담은 왁싱샵 근황","category":"유머","source":"inven","source_label":"인벤","url":"https://www.inven.co.kr/board/webzine/2097/2762556","naver_url":"https://search.naver.com/search.naver?query=%EC%99%81%EC%8B%B1%EC%83%B5%20%EC%82%AC%EC%9E%A5%EB%8B%98%20%EA%B7%BC%ED%99%A9","rank":15},{"item_id":98,"title":"풀무원 개인정보 유출","one_liner":"","category":"이슈","source":"clien","source_label":"클리앙","url":"https://www.clien.net/service/board/park/19306801?od=T31&po=0&category=0&groupCd=","naver_url":"https://search.naver.com/search.naver?query=%ED%92%80%EB%AC%B4%EC%9B%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C","rank":16},{"item_id":174,"title":"정우영 배구는 별로네요","one_liner":"","category":"이슈","source":"mlbpark","source_label":"엠팍","url":"https://mlbpark.donga.com/mp/b.php?id=202612120120615021&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com","naver_url":"https://search.naver.com/search.naver?query=%EC%A0%95%EC%9A%B0%EC%98%81%20%EB%B0%B0%EA%B5%AC%EB%8A%94%20%EB%B3%84%EB%A1%9C%EB%84%A4%EC%9A%94","rank":17},{"item_id":211,"title":"미얀마 여자가 원하는 남자","one_liner":"","category":"이슈","source":"ppomppu","source_label":"뽐뿌","url":"https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10221272","naver_url":"https://search.naver.com/search.naver?query=%EB%AF%B8%EC%96%80%EB%A7%88%20%EC%97%AC%EC%9E%90%EA%B0%80%20%EC%9B%90%ED%95%98%EB%8A%94%20%EB%82%A8%EC%9E%90","rank":18},{"item_id":22,"title":"우는 안세영과 같이 우는 기자들ㅠㅠ","one_liner":"","category":"이슈","source":"theqoo","source_label":"더쿠","url":"https://theqoo.net/hot/4434769277","naver_url":"https://search.naver.com/search.naver?query=%EC%9A%B0%EB%8A%94%20%EC%95%88%EC%84%B8%EC%98%81%EA%B3%BC%20%EA%B0%99%EC%9D%B4%20%EC%9A%B0%EB%8A%94%20%EA%B8%B0%EC%9E%90%EB%93%A4%E3%85%A0%E3%85%A0","rank":19},{"item_id":106,"title":"우습게 보이는 순간 권력누수가 발생합니다","one_liner":"","category":"이슈","source":"clien","source_label":"클리앙","url":"https://www.clien.net/service/board/park/19306798?od=T31&po=0&category=0&groupCd=","naver_url":"https://search.naver.com/search.naver?query=%EC%9A%B0%EC%8A%B5%EA%B2%8C%20%EB%B3%B4%EC%9D%B4%EB%8A%94%20%EC%88%9C%EA%B0%84%20%EA%B6%8C%EB%A0%A5%EB%88%84%EC%88%98%EA%B0%80%20%EB%B0%9C%EC%83%9D%ED%95%A9%EB%8B%88%EB%8B%A4","rank":20}],"community_top10":[{"item_id":18,"title":"역대급으로 아슬아슬하다는 대한민국 근황","one_liner":"요즘 국내 분위기가 역대급으로 쫄깃하고 아슬아슬하다는 반응","category":"이슈","source":"theqoo","source_label":"더쿠","url":"https://theqoo.net/hot/4434784571","naver_url":"https://search.naver.com/search.naver?query=%EC%97%AD%EB%8C%80%EA%B8%89%EC%9C%BC%EB%A1%9C%20%EC%95%84%EC%8A%AC%EC%95%84%EC%8A%AC%ED%95%98%EB%8B%A4%EB%8A%94%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EA%B7%BC%ED%99%A9","rank":1},{"item_id":38,"title":"결혼 못해서 굿하는 45세","one_liner":"결혼을 못 해 결국 굿까지 하게 되었다는 45세의 충격 사연","category":"유머","source":"theqoo","source_label":"더쿠","url":"https://theqoo.net/hot/4434694104","naver_url":"https://search.naver.com/search.naver?query=%EA%B2%B0%ED%98%BC%20%EB%AA%BB%ED%95%B4%EC%84%9C%20%EA%B5%BF%ED%95%98%EB%8A%94%2045%EC%84%B8","rank":2},{"item_id":54,"title":"재판 졌다고 네가 뭘 알아 XXX…악성민원 앓는 판사들","one_liner":"재판 결과에 불복해 판사들에게 쏟아지는 도를 넘은 악성 민원 실태","category":"이슈","source":"theqoo","source_label":"더쿠","url":"https://theqoo.net/hot/4434667254","naver_url":"https://search.naver.com/search.naver?query=%EC%9E%AC%ED%8C%90%20%EC%A1%8C%EB%8B%A4%EA%B3%A0%20%EB%84%A4%EA%B0%80%20%EB%AD%98%20%EC%95%8C%EC%95%84%20XXX%E2%80%A6%EC%95%85%EC%84%B1%EB%AF%BC%EC%9B%90%20%EC%95%93%EB%8A%94%20%ED%8C%90%EC%82%AC%EB%93%A4","rank":3},{"item_id":101,"title":"아스트라6.3의 웹툰 그리기 녹화 영상","one_liner":"각종 커뮤니티에서 순식간에 퍼져나간 최신 AI 웹툰 제작 녹화 영상","category":"IT","source":"clien","source_label":"클리앙","url":"https://www.clien.net/service/board/park/19306800?od=T31&po=0&category=0&groupCd=","naver_url":"https://search.naver.com/search.naver?query=%EC%95%84%EC%8A%A4%ED%8A%B8%EB%9D%BC6.3%EC%9D%98%20%EC%9B%B9%ED%88%B0%20%EA%B7%B8%EB%A6%AC%EA%B8%B0%20%EB%85%B9%ED%99%94%20%EC%98%81%EC%83%81","rank":4},{"item_id":126,"title":"조선시대에 태어난 최후의 인류 사망","one_liner":"싱글벙글 갤러리를 뒤집어놓은 조선시대 출생자 사망 관련 드립","category":"유머","source":"dcinside","source_label":"디시인사이드","url":"https://gall.dcinside.com/board/view/?id=dcbest&no=487210&_dcbest=1&page=1","naver_url":"https://search.naver.com/search.naver?query=%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%EC%97%90%20%ED%83%9C%EC%96%B4%EB%82%9C%20%EC%B5%9C%ED%9B%84%EC%9D%98%20%EC%9D%B8%EB%A5%98%20%EC%82%AC%EB%A7%9D","rank":5},{"item_id":144,"title":"와들와들 미국, 쿠바 침공 임박","one_liner":"국제 정세 긴장감을 유발하며 커뮤니티를 달군 미국과 쿠바 관련 썰","category":"이슈","source":"dcinside","source_label":"디시인사이드","url":"https://gall.dcinside.com/board/view/?id=dcbest&no=487190&_dcbest=1&page=1","naver_url":"https://search.naver.com/search.naver?query=%EC%99%80%EB%93%A4%EC%99%80%EB%93%A4%20%EB%AF%B8%EA%B5%AD%2C%20%EC%BF%A0%EB%B0%94%20%EC%B9%A8%EA%B3%B5%20%EC%9E%84%EB%B0%95","rank":6},{"item_id":170,"title":"외국인 재산분할 반반 됨 판례도 있구만","one_liner":"주식갤러리에서 화제가 된 국제결혼 및 재산분할 관련 실제 판례","category":"이슈","source":"dcinside","source_label":"디시인사이드","url":"https://gall.dcinside.com/board/view/?id=dcbest&no=487164&_dcbest=1&page=1","naver_url":"https://search.naver.com/search.naver?query=%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EC%9E%AC%EC%82%B0%EB%B6%84%ED%95%A0%20%EB%B0%98%EB%B0%98%20%EB%90%A8%20%ED%8C%90%EB%A1%80%EB%8F%84%20%EC%9E%88%EA%B5%AC%EB%A7%8C","rank":7},{"item_id":188,"title":"기가막힌 결혼 전 여자 멘트","one_liner":"엠팍에서 폭발적인 반응을 얻은 결혼을 앞둔 여자의 레전드 발언","category":"이슈","source":"mlbpark","source_label":"엠팍","url":"https://mlbpark.donga.com/mp/b.php?id=202612120120614988&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com","naver_url":"https://search.naver.com/search.naver?query=%EA%B8%B0%EA%B0%80%EB%A7%89%ED%9E%8C%20%EA%B2%B0%ED%98%BC%20%EC%A0%84%20%EC%97%AC%EC%9E%90%20%EB%A9%98%ED%8A%B8","rank":8},{"item_id":210,"title":"미얀마 여자가 원하는 남자","one_liner":"뽐뿌에서 논란과 호기심을 동시에 불러일으킨 미얀마 여성의 이상형 조건","category":"이슈","source":"ppomppu","source_label":"뽐뿌","url":"https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10221272","naver_url":"https://search.naver.com/search.naver?query=%EB%AF%B8%EC%96%80%EB%A7%88%20%EC%97%AC%EC%9E%90%EA%B0%80%20%EC%9B%90%ED%95%98%EB%8A%94%20%EB%82%A8%EC%9E%90","rank":9},{"item_id":226,"title":"결국 터지고만 순채씨 매장 근황","one_liner":"인벤에서 화제 폭발한 이삭토스트 순채효과 매장의 실제 매출 근황","category":"유머","source":"inven","source_label":"인벤","url":"https://www.inven.co.kr/board/webzine/2097/2762600","naver_url":"https://search.naver.com/search.naver?query=%EA%B2%B0%EA%B5%AD%20%ED%84%B0%EC%A7%80%EA%B3%A0%EB%A7%8C%20%EC%88%9C%EC%B1%84%EC%94%A8%20%EB%A7%A4%EC%9E%A5%20%EA%B7%BC%ED%99%A9","rank":10}]};
 
   function readJson(key, fallback) {
     try {
@@ -3524,12 +3702,30 @@
   function showToast(msg) {
     var t = document.getElementById("toast");
     if (!t) { return; }
-    t.textContent = msg;
+    // 같은 문구를 연속으로 복사해도 스크린리더가 다시 읽도록 비웠다가 채운다
+    t.textContent = "";
     t.classList.add("show");
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () { t.textContent = msg; });
+    } else {
+      t.textContent = msg;
+    }
     clearTimeout(window.__toastTimer);
     window.__toastTimer = setTimeout(function () {
       t.classList.remove("show");
     }, 1800);
+  }
+
+  // 필터 변경·복사 결과처럼 화면 변화가 작은 상태를 스크린리더에만 알린다
+  function announceStatus(msg) {
+    var sr = document.getElementById("srStatus");
+    if (!sr) { return; }
+    sr.textContent = "";
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () { sr.textContent = msg; });
+    } else {
+      sr.textContent = msg;
+    }
   }
 
   function copyText(text, btn, labelReset, copiedLabel, toastMsg) {
@@ -3550,12 +3746,19 @@
     document.body.appendChild(ta);
     var isIOS = /ipad|iphone|ipod/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     var ok = false;
+    var restore = null;
     try {
       if (isIOS) {
+        // iOS(WKWebView)는 readonly textarea 선택을 복사하지 못한다.
+        // 편집 가능 상태로 선택한 뒤 복사하고, 복사가 끝난 다음에 원래대로 돌린다.
         var editable = ta.contentEditable;
         var readOnly = ta.readOnly;
         ta.contentEditable = "true";
         ta.readOnly = false;
+        restore = function () {
+          try { ta.contentEditable = editable; ta.readOnly = readOnly; } catch (re) {}
+        };
+        try { ta.focus({ preventScroll: true }); } catch (fe2) { ta.focus(); }
         var range = document.createRange();
         range.selectNodeContents(ta);
         var sel = window.getSelection();
@@ -3563,9 +3766,7 @@
           sel.removeAllRanges();
           sel.addRange(range);
         }
-        ta.setSelectionRange(0, text.length);
-        ta.contentEditable = editable;
-        ta.readOnly = readOnly;
+        try { ta.setSelectionRange(0, text.length); } catch (se) {}
       } else {
         try { ta.focus({ preventScroll: true }); } catch (fe) { ta.focus(); }
         ta.select();
@@ -3573,22 +3774,28 @@
       }
       ok = document.execCommand("copy");
     } catch (e) {}
+    if (restore) { restore(); }
     document.body.removeChild(ta);
     if (ok) {
       markCopied(btn, labelReset, copiedLabel, toastMsg);
     } else {
-      showCopyFallback(text);
+      showCopyFallback(text, btn);
     }
   }
 
-  function showCopyFallback(text) {
+  function showCopyFallback(text, triggerEl) {
     hideToast();
-    var old = document.getElementById("copyFallback");
-    if (old && old.parentNode) { old.parentNode.removeChild(old); }
+    // 이전 패널이 남아 있으면 keydown 리스너까지 같이 정리한다(리스너 누수 방지)
+    if (typeof window.__copyFallbackCleanup === "function") {
+      try { window.__copyFallbackCleanup(false); } catch (ce) {}
+      window.__copyFallbackCleanup = null;
+    }
+    var returnFocusTo = triggerEl || document.activeElement;
     var box = document.createElement("div");
     box.id = "copyFallback";
     box.className = "copy-fallback";
     box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
     box.setAttribute("aria-label", "수동 복사 패널");
     var tip = document.createElement("p");
     tip.className = "copy-fallback-tip";
@@ -3607,15 +3814,36 @@
     close.type = "button";
     close.className = "copy-fallback-close";
     close.textContent = "닫기";
-    var removeBox = function () {
+    var removeBox = function (restoreFocus) {
       if (box.parentNode) { box.parentNode.removeChild(box); }
-      document.removeEventListener("keydown", onEsc);
+      document.removeEventListener("keydown", onKey);
+      if (window.__copyFallbackCleanup === removeBox) { window.__copyFallbackCleanup = null; }
+      // 닫으면 열었던 복사 버튼으로 포커스를 돌려준다
+      if (restoreFocus && returnFocusTo && typeof returnFocusTo.focus === "function") {
+        try { returnFocusTo.focus({ preventScroll: true }); } catch (fe) { returnFocusTo.focus(); }
+      }
     };
-    var onEsc = function (e) {
-      if (e.key === "Escape") { removeBox(); }
+    var onKey = function (e) {
+      if (e.key === "Escape") { e.preventDefault(); removeBox(true); return; }
+      if (e.key !== "Tab") { return; }
+      // 패널 밖으로 포커스가 새지 않게 안에서 순환
+      var order = [ta, close];
+      var idx = order.indexOf(document.activeElement);
+      e.preventDefault();
+      var nextIdx;
+      if (e.shiftKey) {
+        nextIdx = idx <= 0 ? order.length - 1 : idx - 1;
+      } else {
+        nextIdx = idx === -1 || idx === order.length - 1 ? 0 : idx + 1;
+      }
+      try { order[nextIdx].focus(); } catch (fe) {}
     };
-    close.addEventListener("click", removeBox);
-    document.addEventListener("keydown", onEsc);
+    close.addEventListener("click", function () { removeBox(true); });
+    box.addEventListener("click", function (e) {
+      if (e.target === box) { removeBox(true); }
+    });
+    document.addEventListener("keydown", onKey);
+    window.__copyFallbackCleanup = removeBox;
     box.appendChild(tip);
     box.appendChild(ta);
     box.appendChild(close);
@@ -3759,6 +3987,11 @@
     el.appendChild(head);
     el.appendChild(track);
     el.appendChild(labels);
+    track.setAttribute("role", "img");
+    track.setAttribute("aria-label", "시세 게이지: " + (pg.verdict || "") +
+      " · 최저 " + wonText(lo) +
+      " · " + (pg.midLabel || "평균") + " " + wonText(mid) +
+      " · 최고 " + wonText(hi));
 
     return el;
   }
@@ -3792,6 +4025,12 @@
     deals.forEach(function (d) {
       var card = document.createElement("article");
       card.className = "card";
+      // 동적 카드도 필터 칩에 걸리도록 태그를 달아 준다
+      var tags = Array.isArray(d.tags) ? d.tags.filter(function (x) { return typeof x === "string"; }) : [];
+      if (d.hot && tags.indexOf("hot") < 0) { tags.push("hot"); }
+      if (d.rocket && tags.indexOf("rocket") < 0) { tags.push("rocket"); }
+      if (/로켓/.test(String(d.tag || "")) && tags.indexOf("rocket") < 0) { tags.push("rocket"); }
+      if (tags.length) { card.setAttribute("data-tags", tags.join(" ")); }
 
       var head = document.createElement("div");
       head.className = "card-head";
@@ -3808,7 +4047,7 @@
       }
       head.appendChild(leftHead);
 
-      var title = document.createElement("div");
+      var title = document.createElement("h3");
       title.className = "q-title";
       title.textContent = d.title || "";
 
@@ -3865,11 +4104,11 @@
       }
       actions.appendChild(link);
 
-      if (d.url) {
+      if (safeUrl) {
         var cbtn = document.createElement("button");
         cbtn.type = "button";
         cbtn.className = "deal-copy-btn";
-        cbtn.setAttribute("data-url", d.url);
+        cbtn.setAttribute("data-url", safeUrl);
         cbtn.textContent = "🔗 복사";
         actions.appendChild(cbtn);
       }
@@ -3942,8 +4181,10 @@
       "",
       "[Setup Test - ONCE ONLY] Right after setup (never repeat), append %EC%83%88%20%EA%B5%AC%EB%8F%85%EC%9E%90%20%EC%95%8C%EB%A6%BC%20%EC%84%B8%ED%8C%85%20%ED%85%8C%EC%8A%A4%ED%8A%B8 to FB and send GET. On success, reply \"알림 세팅이 완료되었습니다\" + result."
     ].join("\n");
-    document.getElementById("picklePromptText").textContent = promptStr;
+    var promptEl = document.getElementById("picklePromptText");
+    if (promptEl) { promptEl.textContent = promptStr; }
     var btn = document.getElementById("copyPromptBtn");
+    if (!btn) { return; }
     btn.addEventListener("click", function () {
       copyText(
         promptStr,
@@ -4005,16 +4246,18 @@
   }
 
   // ── 탭 전환 ──────────────────────
-  var trendsLoadedOnce = false;
+  var trendsLoadedOnce = false;   // 실시간 피드 1회 이상 성공
+  var trendsLiveOk = false;       // 실시간 성공 후에는 탭을 다시 열어도 재요청하지 않는다
+  var trendsAutoTried = false;    // 탭을 열 때 자동 요청을 이미 한 번 시도했는지
+  var trendsHasData = false;      // 화면에 그릴 데이터(저장본 포함)가 있는지
   var trendsLoading = false;
-  var activeTrendsSubtab = "keywords";
-  var trendsPayloadCache = null;
-  // #trendsList 의 카드는 파일에 직접 쓴 정적 HTML 이다. 앱 샌들박스에서는 JS 로 만든 <a> 가
-  // 링크로 동작하지 않으므로, 저장본이 있으면 DOM 을 지우지 않고 그대로 보여준다.
-  var trendsHasData = false;   // 화면에 그릴 데이터(저장본 포함)가 있는지
-  var trendsLiveOk = false;    // 네트워크 fetch 가 실제로 성공했는지
-  var staticKeywordCards = [];
-  var staticCommunityCards = [];
+  var activeTrendsSubtab = "keywords"; // 검색어 / 커뮤글 서브탭
+  var staticKeywordCards = [];         // 정적 검색어 카드(숨김 토글용)
+  var staticCommunityCards = [];       // 정적 커뮤글 카드(숨김 토글용)
+
+  // 미니앱은 외부 네트워크가 막혀 있어, 빌드 시점 저장본을 먼저 그려 두고
+  // (웹 보기 링크처럼 네트워크가 열린 곳에서는) 실시간 피드로 덮어쓴다.
+  var FALLBACK_TRENDS = {"version":2,"updated_at":"2026-12-12T16:04:28+09:00","runner":"github_actions","clustering_mode":"gemini_flash","collected_count":240,"sources_ok":["google_trends","nate_issue","signal_bz","bobae","clien","dcinside","inven","mlbpark","ppomppu","theqoo","google_news_kr","korean_rss","naver_ranking","x_trends_kr"],"sources_failed":["fmkorea","youtube_kr"],"items":[{"keyword":"미국 연방정부 셧다운 모면","canonical_key":"미국셧다운","summary":"미 상원이 임시예산안을 극적으로 통과시키면서 연방정부 셧다운 사태를 일단 모면하게 되었다.","category":"경제","score":50.57,"burst_label":"급상승","axes":["portal","news"],"axis_labels":["포털","뉴스"],"source_count":4,"mention_count":4,"representative_news":{"title":"미 상원, 임시예산안 통과···연방정부 셧다운 일단 모면","url":"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9MTEJBQjlFejNrQi14VmR2ekp1WDg2bDliYThreDJPalVFU2twejFKaEFNd1VIaHJWZnZGUWo5SEtsa0FwaGdQRDl4UXF0dDhTS21tMXRPdHJfdw?oc=5","source":"경향신문"},"naver_url":"https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%20%EC%97%B0%EB%B0%A9%EC%A0%95%EB%B6%80%20%EC%85%A7%EB%8B%A4%EC%9A%B4%20%EB%AA%A8%EB%A9%B4","google_url":"https://www.google.com/search?q=%EB%AF%B8%EA%B5%AD%20%EC%97%B0%EB%B0%A9%EC%A0%95%EB%B6%80%20%EC%85%A7%EB%8B%A4%EC%9A%B4%20%EB%AA%A8%EB%A9%B4","rank":1,"rank_change":9},{"keyword":"풀무원 57만명 개인정보 유출","canonical_key":"풀무원유출","summary":"풀무원 고객 57만 명의 개인정보가 유출되었으며 공동현관 비밀번호까지 포함되어 있어 아파트 단지 등 보안 비상이 걸렸다.","category":"경제","score":50.57,"burst_label":"NEW","axes":["portal","news"],"axis_labels":["포털","뉴스"],"source_count":3,"mention_count":4,"representative_news":{"title":"풀무원 고객 57만 명 개인정보 유출…공동현관 비밀번호 5,800명 털려","url":"https://news.google.com/rss/articles/CBMiW0FVX3lxTE94WDdyUEFRTTNtaUw2VTRpbHBBRFFDWnBVY3lKbHBmYjNuNzdsTno3QTZTdklNUWp1aDJxR1JieXdWYVRVMWh1V2NaaVJpNnlpOXJ4bWlaWkViT0E?oc=5","source":"KBS 뉴스"},"naver_url":"https://search.naver.com/search.naver?query=%ED%92%80%EB%AC%B4%EC%9B%90%2057%EB%A7%8C%EB%AA%85%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C","google_url":"https://www.google.com/search?q=%ED%92%80%EB%AC%B4%EC%9B%90%2057%EB%A7%8C%EB%AA%85%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C","rank":2,"rank_change":"NEW"},{"keyword":"밀워키 이슬람 사원 총격","canonical_key":"밀워키총격","summary":"미국 밀워키의 한 이슬람 사원에서 나치 방탄복을 입은 청년이 무슬림을 겨냥해 총격을 가해 사상자가 발생했다.","category":"이슈","score":41.38,"burst_label":"NEW","axes":["portal","news"],"axis_labels":["포털","뉴스"],"source_count":2,"mention_count":2,"representative_news":{"title":"‘나치 방탄복’ 입고 총 쏘며 주차장 진입···미 밀워키서 무슬림 겨냥 총격, 21세 청년 사망·19세 용의자도 숨져","url":"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YVDVTV2FhNFFDbEQ1TjJsT3kwdXdCUmtRaGg0VDFoRjJIdzhlcE1ISUd2ek1XQkJxcU1jRFo2N3VoVGtMTnBBQUxwMFZzbEhhYUlrN3locktndw?oc=5","source":"경향신문"},"naver_url":"https://search.naver.com/search.naver?query=%EB%B0%80%EC%9B%8C%ED%82%A4%20%EC%9D%B4%EC%8A%AC%EB%9E%8C%20%EC%82%AC%EC%9B%90%20%EC%B4%9D%EA%B2%A9","google_url":"https://www.google.com/search?q=%EB%B0%80%EC%9B%8C%ED%82%A4%20%EC%9D%B4%EC%8A%AC%EB%9E%8C%20%EC%82%AC%EC%9B%90%20%EC%B4%9D%EA%B2%A9","rank":3,"rank_change":"NEW"},{"keyword":"조희대 대법원장 탄핵","canonical_key":"조희대탄핵","summary":"정치권을 중심으로 조희대 대법원장 탄핵 소추를 둘러싼 공방이 격화되는 가운데 학생들과 시민단체들의 시국선언이 이어지고 있다.","category":"이슈","score":35.05,"burst_label":"","axes":["portal","community","news"],"axis_labels":["포털","커뮤니티","뉴스"],"source_count":5,"mention_count":9,"representative_news":{"title":"고등학생들도 시국선언 “권력 눈치 안 보고 판결하겠나”… 대구과학고 총학생회, ‘조희대 탄핵’에 목소리","url":"https://n.news.naver.com/article/081/0003708333?ntype=RANKING","source":"네이버 뉴스"},"naver_url":"https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5","google_url":"https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5","rank":4,"rank_change":-1},{"keyword":"이재용 장녀 이원주 구글 입사","canonical_key":"이원주구글","summary":"이재용 삼성전자 회장의 장녀 이원주 씨가 미국 실리콘밸리 구글 본사에 데이터 사이언티스트로 입사해 화제를 모으고 있다.","category":"경제","score":33.78,"burst_label":"","axes":["community","news"],"axis_labels":["커뮤니티","뉴스"],"source_count":2,"mention_count":5,"representative_news":{"title":"이재용 장녀 이원주, 구글 데이터 사이언티스트로 입사…미국 본사 출근","url":"https://n.news.naver.com/article/057/0001982349?ntype=RANKING","source":"네이버 뉴스"},"naver_url":"https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9E%AC%EC%9A%A9%20%EC%9E%A5%EB%85%80%20%EC%9D%B4%EC%9B%90%EC%A3%BC%20%EA%B5%AC%EA%B8%80%20%EC%9E%85%EC%82%AC","google_url":"https://www.google.com/search?q=%EC%9D%B4%EC%9E%AC%EC%9A%A9%20%EC%9E%A5%EB%85%80%20%EC%9D%B4%EC%9B%90%EC%A3%BC%20%EA%B5%AC%EA%B8%80%20%EC%9E%85%EC%82%AC","rank":5,"rank_change":"NEW"},{"keyword":"강금실 국정원장 후보자 청문회","canonical_key":"강금실후보","summary":"강금실 국정원장 후보자를 둘러싼 인사청문회와 자질 검증 공방이 정치권 안팎에서 치열하게 전개되고 있다.","category":"이슈","score":29.88,"burst_label":"NEW","axes":["news"],"axis_labels":["뉴스"],"source_count":2,"mention_count":2,"representative_news":{"title":"강금실 국정원장 후보자는 누구? 첫 여성 법무장관부터 인사청문회까지","url":"https://news.google.com/rss/articles/CBMiXkFVX3lxTE9Ma0t6WlFKcHBQUTB5Q1FBNGVDTTBnRzFjckVxTDRZVWlsWkJidVdTN0FEUE9lazRWMGxON3d3WnhZMXBYQTNlWUVkMnJlZXR1SzhlbERNdnd0ZmttaWfSAWNBVV95cUxOR2NlcERuUVNNOGhJeEoyY0NIZnhtZWRZZnlnV1VhVWFfSDB1VzVCOWtUS29Vby0xNHZoZHBTQWpRTXR6WkZla0ZxX3prSFNqZ3dNWXJnVXVsWE5OdWhkUmdvVVk?oc=5","source":"BBC"},"naver_url":"https://search.naver.com/search.naver?query=%EA%B0%95%EA%B8%88%EC%8B%A4%20%EA%B5%AD%EC%A0%95%EC%9B%90%EC%9E%A5%20%ED%9B%84%EB%B3%B4%EC%9E%90%20%EC%B2%AD%EB%AC%B8%ED%9A%8C","google_url":"https://www.google.com/search?q=%EA%B0%95%EA%B8%88%EC%8B%A4%20%EA%B5%AD%EC%A0%95%EC%9B%90%EC%9E%A5%20%ED%9B%84%EB%B3%B4%EC%9E%90%20%EC%B2%AD%EB%AC%B8%ED%9A%8C","rank":6,"rank_change":"NEW"},{"keyword":"넥슨라이브 업데이트 소식","canonical_key":"넥슨라이브","summary":"넥슨 주요 게임들의 라이브 방송과 대규모 업데이트 예고 소식이 유저들 사이에서 화제다.","category":"IT","score":29.88,"burst_label":"NEW","axes":["portal"],"axis_labels":["포털"],"source_count":2,"mention_count":2,"representative_news":{"title":"넥슨라이브","url":"https://www.koreadaily.com/article/20261210153603470","source":"미주중앙일보"},"naver_url":"https://search.naver.com/search.naver?query=%EB%84%A5%EC%8A%A8%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8%20%EC%86%8C%EC%8B%9D","google_url":"https://www.google.com/search?q=%EB%84%A5%EC%8A%A8%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8%20%EC%86%8C%EC%8B%9D","rank":7,"rank_change":"NEW"},{"keyword":"정지선 셰프 화제","canonical_key":"정지선","summary":"유명 셰프 정지선 관련 소식이 포털 검색어 상위에 오르며 대중의 이목을 사로잡았다.","category":"연예","score":29.88,"burst_label":"NEW","axes":["portal"],"axis_labels":["포털"],"source_count":2,"mention_count":2,"representative_news":{"title":"정지선","url":"https://www.hankyung.com/article/2026121258037","source":"한국경제"},"naver_url":"https://search.naver.com/search.naver?query=%EC%A0%95%EC%A7%80%EC%84%A0%20%EC%85%B0%ED%94%84%20%ED%99%94%EC%A0%9C","google_url":"https://www.google.com/search?q=%EC%A0%95%EC%A7%80%EC%84%A0%20%EC%85%B0%ED%94%84%20%ED%99%94%EC%A0%9C","rank":8,"rank_change":"NEW"},{"keyword":"혈관종 증상 및 정보","canonical_key":"혈관종","summary":"포털 실시간 검색어에 오르며 많은 이들의 관심을 끌고 있는 혈관종의 원인과 치료 정보에 대한 관심이 집중됐다.","category":"생활","score":29.88,"burst_label":"NEW","axes":["portal"],"axis_labels":["포털"],"source_count":2,"mention_count":2,"representative_news":null,"naver_url":"https://search.naver.com/search.naver?query=%ED%98%88%EA%B4%80%EC%A2%85%20%EC%A6%9D%EC%83%81%20%EB%B0%8F%20%EC%A0%95%EB%B3%B4","google_url":"https://www.google.com/search?q=%ED%98%88%EA%B4%80%EC%A2%85%20%EC%A6%9D%EC%83%81%20%EB%B0%8F%20%EC%A0%95%EB%B3%B4","rank":9,"rank_change":"NEW"},{"keyword":"정청래 지도부 비판 발언","canonical_key":"정청래비판","summary":"더불어민주당 이재명 대표의 화합 당부에도 불구하고 정청래 의원이 지도부를 향해 쓴소리를 내뱉으며 내부 마찰이 노출됐다.","category":"이슈","score":24.95,"burst_label":"","axes":["community","news"],"axis_labels":["커뮤니티","뉴스"],"source_count":2,"mention_count":3,"representative_news":{"title":"李 ‘화합 당부’ 나흘 만에 지도부 비판한 정청래…“뭔가 잘못돼서 바꾸잔 것”","url":"https://news.google.com/rss/articles/CBMid0FVX3lxTE1mZGdaTEQwLXpqRFpWWE1VRm5OVVZRS3dfUW5aWjBqbi10bnREWHdSa3JNemxXbEVsLTV3S1ZFMldtUHNvemJ5LTdENDExc1R0VXhOZmdPMnBaellqbWMxYWVVYWZ2Mk1zRU85NFhuZ0pabVlSSV800gFmQVVfeXFMUEpZcHc4WG8wNnJaVVhqbVVmOE9tajJwM0xUeGFmUkUxWnVEZFlhaGNaTUJvNkM3V2twREdiSUdMODB2SmRtdmJXbzI4RWhnaXJ0RzA3S3hpUzFJblRWU1oxcXFNN0t3?oc=5","source":"동아일보"},"naver_url":"https://search.naver.com/search.naver?query=%EC%A0%95%EC%B2%AD%EB%9E%98%20%EC%A7%80%EB%8F%84%EB%B6%80%20%EB%B9%84%ED%8C%90%20%EB%B0%9C%EC%96%B8","google_url":"https://www.google.com/search?q=%EC%A0%95%EC%B2%AD%EB%9E%98%20%EC%A7%80%EB%8F%84%EB%B6%80%20%EB%B9%84%ED%8C%90%20%EB%B0%9C%EC%96%B8","rank":10,"rank_change":"NEW"}],"community_top20":[{"item_id":110,"title":"인스타 보는데 이게 뭐노 ㅋㅋㅋ","one_liner":"인스타그램 보다가 현타 온 도파민 폭발 상황","category":"유머","source":"dcinside","source_label":"디시인사이드","url":"https://gall.dcinside.com/board/view/?id=dcbest&no=487223&_dcbest=1&page=1","naver_url":"https://search.naver.com/search.naver?query=%EC%9D%B8%EC%8A%A4%ED%83%80%20%EB%B3%B4%EB%8A%94%EB%8D%B0%20%EC%9D%B4%EA%B2%8C%20%EB%AD%90%EB%85%B8%20%E3%85%8B%E3%85%8B%E3%85%8B","rank":1},{"item_id":118,"title":"실트점) 이건 제대로된 암컷이다.","one_liner":"실시간 트렌드에 올라온 자극적인 드립","category":"유머","source":"dcinside","source_label":"디시인사이드","url":"https://gall.dcinside.com/board/view/?id=dcbest&no=487215&_dcbest=1&page=1","naver_url":"https://search.naver.com/search.naver?query=%EC%8B%A4%ED%8A%B8%EC%A0%90%29%20%EC%9D%B4%EA%B1%B4%20%EC%A0%9C%EB%8C%80%EB%A1%9C%EB%90%9C%20%EC%95%94%EC%BB%B7%EC%9D%B4%EB%8B%A4.","rank":2},{"item_id":112,"title":"싱글벙글 아내가 의심스러워서 조사를 부탁한 남편","one_liner":"아내 뒷조사 맡겼다가 충격받은 남편 이야기","category":"이슈","source":"dcinside","source_label":"디시인사이드","url":"https://gall.dcinside.com/board/view/?id=dcbest&no=487221&_dcbest=1&page=1","naver_url":"https://search.naver.com/search.naver?query=%EC%8B%B1%EA%B8%80%EB%B2%99%EA%B8%80%20%EC%95%84%EB%82%B4%EA%B0%80%20%EC%9D%98%EC%8B%AC%EC%8A%A4%EB%9F%AC%EC%9B%8C%EC%84%9C%20%EC%A1%B0%EC%82%AC%EB%A5%BC%20%EB%B6%80%ED%83%81%ED%95%9C%20%EB%82%A8%ED%8E%B8","rank":3},{"item_id":218,"title":"진급 누락하자 흑화해버린 대리","one_liner":"회사에서 진급 밀린 대리의 매운맛 복수극","category":"생활","source":"ppomppu","source_label":"뽐뿌","url":"https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10221428","naver_url":"https://search.naver.com/search.naver?query=%EC%A7%84%EA%B8%89%20%EB%88%84%EB%9D%BD%ED%95%98%EC%9E%90%20%ED%9D%91%ED%99%94%ED%95%B4%EB%B2%84%EB%A6%B0%20%EB%8C%80%EB%A6%AC","rank":4},{"item_id":77,"title":"신라호텔 크리스마스 케이크 가격이 무려 60만원 ㄷㄷ","one_liner":"입이 떡 벌어지는 초고가 호텔 케이크 논란","category":"이슈","source":"theqoo","source_label":"더쿠","url":"https://theqoo.net/hot/4434613374","naver_url":"https://search.naver.com/search.naver?query=%EC%8B%A0%EB%9D%BC%ED%98%B8%ED%85%94%20%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%20%EC%BC%80%EC%9D%B4%ED%81%AC%20%EA%B0%80%EA%B2%A9%EC%9D%B4%20%EB%AC%B4%EB%A0%A4%2060%EB%A7%8C%EC%9B%90%20%E3%84%B7%E3%84%B7","rank":5},{"item_id":58,"title":"댓글 약 5천개달린 동생 결혼식 가기위한 141kg 여성 다이어트","one_liner":"압도적인 댓글 수와 엄청난 스토리를 가진 다이어트 썰","category":"생활","source":"theqoo","source_label":"더쿠","url":"https://theqoo.net/hot/4434655899","naver_url":"https://search.naver.com/search.naver?query=%EB%8C%93%EA%B8%80%20%EC%95%BD%205%EC%B2%9C%EA%B0%9C%EB%8B%AC%EB%A6%B0%20%EB%8F%99%EC%83%9D%20%EA%B2%B0%ED%98%BC%EC%8B%9D%20%EA%B0%80%EA%B8%B0%EC%9C%84%ED%95%9C%20141kg%20%EC%97%AC%EC%84%B1%20%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8","rank":6},{"item_id":196,"title":"우울해서 국수 삶은 여자친구.jpg","one_liner":"여자친구의 독특하고 엉뚱한 우울증 극복법","category":"유머","source":"mlbpark","source_label":"엠팍","url":"https://mlbpark.donga.com/mp/b.php?id=202612120120615762&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com","naver_url":"https://search.naver.com/search.naver?query=%EC%9A%B0%EC%9A%B8%ED%95%B4%EC%84%9C%20%EA%B5%AD%EC%88%98%20%EC%82%B6%EC%9D%80%20%EC%97%AC%EC%9E%90%EC%B9%9C%EA%B5%AC.jpg","rank":7},{"item_id":198,"title":"친구가 결국 이혼했네요","one_liner":"주변 친구의 충격적인 파경 소식과 뒷이야기","category":"이슈","source":"mlbpark","source_label":"엠팍","url":"https://mlbpark.donga.com/mp/b.php?id=202612120120615759&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com","naver_url":"https://search.naver.com/search.naver?query=%EC%B9%9C%EA%B5%AC%EA%B0%80%20%EA%B2%B0%EA%B5%AD%20%EC%9D%B4%ED%98%BC%ED%96%88%EB%84%A4%EC%9A%94","rank":8},{"item_id":226,"title":"남편을 성폭행으로 신고했는데 검사 결과 남의 DNA가 ㄷ..","one_liner":"막장 드라마보다 더 매운맛인 실제 사건 반전","category":"이슈","source":"bobae","source_label":"보배드림","url":"https://www.bobaedream.co.kr/view?code=best&No=1054598&vdate=","naver_url":"https://search.naver.com/search.naver?query=%EB%82%A8%ED%8E%B8%EC%9D%84%20%EC%84%B1%ED%8F%AD%ED%96%89%EC%9C%BC%EB%A1%9C%20%EC%8B%A0%EA%B3%A0%ED%96%88%EB%8A%94%EB%8D%B0%20%EA%B2%80%EC%82%AC%20%EA%B2%B0%EA%B3%BC%20%EB%82%A8%EC%9D%98%20DNA%EA%B0%80%20%E3%84%B7..","rank":9},{"item_id":38,"title":"결혼 못해서 굿하는 45세..jpg","one_liner":"결혼이 너무 하고 싶어 굿까지 해버린 45세 썰","category":"유머","source":"theqoo","source_label":"더쿠","url":"https://theqoo.net/hot/4434694104","naver_url":"https://search.naver.com/search.naver?query=%EA%B2%B0%ED%98%BC%20%EB%AA%BB%ED%95%B4%EC%84%9C%20%EA%B5%BF%ED%95%98%EB%8A%94%2045%EC%84%B8..jpg","rank":10},{"item_id":235,"title":"(ㅇㅎ) 대기업 때려치고 왁싱샵 차린 21살 사장님","one_liner":"파격적인 인생 노선 변경을 선택한 젊은 사장","category":"이슈","source":"bobae","source_label":"보배드림","url":"https://www.bobaedream.co.kr/view?code=best&No=1054572&vdate=","naver_url":"https://search.naver.com/search.naver?query=%28%E3%85%87%E3%85%8E%29%20%EB%8C%80%EA%B8%B0%EC%97%85%20%EB%95%8C%EB%A0%A4%EC%B9%98%EA%B3%A0%20%EC%99%81%EC%8B%B1%EC%83%B5%20%EC%B0%A8%EB%A6%B0%2021%EC%82%B4%20%EC%82%AC%EC%9E%A5%EB%8B%98","rank":11},{"item_id":214,"title":"동양인 살해한 흑인 근황","one_liner":"공분과 분노를 자아내는 흉악범의 현재 상황","category":"이슈","source":"ppomppu","source_label":"뽐뿌","url":"https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10221280","naver_url":"https://search.naver.com/search.naver?query=%EB%8F%99%EC%96%91%EC%9D%B8%20%EC%82%B4%ED%95%B4%ED%95%9C%20%ED%9D%91%EC%9D%B8%20%EA%B7%BC%ED%99%A9","rank":12},{"item_id":210,"title":"요즘 투자자들 상태..jpg","one_liner":"장을 떠나 정신 놓아버린 개미들의 비참한 현실","category":"이슈","source":"ppomppu","source_label":"뽐뿌","url":"https://www.ppomppu.co.kr/zboard/view.php?id=stock&no=467427","naver_url":"https://search.naver.com/search.naver?query=%EC%9A%94%EC%A6%98%20%ED%88%AC%EC%9E%90%EC%9E%90%EB%93%A4%20%EC%83%81%ED%83%9C..jpg","rank":13},{"item_id":184,"title":"이게 뭐여 ㅋㅋㅋ","one_liner":"스포츠 경기 중 터진 황당하고 웃긴 순간","category":"스포츠","source":"mlbpark","source_label":"엠팍","url":"https://mlbpark.donga.com/mp/b.php?id=202612120120615786&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com","naver_url":"https://search.naver.com/search.naver?query=%EC%9D%B4%EA%B2%8C%20%EB%AD%90%EC%97%AC%20%E3%85%8B%E3%85%8B%E3%85%8B","rank":14},{"item_id":150,"title":"대법원장 탄핵 건을 보면서 견제와 개입은 종이 한 장 차이인걸 다시한 번 느낍니다","one_liner":"","category":"이슈","source":"clien","source_label":"클리앙","url":"https://www.clien.net/service/board/park/19306818?od=T31&po=0&category=0&groupCd=","naver_url":"https://search.naver.com/search.naver?query=%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%20%EA%B1%B4%EC%9D%84%20%EB%B3%B4%EB%A9%B4%EC%84%9C%20%EA%B2%AC%EC%A0%9C%EC%99%80%20%EA%B0%9C%EC%9E%85%EC%9D%80%20%EC%A2%85%EC%9D%B4%20%ED%95%9C%20%EC%9E%A5%20%EC%B0%A8%EC%9D%B4%EC%9D%B8%EA%B1%B8%20%EB%8B%A4%EC%8B%9C%ED%95%9C%20%EB%B2%88%20%EB%8A%90%EB%82%8D%EB%8B%88%EB%8B%A4","rank":15},{"item_id":225,"title":"나도오빠라해주라 입니다","one_liner":"","category":"이슈","source":"bobae","source_label":"보배드림","url":"https://www.bobaedream.co.kr/view?code=best&No=1054589&vdate=","naver_url":"https://search.naver.com/search.naver?query=%EB%82%98%EB%8F%84%EC%98%A4%EB%B9%A0%EB%9D%BC%ED%95%B4%EC%A3%BC%EB%9D%BC%20%EC%9E%85%EB%8B%88%EB%8B%A4","rank":16},{"item_id":152,"title":"대한항공 T2 라운지는 컵라면이 없네요.","one_liner":"","category":"이슈","source":"clien","source_label":"클리앙","url":"https://www.clien.net/service/board/park/19306817?od=T31&po=0&category=0&groupCd=","naver_url":"https://search.naver.com/search.naver?query=%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5%20T2%20%EB%9D%BC%EC%9A%B4%EC%A7%80%EB%8A%94%20%EC%BB%B5%EB%9D%BC%EB%A9%B4%EC%9D%B4%20%EC%97%86%EB%84%A4%EC%9A%94.","rank":17},{"item_id":154,"title":"애초에 삼하 레버리지 무리수는 왜 두었나 모르겠습니다","one_liner":"","category":"이슈","source":"clien","source_label":"클리앙","url":"https://www.clien.net/service/board/park/19306816?od=T31&po=0&category=0&groupCd=","naver_url":"https://search.naver.com/search.naver?query=%EC%95%A0%EC%B4%88%EC%97%90%20%EC%82%BC%ED%95%98%20%EB%A0%88%EB%B2%84%EB%A6%AC%EC%A7%80%20%EB%AC%B4%EB%A6%AC%EC%88%98%EB%8A%94%20%EC%99%9C%20%EB%91%90%EC%97%88%EB%82%98%20%EB%AA%A8%EB%A5%B4%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4","rank":18},{"item_id":18,"title":"역대급으로 아슬아슬하다는 대한민국 근황.jpg","one_liner":"","category":"이슈","source":"theqoo","source_label":"더쿠","url":"https://theqoo.net/hot/4434784571","naver_url":"https://search.naver.com/search.naver?query=%EC%97%AD%EB%8C%80%EA%B8%89%EC%9C%BC%EB%A1%9C%20%EC%95%84%EC%8A%AC%EC%95%84%EC%8A%AC%ED%95%98%EB%8B%A4%EB%8A%94%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EA%B7%BC%ED%99%A9.jpg","rank":19},{"item_id":92,"title":"[싱갤] ㅅㄱㅂㄱ 기성품안쓰는 백선생의 피자","one_liner":"","category":"이슈","source":"dcinside","source_label":"디시인사이드","url":"https://gall.dcinside.com/board/view/?id=dcbest&no=487238&_dcbest=1&page=1","naver_url":"https://search.naver.com/search.naver?query=%5B%EC%8B%B1%EA%B0%A4%5D%20%E3%85%85%E3%84%B1%E3%85%82%E3%84%B1%20%EA%B8%B0%EC%84%B1%ED%92%88%EC%95%88%EC%93%B0%EB%8A%94%20%EB%B0%B1%EC%84%A0%EC%83%9D%EC%9D%98%20%ED%94%BC%EC%9E%90","rank":20}],"community_top10":[{"item_id":110,"title":"인스타 보는데 이게 뭐노 ㅋㅋㅋ","one_liner":"인스타그램 보다가 현타 온 도파민 폭발 상황","category":"유머","source":"dcinside","source_label":"디시인사이드","url":"https://gall.dcinside.com/board/view/?id=dcbest&no=487223&_dcbest=1&page=1","naver_url":"https://search.naver.com/search.naver?query=%EC%9D%B8%EC%8A%A4%ED%83%80%20%EB%B3%B4%EB%8A%94%EB%8D%B0%20%EC%9D%B4%EA%B2%8C%20%EB%AD%90%EB%85%B8%20%E3%85%8B%E3%85%8B%E3%85%8B","rank":1},{"item_id":118,"title":"실트점) 이건 제대로된 암컷이다.","one_liner":"실시간 트렌드에 올라온 자극적인 드립","category":"유머","source":"dcinside","source_label":"디시인사이드","url":"https://gall.dcinside.com/board/view/?id=dcbest&no=487215&_dcbest=1&page=1","naver_url":"https://search.naver.com/search.naver?query=%EC%8B%A4%ED%8A%B8%EC%A0%90%29%20%EC%9D%B4%EA%B1%B4%20%EC%A0%9C%EB%8C%80%EB%A1%9C%EB%90%9C%20%EC%95%94%EC%BB%B7%EC%9D%B4%EB%8B%A4.","rank":2},{"item_id":112,"title":"싱글벙글 아내가 의심스러워서 조사를 부탁한 남편","one_liner":"아내 뒷조사 맡겼다가 충격받은 남편 이야기","category":"이슈","source":"dcinside","source_label":"디시인사이드","url":"https://gall.dcinside.com/board/view/?id=dcbest&no=487221&_dcbest=1&page=1","naver_url":"https://search.naver.com/search.naver?query=%EC%8B%B1%EA%B8%80%EB%B2%99%EA%B8%80%20%EC%95%84%EB%82%B4%EA%B0%80%20%EC%9D%98%EC%8B%AC%EC%8A%A4%EB%9F%AC%EC%9B%8C%EC%84%9C%20%EC%A1%B0%EC%82%AC%EB%A5%BC%20%EB%B6%80%ED%83%81%ED%95%9C%20%EB%82%A8%ED%8E%B8","rank":3},{"item_id":218,"title":"진급 누락하자 흑화해버린 대리","one_liner":"회사에서 진급 밀린 대리의 매운맛 복수극","category":"생활","source":"ppomppu","source_label":"뽐뿌","url":"https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10221428","naver_url":"https://search.naver.com/search.naver?query=%EC%A7%84%EA%B8%89%20%EB%88%84%EB%9D%BD%ED%95%98%EC%9E%90%20%ED%9D%91%ED%99%94%ED%95%B4%EB%B2%84%EB%A6%B0%20%EB%8C%80%EB%A6%AC","rank":4},{"item_id":77,"title":"신라호텔 크리스마스 케이크 가격이 무려 60만원 ㄷㄷ","one_liner":"입이 떡 벌어지는 초고가 호텔 케이크 논란","category":"이슈","source":"theqoo","source_label":"더쿠","url":"https://theqoo.net/hot/4434613374","naver_url":"https://search.naver.com/search.naver?query=%EC%8B%A0%EB%9D%BC%ED%98%B8%ED%85%94%20%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%20%EC%BC%80%EC%9D%B4%ED%81%AC%20%EA%B0%80%EA%B2%A9%EC%9D%B4%20%EB%AC%B4%EB%A0%A4%2060%EB%A7%8C%EC%9B%90%20%E3%84%B7%E3%84%B7","rank":5},{"item_id":58,"title":"댓글 약 5천개달린 동생 결혼식 가기위한 141kg 여성 다이어트","one_liner":"압도적인 댓글 수와 엄청난 스토리를 가진 다이어트 썰","category":"생활","source":"theqoo","source_label":"더쿠","url":"https://theqoo.net/hot/4434655899","naver_url":"https://search.naver.com/search.naver?query=%EB%8C%93%EA%B8%80%20%EC%95%BD%205%EC%B2%9C%EA%B0%9C%EB%8B%AC%EB%A6%B0%20%EB%8F%99%EC%83%9D%20%EA%B2%B0%ED%98%BC%EC%8B%9D%20%EA%B0%80%EA%B8%B0%EC%9C%84%ED%95%9C%20141kg%20%EC%97%AC%EC%84%B1%20%EB%8B%A4%EC%9D%B4%EC%96%B4%ED%8A%B8","rank":6},{"item_id":196,"title":"우울해서 국수 삶은 여자친구.jpg","one_liner":"여자친구의 독특하고 엉뚱한 우울증 극복법","category":"유머","source":"mlbpark","source_label":"엠팍","url":"https://mlbpark.donga.com/mp/b.php?id=202612120120615762&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com","naver_url":"https://search.naver.com/search.naver?query=%EC%9A%B0%EC%9A%B8%ED%95%B4%EC%84%9C%20%EA%B5%AD%EC%88%98%20%EC%82%B6%EC%9D%80%20%EC%97%AC%EC%9E%90%EC%B9%9C%EA%B5%AC.jpg","rank":7},{"item_id":198,"title":"친구가 결국 이혼했네요","one_liner":"주변 친구의 충격적인 파경 소식과 뒷이야기","category":"이슈","source":"mlbpark","source_label":"엠팍","url":"https://mlbpark.donga.com/mp/b.php?id=202612120120615759&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com","naver_url":"https://search.naver.com/search.naver?query=%EC%B9%9C%EA%B5%AC%EA%B0%80%20%EA%B2%B0%EA%B5%AD%20%EC%9D%B4%ED%98%BC%ED%96%88%EB%84%A4%EC%9A%94","rank":8},{"item_id":226,"title":"남편을 성폭행으로 신고했는데 검사 결과 남의 DNA가 ㄷ..","one_liner":"막장 드라마보다 더 매운맛인 실제 사건 반전","category":"이슈","source":"bobae","source_label":"보배드림","url":"https://www.bobaedream.co.kr/view?code=best&No=1054598&vdate=","naver_url":"https://search.naver.com/search.naver?query=%EB%82%A8%ED%8E%B8%EC%9D%84%20%EC%84%B1%ED%8F%AD%ED%96%89%EC%9C%BC%EB%A1%9C%20%EC%8B%A0%EA%B3%A0%ED%96%88%EB%8A%94%EB%8D%B0%20%EA%B2%80%EC%82%AC%20%EA%B2%B0%EA%B3%BC%20%EB%82%A8%EC%9D%98%20DNA%EA%B0%80%20%E3%84%B7..","rank":9},{"item_id":38,"title":"결혼 못해서 굿하는 45세..jpg","one_liner":"결혼이 너무 하고 싶어 굿까지 해버린 45세 썰","category":"유머","source":"theqoo","source_label":"더쿠","url":"https://theqoo.net/hot/4434694104","naver_url":"https://search.naver.com/search.naver?query=%EA%B2%B0%ED%98%BC%20%EB%AA%BB%ED%95%B4%EC%84%9C%20%EA%B5%BF%ED%95%98%EB%8A%94%2045%EC%84%B8..jpg","rank":10}]};
 
   function resolveUrlParamOrDefault(paramName, windowProp, fallbackUrl) {
     try {
@@ -4419,13 +4662,13 @@
     var feedBase = resolveTrendsFeedUrl();
     var feedUrl = feedBase + (feedBase.indexOf("?") >= 0 ? "&" : "?") + "t=" + bust;
 
-    // 앱 안에서는 네트워크가 막혀 있으니 실패하면 곧바로 저장본을 유지한다(최대 대기 2.8초).
+    // 1차 피드가 실패하면 2차 apiUrl로 재요청하지 않는다(최대 대기 7초→2.8초).
+    // 저장본(정적 카드)이 이미 있으니 실패는 곧바로 '저장본 유지'로 끝낸다.
     fetchJsonChecked(feedUrl)
       .then(function (data) {
         trendsLoadedOnce = true;
         trendsLiveOk = true;
         trendsHasData = true;
-        trendsPayloadCache = data;
         renderActiveTrendsView();
         if (updatedEl) {
           var label = formatKstTimeLabel(data.updated_at);
@@ -4461,6 +4704,17 @@
     return false;
   }
 
+  // 탭을 처음 열 때 한 번만 자동 요청 (외부 네트워크가 막힌 앱 안에서는 바로 실패하고 저장본이 남는다)
+  function maybeLoadTrends() {
+    if (trendsLiveOk || trendsAutoTried) { return; }
+    trendsAutoTried = true;
+    loadTrends(false);
+  }
+
+  // #trendsList 안의 카드는 파일에 직접 써 둔 정적 HTML이다.
+  // 피클 앱 샌드박스에서는 JS로 만든 <a>가 링크로 동작하지 않으므로,
+  // 정적 카드가 있으면 renderFallbackTrends()/renderTrendsItems()로 DOM을 절대 다시 그리지 않는다.
+  // (네트워크가 열린 웹 보기 링크에서 실시간 fetch가 "성공"한 경우에만 loadTrends()가 갱신한다)
   function initTrends() {
     var list = document.getElementById("trendsList");
     if (list) {
@@ -4493,6 +4747,10 @@
     var sectionName = name === "comm" ? "trends" : name;
     var on = document.querySelector('button[data-tab="' + name + '"]');
     if (!on) { return; }
+    // 탭 패널 숨김/표시(write) 전에 히어로 위치와 현재 스크롤을 먼저 읽어 강제 리플로우를 피한다
+    var hero = document.querySelector(".hero");
+    var tabTop = hero ? (hero.offsetTop + hero.offsetHeight + 6) : 0;
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
     document.querySelectorAll("button[data-tab]").forEach(function (b) {
       var active = b === on;
       b.classList.toggle("active", active);
@@ -4502,27 +4760,29 @@
       }
     });
     document.querySelectorAll(".section").forEach(function (sec) {
-      sec.classList.toggle("active", sec.id === "sec-" + sectionName);
+      var active = sec.id === "sec-" + sectionName;
+      sec.classList.toggle("active", active);
+      // 보이지 않는 탭패널은 접근성 트리에서도 빠지도록 hidden 동기화
+      sec.hidden = !active;
     });
-    if (name === "cards") {
-      initCardsTab();
-    }
+    // 새로고침·탭 복귀 때 마지막으로 보던 탭으로 돌아오게(이 기기에만 저장)
+    try { sessionStorage.setItem("tab_v1", name); } catch (e) {}
+    if (name === "cards") { initCardsTab(); }
     if (name === "trends" || name === "comm") {
       switchTrendsSubtab(name === "comm" ? "community" : "keywords");
-      if (!trendsLoadedOnce) { loadTrends(false); }
+      maybeLoadTrends();
     }
     if (name === "pickle") {
       var badge = document.getElementById("tabPickleBadge");
       if (badge && badge.parentNode) { badge.parentNode.removeChild(badge); }
       try { localStorage.setItem("tab_pickle_seen_v1", "1"); } catch (e) {}
     }
-    var hero = document.querySelector(".hero");
-    var tabTop = hero ? (hero.offsetTop + hero.offsetHeight + 6) : 0;
-    if ((window.pageYOffset || document.documentElement.scrollTop || 0) > tabTop) {
+    if (scrollY > tabTop) {
       window.scrollTo({ top: tabTop, behavior: prefersReducedMotion() ? "auto" : "smooth" });
     }
   }
 
+  // 마지막으로 보던 탭 복원 (탭이 없거나 1번 탭이면 그대로 둔다)
   // 기본 활성 탭은 쿠팡 핫딜(deal)이다(2026-12-12 지우 님 지시: 핫딜 → 실검 → 커뮤).
   // 탭 상태를 저장하지 않으므로 새로고침·재실행해도 첫 화면에는 항상 핫딜이 뜬다.
   var DEFAULT_TAB = "deal";
@@ -4557,6 +4817,12 @@
     if (dealRow && dealList) {
       var dealCards = Array.prototype.slice.call(dealList.querySelectorAll("article.card"));
       var midBanner = dealList.querySelector(".feed-banner-mid");
+      var dealEmpty = document.createElement("div");
+      dealEmpty.className = "empty-state";
+      dealEmpty.id = "dealEmpty";
+      dealEmpty.setAttribute("role", "status");
+      dealEmpty.hidden = true;
+      dealList.appendChild(dealEmpty);
       var dealMatch = function (card, f) {
         return (card.getAttribute("data-tags") || "").split(/\s+/).indexOf(f) >= 0;
       };
@@ -4575,14 +4841,35 @@
           });
           // 필터를 걸면 중간 인피드 배너를 숨기고(하단 배너는 유지) 전체에서만 다시 보인다
           if (midBanner) { midBanner.style.display = f === "all" ? "" : "none"; }
+          var shown = dealCards.filter(function (card) { return card.style.display !== "none"; }).length;
+          setEmptyState(
+            dealEmpty,
+            f !== "all" && shown === 0,
+            "이 조건에는 지금 딜이 없어요",
+            "「전체」를 누르면 오늘 검증한 딜 " + dealCards.length + "건이 모두 보여요."
+          );
+          announceStatus((chip.dataset.baseLabel || "") + " " + shown + "건 표시");
+          try { sessionStorage.setItem("deal_filter_v1", f); } catch (e) {}
         });
       });
+      // 이전에 고른 필터 복원
+      var savedDeal = "";
+      try { savedDeal = sessionStorage.getItem("deal_filter_v1") || ""; } catch (e) {}
+      var savedDealChip = savedDeal ? dealRow.querySelector('.chip[data-filter="' + savedDeal + '"]') : null;
+      if (savedDealChip && !savedDealChip.hidden) { savedDealChip.click(); }
     }
 
     var ghRow = document.getElementById("ghFilters");
     if (ghRow) {
       var ghCards = Array.prototype.slice.call(document.querySelectorAll("#sec-github .gh-card"));
       var ghBlocks = Array.prototype.slice.call(document.querySelectorAll("#sec-github .gh-block"));
+      var ghWrap = document.querySelector("#sec-github .gh-top5-section");
+      var ghEmpty = document.createElement("div");
+      ghEmpty.className = "empty-state";
+      ghEmpty.id = "ghEmpty";
+      ghEmpty.setAttribute("role", "status");
+      ghEmpty.hidden = true;
+      if (ghWrap) { ghWrap.appendChild(ghEmpty); }
       paintChipCounts(ghRow, ghCards, function (card, f) { return ghCategory(card) === f; });
       ghRow.querySelectorAll(".chip").forEach(function (chip) {
         chip.addEventListener("click", function () {
@@ -4602,11 +4889,35 @@
             });
             block.style.display = any ? "" : "none";
           });
+          var ghShown = ghCards.filter(function (c) { return c.style.display !== "none"; }).length;
+          setEmptyState(
+            ghEmpty,
+            f !== "all" && ghShown === 0,
+            "이 조건의 프로젝트는 이번 주에 없어요",
+            "「전체」를 누르면 이번 주 15개 프로젝트가 모두 보여요."
+          );
+          announceStatus((chip.dataset.baseLabel || "") + " " + ghShown + "건 표시");
           syncJumpButtons();
         });
       });
       syncJumpButtons();
     }
+  }
+
+  // 빈 필터 결과 안내 — 숨김/표시와 문구를 한 곳에서 관리
+  function setEmptyState(el, show, title, body) {
+    if (!el) { return; }
+    if (!show) { el.hidden = true; return; }
+    if (el.dataset.filled !== "1") {
+      var t = document.createElement("strong");
+      t.textContent = title;
+      var p = document.createElement("span");
+      p.textContent = body;
+      el.appendChild(t);
+      el.appendChild(p);
+      el.dataset.filled = "1";
+    }
+    el.hidden = false;
   }
 
   // 칩 라벨에 지금 보이는 실제 항목 개수를 자동 표시 (예: "전체 9", "로켓배송 6")
@@ -4618,6 +4929,14 @@
       }
       var n = f === "all" ? cards.length : cards.filter(function (c) { return match(c, f); }).length;
       chip.textContent = chip.dataset.baseLabel + " " + n;
+      // 0건 필터 칩은 숨겨서 가로 잘림·빈화면 클릭을 막는다
+      if (f !== "all" && n === 0) {
+        chip.hidden = true;
+        chip.tabIndex = -1;
+      } else {
+        chip.hidden = false;
+        chip.tabIndex = 0;
+      }
     });
   }
 
@@ -4657,6 +4976,9 @@
       if (next !== shown) {
         shown = next;
         btn.classList.toggle("show", next);
+        // 숨은 상태에서는 탭 순서·스크린리더에 잡히지 않게
+        btn.setAttribute("aria-hidden", next ? "false" : "true");
+        btn.tabIndex = next ? 0 : -1;
       }
     };
     window.addEventListener("scroll", tick, { passive: true });
@@ -4668,8 +4990,155 @@
     if (sec) { bindDealCopyButtons(sec); }
   }
 
-  var allTabTriggers = Array.prototype.slice.call(document.querySelectorAll("button[data-tab]"));
-  allTabTriggers.forEach(function (btn) {
+  // 2번 탭(알짜) — 분류 필터
+  function initAlzzaFilter() {
+    var row = document.getElementById("alzzaFilters");
+    var list = document.getElementById("alzzaList");
+    if (!row || !list) { return; }
+    var cards = Array.prototype.slice.call(list.querySelectorAll("article.cb-card"));
+    if (!cards.length) { return; }
+    var banner = list.querySelector(".feed-banner");
+    var empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.id = "alzzaEmpty";
+    empty.setAttribute("role", "status");
+    empty.hidden = true;
+    if (banner) { list.insertBefore(empty, banner); } else { list.appendChild(empty); }
+    var match = function (card, f) {
+      return f === "all" || (card.getAttribute("data-kind") || "") === f;
+    };
+    paintChipCounts(row, cards, match);
+    row.querySelectorAll(".chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var f = chip.getAttribute("data-filter") || "all";
+        row.querySelectorAll(".chip").forEach(function (c) {
+          var active = c === chip;
+          c.classList.toggle("on", active);
+          c.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        cards.forEach(function (card) {
+          card.style.display = match(card, f) ? "" : "none";
+        });
+        var shown = cards.filter(function (c) { return c.style.display !== "none"; }).length;
+        setEmptyState(
+          empty,
+          f !== "all" && shown === 0,
+          "이 분류에는 지금 알짜가 없어요",
+          "「전체」를 누르면 " + cards.length + "건이 모두 보여요."
+        );
+        announceStatus((chip.dataset.baseLabel || "") + " " + shown + "건 표시");
+        try { sessionStorage.setItem("alzza_filter_v1", f); } catch (e) {}
+      });
+    });
+    var saved = "";
+    try { saved = sessionStorage.getItem("alzza_filter_v1") || ""; } catch (e) {}
+    var savedChip = saved ? row.querySelector('.chip[data-filter="' + saved + '"]') : null;
+    if (savedChip && !savedChip.hidden) { savedChip.click(); }
+  }
+
+  // 2번 탭 — "마감 임박 순" 안내와 실제 카드 순서를 맞춘다(마감 같은 날은 원래 순서 유지)
+  function initAlzzaSort() {
+    var list = document.getElementById("alzzaList");
+    if (!list) { return; }
+    var cards = Array.prototype.slice.call(list.querySelectorAll("article.cb-card"));
+    if (cards.length < 2) { return; }
+    var now = Date.now();
+    // 마감 키를 카드마다 한 번만 계산한다(비교 함수 안에서 매번 DOM을 다시 뒤지지 않게)
+    var order = cards.map(function (card, i) {
+      var el = card.querySelector(".cb-dday");
+      var dl = el ? el.getAttribute("data-deadline") : "";
+      var t = dl ? new Date(dl).getTime() : NaN;
+      var key = isNaN(t) ? Number.MAX_SAFE_INTEGER : (t < now ? t + 1e12 : t); // 이미 지난 것은 맨 뒤로
+      return { card: card, i: i, key: key };
+    });
+    order.sort(function (a, b) {
+      if (a.key !== b.key) { return a.key - b.key; }
+      return a.i - b.i;
+    });
+    var banner = list.querySelector(".feed-banner");
+    // 카드를 하나씩 옮기지 않고 조각(fragment)에 모아 한 번에 꽂는다
+    var frag = document.createDocumentFragment();
+    order.forEach(function (o) { frag.appendChild(o.card); });
+    if (banner) { list.insertBefore(frag, banner); } else { list.appendChild(frag); }
+  }
+
+  // 카드마다 다른 상품명이 붙은 버튼·링크를 스크린리더가 구분해 읽도록
+  function enhanceCardA11y() {
+    document.querySelectorAll("#dealList article.card, #alzzaList article.cb-card").forEach(function (card) {
+      var titleEl = card.querySelector(".q-title");
+      var title = titleEl ? (titleEl.textContent || "").trim() : "";
+      if (!title) { return; }
+      var link = card.querySelector("a.deal-link");
+      if (link && !link.getAttribute("aria-label")) {
+        link.setAttribute("aria-label", title + " — 혜택 페이지 열기");
+      }
+      var cbtn = card.querySelector(".deal-copy-btn");
+      if (cbtn && !cbtn.getAttribute("aria-label")) {
+        cbtn.setAttribute("aria-label", title + " 링크 복사");
+      }
+      var track = card.querySelector(".gauge-track");
+      if (track && !track.getAttribute("role")) {
+        var now = card.querySelector(".gauge-now");
+        var labels = card.querySelector(".gauge-labels");
+        var labelText = labels
+          ? Array.prototype.map
+              .call(labels.children, function (s) { return (s.textContent || "").trim(); })
+              .filter(function (t) { return t; })
+              .join(" · ")
+          : "";
+        track.setAttribute("role", "img");
+        track.setAttribute(
+          "aria-label",
+          "시세 게이지: " + (now ? now.textContent.trim() : "") + (labelText ? " · " + labelText : "")
+        );
+      }
+    });
+    document.querySelectorAll("#sec-github .gh-card").forEach(function (card) {
+      var repo = card.querySelector(".gh-repo-link");
+      var name = repo ? (repo.textContent || "").trim() : "";
+      if (!name) { return; }
+      var origin = card.querySelector(".gh-btn");
+      if (origin && !origin.getAttribute("aria-label")) {
+        origin.setAttribute("aria-label", name + " GitHub 원본 보기");
+      }
+      var ask = card.querySelector(".gh-ask-btn");
+      if (ask && !ask.getAttribute("aria-label")) {
+        ask.setAttribute("aria-label", name + " 기술을 피클에게 쉽게 설명 듣기(프롬프트 복사)");
+      }
+      var apply = card.querySelector(".gh-apply-btn");
+      if (apply && !apply.getAttribute("aria-label")) {
+        apply.setAttribute("aria-label", name + " 활용 프롬프트 복사");
+      }
+    });
+  }
+
+  // 스크롤 위치에 맞춰 4번 탭 바로가기 버튼의 활성 상태를 맞춘다
+  function initGhScrollSpy() {
+    var row = document.querySelector("#sec-github .gh-jump-row");
+    var sec = document.getElementById("sec-github");
+    if (!row || !sec) { return; }
+    var blocks = Array.prototype.slice.call(sec.querySelectorAll(".gh-block"));
+    if (!blocks.length) { return; }
+    var btns = Array.prototype.slice.call(row.querySelectorAll(".gh-jump-btn"));
+    var spy = function () {
+      if (!sec.classList.contains("active")) { return; }
+      var line = 130;
+      var currentId = "";
+      blocks.forEach(function (b) {
+        if (b.style.display === "none") { return; }
+        if (b.getBoundingClientRect().top - line <= 0) { currentId = b.id; }
+      });
+      btns.forEach(function (b) {
+        if (b.style.display === "none") { return; }
+        b.classList.toggle("on", b.getAttribute("data-jump") === currentId);
+      });
+    };
+    window.addEventListener("scroll", spy, { passive: true });
+    spy();
+  }
+
+  // 상단 빠른 버튼(피클 알림설정)도 탭처럼 동작하게 바인딩
+  Array.prototype.slice.call(document.querySelectorAll("button[data-tab]:not(.tab-btn)")).forEach(function (btn) {
     btn.addEventListener("click", function () {
       switchTab(btn.getAttribute("data-tab"));
     });
@@ -5172,12 +5641,19 @@
   }
   /* CARDS_SEARCH_END */
 
-  var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tabs .tab-btn"));
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
   tabBtns.forEach(function (btn, idx) {
+    btn.addEventListener("click", function () {
+      switchTab(btn.getAttribute("data-tab"));
+    });
     btn.addEventListener("keydown", function (ev) {
-      if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") { return; }
+      var nextIdx = -1;
+      if (ev.key === "ArrowRight") { nextIdx = (idx + 1) % tabBtns.length; }
+      else if (ev.key === "ArrowLeft") { nextIdx = (idx - 1 + tabBtns.length) % tabBtns.length; }
+      else if (ev.key === "Home") { nextIdx = 0; }
+      else if (ev.key === "End") { nextIdx = tabBtns.length - 1; }
+      else { return; }
       ev.preventDefault();
-      var nextIdx = ev.key === "ArrowRight" ? (idx + 1) % tabBtns.length : (idx - 1 + tabBtns.length) % tabBtns.length;
       var targetBtn = tabBtns[nextIdx];
       switchTab(targetBtn.getAttribute("data-tab"));
       targetBtn.focus();
@@ -5185,15 +5661,17 @@
   });
 
   initMeta();
+  initTrends();
   initDefaultTab();
   renderDeals();
-  initTrends();
   initAlzzaDday();
+  initAlzzaSort();
   initGithubApplyButtons();
   initGithubJumps();
   initPrompt();
   initTabBadge();
   initFilters();
+  initAlzzaFilter();
   initBanners();
   initToTop();
   initAlzzaCopy();
@@ -5201,6 +5679,8 @@
   if (document.getElementById("sec-cards") && document.getElementById("sec-cards").classList.contains("active")) {
     initCardsTab();
   }
+  enhanceCardA11y();
+  initGhScrollSpy();
 })();
 </script>
 </body>
