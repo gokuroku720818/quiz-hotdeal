@@ -25,6 +25,7 @@
 2. **cards**: 미니앱 cards-data는 별도 파일 `cards-data.js`로 분리됐다(2026-12-12, `tools/build_cards_data.py`가 `cards.json`에서 생성, 위치 배열 레코드·URL 필드 제외로 1.6MB→약 0.8MB, 카드 탭 첫 진입 시 지연 로딩). HTML 인라인 `GEN:CARDS_DATA` 마커는 여전히 삽입 금지. `cards.json` 수정 시 생성기를 다시 돌려 두 `cards-data.js`를 같은 커밋에 포함한다(validate.py가 불일치 시 푸시 차단). 루트 정적 카드 55장 빌드는 Phase 2 유지.
 3. 연회비/전월실적 미확인 값은 `null` 유지. 추정 금지 (validate.py가 타입·플레이스홀더 검사).
 4. **시세 그래프 필수 (2026-12-12 대표님 지시)**: 게시되는 모든 핫딜(`render_static: true`)은 시세 그래프 데이터(최저·평균·최고 라벨 + `render.gauge`의 head_title/head_now/aria_label/pin_left/labels[3]/src)를 반드시 단다. `gauge: null` 게시는 금지하며 validate.py가 누락 시 푸시를 차단한다. 시세 실측이 안 되면 게시하지 않는다(추정 금지). 카드 리워드 등 `render_static: false` 제외 건은 대상이 아니다.
+5. **파트너스 링크 불가 상품 완전 제외 (2026-12-12 대표님 지시)**: 쿠팡 파트너스 딥링크 발급이 불가한 상품은 보류·후보군에 넣지 말고 즉시 폐기한다(고려 대상 완전 제외). 게시되는 모든 딜은 실제 `link.coupang.com/a/...` 형태의 `partners_url`을 가져야 하며, validate.py가 그 외 형태(빈 값·원본 URL 등)를 푸시 차단한다.
 
 ## 2. 푸시 경로 (승인 카드 0회)
 

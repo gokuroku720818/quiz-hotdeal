@@ -44,6 +44,10 @@ SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 
 C6_FORBIDDEN_GUESS_TOKENS = ("추정", "예상", "약 ", "TBD", "TODO", "?")
 URL_RE = re.compile(r"^https?://\S+$")
+# User rule 2026-12-12: products without a Coupang Partners deep link are
+# discarded entirely (no hold/candidate). Published deals must carry a real
+# link.coupang.com/a/... partners_url.
+PARTNERS_URL_RE = re.compile(r"^https://link\.coupang\.com/a/[A-Za-z0-9]+$")
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 FALLBACK_TRENDS_RE = re.compile(r"var FALLBACK_TRENDS = (\{.*\});")
 EXT_SCRIPT_RE = re.compile(r'<script[^>]+src=["\']([^"\']+)["\']', re.IGNORECASE)
@@ -182,8 +186,11 @@ def validate_feed_json(report: ValidationReport) -> dict | None:
 
         if did.startswith("deal-"):
             purl = str(d.get("partners_url") or "")
-            if not URL_RE.match(purl):
-                report.fail(f"feed.json: hotdeals[{idx}] ({did}) missing/invalid partners_url")
+            if not PARTNERS_URL_RE.match(purl):
+                report.fail(
+                    f"feed.json: hotdeals[{idx}] ({did}) partners_url must be a "
+                    "link.coupang.com/a/... deep link (no-link products are discarded)"
+                )
             if d.get("origin_url") and not URL_RE.match(str(d.get("origin_url"))):
                 report.fail(f"feed.json: hotdeals[{idx}] ({did}) invalid origin_url")
         elif did.startswith("card-"):
