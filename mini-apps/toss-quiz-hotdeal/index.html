@@ -5357,5 +5357,25 @@
   }
 })();
 </script>
+<script>
+(function () {
+  var KEY = "clk_total_room1_v1";
+  var DAY = "clk_day_v1";
+  function bump() {
+    try {
+      var total = parseInt(localStorage.getItem(KEY) || "0", 10) + 1;
+      localStorage.setItem(KEY, String(total));
+      var today = new Date().toISOString().slice(0, 10);
+      var d = (localStorage.getItem(DAY) || "").split("|");
+      var n = (d[0] === today ? parseInt(d[1] || "0", 10) : 0) + 1;
+      localStorage.setItem(DAY, today + "|" + n);
+    } catch (e) {}
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="link.coupang.com"]');
+    if (a) bump();
+  }, true);
+})();
+</script>
 </body>
 </html>
