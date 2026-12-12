@@ -4,7 +4,7 @@
 |---|---|
 | 대상 repo | `gokuroku720818/quiz-hotdeal` |
 | 기준 커밋 (Before) | `5001dd3` (앱 파일은 명세 기준 `5131fff`와 동일 — 이후 커밋은 trends.json만 변경) |
-| 적용 커밋 (After) | `perf(r2):` 접두 커밋 (푸시 후 SHA 기입) |
+| 적용 커밋 (After) | `3dab9c3e` (`3dab9c3ecbb1682e6bc3350b5605d491ea118a83`) |
 | 작성일 | 2026-12-12 KST |
 | 작성 | Gemini 4 Neon (thinking 높음) 코드 작성 · Muse 감독·실측 |
 
