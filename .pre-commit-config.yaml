@@ -1,0 +1,19 @@
+# 로컬 미러 (최종 게이트는 CI). 생성 HTML·실시간 데이터는 제외.
+# 사용: pip install pre-commit && pre-commit install
+exclude: '^(index\.html|mini-apps/.+/index\.html|trends\.json|trends_history\.json)$'
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks

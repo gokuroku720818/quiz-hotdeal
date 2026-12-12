@@ -241,7 +241,6 @@ def validate_static_deals(feed: dict | None, report: ValidationReport) -> None:
         text = path.read_text(encoding="utf-8")
         i = text.find('id="dealList"')
         seg = text[i:] if i >= 0 else ""
-        cards = re.findall(r'<article class="card"', seg)
         # dealList ends at feed-banner; count only cards before it
         banner = seg.find('class="feed-banner"')
         seg_cards = seg[:banner] if banner >= 0 else seg
@@ -358,7 +357,7 @@ def validate_html_targets(trends: dict | None, report: ValidationReport, *, scop
         report.ok("C2 Room 1 / Room 2 title & content differentiation preserved")
 
     # C1: Mini-apps self-contained (no external script/stylesheet refs)
-    for label, path, text in (("Room1", ROOM1_PATH, r1_text), ("Room2", ROOM2_PATH, r2_text)):
+    for label, _path, text in (("Room1", ROOM1_PATH, r1_text), ("Room2", ROOM2_PATH, r2_text)):
         ext_scripts = EXT_SCRIPT_RE.findall(text)
         ext_css = EXT_CSS_RE.findall(text)
         if ext_scripts:
@@ -380,7 +379,7 @@ def validate_html_targets(trends: dict | None, report: ValidationReport, *, scop
         exp_comm = len(trends.get("community_top20") or trends.get("community_top10") or [])
         exp_ts = trends.get("updated_at")
 
-        for label, path, text in (
+        for label, _path, text in (
             ("WebRoot", WEB_ROOT_PATH, web_text),
             ("Room1", ROOM1_PATH, r1_text),
             ("Room2", ROOM2_PATH, r2_text),
