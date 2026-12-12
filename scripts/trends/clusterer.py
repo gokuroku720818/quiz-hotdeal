@@ -6,7 +6,8 @@ import json
 import re
 import sys
 import time
-from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
+from collections.abc import Callable, Sequence
+from typing import Any
 from urllib.parse import quote
 
 import requests
@@ -126,7 +127,7 @@ _STOPWORDS = frozenset(
 LLMRequester = Callable[[str, str, str], str]
 
 
-def _extract_tokens(text: str) -> Set[str]:
+def _extract_tokens(text: str) -> set[str]:
     tokens = {tok.lower() for tok in _TOKEN_RE.findall(clean_text(text, max_len=160))}
     return {t for t in tokens if t not in _STOPWORDS}
 
@@ -176,14 +177,14 @@ def _strip_json_wrapper(raw_text: str) -> str:
     return text
 
 
-def parse_llm_clusters_json(raw_text: str, valid_ids: Set[int], max_clusters: int = MAX_CLUSTERS) -> List[ClusterCandidate]:
+def parse_llm_clusters_json(raw_text: str, valid_ids: set[int], max_clusters: int = MAX_CLUSTERS) -> list[ClusterCandidate]:
     """LLM JSON 응답을 엄격히 검증·정제하고 존재하지 않는 item_ids를 제거한다."""
     data = json.loads(_strip_json_wrapper(raw_text))
     rows = data.get("clusters") if isinstance(data, dict) else None
     if not isinstance(rows, list):
         raise ValueError("clusters_array_missing")
 
-    candidates: List[ClusterCandidate] = []
+    candidates: list[ClusterCandidate] = []
     for row in rows:
         if not isinstance(row, dict):
             continue
@@ -193,8 +194,8 @@ def parse_llm_clusters_json(raw_text: str, valid_ids: Set[int], max_clusters: in
         raw_ids = row.get("item_ids")
         if not isinstance(raw_ids, list):
             continue
-        deduped_ids: List[int] = []
-        seen_ids: Set[int] = set()
+        deduped_ids: list[int] = []
+        seen_ids: set[int] = set()
         for val in raw_ids:
             try:
                 num = int(val)
@@ -233,7 +234,7 @@ def default_gemini_request(model: str, prompt: str, api_key: str) -> str:
         "Content-Type": "application/json",
         "x-goog-api-key": api_key,
     }
-    generation_config: Dict[str, object] = {
+    generation_config: dict[str, object] = {
         "temperature": 0.2,
         "responseMimeType": "application/json",
         "responseSchema": _RESPONSE_SCHEMA,
@@ -268,7 +269,7 @@ def _tidy_keyword(text: str, max_len: int = 26) -> str:
     return cut.rstrip(",.;:…·\"'“”‘’ ")
 
 
-def fallback_cluster_items(items: Sequence[RawItem], max_clusters: int = MAX_CLUSTERS) -> List[ClusterCandidate]:
+def fallback_cluster_items(items: Sequence[RawItem], max_clusters: int = MAX_CLUSTERS) -> list[ClusterCandidate]:
     """LLM 불가 시 동작하는 결정론적 시드 토큰 기반 폴백 클러스터러."""
     if not items:
         return []
@@ -278,7 +279,7 @@ def fallback_cluster_items(items: Sequence[RawItem], max_clusters: int = MAX_CLU
     axis_priority = {"portal": 0, "news": 1, "community": 2, "social": 3}
     ordered = sorted(safe_items, key=lambda it: (axis_priority.get(it.axis, 9), it.id))
 
-    groups: List[Dict[str, object]] = []
+    groups: list[dict[str, object]] = []
     for item in ordered:
         tokens = _extract_tokens(item.title)
         norm_title = normalize_canonical_key(item.title, max_len=80)
@@ -286,7 +287,7 @@ def fallback_cluster_items(items: Sequence[RawItem], max_clusters: int = MAX_CLU
 
         for grp in groups:
             seed_key: str = grp["seed_key"]  # type: ignore[assignment]
-            seed_tokens: Set[str] = grp["seed_tokens"]  # type: ignore[assignment]
+            seed_tokens: set[str] = grp["seed_tokens"]  # type: ignore[assignment]
             if len(seed_key) >= 3 and seed_key in norm_title:
                 matched_group = grp
                 break
@@ -311,10 +312,10 @@ def fallback_cluster_items(items: Sequence[RawItem], max_clusters: int = MAX_CLU
 
     groups.sort(key=lambda g: len(g["items"]), reverse=True)  # type: ignore[arg-type]
 
-    candidates: List[ClusterCandidate] = []
+    candidates: list[ClusterCandidate] = []
     for grp in groups[:max_clusters]:
         seed: RawItem = grp["seed"]  # type: ignore[assignment]
-        members: List[RawItem] = grp["items"]  # type: ignore[assignment]
+        members: list[RawItem] = grp["items"]  # type: ignore[assignment]
         portal_member = next((m for m in members if m.axis == "portal"), None)
         news_member = next((m for m in members if m.axis == "news"), None)
         kw_src = portal_member.title if portal_member else (news_member.title if news_member else seed.title)
@@ -350,7 +351,7 @@ def _build_community_entry(
     title: str,
     one_liner: str,
     category: str,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     clean_title = clean_text(title or item.title, max_len=60) or clean_text(item.title, max_len=60)
     clean_line = clean_text(one_liner, max_len=90)
     cat = clean_text(category, max_len=12)
@@ -371,9 +372,9 @@ def _build_community_entry(
 
 def parse_llm_community_json(
     raw_text: str,
-    items_by_id: Dict[int, RawItem],
+    items_by_id: dict[int, RawItem],
     limit: int = COMMUNITY_TOP_LIMIT,
-) -> List[Dict[str, Any]]:
+) -> list[dict[str, Any]]:
     """LLM 응답의 community_top20 배열에서 실제 커뮤니티 item_id만 검증해 추출한다.
 
     이전 프롬프트/저장본과의 호환을 위해 `community_top10` 키도 받아들인다.
@@ -387,8 +388,8 @@ def parse_llm_community_json(
     if not isinstance(rows, list):
         return []
 
-    selected: List[Dict[str, Any]] = []
-    seen_ids: Set[int] = set()
+    selected: list[dict[str, Any]] = []
+    seen_ids: set[int] = set()
     for row in rows:
         if not isinstance(row, dict):
             continue
@@ -420,20 +421,20 @@ def parse_llm_community_json(
 
 def fallback_community_top(
     items: Sequence[RawItem],
-    exclude_ids: Optional[Set[int]] = None,
+    exclude_ids: set[int] | None = None,
     limit: int = COMMUNITY_TOP_LIMIT,
     max_per_source: int = MAX_POSTS_PER_SOURCE,
-    source_counts: Optional[Dict[str, int]] = None,
-) -> List[Dict[str, Any]]:
+    source_counts: dict[str, int] | None = None,
+) -> list[dict[str, Any]]:
     """커뮤니티 항목에서 고정 공지만 제외하고(비속어 포함 허용) 출처별 라운드로빈으로 TOP 20을 채운다.
 
     `max_per_source`는 한 커뮤니티가 가져갈 수 있는 최대 건수다(0이면 제한 없음).
     `source_counts`를 주면 이미 뽑힌 출처별 건수를 이어서 세어 상한을 지킨다.
     """
     skip = set(exclude_ids or ())
-    counts: Dict[str, int] = dict(source_counts or {})
-    by_source: Dict[str, List[RawItem]] = {}
-    source_order: List[str] = []
+    counts: dict[str, int] = dict(source_counts or {})
+    by_source: dict[str, list[RawItem]] = {}
+    source_order: list[str] = []
 
     for item in items:
         if item.axis != "community" or item.id in skip:
@@ -445,7 +446,7 @@ def fallback_community_top(
             source_order.append(item.source)
         by_source[item.source].append(item)
 
-    picked: List[Dict[str, Any]] = []
+    picked: list[dict[str, Any]] = []
     cursors = {src: 0 for src in source_order}
     while len(picked) < limit and source_order:
         progressed = False
@@ -468,18 +469,18 @@ def fallback_community_top(
 
 
 def _finalize_community_top(
-    llm_picks: List[Dict[str, Any]],
+    llm_picks: list[dict[str, Any]],
     items: Sequence[RawItem],
     limit: int = COMMUNITY_TOP_LIMIT,
-) -> List[Dict[str, Any]]:
+) -> list[dict[str, Any]]:
     """LLM 선별 + 폴백 보충 결과에 출처별 상한을 코드로 강제한다.
 
     LLM이 특정 커뮤니티 글만 몰아 골라도, 여기서 한 곳당 3개(불가피하면 4개)로 잘라
     여러 커뮤니티가 최소 5곳 이상 섞이게 만든다.
     """
-    result: List[Dict[str, Any]] = []
-    used_ids: Set[int] = set()
-    counts: Dict[str, int] = {}
+    result: list[dict[str, Any]] = []
+    used_ids: set[int] = set()
+    counts: dict[str, int] = {}
     for row in llm_picks:
         if len(result) >= limit:
             break
@@ -528,7 +529,7 @@ def _request_with_retry(
     pause: float = 1.5,
 ) -> str:
     """Gemini 503(과부하)·순간 타임아웃이 잦아 같은 모델을 한 번 더 시도한다."""
-    last_exc: Optional[BaseException] = None
+    last_exc: BaseException | None = None
     for attempt in range(attempts):
         try:
             return req(model, prompt, api_key)
@@ -542,8 +543,8 @@ def _request_with_retry(
 def cluster_and_pick_community(
     items: Sequence[RawItem],
     api_key: str = "",
-    requester: Optional[LLMRequester] = None,
-) -> Tuple[List[ClusterCandidate], List[Dict[str, Any]], str]:
+    requester: LLMRequester | None = None,
+) -> tuple[list[ClusterCandidate], list[dict[str, Any]], str]:
     """단일 LLM 호출로 이슈 클러스터와 핫한 커뮤글 TOP 20을 동시에 추출한다."""
     if not items:
         return [], [], "fallback_rule"
@@ -577,8 +578,8 @@ def cluster_and_pick_community(
 def cluster_items(
     items: Sequence[RawItem],
     api_key: str = "",
-    requester: Optional[LLMRequester] = None,
-) -> Tuple[List[ClusterCandidate], str]:
+    requester: LLMRequester | None = None,
+) -> tuple[list[ClusterCandidate], str]:
     """수집 항목을 Gemini Flash로 클러스터링하고 실패 시 결정론적 폴백을 반환한다."""
     cands, _, mode = cluster_and_pick_community(items, api_key=api_key, requester=requester)
     return cands, mode

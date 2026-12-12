@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+from collections.abc import Sequence
+from typing import Any
 from urllib.parse import quote
 
 from scripts.trends.models import (
@@ -21,7 +22,7 @@ STAGNATION_WINDOW = 6
 TOP_N = 10
 
 
-def cross_multiplier(axes: Set[str], sources: Set[str]) -> float:
+def cross_multiplier(axes: set[str], sources: set[str]) -> float:
     """교차 검증 가중치: 복수 축 동시 등장은 가산, 단일 커뮤니티 단독 쏠림은 억제."""
     axis_count = len(axes)
     if axis_count >= 4:
@@ -48,13 +49,13 @@ def _safe_int(val: Any) -> int:
         return 0
 
 
-def _sanitize_snapshots(history: Optional[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def _sanitize_snapshots(history: dict[str, Any] | None) -> list[dict[str, Any]]:
     if not isinstance(history, dict):
         return []
     rows = history.get("snapshots")
     if not isinstance(rows, list):
         return []
-    valid: List[Dict[str, Any]] = []
+    valid: list[dict[str, Any]] = []
     for row in rows:
         if not isinstance(row, dict):
             continue
@@ -71,7 +72,7 @@ def _sanitize_snapshots(history: Optional[Dict[str, Any]]) -> List[Dict[str, Any
     return valid[-HISTORY_MAX_SNAPSHOTS:]
 
 
-def _pick_representative_news(members: Sequence[RawItem]) -> Optional[Dict[str, str]]:
+def _pick_representative_news(members: Sequence[RawItem]) -> dict[str, str] | None:
     """대표 기사 선정: news 축(URL 보유) → portal 축(URL 보유) → 기타(URL 보유)."""
     priorities = (
         [m for m in members if m.axis == "news" and safe_http_url(m.url)],
@@ -89,9 +90,9 @@ def _pick_representative_news(members: Sequence[RawItem]) -> Optional[Dict[str, 
     return None
 
 
-def _merge_duplicate_candidates(candidates: Sequence[ClusterCandidate]) -> List[ClusterCandidate]:
-    merged: Dict[str, ClusterCandidate] = {}
-    order: List[str] = []
+def _merge_duplicate_candidates(candidates: Sequence[ClusterCandidate]) -> list[ClusterCandidate]:
+    merged: dict[str, ClusterCandidate] = {}
+    order: list[str] = []
     for cand in candidates:
         key = normalize_canonical_key(cand.canonical_key or cand.keyword)
         if not key:
@@ -113,11 +114,11 @@ def _merge_duplicate_candidates(candidates: Sequence[ClusterCandidate]) -> List[
 
 def rank_clusters(
     candidates: Sequence[ClusterCandidate],
-    items_by_id: Dict[int, RawItem],
-    history: Optional[Dict[str, Any]],
+    items_by_id: dict[int, RawItem],
+    history: dict[str, Any] | None,
     now_iso: str,
     runner: str,
-) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """클러스터 후보를 채점·정렬해 TOP 10 목록과 갱신된 24시간 이력을 반환한다."""
     snapshots = _sanitize_snapshots(history)
     recent_window = snapshots[-STAGNATION_WINDOW:]
@@ -125,8 +126,8 @@ def rank_clusters(
     prev_rank_map = {key: idx + 1 for idx, key in enumerate(prev_top10)}
 
     deduped = _merge_duplicate_candidates(candidates)
-    scored: List[Dict[str, Any]] = []
-    current_counts: Dict[str, int] = {}
+    scored: list[dict[str, Any]] = []
+    current_counts: dict[str, int] = {}
 
     for cand in deduped:
         members = [items_by_id[iid] for iid in cand.item_ids if iid in items_by_id]

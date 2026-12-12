@@ -88,7 +88,7 @@ def test_collect_all_isolates_403_and_timeout_failures():
 def test_decode_response_bytes_fixes_iso8859_utf8_mojibake():
     from scripts.trends.collectors import decode_response_bytes
 
-    utf8_bytes = "한겨레 속보 85세 할머니 첫 주연".encode("utf-8")
+    utf8_bytes = "한겨레 속보 85세 할머니 첫 주연".encode()
     assert decode_response_bytes(utf8_bytes, declared_encoding="ISO-8859-1") == "한겨레 속보 85세 할머니 첫 주연"
 
     cp949_bytes = "뽐뿌 핫게시글 테스트".encode("cp949")

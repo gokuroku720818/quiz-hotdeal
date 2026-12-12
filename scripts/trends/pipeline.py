@@ -10,9 +10,10 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime, timedelta, timezone
+from collections.abc import Callable, Sequence
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any
 
 from scripts.trends.clusterer import (
     COMMUNITY_TOP_LIMIT,
@@ -30,8 +31,8 @@ from scripts.trends.models import (
 )
 from scripts.trends.ranker import rank_clusters
 
-CollectorFn = Callable[[str], Tuple[List[RawItem], List[SourceStatus]]]
-ClustererFn = Callable[[Sequence[RawItem], str], Tuple[List[ClusterCandidate], str]]
+CollectorFn = Callable[[str], tuple[list[RawItem], list[SourceStatus]]]
+ClustererFn = Callable[[Sequence[RawItem], str], tuple[list[ClusterCandidate], str]]
 
 
 def load_dotenv(env_path: Path) -> None:
@@ -53,7 +54,7 @@ def load_dotenv(env_path: Path) -> None:
             os.environ[key] = val
 
 
-def is_fresh(trends_path: Path, max_age_minutes: int, now: Optional[datetime] = None) -> bool:
+def is_fresh(trends_path: Path, max_age_minutes: int, now: datetime | None = None) -> bool:
     """trends.json이 max_age_minutes 이내에 정상 갱신되었는지 판정한다."""
     if max_age_minutes <= 0 or not trends_path.is_file():
         return False
@@ -69,12 +70,12 @@ def is_fresh(trends_path: Path, max_age_minutes: int, now: Optional[datetime] = 
     updated_dt = parse_iso_kst(data.get("updated_at"))
     if updated_dt is None:
         return False
-    ref_now = (now if now is not None else datetime.now(timezone.utc)).astimezone(KST)
+    ref_now = (now if now is not None else datetime.now(UTC)).astimezone(KST)
     age = ref_now - updated_dt
     return timedelta(minutes=-5) <= age <= timedelta(minutes=max_age_minutes)
 
 
-def _read_json_optional(path: Path) -> Optional[Dict[str, Any]]:
+def _read_json_optional(path: Path) -> dict[str, Any] | None:
     if not path.is_file():
         return None
     try:
@@ -84,7 +85,7 @@ def _read_json_optional(path: Path) -> Optional[Dict[str, Any]]:
         return None
 
 
-def _atomic_write_json(path: Path, payload: Dict[str, Any]) -> None:
+def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_suffix(path.suffix + ".tmp")
     text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
@@ -98,11 +99,11 @@ def run_pipeline(
     history_path: Path = Path("trends_history.json"),
     max_age_minutes: int = 0,
     dry_run: bool = False,
-    api_key: Optional[str] = None,
-    collector: Optional[CollectorFn] = None,
-    clusterer: Optional[ClustererFn] = None,
-    now_override: Optional[datetime] = None,
-) -> Dict[str, Any]:
+    api_key: str | None = None,
+    collector: CollectorFn | None = None,
+    clusterer: ClustererFn | None = None,
+    now_override: datetime | None = None,
+) -> dict[str, Any]:
     """수집 → 클러스터링 → 랭킹 → 원자 저장 전체 파이프라인을 1회 실행한다."""
     runner = "pc_local" if mode == "pc" else "github_actions"
 
@@ -182,7 +183,7 @@ def run_pipeline(
     }
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
+def main(argv: Sequence[str] | None = None) -> int:
     load_dotenv(Path(".env"))
     parser = argparse.ArgumentParser(description="실시간 인기검색어 TOP 10 자동화 파이프라인")
     parser.add_argument("--mode", choices=("pc", "fallback"), default="pc")

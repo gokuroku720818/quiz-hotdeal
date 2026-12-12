@@ -193,7 +193,7 @@ def test_community_top20_caps_one_source_even_when_llm_picks_are_skewed():
 
     # LLM이 더쿠 글만 9개(1~9번) 골랐다고 가정한 응답
     skew_picks = ",".join(
-        '{"item_id":%d,"title":"더쿠 화제글 %d","one_liner":"몰아 고른 글","category":"유머"}' % (n, n)
+        f'{{"item_id":{n},"title":"더쿠 화제글 {n}","one_liner":"몰아 고른 글","category":"유머"}}'
         for n in range(1, 10)
     )
 

@@ -11,8 +11,8 @@ import os
 import re
 import time
 import xml.etree.ElementTree as ET
+from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import Callable, Dict, List, Optional, Sequence, Tuple
 from urllib.parse import urljoin
 
 import requests
@@ -45,8 +45,8 @@ Fetcher = Callable[[str, float], str]
 
 def decode_response_bytes(
     raw: bytes,
-    declared_encoding: Optional[str] = None,
-    apparent_encoding: Optional[str] = None,
+    declared_encoding: str | None = None,
+    apparent_encoding: str | None = None,
 ) -> str:
     """ISO-8859-1 기본 헤더로 인한 UTF-8/CP949 한글 깨짐을 방지해 디코딩한다."""
     declared = (declared_encoding or "").strip().lower()
@@ -76,7 +76,7 @@ def default_fetch(url: str, timeout: float = FETCH_TIMEOUT_SECONDS) -> str:
     """HTTP GET 원문 텍스트 조회(크기 상한·컨텍스트 해제·인코딩 보정 포함)."""
     with requests.get(url, headers=DEFAULT_HEADERS, timeout=timeout, stream=True) as resp:
         resp.raise_for_status()
-        chunks: List[bytes] = []
+        chunks: list[bytes] = []
         total = 0
         for chunk in resp.iter_content(chunk_size=32_768):
             if not chunk:
@@ -109,11 +109,11 @@ def _parse_traffic_int(text: str) -> int:
         return 0
 
 
-def parse_google_trends_rss(xml_text: str, limit: int = 20) -> List[RawItem]:
+def parse_google_trends_rss(xml_text: str, limit: int = 20) -> list[RawItem]:
     """구글 트렌드 한국 공식 RSS XML 파싱."""
     root = _safe_xml_root(xml_text)
     ht = f"{{{HT_NS}}}"
-    items: List[RawItem] = []
+    items: list[RawItem] = []
     for node in root.findall("./channel/item"):
         title = clean_text(_find_text(node, "title"), max_len=120)
         if not title:
@@ -144,14 +144,14 @@ def parse_google_trends_rss(xml_text: str, limit: int = 20) -> List[RawItem]:
     return items
 
 
-def parse_signal_json(payload: object, limit: int = 15) -> List[RawItem]:
+def parse_signal_json(payload: object, limit: int = 15) -> list[RawItem]:
     """시그널(api.signal.bz/news/realtime) JSON 응답 파싱."""
     if not isinstance(payload, dict):
         return []
     rows = payload.get("top10") or payload.get("keywords") or []
     if not isinstance(rows, list):
         return []
-    items: List[RawItem] = []
+    items: list[RawItem] = []
     for idx, row in enumerate(rows):
         if isinstance(row, dict):
             kw = clean_text(row.get("keyword") or row.get("title"), max_len=80)
@@ -174,7 +174,7 @@ def parse_signal_json(payload: object, limit: int = 15) -> List[RawItem]:
     return items
 
 
-def parse_nate_json_or_html(text: str, limit: int = 15) -> List[RawItem]:
+def parse_nate_json_or_html(text: str, limit: int = 15) -> list[RawItem]:
     """네이트 실시간 이슈 키워드 JSON/JSONP 파싱."""
     raw = (text or "").strip()
     if not raw:
@@ -189,7 +189,7 @@ def parse_nate_json_or_html(text: str, limit: int = 15) -> List[RawItem]:
         return []
     if not isinstance(rows, list):
         return []
-    items: List[RawItem] = []
+    items: list[RawItem] = []
     for idx, row in enumerate(rows):
         kw = ""
         if isinstance(row, list) and len(row) >= 2:
@@ -219,10 +219,10 @@ def parse_rss_feed(
     source: str,
     limit: int = 25,
     default_news_source: str = "",
-) -> List[RawItem]:
+) -> list[RawItem]:
     """표준 RSS 2.0 / Atom 피드에서 제목·링크·언론사를 추출한다."""
     root = _safe_xml_root(xml_text)
-    items: List[RawItem] = []
+    items: list[RawItem] = []
     nodes = root.findall("./channel/item")
     if not nodes:
         nodes = root.findall(".//{http://www.w3.org/2005/Atom}entry")
@@ -268,8 +268,8 @@ def parse_html_links(
     limit: int = 25,
     min_title_len: int = 2,
     require_url: bool = True,
-    title_child_selector: Optional[str] = None,
-) -> List[RawItem]:
+    title_child_selector: str | None = None,
+) -> list[RawItem]:
     """CSS 셀렉터 목록에서 제목·링크를 추출하고 중복을 제거한다.
 
     `title_child_selector`를 주면 링크 안의 그 자식 요소 글자만 제목으로 쓴다
@@ -279,7 +279,7 @@ def parse_html_links(
         return []
     soup = BeautifulSoup(html_text, "html.parser")
     seen_keys = set()
-    items: List[RawItem] = []
+    items: list[RawItem] = []
 
     for selector in selectors:
         for anchor in soup.select(selector):
@@ -309,13 +309,13 @@ def parse_html_links(
     return items
 
 
-def parse_youtube_trending_html(html_text: str, limit: int = 20) -> List[RawItem]:
+def parse_youtube_trending_html(html_text: str, limit: int = 20) -> list[RawItem]:
     """유튜브 한국 급상승 페이지의 ytInitialData에서 영상 제목·링크를 추출한다."""
     if not html_text:
         return []
     pattern = re.compile(r'"videoId":"([A-Za-z0-9_-]{11})".{0,300}?"title":\{"runs":\[\{"text":"([^"\\]{2,140})"')
     seen = set()
-    items: List[RawItem] = []
+    items: list[RawItem] = []
     for match in pattern.finditer(html_text):
         vid, raw_title = match.group(1), match.group(2)
         if vid in seen:
@@ -340,7 +340,7 @@ def parse_youtube_trending_html(html_text: str, limit: int = 20) -> List[RawItem
 
 def _fetch_retry(fetch: Fetcher, url: str, attempts: int = 2, pause: float = 1.2) -> str:
     """느리거나 순간적으로 끊기는 사이트(엠팍 등)를 위해 한 번 더 시도한다."""
-    last_exc: Optional[BaseException] = None
+    last_exc: BaseException | None = None
     for attempt in range(attempts):
         try:
             return fetch(url, FETCH_TIMEOUT_SECONDS)
@@ -354,8 +354,8 @@ def _fetch_retry(fetch: Fetcher, url: str, attempts: int = 2, pause: float = 1.2
 def _collect_single(
     axis: str,
     source: str,
-    fn: Callable[[], List[RawItem]],
-) -> Tuple[List[RawItem], SourceStatus]:
+    fn: Callable[[], list[RawItem]],
+) -> tuple[list[RawItem], SourceStatus]:
     try:
         items = fn()
         return items, SourceStatus(axis=axis, source=source, ok=bool(items), count=len(items), error="" if items else "empty")
@@ -363,19 +363,19 @@ def _collect_single(
         return [], SourceStatus(axis=axis, source=source, ok=False, count=0, error=type(exc).__name__)
 
 
-def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawItem]]]]:
-    def _google_trends() -> List[RawItem]:
+def _build_tasks(fetch: Fetcher) -> list[tuple[str, str, Callable[[], list[RawItem]]]]:
+    def _google_trends() -> list[RawItem]:
         return parse_google_trends_rss(fetch("https://trends.google.com/trending/rss?geo=KR", FETCH_TIMEOUT_SECONDS), 20)
 
-    def _signal() -> List[RawItem]:
+    def _signal() -> list[RawItem]:
         raw = fetch("https://api.signal.bz/news/realtime", FETCH_TIMEOUT_SECONDS)
         return parse_signal_json(json.loads(raw), 15)
 
-    def _nate() -> List[RawItem]:
+    def _nate() -> list[RawItem]:
         raw = fetch("https://www.nate.com/js/data/jsonLiveKeywordDataV1.js", FETCH_TIMEOUT_SECONDS)
         return parse_nate_json_or_html(raw, 15)
 
-    def _fmkorea() -> List[RawItem]:
+    def _fmkorea() -> list[RawItem]:
         html_text = fetch("https://www.fmkorea.com/best", FETCH_TIMEOUT_SECONDS)
         return parse_html_links(
             html_text,
@@ -387,7 +387,7 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
             min_title_len=4,
         )
 
-    def _theqoo() -> List[RawItem]:
+    def _theqoo() -> list[RawItem]:
         html_text = fetch("https://theqoo.net/hot", FETCH_TIMEOUT_SECONDS)
         return parse_html_links(
             html_text,
@@ -399,7 +399,7 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
             min_title_len=4,
         )
 
-    def _dcinside() -> List[RawItem]:
+    def _dcinside() -> list[RawItem]:
         html_text = fetch("https://gall.dcinside.com/board/lists/?id=dcbest", FETCH_TIMEOUT_SECONDS)
         return parse_html_links(
             html_text,
@@ -411,7 +411,7 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
             min_title_len=4,
         )
 
-    def _clien() -> List[RawItem]:
+    def _clien() -> list[RawItem]:
         clien_html = fetch("https://www.clien.net/service/board/park", FETCH_TIMEOUT_SECONDS)
         return parse_html_links(
             clien_html,
@@ -424,7 +424,7 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
             require_url=True,
         )
 
-    def _ppomppu() -> List[RawItem]:
+    def _ppomppu() -> list[RawItem]:
         ppom_html = fetch("https://www.ppomppu.co.kr/hot.php", FETCH_TIMEOUT_SECONDS)
         return parse_html_links(
             ppom_html,
@@ -436,7 +436,7 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
             min_title_len=4,
         )
 
-    def _mlbpark() -> List[RawItem]:
+    def _mlbpark() -> list[RawItem]:
         # 엠팍 불펜(자유게시판) — 목록의 `a.txt`가 게시글 제목, 공지·광고는 b=notice 링크라 걸러진다.
         # 핫딜 광고글은 `onclick`(click_hotdeal_post)이 달려 있어 `:not([onclick])`으로 뺀다.
         html_text = _fetch_retry(fetch, "https://mlbpark.donga.com/mp/b.php?b=bullpen")
@@ -451,7 +451,7 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
         )
         return [row for row in rows if "b=bullpen" in row.url][:20]
 
-    def _bobae() -> List[RawItem]:
+    def _bobae() -> list[RawItem]:
         # 보배드림 베스트글 — `a.bsubject`가 게시글 제목 링크다.
         html_text = fetch("https://www.bobaedream.co.kr/list?code=best", FETCH_TIMEOUT_SECONDS)
         return parse_html_links(
@@ -464,7 +464,7 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
             min_title_len=4,
         )[:20]
 
-    def _inven() -> List[RawItem]:
+    def _inven() -> list[RawItem]:
         # 인벤 오픈이슈갤러리 — 제목 링크 안의 `span.txt`만 제목(앞의 `span.cate` 말머리 제외).
         html_text = fetch("https://www.inven.co.kr/board/webzine/2097", FETCH_TIMEOUT_SECONDS)
         return parse_html_links(
@@ -478,17 +478,17 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
             title_child_selector="span.txt",
         )[:20]
 
-    def _google_news() -> List[RawItem]:
+    def _google_news() -> list[RawItem]:
         xml = fetch("https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko", FETCH_TIMEOUT_SECONDS)
         return parse_rss_feed(xml, "news", "google_news_kr", limit=25)
 
-    def _korean_rss() -> List[RawItem]:
+    def _korean_rss() -> list[RawItem]:
         feeds = (
             ("https://www.yna.co.kr/rss/news.xml", "연합뉴스"),
             ("https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=01&plink=RSSREADER", "SBS"),
             ("https://www.hani.co.kr/rss/", "한겨레"),
         )
-        out: List[RawItem] = []
+        out: list[RawItem] = []
         for url, press in feeds:
             try:
                 out.extend(parse_rss_feed(fetch(url, FETCH_TIMEOUT_SECONDS), "news", "korean_rss", limit=12, default_news_source=press))
@@ -496,7 +496,7 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
                 continue
         return out[:30]
 
-    def _naver_ranking() -> List[RawItem]:
+    def _naver_ranking() -> list[RawItem]:
         html_text = fetch("https://news.naver.com/main/ranking/popularDay.naver", FETCH_TIMEOUT_SECONDS)
         return parse_html_links(
             html_text,
@@ -508,7 +508,7 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
             min_title_len=6,
         )
 
-    def _youtube_kr() -> List[RawItem]:
+    def _youtube_kr() -> list[RawItem]:
         api_key = os.getenv("YOUTUBE_API_KEY", "").strip()
         if api_key and fetch is default_fetch:
             url = (
@@ -522,7 +522,7 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
             ) as resp:
                 resp.raise_for_status()
                 data = resp.json()
-            out: List[RawItem] = []
+            out: list[RawItem] = []
             for row in data.get("items", []):
                 vid = row.get("id", "")
                 title = clean_text((row.get("snippet") or {}).get("title"), max_len=140)
@@ -533,7 +533,7 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
         html_text = fetch("https://www.youtube.com/feed/trending?gl=KR&hl=ko", FETCH_TIMEOUT_SECONDS)
         return parse_youtube_trending_html(html_text, limit=20)
 
-    def _x_trends() -> List[RawItem]:
+    def _x_trends() -> list[RawItem]:
         html_text = fetch("https://trends24.in/korea/", FETCH_TIMEOUT_SECONDS)
         return parse_html_links(
             html_text,
@@ -568,15 +568,15 @@ def _build_tasks(fetch: Fetcher) -> List[Tuple[str, str, Callable[[], List[RawIt
 
 def collect_all(
     mode: str = "pc",
-    fetcher: Optional[Fetcher] = None,
-) -> Tuple[List[RawItem], List[SourceStatus]]:
+    fetcher: Fetcher | None = None,
+) -> tuple[list[RawItem], list[SourceStatus]]:
     """4축 전체 소스를 병렬 수집해 중복 제거·축 균형 상한(240건) 적용 후 반환한다."""
     _ = mode  # pc/fallback 모두 동일 소스 시도하되 실패는 격리
     fetch = fetcher or default_fetch
     tasks = _build_tasks(fetch)
 
-    by_axis: Dict[str, List[RawItem]] = {axis: [] for axis in AXES}
-    statuses: List[SourceStatus] = []
+    by_axis: dict[str, list[RawItem]] = {axis: [] for axis in AXES}
+    statuses: list[SourceStatus] = []
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         future_map = {
@@ -592,10 +592,10 @@ def collect_all(
     statuses.sort(key=lambda s: (AXES.index(s.axis) if s.axis in AXES else 99, s.source))
 
     # 소스+제목 정규화 중복 제거
-    deduped_by_axis: Dict[str, List[RawItem]] = {}
+    deduped_by_axis: dict[str, list[RawItem]] = {}
     for axis in AXES:
         seen = set()
-        clean_list: List[RawItem] = []
+        clean_list: list[RawItem] = []
         for item in by_axis.get(axis, []):
             key = (item.source, normalize_canonical_key(item.title))
             if not key[1] or key in seen:
@@ -605,7 +605,7 @@ def collect_all(
         deduped_by_axis[axis] = clean_list
 
     # 축별 라운드로빈으로 균형 있게 최대 240건 선택
-    selected: List[RawItem] = []
+    selected: list[RawItem] = []
     cursors = {axis: 0 for axis in AXES}
     while len(selected) < MAX_TOTAL_ITEMS:
         progressed = False

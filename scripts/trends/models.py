@@ -5,8 +5,7 @@ from __future__ import annotations
 import html
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
-from typing import List, Optional
+from datetime import UTC, datetime, timedelta, timezone
 from urllib.parse import urlparse
 
 KST = timezone(timedelta(hours=9))
@@ -77,10 +76,10 @@ class ClusterCandidate:
     canonical_key: str
     summary: str
     category: str
-    item_ids: List[int] = field(default_factory=list)
+    item_ids: list[int] = field(default_factory=list)
 
 
-def clean_text(value: Optional[str], max_len: int = 200) -> str:
+def clean_text(value: str | None, max_len: int = 200) -> str:
     """HTML 엔티티(이중 이스케이프 포함) 복원·제어문자 제거·공백 축약 후 길이 제한."""
     if not value:
         return ""
@@ -90,7 +89,7 @@ def clean_text(value: Optional[str], max_len: int = 200) -> str:
     return text[:max_len]
 
 
-def safe_http_url(value: Optional[str]) -> str:
+def safe_http_url(value: str | None) -> str:
     """http/https 스킴과 유효 호스트가 있는 URL만 허용한다."""
     raw = (value or "").strip()
     if not raw or len(raw) > 2048:
@@ -104,22 +103,22 @@ def safe_http_url(value: Optional[str]) -> str:
     return raw
 
 
-def normalize_canonical_key(text: Optional[str], max_len: int = 24) -> str:
+def normalize_canonical_key(text: str | None, max_len: int = 24) -> str:
     """이전 24시간 이력 매칭용 정규화 키(공백·기호 제거, 영문 소문자)."""
     cleaned = clean_text(text, max_len=120).lower()
     collapsed = _CANONICAL_STRIP_RE.sub("", cleaned)
     return collapsed[:max_len]
 
 
-def now_kst_iso(now: Optional[datetime] = None) -> str:
+def now_kst_iso(now: datetime | None = None) -> str:
     """현재(또는 지정) 시각을 KST ISO 8601 초 단위 문자열로 반환한다."""
-    dt = now if now is not None else datetime.now(timezone.utc)
+    dt = now if now is not None else datetime.now(UTC)
     if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
+        dt = dt.replace(tzinfo=UTC)
     return dt.astimezone(KST).isoformat(timespec="seconds")
 
 
-def parse_iso_kst(value: Optional[str]) -> Optional[datetime]:
+def parse_iso_kst(value: str | None) -> datetime | None:
     """ISO 8601 문자열을 KST aware datetime으로 파싱한다. 실패 시 None."""
     if not isinstance(value, str):
         return None
