@@ -1,4 +1,7 @@
-﻿# Windows PC 매시 정각 실시간 인기검색어 TOP 10 수집·발행 스크립트 (Self-Healing)
+﻿# [보조·비활성화 권장 2026-12-12] 실검 30분 주기는 GitHub Actions 본 슬롯(정각·30분)이
+# PC와 무관하게 보장한다. 이 PC 수집은 없어도 되며, Windows 작업 스케줄러에서 해제해도 된다.
+# 남아 있어도 Actions 본 슬롯이 항상 덮어쓰므로 슬롯 무효화는 없다.
+# Windows PC 매시 정각 실시간 인기검색어 TOP 10 수집·발행 스크립트 (Self-Healing)
 # 주의: PowerShell 5.1에서 $ErrorActionPreference="Stop"은 git의 stderr warning에도
 # NativeCommandError로 즉사하므로 Continue로 두고 모든 외부 명령은 $LASTEXITCODE로 판정한다.
 $ErrorActionPreference = "Continue"

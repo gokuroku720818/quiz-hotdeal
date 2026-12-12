@@ -7,7 +7,7 @@
 
 | 원본 (사람/파이프라인이 고치는 것) | 생성물 (직접 편집 금지) | 생성기 | 상태 |
 |---|---|---|---|
-| `trends.json` | `index.html`·미니앱 2종의 `GEN:TRENDS_LIST` + `GEN:FALLBACK_TRENDS` 구역 | `tools/build.py --sections trends` | **가동 중** (30분 주기: PC 정각 우선 + Actions 정각·30분(+5·35분 백업 슬롯), 게이트 20분) |
+| `trends.json` | `index.html`·미니앱 2종의 `GEN:TRENDS_LIST` + `GEN:FALLBACK_TRENDS` 구역 | `tools/build.py --sections trends` | **가동 중** (30분 주기: Actions 정각·30분 본 슬롯 항상 수집(PC 무관) + 5·35분 백업 슬롯(게이트 20분)) |
 | `feed.json` (`render_static`+`render`) | HTML 3종 `#dealList` 정적 카드 (`GEN:DEALS_LIST`) | `tools/build.py --sections feed` | **가동 중** (2026-12-12 Phase 2, 바이트 대조 통과) |
 | `cards.json` | 루트 정적 카드 55장 | (미구현) | Phase 3 후보 (DOM 실측 필요) |
 | `cards.json` | 미니앱 2종 `cards-data.js` (`CARDS_META`·`CARD_DATA`, 약 0.8MB) | `tools/build_cards_data.py` | **가동 중** (2026-12-12, validate.py가 동기화 강제) |
@@ -62,8 +62,8 @@ C8 비밀 스캔, 빌드 멱등성. pre-push 훅이 실패 시 푸시를 차단�
 
 | 주체 | 쓰기 소유권 |
 |---|---|
-| PC 정각 full run | `trends.json`, `trends_history.json` + HTML trends 구역 (build.py 경유) |
-| Actions 정각·30분(+5·35분 백업) | 동일. freshness gate 20분: PC가 정각에 갱신했으면 수집 스킵, 30분은 Actions 수집. PC 꺼짐 시 정각·30분 모두 Actions. GitHub schedule 누락·지연 대비 5분 뒤 백업 슬롯이 따라잡고, 정상 수집됐으면 게이트가 스킵 (2026-12-12 20:00 슬롯 누락 실측 후 추가) |
+| PC 정각 full run (보조, 비활성화 권장) | `trends.json`, `trends_history.json` + HTML trends 구역 (build.py 경유). 본 슬롯은 Actions가 보장하므로 PC 수집은 없어도 되며, 남아 있어도 Actions 본 슬롯이 덮어쓴다 |
+| Actions 정각·30분 본 슬롯 + 5·35분 백업 | 본 슬롯은 freshness gate 없이 항상 수집해 PC 상태와 무관하게 30분 주기를 보장한다 (2026-12-12 사용자 지시). 백업 슬롯은 본 슬롯 누락·지연 시에만 따라잡고 게이트 20분으로 중복을 스킵한다 |
 | Muse | `feed.json`, `cards.json`, `web/*`, `tools/*`, workflow + 해당 HTML 구역 |
 | 피클 | 읽기 전용 감시 (5분, mini-apps 2종 변경 시 자동 배포) |
 
