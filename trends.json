@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "updated_at": "2026-12-12T14:05:39+09:00",
-  "runner": "github_actions",
+  "updated_at": "2026-12-12T15:00:23+09:00",
+  "runner": "pc_local",
   "clustering_mode": "gemini_flash",
-  "collected_count": 209,
+  "collected_count": 240,
   "sources_ok": [
     "google_trends",
     "nate_issue",
@@ -11,6 +11,9 @@
     "bobae",
     "clien",
     "dcinside",
+    "inven",
+    "mlbpark",
+    "ppomppu",
     "theqoo",
     "google_news_kr",
     "korean_rss",
@@ -19,19 +22,16 @@
   ],
   "sources_failed": [
     "fmkorea",
-    "inven",
-    "mlbpark",
-    "ppomppu",
     "youtube_kr"
   ],
   "items": [
     {
-      "keyword": "금호타이어 직원 사망",
-      "canonical_key": "금호타이어",
-      "summary": "회사 화장실에서 쓰러진 채 발견된 금호타이어 1년 차 직원이 병원 이송 하루 만에 숨져 직장 내 인간 이하 대우 논란이 일고 있다.",
-      "category": "이슈",
-      "score": 70.24,
-      "burst_label": "급상승",
+      "keyword": "이재용 장녀 구글 입사",
+      "canonical_key": "이재용장녀구글",
+      "summary": "이재용 삼성전자 회장의 장녀 이원주 씨가 미국 실리콘밸리 구글 본사에 데이터 사이언티스트로 입사한 것으로 확인됐다.",
+      "category": "경제",
+      "score": 87.56,
+      "burst_label": "NEW",
       "axes": [
         "portal",
         "community",
@@ -42,23 +42,52 @@
         "커뮤니티",
         "뉴스"
       ],
-      "source_count": 3,
-      "mention_count": 4,
+      "source_count": 6,
+      "mention_count": 9,
       "representative_news": {
-        "title": "회사 화장실에서 쓰러진 채 발견된 금호타이어 직원, 병원 이송 하루 만에 숨져",
-        "url": "https://n.news.naver.com/article/032/0003488562?ntype=RANKING",
+        "title": "[단독] 이재용 회장 장녀 이원주씨 실리콘밸리 구글 본사 입사",
+        "url": "https://n.news.naver.com/article/009/0005776883?ntype=RANKING",
         "source": "네이버 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B8%88%ED%98%B8%ED%83%80%EC%9D%B4%EC%96%B4%20%EC%A7%81%EC%9B%90%20%EC%82%AC%EB%A7%9D",
-      "google_url": "https://www.google.com/search?q=%EA%B8%88%ED%98%B8%ED%83%80%EC%9D%B4%EC%96%B4%20%EC%A7%81%EC%9B%90%20%EC%82%AC%EB%A7%9D",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9E%AC%EC%9A%A9%20%EC%9E%A5%EB%85%80%20%EA%B5%AC%EA%B8%80%20%EC%9E%85%EC%82%AC",
+      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%9E%AC%EC%9A%A9%20%EC%9E%A5%EB%85%80%20%EA%B5%AC%EA%B8%80%20%EC%9E%85%EC%82%AC",
       "rank": 1,
       "rank_change": "NEW"
     },
     {
-      "keyword": "미국 셧다운 임시예산안",
-      "canonical_key": "미국셧다운",
-      "summary": "미국 연방정부의 셧다운 위기를 모면하기 위한 임시 예산안이 하원을 통과하며 상원 표결을 앞두고 있다.",
-      "category": "경제",
+      "keyword": "한준호 후보자 논란",
+      "canonical_key": "한준호논란",
+      "summary": "한준호 장관 후보자를 둘러싼 자질 논란과 '형님 문자' 구걸 의혹이 증폭되면서 여권 내부에서도 사퇴 요구와 부적합 여론이 확산하고 있다.",
+      "category": "이슈",
+      "score": 78.95,
+      "burst_label": "",
+      "axes": [
+        "portal",
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "커뮤니티",
+        "뉴스"
+      ],
+      "source_count": 8,
+      "mention_count": 12,
+      "representative_news": {
+        "title": "국힘 \"한준호, '형님 문자'로 자리 구걸‥지명 즉각 철회해야\"",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBzSm8wejYyXzFBazFyOXFVSXZ6aDhVdUFwVkw5U1k1OHhDQU5udE5jUFphck1uc25DQVJIX3BBSFlxY1NtLURQZW45TDRpaldnSzJ3c3l2UzJCNmdfaDd5WGd1WkRmVW5HaElKMC1jRFFyalluSk5nYkRR0gF6QVVfeXFMTV9hU1JhdUZBTlFWLXBSaFBGb0RNN2hXVlBLcTBkV2ZWUzNQUWtwNng1b0h4dHRJUTFlakFyWTFzV2pxSG82c2xMOVJaZ1luZ1pKSUVpNnBlSTVlMkUzY01jS1lSVUNLSzJnUnh2ZEFfTHJKa0RCeF8yU2c?oc=5",
+        "source": "MBC 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%ED%9B%84%EB%B3%B4%EC%9E%90%20%EB%85%BC%EB%9E%80",
+      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%ED%9B%84%EB%B3%B4%EC%9E%90%20%EB%85%BC%EB%9E%80",
+      "rank": 2,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "풀무원 개인정보 유출",
+      "canonical_key": "풀무원개인정보",
+      "summary": "풀무원에서 고객 개인정보와 공동현관 비밀번호까지 유출되는 보안 사고가 발생해 소비자들이 불안감을 호소하고 있다.",
+      "category": "IT",
       "score": 64.66,
       "burst_label": "NEW",
       "axes": [
@@ -74,21 +103,129 @@
       "source_count": 3,
       "mention_count": 3,
       "representative_news": {
-        "title": "美 정부 셧다운 위기 모면…임시 예산안 막판 통과(종합)",
-        "url": "https://www.yna.co.kr/view/AKR20261212028351009",
+        "title": "풀무원도 고객 개인정보 유출…공동현관 비밀번호까지",
+        "url": "https://www.yna.co.kr/view/AKR20261212033400030",
         "source": "연합뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%20%EC%85%A7%EB%8B%A4%EC%9A%B4%20%EC%9E%84%EC%8B%9C%EC%98%88%EC%82%B0%EC%95%88",
-      "google_url": "https://www.google.com/search?q=%EB%AF%B8%EA%B5%AD%20%EC%85%A7%EB%8B%A4%EC%9A%B4%20%EC%9E%84%EC%8B%9C%EC%98%88%EC%82%B0%EC%95%88",
-      "rank": 2,
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%92%80%EB%AC%B4%EC%9B%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C",
+      "google_url": "https://www.google.com/search?q=%ED%92%80%EB%AC%B4%EC%9B%90%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%9C%A0%EC%B6%9C",
+      "rank": 3,
       "rank_change": "NEW"
     },
     {
-      "keyword": "이재용 장녀 구글 입사",
-      "canonical_key": "이원주구글",
-      "summary": "이재용 삼성전자 회장의 장녀 이원주 씨가 미국 실리콘밸리 구글 본사에 입사해 근무를 시작한 것으로 확인됐다.",
-      "category": "경제",
-      "score": 58.26,
+      "keyword": "세계 최고령자 별세",
+      "canonical_key": "최고령자별세",
+      "summary": "세계 최고령자였던 에설 케이터럼 할머니가 117세를 일기로 별세하며 평생 남긴 생생한 인생 철학 메시지가 재조명되고 있다.",
+      "category": "생활",
+      "score": 50.57,
+      "burst_label": "급상승",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 4,
+      "mention_count": 4,
+      "representative_news": {
+        "title": "‘세계 최고령자’ 에설 케이터럼, 117세로 별세…“상대방 말 듣고 나서 내 하고 싶은 대로”",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1JdlpjRjNnZE5vR0ZFa01HajJfaXVkVUVYazFKUXV5cHdHa2hjUUxqQzFORnM4R1dtYXY1anBCU0JzcXVDXzVpZG10c2sycWpoLTVFU2NDWXZvQQ?oc=5",
+        "source": "경향신문"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%84%B8%EA%B3%84%20%EC%B5%9C%EA%B3%A0%EB%A0%B9%EC%9E%90%20%EB%B3%84%EC%84%B8",
+      "google_url": "https://www.google.com/search?q=%EC%84%B8%EA%B3%84%20%EC%B5%9C%EA%B3%A0%EB%A0%B9%EC%9E%90%20%EB%B3%84%EC%84%B8",
+      "rank": 4,
+      "rank_change": 1
+    },
+    {
+      "keyword": "정청래 지도부 비판",
+      "canonical_key": "정청래비판",
+      "summary": "더불어민주당 이재명 대표의 화합 당부 나흘 만에 정청래 의원이 당 지도부를 공개 비판하며 당내 긴장감이 고조되고 있다.",
+      "category": "이슈",
+      "score": 46.55,
+      "burst_label": "NEW",
+      "axes": [
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "커뮤니티",
+        "뉴스"
+      ],
+      "source_count": 3,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "李 ‘화합 당부’ 나흘 만에 지도부 비판한 정청래…“뭔가 잘못돼서 바꾸잔 것”",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1mZGdaTEQwLXpqRFpWWE1VRm5OVVZRS3dfUW5aWjBqbi10bnREWHdSa3JNemxXbEVsLTV3S1ZFMldtUHNvemJ5LTdENDExc1R0VXhOZmdPMnBaellqbWMxYWVVYWZ2Mk1zRU85NFhuZ0pabVlSSV800gFmQVVfeXFMUEpZcHc4WG8wNnJaVVhqbVVmOE9tajJwM0xUeGFmUkUxWnVEZFlhaGNaTUJvNkM3V2twREdiSUdMODB2SmRtdmJXbzI4RWhnaXJ0RzA3S3hpUzFJblRWU1oxcXFNN0t3?oc=5",
+        "source": "동아일보"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%95%EC%B2%AD%EB%9E%98%20%EC%A7%80%EB%8F%84%EB%B6%80%20%EB%B9%84%ED%8C%90",
+      "google_url": "https://www.google.com/search?q=%EC%A0%95%EC%B2%AD%EB%9E%98%20%EC%A7%80%EB%8F%84%EB%B6%80%20%EB%B9%84%ED%8C%90",
+      "rank": 5,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "광주 대 서울 이랜드",
+      "canonical_key": "광주서울이랜드",
+      "summary": "축구 경기에서 광주와 서울 이랜드가 팽팽한 접전을 벌이며 하프타임을 맞이했다.",
+      "category": "스포츠",
+      "score": 41.38,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "community"
+      ],
+      "axis_labels": [
+        "포털",
+        "커뮤니티"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": {
+        "title": "광주 대 서울e",
+        "url": "https://www.donga.com/news/Sports/article/all/20261211/135187309/2",
+        "source": "동아일보"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B4%91%EC%A3%BC%20%EB%8C%80%20%EC%84%9C%EC%9A%B8%20%EC%9D%B4%EB%9E%9C%EB%93%9C",
+      "google_url": "https://www.google.com/search?q=%EA%B4%91%EC%A3%BC%20%EB%8C%80%20%EC%84%9C%EC%9A%B8%20%EC%9D%B4%EB%9E%9C%EB%93%9C",
+      "rank": 6,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "김정은 지방공장 준공식",
+      "canonical_key": "김정은준공식",
+      "summary": "북한 김정은 국무위원장이 올해 첫 지방공장 준공식에 참석한 가운데 딸 김주애와 리설주가 동행했다.",
+      "category": "이슈",
+      "score": 41.38,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": {
+        "title": "북 김정은, 올해 첫 지방공장 준공식…김주애·리설주 동행",
+        "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008889704&plink=RSSLINK&cooper=RSSREADER",
+        "source": "SBS"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B9%80%EC%A0%95%EC%9D%80%20%EC%A7%80%EB%B0%A9%EA%B3%B5%EC%9E%A5%20%EC%A4%80%EA%B3%B5%EC%8B%9D",
+      "google_url": "https://www.google.com/search?q=%EA%B9%80%EC%A0%95%EC%9D%80%20%EC%A7%80%EB%B0%A9%EA%B3%B5%EC%9E%A5%20%EC%A4%80%EA%B3%B5%EC%8B%9D",
+      "rank": 7,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "조희대 대법원장 탄핵",
+      "canonical_key": "조희대탄핵",
+      "summary": "야권의 조희대 대법원장 탄핵 추진을 두고 정치권과 법조계의 공방이 격화되는 가운데 여야 대립과 대학가 시국선언이 이어지고 있다.",
+      "category": "이슈",
+      "score": 39.64,
       "burst_label": "",
       "axes": [
         "portal",
@@ -101,159 +238,49 @@
         "뉴스"
       ],
       "source_count": 4,
-      "mention_count": 6,
+      "mention_count": 12,
       "representative_news": {
-        "title": "[단독] 이재용 회장 장녀 이원주씨 실리콘밸리 구글 본사 입사",
-        "url": "https://n.news.naver.com/article/009/0005776883?ntype=RANKING",
+        "title": "국힘 “曺탄핵, 독재의 서막” vs 민주 “독재는 尹 계엄“",
+        "url": "https://n.news.naver.com/article/020/0003769287?ntype=RANKING",
         "source": "네이버 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9E%AC%EC%9A%A9%20%EC%9E%A5%EB%85%80%20%EA%B5%AC%EA%B8%80%20%EC%9E%85%EC%82%AC",
-      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%9E%AC%EC%9A%A9%20%EC%9E%A5%EB%85%80%20%EA%B5%AC%EA%B8%80%20%EC%9E%85%EC%82%AC",
-      "rank": 3,
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
+      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
+      "rank": 8,
       "rank_change": -2
     },
     {
-      "keyword": "GPT 6.3 아스트라 출시",
-      "canonical_key": "gpt아스트라",
-      "summary": "오픈AI가 복잡한 작업도 24시간 이상 알아서 처리하는 신형 모델 'GPT-6.3 아스트라'를 공개했다.",
-      "category": "IT",
-      "score": 41.38,
+      "keyword": "미국 국방차관보 방한",
+      "canonical_key": "미국차관보방한",
+      "summary": "미 국방차관보가 비공개로 방한해 전작권 전환 및 관련 현안을 심도 있게 논의한 것으로 관측된다.",
+      "category": "이슈",
+      "score": 29.88,
       "burst_label": "NEW",
       "axes": [
-        "community",
         "news"
       ],
       "axis_labels": [
-        "커뮤니티",
         "뉴스"
       ],
       "source_count": 2,
       "mention_count": 2,
       "representative_news": {
-        "title": "복잡한 일도 24시간 이상 알아서…‘GPT-6.3 아스트라’ 출시",
-        "url": "https://www.hani.co.kr/arti/economy/it/1291708.html",
-        "source": "한겨레"
+        "title": "미 국방차관보 비공개 방한…전작권 관련 논의한 듯",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9fTWhCYjJvWWttUDZGUE5Hcml1TUEySlI4NktwbjJUczhuVkFYU3UxWEpzVklqdWJQMVgtTnJmbjhwVF9xakJUckpDaWdjMy0ycmh4RmpKRm01Vnc?oc=5",
+        "source": "KBS 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=GPT%206.3%20%EC%95%84%EC%8A%A4%ED%8A%B8%EB%9D%BC%20%EC%B6%9C%EC%8B%9C",
-      "google_url": "https://www.google.com/search?q=GPT%206.3%20%EC%95%84%EC%8A%A4%ED%8A%B8%EB%9D%BC%20%EC%B6%9C%EC%8B%9C",
-      "rank": 4,
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%20%EA%B5%AD%EB%B0%A9%EC%B0%A8%EA%B4%80%EB%B3%B4%20%EB%B0%A9%ED%95%9C",
+      "google_url": "https://www.google.com/search?q=%EB%AF%B8%EA%B5%AD%20%EA%B5%AD%EB%B0%A9%EC%B0%A8%EA%B4%80%EB%B3%B4%20%EB%B0%A9%ED%95%9C",
+      "rank": 9,
       "rank_change": "NEW"
     },
     {
-      "keyword": "세계 최고령자 별세",
-      "canonical_key": "최고령자별세",
-      "summary": "세계 최고령자로 알려진 에설 케이터럼이 117세의 나이로 별세하며 평생의 소신과 일화가 조명받고 있다.",
-      "category": "생활",
-      "score": 39.35,
-      "burst_label": "급상승",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 3,
-      "mention_count": 3,
-      "representative_news": {
-        "title": "‘세계 최고령자’ 에설 케이터럼, 117세로 별세…“상대방 말 듣고 나서 내 하고 싶은 대로”",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1JdlpjRjNnZE5vR0ZFa01HajJfaXVkVUVYazFKUXV5cHdHa2hjUUxqQzFORnM4R1dtYXY1anBCU0JzcXVDXzVpZG10c2sycWpoLTVFU2NDWXZvQQ?oc=5",
-        "source": "경향신문"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%84%B8%EA%B3%84%20%EC%B5%9C%EA%B3%A0%EB%A0%B9%EC%9E%90%20%EB%B3%84%EC%84%B8",
-      "google_url": "https://www.google.com/search?q=%EC%84%B8%EA%B3%84%20%EC%B5%9C%EA%B3%A0%EB%A0%B9%EC%9E%90%20%EB%B3%84%EC%84%B8",
-      "rank": 5,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "조희대 대법원장 탄핵",
-      "canonical_key": "조희대탄핵",
-      "summary": "조희대 대법원장 탄핵 소추안을 두고 정치권과 대학가에서 삼권분립 훼손 여부를 놓고 거센 찬반 공방이 이어지고 있다.",
-      "category": "이슈",
-      "score": 34.5,
-      "burst_label": "",
-      "axes": [
-        "community",
-        "news"
-      ],
-      "axis_labels": [
-        "커뮤니티",
-        "뉴스"
-      ],
-      "source_count": 5,
-      "mention_count": 14,
-      "representative_news": {
-        "title": "국힘 “이 대통령, ’조희대 탄핵’ 입장 직접 밝혀야“",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5YSkFwUXRHdXVJQ2VsMFhucHFBSWlxeE9kbmRJQzRpWnJYZTJxeVRmenlDMmU5Si1JNThuVHJ0eklWd1RuNGVaSEM2MGoxZjE2ck0wZk41dEhIeGdIZVpYNVpDbVhqcU0?oc=5",
-        "source": "연합뉴스TV"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
-      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
-      "rank": 6,
-      "rank_change": -3
-    },
-    {
-      "keyword": "한준호 청문회 논란",
-      "canonical_key": "한준호",
-      "summary": "한준호 후보자를 둘러싼 자질 논란과 거짓말 의혹이 커지는 가운데 여야 간 공방이 격화되고 있다.",
-      "category": "이슈",
-      "score": 34.15,
-      "burst_label": "",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 6,
-      "mention_count": 8,
-      "representative_news": {
-        "title": "“라면 끓이기는 ‘면 조직 연화 공정’”…한준호 논란에 풍자 밈 확산",
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9oRThGaVloXzJqdHozZFBYYS1KdXpJZldRTmx0dHp1cDQwX3RLeTdDNWJxQS1ScXVtTFNNTlRzY2xDdFp6WHVqSm5EWXdvZnFFNW0ybE9n?oc=5",
-        "source": "매일경제"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EB%85%BC%EB%9E%80",
-      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%20%EB%85%BC%EB%9E%80",
-      "rank": 7,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "하남 트레일런 페스티벌",
-      "canonical_key": "하남트레일런",
-      "summary": "연합뉴스 주관 하남 트레일런 페스티벌이 열린 가운데, 현장 안전을 책임진 학생들과 자원봉사자들의 활약이 주목받고 있다.",
-      "category": "생활",
-      "score": 19.55,
-      "burst_label": "",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 3,
-      "mention_count": 3,
-      "representative_news": {
-        "title": "연합뉴스 하남 트레일런 안전 책임진 한체대 학생들 '숨은 조연'",
-        "url": "https://www.yna.co.kr/view/AKR20261212032000371",
-        "source": "연합뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%9F%B0%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C",
-      "google_url": "https://www.google.com/search?q=%ED%95%98%EB%82%A8%20%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%9F%B0%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C",
-      "rank": 8,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "서승재 김원호 결승 진출",
-      "canonical_key": "서승재김원호",
-      "summary": "배드민턴 국가대표 서승재와 김원호 조가 국제 대회 결승에 동반 진출하며 우승을 향한 기대감을 높이고 있다.",
-      "category": "스포츠",
-      "score": 10.38,
-      "burst_label": "",
+      "keyword": "방탄소년단 1조 투어",
+      "canonical_key": "bts1조",
+      "summary": "그룹 방탄소년단(BTS)이 K팝 가수 최초로 투어 매출 1조 원을 돌파하며 글로벌 최정상 인기를 입증했다.",
+      "category": "연예",
+      "score": 29.88,
+      "burst_label": "NEW",
       "axes": [
         "portal"
       ],
@@ -263,169 +290,210 @@
       "source_count": 2,
       "mention_count": 2,
       "representative_news": null,
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%84%9C%EC%8A%B9%EC%9E%AC%20%EA%B9%80%EC%9B%90%ED%98%B8%20%EA%B2%B0%EC%8A%B9%20%EC%A7%84%EC%B6%9C",
-      "google_url": "https://www.google.com/search?q=%EC%84%9C%EC%8A%B9%EC%9E%AC%20%EA%B9%80%EC%9B%90%ED%98%B8%20%EA%B2%B0%EC%8A%B9%20%EC%A7%84%EC%B6%9C",
-      "rank": 9,
-      "rank_change": -3
-    },
-    {
-      "keyword": "우크라이나 휴전 협상",
-      "canonical_key": "우크라이나휴전",
-      "summary": "트럼프의 휴전안에 대해 우크라이나와 러시아가 일정 부분 지지 의사를 밝히면서 연말 휴전 성사 여부에 관심이 쏠린다.",
-      "category": "이슈",
-      "score": 7.99,
-      "burst_label": "",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 1,
-      "mention_count": 2,
-      "representative_news": {
-        "title": "러, 푸틴 회견 직후 대규모 공습…우크라 전역서 사상자 속출",
-        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9reXpxTjdhNGRVdU5ZM0paN0ZtaFJSOWpCTnVfS1Q1aGplcjBNdHh1S2QweDdxUDJ5U3JnYmNINHF5eVFJNWVPLU9wN1h2NFFhbWw3emt4RlJHaUJYWnh6Tk52aHZLRGVVNEpYMHQwM09ZRDRfeXpYdw?oc=5",
-        "source": "연합뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9A%B0%ED%81%AC%EB%9D%BC%EC%9D%B4%EB%82%98%20%ED%9C%B4%EC%A0%84%20%ED%98%91%EC%83%81",
-      "google_url": "https://www.google.com/search?q=%EC%9A%B0%ED%81%AC%EB%9D%BC%EC%9D%B4%EB%82%98%20%ED%9C%B4%EC%A0%84%20%ED%98%91%EC%83%81",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%A9%ED%83%84%EC%86%8C%EB%85%84%EB%8B%A8%201%EC%A1%B0%20%ED%88%AC%EC%96%B4",
+      "google_url": "https://www.google.com/search?q=%EB%B0%A9%ED%83%84%EC%86%8C%EB%85%84%EB%8B%A8%201%EC%A1%B0%20%ED%88%AC%EC%96%B4",
       "rank": 10,
       "rank_change": "NEW"
     }
   ],
   "community_top20": [
     {
-      "item_id": 18,
-      "title": "역대급으로 아슬아슬하다는 대한민국 근황.jpg",
-      "one_liner": "요즘 국내 분위기가 왜 이렇게 흉흉하고 아슬아슬한지 짚어보는 썰",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4434784571",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%97%AD%EB%8C%80%EA%B8%89%EC%9C%BC%EB%A1%9C%20%EC%95%84%EC%8A%AC%EC%95%84%EC%8A%AC%ED%95%98%EB%8B%A4%EB%8A%94%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EA%B7%BC%ED%99%A9.jpg",
-      "rank": 1
-    },
-    {
       "item_id": 38,
       "title": "결혼 못해서 굿하는 45세..jpg",
-      "one_liner": "결혼을 간절히 바라는 45세 주인공의 기괴하고 슬픈 굿판 이야기",
+      "one_liner": "결혼을 간절히 바라는 45세의 독특한 근황이 커뮤니티에서 폭발적인 반응을 이끌어냄.",
       "category": "유머",
       "source": "theqoo",
       "source_label": "더쿠",
       "url": "https://theqoo.net/hot/4434694104",
       "naver_url": "https://search.naver.com/search.naver?query=%EA%B2%B0%ED%98%BC%20%EB%AA%BB%ED%95%B4%EC%84%9C%20%EA%B5%BF%ED%95%98%EB%8A%94%2045%EC%84%B8..jpg",
-      "rank": 2
+      "rank": 1
     },
     {
       "item_id": 42,
-      "title": "아니 근데 유독 지금 2030들이 지들이 어른인걸 쳐 못받아들이는거같애",
-      "one_liner": "요즘 세대의 마인드와 유행을 두고 벌어진 뼈 때리는 팩폭 논쟁",
+      "title": "지들이 어른인걸 못 받아들이는 2030",
+      "one_liner": "말랑이 유행 등 최근 청년층의 유치한 감성을 두고 벌어진 뼈 때리는 쓴소리 썰.",
       "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
       "url": "https://theqoo.net/hot/4434691987",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%95%84%EB%8B%88%20%EA%B7%BC%EB%8D%B0%20%EC%9C%A0%EB%8F%85%20%EC%A7%80%EA%B8%88%202030%EB%93%A4%EC%9D%B4%20%EC%A7%80%EB%93%A4%EC%9D%B4%20%EC%96%B4%EB%A5%B8%EC%9D%B8%EA%B1%B8%20%EC%B3%90%20%EB%AA%BB%EB%B0%9B%EC%95%84%EB%93%A4%EC%9D%B4%EB%8A%94%EA%B1%B0%EA%B0%99%EC%95%A0",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%80%EB%93%A4%EC%9D%B4%20%EC%96%B4%EB%A5%B8%EC%9D%B8%EA%B1%B8%20%EB%AA%BB%20%EB%B0%9B%EC%95%84%EB%93%A4%EC%9D%B4%EB%8A%94%202030",
+      "rank": 2
+    },
+    {
+      "item_id": 92,
+      "title": "[싱갤] 조선시대에 태어난 최후의 인류 사망.jpg",
+      "one_liner": "역사의 산증인인 조선시대 출생 최고령 인물의 사망 소식에 달린 싱글벙글 갤러리 반응.",
+      "category": "유머",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=487210&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%8B%B1%EA%B0%A4%5D%20%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%EC%97%90%20%ED%83%9C%EC%96%B4%EB%82%9C%20%EC%B5%9C%ED%9B%84%EC%9D%98%20%EC%9D%B8%EB%A5%98%20%EC%82%AC%EB%A7%9D.jpg",
       "rank": 3
     },
     {
-      "item_id": 128,
-      "title": "[오갤] 공쥬님들 비키니",
-      "one_liner": "도파민 폭발하는 오락실 갤러리의 아슬아슬 시선 강탈 비키니 짤방",
-      "category": "유머",
+      "item_id": 95,
+      "title": "[해갤] '팝스타'는 골을 넣지 않습니다.",
+      "one_liner": "축구 해외축구 갤러리에서 터진 황당하고 병맛 넘치는 드립과 낄낄거림.",
+      "category": "스포츠",
       "source": "dcinside",
       "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=487185&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%98%A4%EA%B0%A4%5D%20%EA%B3%B5%EC%A5%AC%EB%8B%98%EB%93%A4%20%EB%B9%84%ED%82%A4%EB%8B%88",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=487208&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%ED%95%B4%EA%B0%A4%5D%20%27%ED%8C%9D%EC%8A%A4%ED%83%80%27%EB%8A%94%20%EA%B3%A8%EC%9D%84%20%EB%84%A3%EC%A7%80%20%EC%95%8A%EC%8A%B5%EB%8B%88%EB%8B%A4.",
       "rank": 4
     },
     {
-      "item_id": 136,
-      "title": "[싱갤] ㅅㄱㅂㄱ 피뽑는데 혈관안보이는 만화",
-      "one_liner": "싱글벙글 갤러리 피 뽑을 때 마르코 혈관 안 보여서 겪는 대환장 공감 만화",
-      "category": "유머",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=487177&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%8B%B1%EA%B0%A4%5D%20%E3%85%85%E3%84%B1%E3%85%82%E3%84%B1%20%ED%94%BC%EB%BD%91%EB%8A%94%EB%8D%B0%20%ED%98%88%EA%B4%80%EC%95%88%EB%B3%B4%EC%9D%B4%EB%8A%94%20%EB%A7%8C%ED%99%94",
+      "item_id": 150,
+      "title": "탄핵관련 생각",
+      "one_liner": "클리앙 이용자가 정국 탄핵 정국을 바라보며 깊은 고찰과 함께 쏟아낸 솔직한 심경.",
+      "category": "이슈",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19306797?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%83%84%ED%95%B5%EA%B4%80%EB%A0%A8%20%EC%83%9D%EA%B0%81",
       "rank": 5
     },
     {
-      "item_id": 140,
-      "title": "[특갤] 속보) 로건이형 여유로움 ON ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
-      "one_liner": "특이점갤에서 발작 버튼 눌린 로건이형의 기묘한 여유 부리기 현장",
+      "item_id": 174,
+      "title": "미얀마 여자가 원하는 남자 21",
+      "one_liner": "뽐뿌에서 화제가 된 미얀마 여성들의 남성 이상형 조건 리스트 팩폭 분석.",
       "category": "유머",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=487173&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%ED%8A%B9%EA%B0%A4%5D%20%EC%86%8D%EB%B3%B4%29%20%EB%A1%9C%EA%B1%B4%EC%9D%B4%ED%98%95%20%EC%97%AC%EC%9C%A0%EB%A1%9C%EC%9B%80%20ON%20%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10221272",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EC%96%80%EB%A7%88%20%EC%97%AC%EC%9E%90%EA%B0%80%20%EC%9B%90%ED%95%98%EB%8A%94%20%EB%82%A8%EC%9E%90%2021",
       "rank": 6
     },
     {
-      "item_id": 174,
+      "item_id": 204,
+      "title": "지창욱 시상식에서 큰 껀 하나 했네요. ㅋ",
+      "one_liner": "시상식에서 포착된 지창욱과 장원영의 색다른 모습에 팬들이 열광한 이유.",
+      "category": "연예",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612120120614973&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%80%EC%B0%BD%EC%9A%B1%20%EC%8B%9C%EC%83%81%EC%8B%9D%EC%97%90%EC%84%9C%20%ED%81%B0%20%EA%BB%80%20%ED%95%98%EB%82%98%20%ED%96%88%EB%84%A4%EC%9A%94.%20%E3%85%8B",
+      "rank": 7
+    },
+    {
+      "item_id": 225,
+      "title": "병신같은 친문 똥파리",
+      "one_liner": "보배드림에서 정치 성향을 두고 거칠게 터져 나온 날것 그대로의 내부 저격 글.",
+      "category": "이슈",
+      "source": "bobae",
+      "source_label": "보배드림",
+      "url": "https://www.bobaedream.co.kr/view?code=best&No=1054586&vdate=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B3%91%EC%8B%A0%EA%B0%99%EC%9D%80%20%EC%B9%9C%EB%AC%B8%20%EB%98%A5%ED%8C%8C%EB%A6%AC",
+      "rank": 8
+    },
+    {
+      "item_id": 104,
+      "title": "[싱갤] 이번 사태로 좆병신 국가인거 드러난 국가",
+      "one_liner": "각종 사건 사고를 지켜보며 자조 섞인 한탄을 쏟아내는 디시 싱글벙글 갤러리.",
+      "category": "이슈",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=487202&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%8B%B1%EA%B0%A4%5D%20%EC%9D%B4%EB%B2%88%20%EC%82%AC%ED%83%9C%EB%A1%9C%20%EC%A2%86%EB%B3%91%EC%8B%A0%20%EA%B5%AD%EA%B0%80%EC%9D%B8%EA%B1%B0%20%EB%93%9C%EB%9F%AC%EB%82%9C%20%EA%B5%AD%EA%B0%80",
+      "rank": 9
+    },
+    {
+      "item_id": 154,
+      "title": "민주당이 일을 못하니깐 탄핵으로 욕먹죠",
+      "one_liner": "야권의 행보를 향해 뼈 있는 돌직구를 던지며 갑론을박이 벌어진 클리앙 난장판.",
+      "category": "이슈",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19306795?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%BC%EC%A3%BC%EB%8B%B9%EC%9D%B4%20%EC%9D%BC%EC%9D%84%20%EB%AA%BB%ED%95%98%EB%8B%88%EA%B9%90%20%ED%83%84%ED%95%B5%EC%9C%BC%EB%A1%9C%20%EC%9A%95%EB%A8%B9%EC%A3%A0",
+      "rank": 10
+    },
+    {
+      "item_id": 178,
+      "title": "정필승 변호사 명언.jpg 36",
+      "one_liner": "뽐뿌를 뜨겁게 달군 정필승 변호사의 촌철살인 띵언 모음집.",
+      "category": "유머",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10221403",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%95%ED%95%84%EC%8A%B9%20%EB%B3%80%ED%98%B8%EC%82%AC%20%EB%AA%85%EC%96%B8.jpg%2036",
+      "rank": 11
+    },
+    {
+      "item_id": 208,
+      "title": "정상적인 가정이면 1년에 3-4번은 만나죠?",
+      "one_liner": "명절이나 가족 모임 횟수를 두고 엠팍에서 벌어진 치열한 진흙탕 토론.",
+      "category": "생활",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612120120614961&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%95%EC%83%81%EC%A0%81%EC%9D%B8%20%EA%B0%80%EC%A0%95%EC%9D%B4%EB%A9%B4%201%EB%85%84%EC%97%90%203-4%EB%B2%88%EC%9D%80%20%EB%A7%8C%EB%82%98%EC%A3%A0%3F",
+      "rank": 12
+    },
+    {
+      "item_id": 231,
+      "title": "파파괴] 문재인] 신혜현 샅",
+      "one_liner": "보배드림에서 과거 정부 인사 관련 의혹을 물고 늘어지며 도파민 폭발한 폭로전.",
+      "category": "이슈",
+      "source": "bobae",
+      "source_label": "보배드림",
+      "url": "https://www.bobaedream.co.kr/view?code=best&No=1054583&vdate=",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%8C%8C%ED%8C%8C%EA%B4%B4%5D%20%EB%AC%B8%EC%9E%AC%EC%9D%B8%5D%20%EC%8B%A0%ED%98%9C%ED%98%84%20%EC%83%85",
+      "rank": 13
+    },
+    {
+      "item_id": 160,
+      "title": "평생 일해도 서울아파트 못산다고 국힘지지는 어불설성이죠",
+      "one_liner": "부동산과 정치 성향을 직결시키며 클리앙 회원들 간에 불꽃 튀는 설전이 오간 글.",
+      "category": "이슈",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19306792?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%8F%89%EC%83%9D%20%EC%9D%BC%ED%95%B4%EB%8F%84%20%EC%84%9C%EC%9A%B8%EC%95%84%ED%8C%8C%ED%8A%B8%20%EB%AA%BB%EC%82%B0%EB%8B%A4%EA%B3%A0%20%EA%B5%AD%ED%9E%98%EC%A7%80%EC%A7%80%EB%8A%94%20%EC%96%B4%EB%B6%88%EC%84%A4%EC%84%B1%EC%9D%B4%EC%A3%A0",
+      "rank": 14
+    },
+    {
+      "item_id": 182,
+      "title": "약사가 알려주는 약국 발작버튼.jpg 60",
+      "one_liner": "약국에서 일하는 약사들이 손님들 때문에 극도로 스트레스받는 순간들 공감 폭발.",
+      "category": "유머",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10221379",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%95%BD%EC%82%AC%EA%B0%80%20%EC%95%8C%EB%A0%A4%EC%A3%BC%EB%8A%94%20%EC%95%BD%EA%B5%AD%20%EB%B0%9C%EC%9E%91%EB%B2%84%ED%8A%BC.jpg%2060",
+      "rank": 15
+    },
+    {
+      "item_id": 212,
+      "title": "ㅇ ㅓ느디시인의 진심어린 고백",
+      "one_liner": "엠팍에 올라온 정체불명의 감성(?) 폭발하는 찌질한 고백글로 웃음을 자아냄.",
+      "category": "유머",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612120120614943&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%E3%85%87%20%E3%85%93%EB%8A%90%EB%94%94%EC%8B%9C%EC%9D%B8%EC%9D%98%20%EC%A7%84%EC%8B%AC%EC%96%B4%EB%A6%B0%20%EA%B3%A0%EB%B0%B1",
+      "rank": 16
+    },
+    {
+      "item_id": 235,
       "title": "(ㅇㅎ) 대기업 때려치고 왁싱샵 차린 21살 사장님",
-      "one_liner": "보배드림을 뜨겁게 달군 21살 젊은 사장님의 파격적인 직업 전향 썰",
+      "one_liner": "대기업을 박차고 나와 파격적인 변신을 감수한 21살 청년 사장의 자극적인 창업기.",
       "category": "이슈",
       "source": "bobae",
       "source_label": "보배드림",
       "url": "https://www.bobaedream.co.kr/view?code=best&No=1054572&vdate=",
       "naver_url": "https://search.naver.com/search.naver?query=%28%E3%85%87%E3%85%8E%29%20%EB%8C%80%EA%B8%B0%EC%97%85%20%EB%95%8C%EB%A0%A4%EC%B9%98%EA%B3%A0%20%EC%99%81%EC%8B%B1%EC%83%B5%20%EC%B0%A8%EB%A6%B0%2021%EC%82%B4%20%EC%82%AC%EC%9E%A5%EB%8B%98",
-      "rank": 7
+      "rank": 17
     },
     {
-      "item_id": 182,
-      "title": "국힘이나 샅 무리는 수모를 견디는 힘이 뭔지를 몰라",
-      "one_liner": "정치판 돌아가는 꼴을 보고 뼈 때리는 일갈을 날린 보배드림 썰",
-      "category": "이슈",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1054566&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B5%AD%ED%9E%98%EC%9D%B4%EB%82%98%20%EC%83%85%20%EB%AC%B4%EB%A6%AC%EB%8A%94%20%EC%88%98%EB%AA%A8%EB%A5%BC%20%EA%B2%AC%EB%94%94%EB%8A%94%20%ED%9E%98%EC%9D%B4%20%EB%AD%94%EC%A7%80%EB%A5%BC%20%EB%AA%B0%EB%9D%BC",
-      "rank": 8
-    },
-    {
-      "item_id": 186,
-      "title": "동양인 살해한 흑인 근황",
-      "one_liner": "충격과 공포를 자아낸 범죄자의 근황 소식에 커뮤니티 발칵 뒤집힌 사연",
-      "category": "이슈",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1054547&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%8F%99%EC%96%91%EC%9D%B8%20%EC%82%B4%ED%95%B4%ED%95%9C%20%ED%9D%91%EC%9D%B8%20%EA%B7%BC%ED%99%A9",
-      "rank": 9
-    },
-    {
-      "item_id": 98,
-      "title": "많은 사람들이 성격좋다고 칭찬하는 배우",
-      "one_liner": "실제 목격담과 인성 미스로 유명한 연예인의 훈훈한 뒤 이야기",
-      "category": "연예",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19306769?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%A7%8E%EC%9D%80%20%EC%82%AC%EB%9E%8C%EB%93%A4%EC%9D%B4%20%EC%84%B1%EA%B2%A9%EC%A2%8B%EB%8B%A4%EA%B3%A0%20%EC%B9%AD%EC%B0%AC%ED%95%98%EB%8A%94%20%EB%B0%B0%EC%9A%B0",
-      "rank": 10
-    },
-    {
-      "item_id": 104,
-      "title": "유튜브-잠시 전선으로 힐링하시죠.",
-      "one_liner": "클리앙 유저들을 충격에 빠뜨린 알고리즘의 매운맛 힐링 영상 추천",
-      "category": "유머",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19306767?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9C%A0%ED%8A%9C%EB%B8%8C-%EC%9E%A0%EC%8B%9C%20%EC%A0%84%EC%84%A0%EC%9C%BC%EB%A1%9C%20%ED%9E%90%EB%A7%81%ED%95%98%EC%8B%9C%EC%A3%A0.",
-      "rank": 11
-    },
-    {
-      "item_id": 101,
-      "title": "조희대 탄핵안 딴건 몰라도 격려금 사유가 웃긴 이유",
+      "item_id": 18,
+      "title": "역대급으로 아슬아슬하다는 대한민국 근황.jpg",
       "one_liner": "",
       "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19306768?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%EC%95%88%20%EB%94%B4%EA%B1%B4%20%EB%AA%B0%EB%9D%BC%EB%8F%84%20%EA%B2%A9%EB%A0%A4%EA%B8%88%20%EC%82%AC%EC%9C%A0%EA%B0%80%20%EC%9B%83%EA%B8%B4%20%EC%9D%B4%EC%9C%A0",
-      "rank": 12
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4434784571",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%97%AD%EB%8C%80%EA%B8%89%EC%9C%BC%EB%A1%9C%20%EC%95%84%EC%8A%AC%EC%95%84%EC%8A%AC%ED%95%98%EB%8B%A4%EB%8A%94%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EA%B7%BC%ED%99%A9.jpg",
+      "rank": 18
     },
     {
       "item_id": 22,
@@ -436,195 +504,129 @@
       "source_label": "더쿠",
       "url": "https://theqoo.net/hot/4434769277",
       "naver_url": "https://search.naver.com/search.naver?query=%EC%9A%B0%EB%8A%94%20%EC%95%88%EC%84%B8%EC%98%81%EA%B3%BC%20%EA%B0%99%EC%9D%B4%20%EC%9A%B0%EB%8A%94%20%EA%B8%B0%EC%9E%90%EB%93%A4%E3%85%A0%E3%85%A0",
-      "rank": 13
-    },
-    {
-      "item_id": 106,
-      "title": "지금 20대 생각하는거 공감하기",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19306765?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%80%EA%B8%88%2020%EB%8C%80%20%EC%83%9D%EA%B0%81%ED%95%98%EB%8A%94%EA%B1%B0%20%EA%B3%B5%EA%B0%90%ED%95%98%EA%B8%B0",
-      "rank": 14
-    },
-    {
-      "item_id": 130,
-      "title": "[현갤] 언론 서울대 정시 슬슬 얘기한다",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=487183&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%ED%98%84%EA%B0%A4%5D%20%EC%96%B8%EB%A1%A0%20%EC%84%9C%EC%9A%B8%EB%8C%80%20%EC%A0%95%EC%8B%9C%20%EC%8A%AC%EC%8A%AC%20%EC%96%98%EA%B8%B0%ED%95%9C%EB%8B%A4",
-      "rank": 15
-    },
-    {
-      "item_id": 176,
-      "title": "msn 인터넷 뉴스를 보면 안되는 이유",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1054573&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=msn%20%EC%9D%B8%ED%84%B0%EB%84%B7%20%EB%89%B4%EC%8A%A4%EB%A5%BC%20%EB%B3%B4%EB%A9%B4%20%EC%95%88%EB%90%98%EB%8A%94%20%EC%9D%B4%EC%9C%A0",
-      "rank": 16
-    },
-    {
-      "item_id": 26,
-      "title": "조희대 탄핵 절차에 국격 운운하는 부류 특징을 그린 만화",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4434718324",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EC%A0%88%EC%B0%A8%EC%97%90%20%EA%B5%AD%EA%B2%A9%20%EC%9A%B4%EC%9A%B4%ED%95%98%EB%8A%94%20%EB%B6%80%EB%A5%98%20%ED%8A%B9%EC%A7%95%EC%9D%84%20%EA%B7%B8%EB%A6%B0%20%EB%A7%8C%ED%99%94",
-      "rank": 17
-    },
-    {
-      "item_id": 108,
-      "title": "조희대 탄핵이 문제가 아니라고 생각하면요",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19306764?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%EC%9D%B4%20%EB%AC%B8%EC%A0%9C%EA%B0%80%20%EC%95%84%EB%8B%88%EB%9D%BC%EA%B3%A0%20%EC%83%9D%EA%B0%81%ED%95%98%EB%A9%B4%EC%9A%94",
-      "rank": 18
-    },
-    {
-      "item_id": 132,
-      "title": "[대갤] 나는 이거 일본애들 심리가 너무 뻔히 보여서 웃김",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=487181&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EB%8C%80%EA%B0%A4%5D%20%EB%82%98%EB%8A%94%20%EC%9D%B4%EA%B1%B0%20%EC%9D%BC%EB%B3%B8%EC%95%A0%EB%93%A4%20%EC%8B%AC%EB%A6%AC%EA%B0%80%20%EB%84%88%EB%AC%B4%20%EB%BB%94%ED%9E%88%20%EB%B3%B4%EC%97%AC%EC%84%9C%20%EC%9B%83%EA%B9%80",
       "rank": 19
     },
     {
-      "item_id": 178,
-      "title": "지오가 한준호에 하루종일 열폭하는 5가지 이유",
+      "item_id": 98,
+      "title": "[싱갤] 싱글벙글 솔직히 좋은건지 모르겠는거",
       "one_liner": "",
       "category": "이슈",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1054568&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%80%EC%98%A4%EA%B0%80%20%ED%95%9C%EC%A4%80%ED%98%B8%EC%97%90%20%ED%95%98%EB%A3%A8%EC%A2%85%EC%9D%BC%20%EC%97%B4%ED%8F%AD%ED%95%98%EB%8A%94%205%EA%B0%80%EC%A7%80%20%EC%9D%B4%EC%9C%A0",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=487206&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%8B%B1%EA%B0%A4%5D%20%EC%8B%B1%EA%B8%80%EB%B2%99%EA%B8%80%20%EC%86%94%EC%A7%81%ED%9E%88%20%EC%A2%8B%EC%9D%80%EA%B1%B4%EC%A7%80%20%EB%AA%A8%EB%A5%B4%EA%B2%A0%EB%8A%94%EA%B1%B0",
       "rank": 20
     }
   ],
   "community_top10": [
     {
-      "item_id": 18,
-      "title": "역대급으로 아슬아슬하다는 대한민국 근황.jpg",
-      "one_liner": "요즘 국내 분위기가 왜 이렇게 흉흉하고 아슬아슬한지 짚어보는 썰",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4434784571",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%97%AD%EB%8C%80%EA%B8%89%EC%9C%BC%EB%A1%9C%20%EC%95%84%EC%8A%AC%EC%95%84%EC%8A%AC%ED%95%98%EB%8B%A4%EB%8A%94%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EA%B7%BC%ED%99%A9.jpg",
-      "rank": 1
-    },
-    {
       "item_id": 38,
       "title": "결혼 못해서 굿하는 45세..jpg",
-      "one_liner": "결혼을 간절히 바라는 45세 주인공의 기괴하고 슬픈 굿판 이야기",
+      "one_liner": "결혼을 간절히 바라는 45세의 독특한 근황이 커뮤니티에서 폭발적인 반응을 이끌어냄.",
       "category": "유머",
       "source": "theqoo",
       "source_label": "더쿠",
       "url": "https://theqoo.net/hot/4434694104",
       "naver_url": "https://search.naver.com/search.naver?query=%EA%B2%B0%ED%98%BC%20%EB%AA%BB%ED%95%B4%EC%84%9C%20%EA%B5%BF%ED%95%98%EB%8A%94%2045%EC%84%B8..jpg",
-      "rank": 2
+      "rank": 1
     },
     {
       "item_id": 42,
-      "title": "아니 근데 유독 지금 2030들이 지들이 어른인걸 쳐 못받아들이는거같애",
-      "one_liner": "요즘 세대의 마인드와 유행을 두고 벌어진 뼈 때리는 팩폭 논쟁",
+      "title": "지들이 어른인걸 못 받아들이는 2030",
+      "one_liner": "말랑이 유행 등 최근 청년층의 유치한 감성을 두고 벌어진 뼈 때리는 쓴소리 썰.",
       "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
       "url": "https://theqoo.net/hot/4434691987",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%95%84%EB%8B%88%20%EA%B7%BC%EB%8D%B0%20%EC%9C%A0%EB%8F%85%20%EC%A7%80%EA%B8%88%202030%EB%93%A4%EC%9D%B4%20%EC%A7%80%EB%93%A4%EC%9D%B4%20%EC%96%B4%EB%A5%B8%EC%9D%B8%EA%B1%B8%20%EC%B3%90%20%EB%AA%BB%EB%B0%9B%EC%95%84%EB%93%A4%EC%9D%B4%EB%8A%94%EA%B1%B0%EA%B0%99%EC%95%A0",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%80%EB%93%A4%EC%9D%B4%20%EC%96%B4%EB%A5%B8%EC%9D%B8%EA%B1%B8%20%EB%AA%BB%20%EB%B0%9B%EC%95%84%EB%93%A4%EC%9D%B4%EB%8A%94%202030",
+      "rank": 2
+    },
+    {
+      "item_id": 92,
+      "title": "[싱갤] 조선시대에 태어난 최후의 인류 사망.jpg",
+      "one_liner": "역사의 산증인인 조선시대 출생 최고령 인물의 사망 소식에 달린 싱글벙글 갤러리 반응.",
+      "category": "유머",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=487210&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%8B%B1%EA%B0%A4%5D%20%EC%A1%B0%EC%84%A0%EC%8B%9C%EB%8C%80%EC%97%90%20%ED%83%9C%EC%96%B4%EB%82%9C%20%EC%B5%9C%ED%9B%84%EC%9D%98%20%EC%9D%B8%EB%A5%98%20%EC%82%AC%EB%A7%9D.jpg",
       "rank": 3
     },
     {
-      "item_id": 128,
-      "title": "[오갤] 공쥬님들 비키니",
-      "one_liner": "도파민 폭발하는 오락실 갤러리의 아슬아슬 시선 강탈 비키니 짤방",
-      "category": "유머",
+      "item_id": 95,
+      "title": "[해갤] '팝스타'는 골을 넣지 않습니다.",
+      "one_liner": "축구 해외축구 갤러리에서 터진 황당하고 병맛 넘치는 드립과 낄낄거림.",
+      "category": "스포츠",
       "source": "dcinside",
       "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=487185&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%98%A4%EA%B0%A4%5D%20%EA%B3%B5%EC%A5%AC%EB%8B%98%EB%93%A4%20%EB%B9%84%ED%82%A4%EB%8B%88",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=487208&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%ED%95%B4%EA%B0%A4%5D%20%27%ED%8C%9D%EC%8A%A4%ED%83%80%27%EB%8A%94%20%EA%B3%A8%EC%9D%84%20%EB%84%A3%EC%A7%80%20%EC%95%8A%EC%8A%B5%EB%8B%88%EB%8B%A4.",
       "rank": 4
     },
     {
-      "item_id": 136,
-      "title": "[싱갤] ㅅㄱㅂㄱ 피뽑는데 혈관안보이는 만화",
-      "one_liner": "싱글벙글 갤러리 피 뽑을 때 마르코 혈관 안 보여서 겪는 대환장 공감 만화",
-      "category": "유머",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=487177&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%8B%B1%EA%B0%A4%5D%20%E3%85%85%E3%84%B1%E3%85%82%E3%84%B1%20%ED%94%BC%EB%BD%91%EB%8A%94%EB%8D%B0%20%ED%98%88%EA%B4%80%EC%95%88%EB%B3%B4%EC%9D%B4%EB%8A%94%20%EB%A7%8C%ED%99%94",
+      "item_id": 150,
+      "title": "탄핵관련 생각",
+      "one_liner": "클리앙 이용자가 정국 탄핵 정국을 바라보며 깊은 고찰과 함께 쏟아낸 솔직한 심경.",
+      "category": "이슈",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19306797?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%83%84%ED%95%B5%EA%B4%80%EB%A0%A8%20%EC%83%9D%EA%B0%81",
       "rank": 5
     },
     {
-      "item_id": 140,
-      "title": "[특갤] 속보) 로건이형 여유로움 ON ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
-      "one_liner": "특이점갤에서 발작 버튼 눌린 로건이형의 기묘한 여유 부리기 현장",
+      "item_id": 174,
+      "title": "미얀마 여자가 원하는 남자 21",
+      "one_liner": "뽐뿌에서 화제가 된 미얀마 여성들의 남성 이상형 조건 리스트 팩폭 분석.",
       "category": "유머",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=487173&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%ED%8A%B9%EA%B0%A4%5D%20%EC%86%8D%EB%B3%B4%29%20%EB%A1%9C%EA%B1%B4%EC%9D%B4%ED%98%95%20%EC%97%AC%EC%9C%A0%EB%A1%9C%EC%9B%80%20ON%20%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10221272",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EC%96%80%EB%A7%88%20%EC%97%AC%EC%9E%90%EA%B0%80%20%EC%9B%90%ED%95%98%EB%8A%94%20%EB%82%A8%EC%9E%90%2021",
       "rank": 6
     },
     {
-      "item_id": 174,
-      "title": "(ㅇㅎ) 대기업 때려치고 왁싱샵 차린 21살 사장님",
-      "one_liner": "보배드림을 뜨겁게 달군 21살 젊은 사장님의 파격적인 직업 전향 썰",
-      "category": "이슈",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1054572&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%28%E3%85%87%E3%85%8E%29%20%EB%8C%80%EA%B8%B0%EC%97%85%20%EB%95%8C%EB%A0%A4%EC%B9%98%EA%B3%A0%20%EC%99%81%EC%8B%B1%EC%83%B5%20%EC%B0%A8%EB%A6%B0%2021%EC%82%B4%20%EC%82%AC%EC%9E%A5%EB%8B%98",
+      "item_id": 204,
+      "title": "지창욱 시상식에서 큰 껀 하나 했네요. ㅋ",
+      "one_liner": "시상식에서 포착된 지창욱과 장원영의 색다른 모습에 팬들이 열광한 이유.",
+      "category": "연예",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612120120614973&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%80%EC%B0%BD%EC%9A%B1%20%EC%8B%9C%EC%83%81%EC%8B%9D%EC%97%90%EC%84%9C%20%ED%81%B0%20%EA%BB%80%20%ED%95%98%EB%82%98%20%ED%96%88%EB%84%A4%EC%9A%94.%20%E3%85%8B",
       "rank": 7
     },
     {
-      "item_id": 182,
-      "title": "국힘이나 샅 무리는 수모를 견디는 힘이 뭔지를 몰라",
-      "one_liner": "정치판 돌아가는 꼴을 보고 뼈 때리는 일갈을 날린 보배드림 썰",
+      "item_id": 225,
+      "title": "병신같은 친문 똥파리",
+      "one_liner": "보배드림에서 정치 성향을 두고 거칠게 터져 나온 날것 그대로의 내부 저격 글.",
       "category": "이슈",
       "source": "bobae",
       "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1054566&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B5%AD%ED%9E%98%EC%9D%B4%EB%82%98%20%EC%83%85%20%EB%AC%B4%EB%A6%AC%EB%8A%94%20%EC%88%98%EB%AA%A8%EB%A5%BC%20%EA%B2%AC%EB%94%94%EB%8A%94%20%ED%9E%98%EC%9D%B4%20%EB%AD%94%EC%A7%80%EB%A5%BC%20%EB%AA%B0%EB%9D%BC",
+      "url": "https://www.bobaedream.co.kr/view?code=best&No=1054586&vdate=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B3%91%EC%8B%A0%EA%B0%99%EC%9D%80%20%EC%B9%9C%EB%AC%B8%20%EB%98%A5%ED%8C%8C%EB%A6%AC",
       "rank": 8
     },
     {
-      "item_id": 186,
-      "title": "동양인 살해한 흑인 근황",
-      "one_liner": "충격과 공포를 자아낸 범죄자의 근황 소식에 커뮤니티 발칵 뒤집힌 사연",
+      "item_id": 104,
+      "title": "[싱갤] 이번 사태로 좆병신 국가인거 드러난 국가",
+      "one_liner": "각종 사건 사고를 지켜보며 자조 섞인 한탄을 쏟아내는 디시 싱글벙글 갤러리.",
       "category": "이슈",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1054547&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%8F%99%EC%96%91%EC%9D%B8%20%EC%82%B4%ED%95%B4%ED%95%9C%20%ED%9D%91%EC%9D%B8%20%EA%B7%BC%ED%99%A9",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=487202&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%8B%B1%EA%B0%A4%5D%20%EC%9D%B4%EB%B2%88%20%EC%82%AC%ED%83%9C%EB%A1%9C%20%EC%A2%86%EB%B3%91%EC%8B%A0%20%EA%B5%AD%EA%B0%80%EC%9D%B8%EA%B1%B0%20%EB%93%9C%EB%9F%AC%EB%82%9C%20%EA%B5%AD%EA%B0%80",
       "rank": 9
     },
     {
-      "item_id": 98,
-      "title": "많은 사람들이 성격좋다고 칭찬하는 배우",
-      "one_liner": "실제 목격담과 인성 미스로 유명한 연예인의 훈훈한 뒤 이야기",
-      "category": "연예",
+      "item_id": 154,
+      "title": "민주당이 일을 못하니깐 탄핵으로 욕먹죠",
+      "one_liner": "야권의 행보를 향해 뼈 있는 돌직구를 던지며 갑론을박이 벌어진 클리앙 난장판.",
+      "category": "이슈",
       "source": "clien",
       "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19306769?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%A7%8E%EC%9D%80%20%EC%82%AC%EB%9E%8C%EB%93%A4%EC%9D%B4%20%EC%84%B1%EA%B2%A9%EC%A2%8B%EB%8B%A4%EA%B3%A0%20%EC%B9%AD%EC%B0%AC%ED%95%98%EB%8A%94%20%EB%B0%B0%EC%9A%B0",
+      "url": "https://www.clien.net/service/board/park/19306795?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%BC%EC%A3%BC%EB%8B%B9%EC%9D%B4%20%EC%9D%BC%EC%9D%84%20%EB%AA%BB%ED%95%98%EB%8B%88%EA%B9%90%20%ED%83%84%ED%95%B5%EC%9C%BC%EB%A1%9C%20%EC%9A%95%EB%A8%B9%EC%A3%A0",
       "rank": 10
     }
   ]
