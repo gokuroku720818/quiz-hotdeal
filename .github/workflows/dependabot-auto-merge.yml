@@ -1,0 +1,169 @@
+name: Dependabot Auto-Merge (github-actions minor/patch)
+
+# CI 성공 후 Dependabot 액션 마이너·패치 PR만 자동 머지한다.
+# 브랜치 보호가 없어 --auto는 즉시 머지되므로 workflow_run + 다중 검증으로 대체.
+# PR 코드는 checkout하지 않는다 (쓰기 토큰 보유 워크플로에서 코드 실행 차단).
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  auto-merge:
+    name: Verify and Auto-Merge Dependabot Actions PR
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/github_actions/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+    steps:
+      - name: Verify PR conditions and merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+
+          repo = os.environ["REPO"]
+          head_sha = os.environ["HEAD_SHA"]
+          head_branch = os.environ["HEAD_BRANCH"]
+          default_branch = os.environ["DEFAULT_BRANCH"]
+
+          def run_gh(args, check=True):
+              res = subprocess.run(["gh", *args], capture_output=True, text=True)
+              if check and res.returncode != 0:
+                  print(f"::error::gh {' '.join(args)} failed: {res.stderr}", file=sys.stderr)
+                  sys.exit(1)
+              return res
+
+          def summary(msg):
+              path = os.environ.get("GITHUB_STEP_SUMMARY")
+              if path:
+                  with open(path, "a", encoding="utf-8") as f:
+                      f.write(msg + "\n")
+              print(msg)
+
+          def comment_once(pr_number, reason):
+              marker = f"<!-- auto-merge-skip:{head_sha} -->"
+              comments = json.loads(run_gh(["api", f"repos/{repo}/issues/{pr_number}/comments"]).stdout)
+              if any(marker in (c.get("body") or "") for c in comments):
+                  return
+              body = f"{marker}\n[Auto-Merge Skipped] `{head_sha[:12]}`: {reason}"
+              run_gh(["pr", "comment", str(pr_number), "--repo", repo, "--body", body], check=False)
+
+          prs = json.loads(run_gh([
+              "pr", "list", "--repo", repo, "--state", "open",
+              "--head", head_branch,
+              "--json", "number,author,baseRefName,headRefName,headRefOid,mergeable,isDraft,files,commits",
+          ]).stdout)
+          matched = [p for p in prs if p["headRefOid"] == head_sha]
+          if len(matched) != 1:
+              summary(f"SKIP: matched open PR count={len(matched)} for {head_branch}@{head_sha}")
+              sys.exit(0)
+          pr = matched[0]
+          pr_num = pr["number"]
+
+          author = (pr.get("author") or {}).get("login", "")
+          if author not in {"dependabot[bot]", "app/dependabot"}:
+              summary(f"SKIP PR #{pr_num}: unexpected author={author}")
+              sys.exit(0)
+          if pr.get("isDraft"):
+              summary(f"SKIP PR #{pr_num}: PR is draft")
+              sys.exit(0)
+          if pr.get("baseRefName") != default_branch:
+              comment_once(pr_num, f"base branch `{pr.get('baseRefName')}` != `{default_branch}`")
+              sys.exit(0)
+
+          for c in pr.get("commits", []):
+              authors = [a.get("login", "") for a in c.get("authors", [])]
+              if not authors or any(a not in {"dependabot[bot]", ""} for a in authors):
+                  comment_once(pr_num, f"non-dependabot commit detected: {authors}")
+                  sys.exit(0)
+
+          allowed_re = re.compile(r"^\.github/(workflows/[^/]+\.ya?ml|actions/.+)$")
+          files = [f["path"] for f in pr.get("files", [])]
+          if not files or any(not allowed_re.match(p) for p in files):
+              comment_once(pr_num, f"disallowed file paths: {files}")
+              sys.exit(0)
+
+          diff_text = run_gh(["pr", "diff", str(pr_num), "--repo", repo]).stdout
+          uses_re = re.compile(
+              r"^([+-])\s*(?:-\s*)?uses:\s*([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*)@([0-9a-f]{40})\s*#\s*v?(\d+)(?:\.(\d+))?(?:\.(\d+))?"
+          )
+          removed, added = [], []
+          for line in diff_text.splitlines():
+              if line.startswith(("+++", "---", "@@", "diff ", "index ")):
+                  continue
+              if line.startswith(("+", "-")):
+                  m = uses_re.match(line)
+                  if not m:
+                      comment_once(pr_num, "non-uses or unpinned/unversioned diff line detected (manual review required)")
+                      sys.exit(0)
+                  sign, action, sha, maj, _, _ = m.groups()
+                  (removed if sign == "-" else added).append((action, sha, int(maj)))
+
+          if not removed or len(removed) != len(added):
+              comment_once(pr_num, "asymmetric uses diff (manual review required)")
+              sys.exit(0)
+
+          for (act_r, sha_r, maj_r), (act_a, sha_a, maj_a) in zip(removed, added):
+              if act_r != act_a:
+                  comment_once(pr_num, f"action changed: {act_r} -> {act_a}")
+                  sys.exit(0)
+              if sha_r == sha_a:
+                  comment_once(pr_num, f"identical SHA on {act_a}")
+                  sys.exit(0)
+              if maj_a != maj_r:
+                  comment_once(pr_num, f"major version change blocked: {act_a} v{maj_r} -> v{maj_a}")
+                  sys.exit(0)
+
+          checks_raw = run_gh(["api", f"repos/{repo}/commits/{head_sha}/check-runs", "--paginate"]).stdout
+          check_runs = json.loads(checks_raw).get("check_runs", [])
+          self_job_name = "Verify and Auto-Merge Dependabot Actions PR"
+          relevant = [c for c in check_runs if c.get("name") != self_job_name]
+          if not relevant:
+              comment_once(pr_num, "no completed CI check-runs found")
+              sys.exit(0)
+          for c in relevant:
+              if c.get("status") != "completed":
+                  summary(f"SKIP PR #{pr_num}: check still running ({c.get('name')})")
+                  sys.exit(0)
+              if c.get("conclusion") not in {"success", "skipped", "neutral"}:
+                  comment_once(pr_num, f"check failed: {c.get('name')}={c.get('conclusion')}")
+                  sys.exit(0)
+
+          if pr.get("mergeable") == "CONFLICTING":
+              comment_once(pr_num, "merge conflict detected")
+              sys.exit(1)
+
+          res = run_gh([
+              "pr", "merge", str(pr_num), "--repo", repo,
+              "--squash", "--delete-branch",
+              "--match-head-commit", head_sha,
+          ], check=False)
+          if res.returncode != 0:
+              comment_once(pr_num, f"merge failed: {res.stderr.strip()[:200]}")
+              sys.exit(1)
+
+          summary(f"MERGED PR #{pr_num} ({head_branch}@{head_sha[:12]})")
+          PY
