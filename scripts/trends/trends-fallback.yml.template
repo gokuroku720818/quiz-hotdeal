@@ -4,7 +4,7 @@ on:
   schedule:
     # 30분 주기: 매시 정각·30분(KST, UTC와 분 동일). 정각은 PC 수집 우선,
     # 20분 Freshness Gate로 PC가 막 갱신했으면 Actions는 스킵한다 (2026-12-12)
-    - cron: "0,30 * * * *"
+    - cron: "0,5,30,35 * * * *"  # 정각·30분 + 5분 뒤 백업 슬롯 (schedule 누락·지연 대비, freshness gate가 중복 스킵)
   workflow_dispatch:
     inputs:
       force:

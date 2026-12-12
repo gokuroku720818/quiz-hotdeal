@@ -429,6 +429,28 @@
      "역대 최저 18,560원 → 현재 와우 18,880원은 +320원(+1.7%)" 같은 문장에서 두 값을 읽어
      미니앱과 같은 시세 게이지를 되살린다. 읽을 수 없으면 게이지를 그리지 않는다(문장은 q-hint 에 남는다). */
   function buildGauge(note, deal) {
+    // feed.json render.gauge(표시 완성형)가 있으면 정적 카드와 동일하게 그린다.
+    // note 문장 파싱만으로는 15건 중 10건이 게이지를 잃었다 (2026-12-12 실측).
+    var g = deal && deal.render && deal.render.gauge;
+    if (g && g.head_title && g.labels && g.labels.length) {
+      var gaugeEl = el("div", "price-gauge");
+      var headEl = el("div", "gauge-head");
+      headEl.appendChild(el("span", "", g.head_title));
+      headEl.appendChild(el("span", "gauge-now", g.head_now || ""));
+      gaugeEl.appendChild(headEl);
+      var trackEl = el("div", "gauge-track");
+      trackEl.setAttribute("role", "img");
+      if (g.aria_label) { trackEl.setAttribute("aria-label", g.aria_label); }
+      var pinEl = el("span", "gauge-pin" + (g.pin_class ? " " + g.pin_class : ""));
+      if (g.pin_left) { pinEl.style.left = g.pin_left; }
+      trackEl.appendChild(pinEl);
+      gaugeEl.appendChild(trackEl);
+      var labelsEl = el("div", "gauge-labels");
+      g.labels.forEach(function (label) { labelsEl.appendChild(el("span", "", label)); });
+      gaugeEl.appendChild(labelsEl);
+      if (g.src) { gaugeEl.appendChild(el("div", "gauge-src", g.src)); }
+      return gaugeEl;
+    }
     var lowMatch = note.match(/역대\s*최저\s*([\d,]+)\s*원/);
     if (!lowMatch) { return null; }
     var low = toNumber(lowMatch[1]);
