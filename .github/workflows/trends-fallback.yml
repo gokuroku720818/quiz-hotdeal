@@ -54,18 +54,33 @@ jobs:
             --output trends.json \
             --history trends_history.json
 
+      # trends.json이 단일 원본: 웹(index.html)과 미니앱 2종의 정적 실검 블록 +
+      # FALLBACK_TRENDS를 같은 스냅샷으로 재생성한다 (수동 동기화 제거).
+      # trends가 안 바뀌어도 HTML 드리프트가 있으면 여기서 고쳐져 커밋된다.
+      - name: Build static trends into HTML (web + mini-apps)
+        run: python tools/apply_static_trends_trends_tab.py
+
       - name: Commit and push if updated
         run: |
-          if git diff --quiet -- trends.json trends_history.json; then
+          PATHS="trends.json trends_history.json index.html mini-apps/toss-quiz-hotdeal/index.html mini-apps/toss-quiz-hotdeal-3/index.html"
+          if git diff --quiet -- $PATHS; then
             echo "No changes (skipped or identical)."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add trends.json trends_history.json
+          git add $PATHS
           STAMP=$(TZ=Asia/Seoul date +"%Y-%m-%d %H:%M")
-          git commit -m "chore(trends): update realtime top10 ($STAMP KST, actions fallback)"
-          if ! git push; then
-            echo "Remote updated concurrently (likely PC full run); skipping fallback push."
+          git commit -m "chore(trends): update realtime top10 + static HTML ($STAMP KST, actions fallback)"
+          if git push; then
             exit 0
           fi
+          # 동시 푸시(PC full run·콘텐츠 커밋)와 겹친 경우: rebase 후 1회 재시도.
+          # 충돌하면 중단하고 스킵한다 (다음 회차가 freshness gate로 다시 판단).
+          echo "Push rejected (concurrent update); rebasing and retrying once."
+          if git pull --rebase origin main && git push; then
+            exit 0
+          fi
+          git rebase --abort 2>/dev/null || true
+          echo "Rebase/push failed; skipping fallback push."
+          exit 0

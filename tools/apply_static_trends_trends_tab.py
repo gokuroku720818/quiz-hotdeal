@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inject trends.json into the mini-app HTML files.
+"""Inject trends.json into the web + mini-app HTML files.
 
 The mini-apps run in a network-blocked environment, so each HTML file carries
 (a) a static #trendsList card block and (b) a FALLBACK_TRENDS snapshot.
@@ -7,7 +7,7 @@ This script regenerates both from trends.json, preserving everything else in
 each file (room-specific title/theme/filters stay untouched).
 
 Usage: python tools/apply_static_trends_trends_tab.py [trends.json] [html ...]
-Defaults: trends.json and the two mini-apps/*/index.html files.
+Defaults: trends.json and index.html + the two mini-apps/*/index.html files.
 """
 import html
 import json
@@ -17,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_TARGETS = [
+    ROOT / "index.html",
     ROOT / "mini-apps" / "toss-quiz-hotdeal" / "index.html",
     ROOT / "mini-apps" / "toss-quiz-hotdeal-3" / "index.html",
 ]
