@@ -2,11 +2,12 @@ name: Realtime Trends TOP 10 (Fallback + Mini-App Sync)
 
 on:
   schedule:
-    # 30분 주기: 매시 정각·30분 본 슬롯은 PC와 무관하게 Actions가 항상 수집한다
-    # (2026-12-12 사용자 지시). 5·35분 백업 슬롯은 본 슬롯 누락 시에만 따라잡고,
-    # freshness gate(20분)는 백업 슬롯에만 적용된다.
-    - cron: "0,30 * * * *"
-    - cron: "5,35 * * * *"
+    # 30분 주기 보장(2026-12-12 사용자 지시: PC 무관). GitHub schedule은
+    # 정각·30분 혼잡 슬롯에서 지연·누락될 수 있어(2026-12-12 20:30·20:35
+    # 슬롯 모두 미생성 실측), 혼잡 시간대를 피한 5분 간격 다중 시도 슬롯을
+    # 둔다. freshness gate(25분)가 중복 수집을 스킵하므로 실제 수집은
+    # 마지막 갱신 후 25분이 지난 첫 시도에서만 일어나 약 30분 주기가 된다.
+    - cron: "2,7,12,32,37,42 * * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -59,9 +60,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
-          MAX_AGE=20
-          # 본 슬롯(정각·30분)은 게이트 없이 항상 수집해 PC 상태와 무관하게 보장한다.
-          if [ "${{ github.event.inputs.force }}" = "true" ] || [ "${{ github.event.schedule }}" = "0,30 * * * *" ]; then
+          MAX_AGE=25
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
             MAX_AGE=0
           fi
           python -m scripts.trends.pipeline \
