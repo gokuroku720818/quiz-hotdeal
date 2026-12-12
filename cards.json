@@ -1,5 +1,5 @@
 {
- "batch": "14차분 (상세 보완 2차 반영, 최종 정리 진행 중)",
+ "batch": "14차분 (상세 보완 최종)",
  "cards": [
   {
    "annual_fee": 15000,
@@ -314,33 +314,6 @@
    "status": "current"
   },
   {
-   "annual_fee": 13000,
-   "annual_fee_note": "국내전용 13,000원 / 해외겸용 15,000원",
-   "benefits": [
-    "대중교통·택시·철도 10% 할인",
-    "이동통신요금·오픈마켓/배달앱·스포츠·올리브영 5% 할인",
-    "커피·편의점 10% 할인",
-    "교통비 월 최대 2만원 할인"
-   ],
-   "card_id": "nh-kpass-credit",
-   "categories": [
-    "교통",
-    "통신",
-    "온라인쇼핑",
-    "배달",
-    "카페",
-    "편의점"
-   ],
-   "issuer": "NH농협카드",
-   "name": "K-패스카드 (신용)",
-   "official_url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010471",
-   "prev_month_min": 400000,
-   "prev_month_note": "기사 내 전월실적 금액 미기재",
-   "source_url": "https://www.card-gorilla.com/contents/detail/4277",
-   "type": "신용",
-   "status": "current"
-  },
-  {
    "annual_fee": 15000,
    "annual_fee_note": "국내전용 15,000원 기준(해외겸용 미확인)",
    "benefits": [
@@ -391,7 +364,11 @@
    "source_url": "https://www.card-gorilla.com/contents/detail/4277",
    "type": "신용",
    "annual_fee_note": "국내전용 [6,000]원 / 해외겸용 [6,000]원",
-   "status": "current"
+   "status": "current",
+   "aliases": [
+    "BC 바로 K-패스 카드",
+    "K-패스 카드"
+   ]
   },
   {
    "annual_fee": 0,
@@ -466,7 +443,11 @@
    "prev_month_note": "기사 내 전월실적 금액 미기재",
    "source_url": "https://www.card-gorilla.com/contents/detail/4277",
    "type": "체크",
-   "status": "current"
+   "status": "current",
+   "aliases": [
+    "KB국민 K-패스 체크카드",
+    "K-패스 체크카드"
+   ]
   },
   {
    "annual_fee": 0,
@@ -518,30 +499,6 @@
    "prev_month_note": "기사 내 전월실적 금액 미기재",
    "source_url": "https://www.card-gorilla.com/contents/detail/4277",
    "type": "체크",
-   "status": "current"
-  },
-  {
-   "card_id": "kb-cheongchun-talk",
-   "issuer": "KB국민카드",
-   "name": "청춘대로 톡톡카드",
-   "type": "신용",
-   "annual_fee": 12000,
-   "annual_fee_note": "국내전용 10,000원 / 해외겸용 12,000원",
-   "prev_month_min": 300000,
-   "categories": [
-    "카페",
-    "음식점",
-    "간편결제",
-    "교통",
-    "통신"
-   ],
-   "benefits": [
-    "스타벅스 50% 할인, 버거/패스트푸드 20% 할인",
-    "간편결제(Pay) 온·오프라인 결제 시 10% 할인",
-    "대중교통·택시·이동통신요금 10% 할인"
-   ],
-   "official_url": "https://m.kbcard.com/CRD/DVIEW/MCAMCXHIACRC0002?cooperationcode=09174",
-   "source_url": "https://www.card-gorilla.com/contents/detail/2980",
    "status": "current"
   },
   {
@@ -804,17 +761,19 @@
    "name": "네이버페이 머니 하나 체크카드",
    "type": "체크",
    "annual_fee": 0,
-   "prev_month_min": 0,
+   "prev_month_min": 250000,
    "categories": [
     "온라인쇼핑"
    ],
    "benefits": [
-    "국내/외 모든 가맹점 1.2% 네이버페이포인트 적립(월 적립한도 1만 포인트)",
-    "네이버페이 머니 하나통장 연계 상품"
+    "국내/외 모든 가맹점 1.2% 네이버페이포인트 적립(월 적립한도 1만 포인트, 전월 25만원 이상)",
+    "네이버페이 머니 하나통장 연계 시 최대 3% 이자 혜택",
+    "현장결제 2배·온라인 최대 3% 적립(페이머니 표기 항목에서 병합)"
    ],
    "official_url": null,
    "source_url": "https://www.card-gorilla.com/contents/detail/2108",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "네이버페이포인트 1.2% 적립은 전월 25만원 이상 조건(2차 출처 2건 일치). 기존 카탈로그 prev=0 정정"
   },
   {
    "card_id": "post-gaedeuk-check",
@@ -822,7 +781,7 @@
    "name": "개이득 체크카드",
    "type": "체크",
    "annual_fee": 0,
-   "prev_month_min": 0,
+   "prev_month_min": 100000,
    "categories": [
     "OTT/구독",
     "온라인쇼핑"
@@ -834,7 +793,8 @@
    "official_url": null,
    "source_url": "https://www.card-gorilla.com/contents/detail/2108",
    "annual_fee_note": "해외겸용 [없음]",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "주요 혜택(OTT·패션·멤버십 30% 캐시백, 월 통합한도 1만원)은 전월 10만원 이상. 국내 전 가맹점 0.3% 기본 캐시백은 실적 무관"
   },
   {
    "card_id": "ibk-oil-life",
@@ -855,7 +815,8 @@
     "GS&POINT 적립(GS칼텍스·GS25·GSSHOP)"
    ],
    "official_url": null,
-   "source_url": "https://www.card-gorilla.com/contents/detail/3610"
+   "source_url": "https://www.card-gorilla.com/contents/detail/3610",
+   "status": "unknown"
   },
   {
    "card_id": "samsung-id-energy",
@@ -936,42 +897,6 @@
    "source_url": "https://www.card-gorilla.com/contents/detail/3610",
    "annual_fee_note": "국내전용 32,000원 / 해외겸용 35,000원",
    "status": "current"
-  },
-  {
-   "card_id": "shinhan-mypick-travel",
-   "issuer": "신한카드",
-   "name": "올바른 MYPICK카드 [트래블팩]",
-   "type": "신용",
-   "annual_fee": null,
-   "prev_month_min": null,
-   "categories": [
-    "주유",
-    "여행/해외"
-   ],
-   "benefits": [
-    "주유 5% 할인(월 최대 3만원 할인)",
-    "스피드메이트 엔진오일 교환 2만5천원 할인"
-   ],
-   "official_url": null,
-   "source_url": "https://www.card-gorilla.com/contents/detail/3610",
-   "status": "active_unverified"
-  },
-  {
-   "card_id": "shinhan-digiroca-auto",
-   "issuer": "신한카드",
-   "name": "디지로카 Auto",
-   "type": "신용",
-   "annual_fee": null,
-   "prev_month_min": null,
-   "categories": [
-    "주유"
-   ],
-   "benefits": [
-    "주유 리터당 최대 150원 캐시백(월 최대 5만원 캐시백)"
-   ],
-   "official_url": null,
-   "source_url": "https://www.card-gorilla.com/contents/detail/3610",
-   "status": "active_unverified"
   },
   {
    "card_id": "samsung-taptap-drive",
@@ -1076,7 +1001,8 @@
    "official_url": null,
    "source_url": "https://www.card-gorilla.com/contents/detail/3610",
    "annual_fee_note": "국내전용/UnionPay 10,000원 / Mastercard 12,000원",
-   "prev_month_note": "전월 50만원 이상, 통합할인한도 구간 50/70/100만원."
+   "prev_month_note": "전월 50만원 이상, 통합할인한도 구간 50/70/100만원.",
+   "status": "unknown"
   },
   {
    "card_id": "bc-baroreward-plus",
@@ -1116,24 +1042,6 @@
    "source_url": "https://www.card-gorilla.com/contents/detail/3610",
    "annual_fee_note": "해외겸용 12,000원",
    "status": "current"
-  },
-  {
-   "card_id": "shinhan-bev3",
-   "issuer": "신한카드",
-   "name": "BeV Ⅲ 카드",
-   "type": "신용",
-   "annual_fee": null,
-   "prev_month_min": null,
-   "categories": [
-    "주유"
-   ],
-   "benefits": [
-    "주유소 리터당 100원 할인(월 최대 주유금액 40만원)",
-    "별도 주유할인한도 적용"
-   ],
-   "official_url": null,
-   "source_url": "https://www.card-gorilla.com/contents/detail/3610",
-   "status": "active_unverified"
   },
   {
    "card_id": "hana-jade-prime",
@@ -1503,26 +1411,6 @@
    "status": "current"
   },
   {
-   "annual_fee": 6000,
-   "annual_fee_note": "국내전용·해외겸용 동일 6,000원",
-   "benefits": [
-    "대중교통/OTT 15% 결제일 할인",
-    "생활업종 5% + 해외 3% 할인"
-   ],
-   "card_id": "bc-k-paeseu",
-   "categories": [
-    "교통",
-    "여행/해외",
-    "OTT/구독"
-   ],
-   "issuer": "BC카드",
-   "name": "BC 바로 K-패스 카드",
-   "official_url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103112&mbkNo=050",
-   "prev_month_min": 300000,
-   "source_url": "https://card.tickettime.co.kr/card/BC%EB%B0%94%EB%A1%9C%EC%B9%B4%EB%93%9C-BC-%EB%B0%94%EB%A1%9C-K-%ED%8C%A8%EC%8A%A4-%EC%B9%B4%EB%93%9C-381",
-   "type": "신용"
-  },
-  {
    "annual_fee": 15000,
    "annual_fee_note": "국내전용·해외겸용 동일 15,000원",
    "benefits": [
@@ -1713,31 +1601,6 @@
    "type": "신용",
    "prev_month_note": "전월실적 조건 없음",
    "status": "discontinued"
-  },
-  {
-   "annual_fee": 6000,
-   "annual_fee_note": "국내전용·해외겸용 동일 6,000원",
-   "benefits": [
-    "대중교통(버스,지하철) 15% 결제일 할인",
-    "OTT/스트리밍 15% 결제일 할인",
-    "이동통신요금 5% 결제일 할인",
-    "편의점 5% 결제일 할인",
-    "카페 5% 결제일 할인"
-   ],
-   "card_id": "bc-k-paeseu-2",
-   "categories": [
-    "통신",
-    "편의점",
-    "교통",
-    "카페",
-    "OTT/구독"
-   ],
-   "issuer": "BC카드",
-   "name": "K-패스 카드",
-   "official_url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103112&mbkNo=050",
-   "prev_month_min": 300000,
-   "source_url": "https://card.tickettime.co.kr/card/BC%EB%B0%94%EB%A1%9C%EC%B9%B4%EB%93%9C-K-%ED%8C%A8%EC%8A%A4-%EC%B9%B4%EB%93%9C-145",
-   "type": "신용"
   },
   {
    "annual_fee": 12000,
@@ -1937,7 +1800,7 @@
   },
   {
    "annual_fee": 10000,
-   "annual_fee_note": "국내전용 [10,000]원 / 해외겸용 [12,000]원",
+   "annual_fee_note": "국내전용 10,000원 / 해외겸용 12,000원. BC바로×케이뱅크 PLCC(케이뱅크 계좌 전용) — 발급사 BC카드 표기 유지, 히든카드와 통일",
    "benefits": [
     "온라인 간편결제 1.5% 할인",
     "편의점 1.5% 할인",
@@ -2169,30 +2032,6 @@
    "status": "current"
   },
   {
-   "annual_fee": 2000,
-   "annual_fee_note": "국내전용 2,000원 / 해외겸용 4,000원",
-   "benefits": [
-    "버스, 지하철, 철도, 고속버스, 택시 할인 — 대중교통 및 일반교통 할인",
-    "주유, 통신, 외식, 영화, 무이자할부, 놀이공원 — 일상생활 제휴 가맹점 할인",
-    "환전 및 대중교통 상해보험 무료 가입 — 환율 우대 및 무료 보험 서비스"
-   ],
-   "card_id": "ibk-k-paeseu",
-   "categories": [
-    "통신",
-    "주유",
-    "교통",
-    "음식점",
-    "영화"
-   ],
-   "issuer": "IBK기업은행",
-   "name": "IBK K-패스(신용)",
-   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=258&PDCD=0004&WHBN_VCD=***********&ALL_PDCD=12112580004",
-   "prev_month_min": 200000,
-   "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-IBK-K-%ED%8C%A8%EC%8A%A4%EC%8B%A0%EC%9A%A9-12",
-   "type": "신용",
-   "status": "current"
-  },
-  {
    "annual_fee": 14000,
    "annual_fee_note": "국내전용 14,000원 / 해외겸용 15,000원",
    "benefits": [
@@ -2259,26 +2098,6 @@
    "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=309&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113090001",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-IBK-%EC%9D%BC%EC%83%81%EC%9D%98-%EA%B8%B0%EC%81%A8%EC%B9%B4%EB%93%9C-10",
-   "type": "신용",
-   "status": "current"
-  },
-  {
-   "annual_fee": 21000,
-   "annual_fee_note": "국내전용 21,000원 / 해외겸용 22,000원",
-   "benefits": [
-    "특화서비스 — 국내·외 가맹점 적립",
-    "특화서비스 — 통합 월 적립한도",
-    "IBK포인트카드 이용 안내"
-   ],
-   "card_id": "ibk-pointeu",
-   "categories": [
-    "쇼핑"
-   ],
-   "issuer": "IBK기업은행",
-   "name": "IBK 포인트 카드",
-   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=347&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113470001",
-   "prev_month_min": 500000,
-   "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-IBK-%ED%8F%AC%EC%9D%B8%ED%8A%B8-%EC%B9%B4%EB%93%9C-1103",
    "type": "신용",
    "status": "current"
   },
@@ -2470,11 +2289,11 @@
    ],
    "issuer": "IBK기업은행",
    "name": "자연드림 IBK 카드",
-   "official_url": null,
-   "prev_month_min": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=273&PDCD=0108&ALL_PDCD=12112730108&pageId=CA01010000",
+   "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-%EC%9E%90%EC%97%B0%EB%93%9C%EB%A6%BC-IBK-%EC%B9%B4%EB%93%9C-174",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음",
+   "prev_month_note": "자연드림 7% 청구할인 통합한도: 전월 30만원 이상 10,000원, 70만원 이상 20,000원, 150만원 이상 40,000원",
    "status": "current"
   },
   {
@@ -2505,30 +2324,6 @@
    "status": "current"
   },
   {
-   "annual_fee": 2000,
-   "annual_fee_note": "해외겸용 2,000원",
-   "benefits": [
-    "kt wiz 입장권 3천원 할인",
-    "친구 서비스 20% 할인",
-    "TOP포인트 0.2%~0.4% 적립",
-    "주유소 리터당 60원 할인",
-    "마트 5% 할인 및 놀이공원 할인"
-   ],
-   "card_id": "ibk-cham-joheun-kt-wiz-2",
-   "categories": [
-    "주유",
-    "마트"
-   ],
-   "issuer": "IBK기업은행",
-   "name": "참! 좋은 kt wiz 카드(신용)",
-   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=273&PDCD=0297&WHBN_VCD=***********&ALL_PDCD=12112730297",
-   "prev_month_min": 300000,
-   "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-%EC%B0%B8-%EC%A2%8B%EC%9D%80-kt-wiz-%EC%B9%B4%EB%93%9C%EC%8B%A0%EC%9A%A9-435",
-   "type": "신용",
-   "prev_month_note": "주유·마트 등 주요 할인은 전월 30만원 이상. 기본 TOP포인트 0.2%는 실적 무관 구간 있음.",
-   "status": "current"
-  },
-  {
    "annual_fee": 12000,
    "annual_fee_note": "국내전용 12,000원 / 해외겸용 15,000원",
    "benefits": [
@@ -2544,7 +2339,7 @@
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-%EC%BD%94%EC%9B%A8%EC%9D%B4-IBK-%EC%B9%B4%EB%93%9C-925",
    "type": "신용",
-   "status": "current"
+   "status": "discontinued"
   },
   {
    "annual_fee": 95000,
@@ -2777,7 +2572,10 @@
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/KB%EA%B5%AD%EB%AF%BC%EC%B9%B4%EB%93%9C-KB-%EC%B2%AD%EC%B6%98%EB%8C%80%EB%A1%9C-%ED%86%A1%ED%86%A1%EC%B9%B4%EB%93%9C-894",
    "type": "신용",
-   "status": "current"
+   "status": "current",
+   "aliases": [
+    "청춘대로 톡톡카드"
+   ]
   },
   {
    "annual_fee": 30000,
@@ -2956,26 +2754,10 @@
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/KB%EA%B5%AD%EB%AF%BC%EC%B9%B4%EB%93%9C-KB%EA%B5%AD%EB%AF%BC-LG%ED%97%AC%EB%A1%9C%EB%B9%84%EC%A0%84-II-%EC%B9%B4%EB%93%9C-981",
    "type": "신용",
-   "status": "current"
-  },
-  {
-   "annual_fee": 20000,
-   "annual_fee_note": "국내전용·해외겸용 동일 20,000원",
-   "benefits": [
-    "자동납부 월 7천원~1만1천원 할인"
-   ],
-   "card_id": "kb-kbgugmin-lgherrobijeon",
-   "categories": [
-    "쇼핑"
-   ],
-   "issuer": "KB국민카드",
-   "name": "KB국민 LG헬로비전Ⅱ 카드",
-   "official_url": "https://m.kbcard.com/CRD/DVIEW/MCAMCXHIACRC0002?cooperationcode=02083",
-   "prev_month_min": 300000,
-   "source_url": "https://card.tickettime.co.kr/card/KB%EA%B5%AD%EB%AF%BC%EC%B9%B4%EB%93%9C-KB%EA%B5%AD%EB%AF%BC-LG%ED%97%AC%EB%A1%9C%EB%B9%84%EC%A0%84%E2%85%A1-%EC%B9%B4%EB%93%9C-1430",
-   "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음",
-   "status": "current"
+   "status": "current",
+   "aliases": [
+    "KB국민 LG헬로비전Ⅱ 카드"
+   ]
   },
   {
    "annual_fee": 15000,
@@ -6344,7 +6126,11 @@
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EB%A1%AF%EB%8D%B0%EC%B9%B4%EB%93%9C-%EB%A1%AF%EB%8D%B0-%EA%B5%AD%EB%AF%BC%ED%96%89%EB%B3%B5%EC%B9%B4%EB%93%9C-903",
    "type": "신용",
-   "status": "current"
+   "status": "current",
+   "aliases": [
+    "롯데국민행복카드",
+    "롯데국민행복카드 (신용)"
+   ]
   },
   {
    "annual_fee": 20000,
@@ -6434,29 +6220,6 @@
    "source_url": "https://card.tickettime.co.kr/card/%EB%A1%AF%EB%8D%B0%EC%B9%B4%EB%93%9C-%EB%A1%AF%EB%8D%B0-%ED%96%87%EC%82%B4%EB%A1%A0%EC%B9%B4%EB%93%9C-1152",
    "type": "신용",
    "prev_month_note": "전월실적 조건 없음",
-   "status": "current"
-  },
-  {
-   "annual_fee": 0,
-   "annual_fee_note": "연회비 없음",
-   "benefits": [
-    "쇼핑·육아 업종 5~10% 할인",
-    "교통·통신 10% 및 정액 할인",
-    "신용 특화 통합한도 캐시백"
-   ],
-   "card_id": "lotte-rosdegugminhaengbogkadeu",
-   "categories": [
-    "통신",
-    "교통",
-    "공공/정책",
-    "포인트/적립"
-   ],
-   "issuer": "롯데카드",
-   "name": "롯데국민행복카드 (신용)",
-   "official_url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P10989-A10989",
-   "prev_month_min": 200000,
-   "source_url": "https://card.tickettime.co.kr/card/%EB%A1%AF%EB%8D%B0%EC%B9%B4%EB%93%9C-%EB%A1%AF%EB%8D%B0%EA%B5%AD%EB%AF%BC%ED%96%89%EB%B3%B5%EC%B9%B4%EB%93%9C-%EC%8B%A0%EC%9A%A9-441",
-   "type": "신용",
    "status": "current"
   },
   {
@@ -6567,27 +6330,6 @@
    "official_url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13765-A13765",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EB%A1%AF%EB%8D%B0%EC%B9%B4%EB%93%9C-%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90-AVENUEL-PURPLE-%EC%B9%B4%EB%93%9C-1261",
-   "type": "신용",
-   "prev_month_note": "전월실적 조건 없음",
-   "status": "current"
-  },
-  {
-   "annual_fee": 50000,
-   "annual_fee_note": "국내전용·해외겸용 동일 50,000원",
-   "benefits": [
-    "국내외 가맹점 0.5% L.POINT 적립"
-   ],
-   "card_id": "lotte-rosdebaeghwajeom-avenuel-purpleorangekadeu",
-   "categories": [
-    "백화점",
-    "전가맹점",
-    "포인트/적립"
-   ],
-   "issuer": "롯데카드",
-   "name": "롯데백화점 AVENUEL PURPLE·ORANGE카드",
-   "official_url": null,
-   "prev_month_min": 0,
-   "source_url": "https://card.tickettime.co.kr/card/%EB%A1%AF%EB%8D%B0%EC%B9%B4%EB%93%9C-%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90-AVENUEL-PURPLEORANGE%EC%B9%B4%EB%93%9C-1561",
    "type": "신용",
    "prev_month_note": "전월실적 조건 없음",
    "status": "current"
@@ -9503,27 +9245,6 @@
    "status": "current"
   },
   {
-   "annual_fee": 7000,
-   "annual_fee_note": "국내전용 7,000원 / 해외겸용 10,000원",
-   "benefits": [
-    "대중교통(버스, 지하철) 이용 시 10% 결제일 할인",
-    "간편결제로 결제 시 5% 결제일 할인",
-    "다양한 생활 영역 5% 결제일 할인"
-   ],
-   "card_id": "shinhan-k-paeseu-sinhankadeu",
-   "categories": [
-    "교통",
-    "간편결제"
-   ],
-   "issuer": "신한카드",
-   "name": "K-패스 신한카드",
-   "official_url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1225543_2207.html",
-   "prev_month_min": 300000,
-   "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-K-%ED%8C%A8%EC%8A%A4-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-52",
-   "type": "신용",
-   "status": "current"
-  },
-  {
    "annual_fee": 15000,
    "annual_fee_note": "국내전용 15,000원 / 해외겸용 18,000원",
    "benefits": [
@@ -10126,27 +9847,6 @@
    "type": "신용",
    "prev_month_note": "혜택별 실적 조건 있음",
    "status": "current"
-  },
-  {
-   "annual_fee": 12000,
-   "annual_fee_note": "국내전용 12,000원 / 해외겸용 15,000원",
-   "benefits": [
-    "홈플러스 점내 이용적립",
-    "영화/생활 할인"
-   ],
-   "card_id": "shinhan-maihompeurreoseu",
-   "categories": [
-    "마트",
-    "영화"
-   ],
-   "issuer": "신한카드",
-   "name": "마이홈플러스",
-   "official_url": null,
-   "prev_month_min": 300000,
-   "source_url": "https://card.tickettime.co.kr/card/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EB%A7%88%EC%9D%B4%ED%99%88%ED%94%8C%EB%9F%AC%EC%8A%A4-74",
-   "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음",
-   "status": "active_unverified"
   },
   {
    "annual_fee": 12000,
@@ -10892,12 +10592,13 @@
     "카페"
    ],
    "issuer": "우리카드",
-   "name": "K-패스 우리카드",
+   "name": "우리 모두의카드(신용)",
    "official_url": null,
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-K-%ED%8C%A8%EC%8A%A4-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-1360",
    "type": "신용",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "구 K-패스 우리카드(신용)의 명칭 변경. 국내전용 연회비 15,000원, 전월 40만원 이상"
   },
   {
    "annual_fee": 22000,
@@ -12148,38 +11849,10 @@
    "issuer": "하나카드",
    "name": "CLUB Primus Skypass 카드",
    "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=12258",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-CLUB-Primus-Skypass-%EC%B9%B4%EB%93%9C-1694",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음",
-   "status": "current"
-  },
-  {
-   "annual_fee": 7000,
-   "annual_fee_note": "국내전용/UPI 6,000원, Visa/Mastercard/Amex 7,000원, JCB 25,000원",
-   "benefits": [
-    "SK텔레콤 이동통신 요금 할인",
-    "주유/충전 — SK 주유소/충전소 주유 할인",
-    "영화/외식/커피 — 영화 1,500원/3,000원 할인, 외식 5/10% 할인, 커피 2.5/5% 할인",
-    "대중교통 3.5/7% 할인",
-    "프리미엄 생활할인 — 마트 5/10% 할인, 학원 5/10% 할인"
-   ],
-   "card_id": "hana-club-sk-keurreobsk",
-   "categories": [
-    "통신",
-    "주유",
-    "마트",
-    "교통",
-    "음식점",
-    "카페",
-    "영화"
-   ],
-   "issuer": "하나카드",
-   "name": "CLUB SK 카드(클럽SK)",
-   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=1544",
-   "prev_month_min": 400000,
-   "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EB%82%98-%ED%81%B4%EB%9F%BDSK%EC%B9%B4%EB%93%9CCLUB-SK-2",
-   "type": "신용",
+   "prev_month_note": "기본 마일리지 적립은 실적 무관으로 판단. 레저 5마일·SK주유·택시 등 특화 혜택은 전월 50만원 이상 조건",
    "status": "current"
   },
   {
@@ -13038,26 +12711,6 @@
    "status": "current"
   },
   {
-   "annual_fee": 15000,
-   "annual_fee_note": "국내전용·해외겸용 동일 15,000원",
-   "benefits": [
-    "SK, GS, S-OIL, 현대오일뱅크 — 주유 10% 할인",
-    "커피, 주차, 차량정비, 페이결제 — 생활 할인 서비스"
-   ],
-   "card_id": "hana-multi-oil",
-   "categories": [
-    "주유",
-    "카페"
-   ],
-   "issuer": "하나카드",
-   "name": "하나 MULTI Oil",
-   "official_url": null,
-   "prev_month_min": 400000,
-   "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EB%82%98-MULTI-Oil-911",
-   "type": "신용",
-   "status": "current"
-  },
-  {
    "annual_fee": 25000,
    "annual_fee_note": "국내전용·해외겸용 동일 25,000원",
    "benefits": [
@@ -13778,7 +13431,10 @@
    "source_url": "https://card.tickettime.co.kr/card/%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C-Kia-Members-%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C-Edition2-1089",
    "type": "신용",
    "prev_month_note": "전월실적 조건 없음",
-   "status": "current"
+   "status": "current",
+   "aliases": [
+    "Kia Members 카드 Edition2"
+   ]
   },
   {
    "annual_fee": 30000,
@@ -13800,7 +13456,10 @@
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C-Kia-Members-%EC%A0%84%EA%B8%B0%EC%B0%A8-%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C-1062",
    "type": "신용",
-   "status": "current"
+   "status": "current",
+   "aliases": [
+    "Kia Members 전기차 카드"
+   ]
   },
   {
    "annual_fee": 30000,
@@ -14209,7 +13868,7 @@
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C-%EB%84%A4%EC%9D%B4%EB%B2%84-%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C-Edition2-1116",
    "type": "신용",
-   "status": "current"
+   "status": "discontinued"
   },
   {
    "annual_fee": 60000,
@@ -15244,27 +14903,6 @@
    "official_url": "https://og.kakaobank.io/download/8ccb16fb-9e06-47f6-aad0-cc4981b7105e",
    "prev_month_min": 0,
    "source_url": "https://visualbank.io/cards/kakaobank/soho-check/",
-   "type": "체크",
-   "status": "current"
-  },
-  {
-   "annual_fee": 0,
-   "annual_fee_note": "체크카드 연회비 없음",
-   "benefits": [
-    "버스·지하철 10% 포인트리 적립, 월 2천점 한도",
-    "이동통신요금 자동납부·커피·약국·편의점·영화·패스트푸드 1% 적립, 월 4천점 한도"
-   ],
-   "card_id": "kb-kpass-check",
-   "categories": [
-    "교통",
-    "통신",
-    "편의점"
-   ],
-   "issuer": "KB국민카드",
-   "name": "KB국민 K-패스 체크카드",
-   "official_url": "https://m.kbcard.com/CRD/DVIEW/MCAMCXHIACRC0002?cooperationcode=09322",
-   "prev_month_min": 200000,
-   "source_url": "https://visualbank.io/cards/kb/kpass-check/",
    "type": "체크",
    "status": "current"
   },
@@ -16459,7 +16097,8 @@
    "annual_fee_note": "확인된 연회비 기준(브랜드별 상이 가능)",
    "prev_month_min": 400000,
    "benefits": [
-    "네이버 최대 5% 네이버페이 포인트 적립"
+    "네이버플러스 멤버십 대상 결제 5% 네이버페이포인트 적립 (월 최대 1.5만P, 더블적립 프로모션 ~2027-07-31 10%/월 3만P)",
+    "그 외 국내외 가맹점 0.5% 네이버페이포인트 적립"
    ],
    "categories": [
     "온라인쇼핑"
@@ -16834,8 +16473,10 @@
    "annual_fee_note": "국내전용 15,000원 / 해외겸용 15,000원",
    "prev_month_min": 300000,
    "benefits": [
-    "올리브영 결제액 20% 올리브 포인트 적립(월 최대 1만 포인트)",
-    "온라인쇼핑·커피전문점·배달앱 5% 적립"
+    "올리브영 20% 올리브포인트 적립 (월 최대 1만 포인트, 프로모션 ~2027-07-31 월 최대 2만)",
+    "온라인쇼핑 5% 적립 (월 최대 2천)",
+    "커피전문점 5% 적립 (월 최대 2천)",
+    "배달앱 5% 적립 (월 최대 2천)"
    ],
    "categories": [
     "뷰티/패션"
@@ -16865,28 +16506,6 @@
    "status": "current"
   },
   {
-   "card_id": "hyundai-jenesiseu",
-   "name": "제네시스",
-   "issuer": "현대카드",
-   "type": "신용",
-   "annual_fee": 200000,
-   "annual_fee_note": "확인된 연회비 기준(브랜드별 상이 가능)",
-   "prev_month_min": 500000,
-   "benefits": [
-    "여행·항공 — 인천국제공항 라운지 무료 이용 서비스",
-    "여행·항공 — 공항 및 특급호텔 발레파킹 무료 이용",
-    "상품권·바우처 — 연간 15만원권 바우처 제공",
-    "전가맹점 적립 — 전월 이용 금액 50만원 이상 시 국내외 가맹점 1% 블루멤버스 포인트 적립",
-    "기타 — Mobility·Life 영역 3% 또는 15% 블루멤버스 포인트 적립"
-   ],
-   "categories": [
-    "포인트/적립"
-   ],
-   "official_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=HGE2",
-   "source_url": "https://cardbara.com/cards/hyundaicard-HGE2/",
-   "status": "current"
-  },
-  {
    "card_id": "hyundai-jenesiseu-hyundai",
    "name": "제네시스 현대카드",
    "issuer": "현대카드",
@@ -16903,7 +16522,10 @@
    ],
    "official_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=HGE2",
    "source_url": "https://cardbara.com/cards/hyundaicard-HGE2/",
-   "status": "current"
+   "status": "current",
+   "aliases": [
+    "제네시스"
+   ]
   },
   {
    "card_id": "hyundai-jenesiseu-hyundai-the-honors",
@@ -17867,38 +17489,6 @@
    ],
    "official_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MRDSCR",
    "source_url": "https://cardbara.com/cards/hyundaicard-kia-members-MRDSCR/",
-   "status": "current"
-  },
-  {
-   "card_id": "hyundai-kia-members-jeongicha-kadeu",
-   "name": "Kia Members 전기차 카드",
-   "issuer": "현대카드",
-   "type": "신용",
-   "annual_fee": 30000,
-   "annual_fee_note": null,
-   "prev_month_min": 500000,
-   "benefits": "전기차 충전 30~70% 할인(당월 이용금액 50만원 기준), M포인트/기아멤버스 0.5% 적립",
-   "categories": [
-    "자동차/교통"
-   ],
-   "official_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MRDEV",
-   "source_url": "https://cardtyranno.com/cards-hyundai?page=8",
-   "status": "current"
-  },
-  {
-   "card_id": "hyundai-kia-members-kadeu-edition2",
-   "name": "Kia Members 카드 Edition2",
-   "issuer": "현대카드",
-   "type": "신용",
-   "annual_fee": 30000,
-   "annual_fee_note": null,
-   "prev_month_min": 0,
-   "benefits": "기아 신차 구매 1.5% 적립, 제휴처 최대 2% 적립 등",
-   "categories": [
-    "자동차/교통"
-   ],
-   "official_url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MRDED2",
-   "source_url": "https://cardtyranno.com/cards-hyundai?page=8",
    "status": "current"
   },
   {
@@ -22139,7 +21729,7 @@
     "프리미엄",
     "포인트/적립"
    ],
-   "official_url": null,
+   "official_url": "https://m.kbcard.com/CRD/DVIEW/MCAMCXHIACRC0002?cooperationcode=09200",
    "source_url": "https://img2.kbcard.com/obj/card/download/09200__prdctOpmn_20260511.pdf",
    "status": "unknown"
   },
@@ -22437,7 +22027,7 @@
     "문화/레저",
     "마트"
    ],
-   "official_url": null,
+   "official_url": "https://m.kbcard.com/CRD/DVIEW/MCAMCXHIACRC0002?cooperationcode=02229",
    "source_url": "https://img2.kbcard.com/obj/card/download/02229__prdctOpmn_20261020.pdf",
    "status": "current"
   },
@@ -23423,9 +23013,9 @@
    "name": "톡톡M 카드",
    "issuer": "KB국민카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 12000,
+   "annual_fee_note": "국내/해외겸용 12,000원 (2차 출처 기준)",
+   "prev_month_min": 300000,
    "benefits": [
     "멤버십 100% 할인(월 최대 10,000원)"
    ],
@@ -23441,9 +23031,9 @@
    "name": "톡톡O 카드",
    "issuer": "KB국민카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 12000,
+   "annual_fee_note": "국내/해외겸용 12,000원 (2차 출처 기준)",
+   "prev_month_min": 300000,
    "benefits": [
     "OTT 100% 할인(월 최대 10,000원)"
    ],
@@ -24591,9 +24181,9 @@
    "type": "신용",
    "annual_fee": 15000,
    "annual_fee_note": "모바일단독 9,000원",
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전기/수소차 충전 10% 포인트리 적립 (전월 40만원 이상 월 7천원, 80만원 이상 월 1만원, 120만원 이상 월 1만5천원 한도)"
    ],
    "categories": [
     "정책/공공"
@@ -31890,18 +31480,18 @@
    "name": "원더카드2.0 HAPPY BIRTH",
    "issuer": "하나카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 19900,
+   "annual_fee_note": "원더카드 2.0 조합 공통 19,900원(기본 12,000원 + 제휴 7,900원) 기준",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "병원·약국·드럭스토어, 여가, 여행, 가구·인테리어 최대 10% 할인(과거 원더 맞춤조합 HAPPY BIRTH)"
    ],
    "categories": [
     "기타"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "hana-26660aa6",
@@ -32110,26 +31700,6 @@
     "여행/항공"
    ],
    "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=94264",
-   "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
-  },
-  {
-   "card_id": "hana-d26746c0",
-   "name": "페이머니 하나 체크카드",
-   "issuer": "하나카드",
-   "type": "체크",
-   "annual_fee": 0,
-   "annual_fee_note": null,
-   "prev_month_min": 0,
-   "benefits": [
-    "네이버페이 포인트 1.2% 적립(월 최대 1만 포인트)",
-    "네이버페이 머니 통장 연계 시 최대 3% 이자 혜택",
-    "현장결제 2배·온라인 최대 3% 적립"
-   ],
-   "categories": [
-    "기타"
-   ],
-   "official_url": null,
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32399,14 +31969,17 @@
   },
   {
    "card_id": "hana-0e86ee5e",
-   "name": "K-패스 하나 체크카드",
+   "name": "모두의카드 하나 체크카드",
    "issuer": "하나카드",
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
-    "대중교통 캐시백(K-패스 연계)"
+    "버스·지하철 10% 캐시백(전월 30만원 이상 월 3,000원, 60만원 이상 월 6,000원)",
+    "다이소·올리브영 1% 캐시백",
+    "스타벅스·커피빈 1% 캐시백",
+    "정부 모두의카드 환급 연계(전월실적 무관)"
    ],
    "categories": [
     "교통/주유",
@@ -32414,7 +31987,8 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "정부 모두의카드 환급은 전월실적 무관. 카드사 캐시백(버스·지하철 10%)은 전월 30만원 이상, 60만원 이상 시 한도 상향"
   },
   {
    "card_id": "hana-3c15caeb",
@@ -32475,14 +32049,19 @@
   },
   {
    "card_id": "hana-fd72c869",
-   "name": "MOVING카드 ALLDAY모드",
+   "name": "MOVING카드",
    "issuer": "하나카드",
    "type": "신용",
    "annual_fee": 20000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
    "prev_month_min": 0,
    "benefits": [
-    "쇼핑·장보기·배달 2%, 교통·택시 3% 청구할인(3일 연속 이용 시 2배, 통합 월 5만원 한도)"
+    "ALLDAY 모드: 쇼핑·장보기·배달 2%, 교통·택시 3% 청구할인, 3일 연속 이용 시 2배, 통합 월 5만원 한도",
+    "GLOBAL 모드: 해외 가맹점 2% 청구할인·해외수수료 면제",
+    "LIFE 모드: 생활 영역별 10~30% 청구할인, 월 최대 7만원(전월 50만원)",
+    "ONLINE 모드: 간편결제 최대 3%, AI 구독 50% 청구할인(특화 혜택 전월 50만원)",
+    "PLAY 모드: 커피 최대 60%, 편의점 최대 20% 청구할인(전월 50만원)",
+    "한 장의 카드에서 월 1회 모드 전환, 연회비 20,000원"
    ],
    "categories": [
     "쇼핑/마트",
@@ -32491,81 +32070,14 @@
    ],
    "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19149",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
-  },
-  {
-   "card_id": "hana-f525ca5c",
-   "name": "MOVING카드 GLOBAL모드",
-   "issuer": "하나카드",
-   "type": "신용",
-   "annual_fee": 20000,
-   "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": 0,
-   "benefits": [
-    "해외 가맹점 2% 청구할인·해외수수료 면제"
-   ],
-   "categories": [
-    "여행/항공"
-   ],
-   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19153",
-   "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
-  },
-  {
-   "card_id": "hana-35adcbf4",
-   "name": "MOVING카드 LIFE모드",
-   "issuer": "하나카드",
-   "type": "신용",
-   "annual_fee": 20000,
-   "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": 500000,
-   "benefits": [
-    "생활 영역별 10~30% 청구할인(월 최대 7만원)"
-   ],
-   "categories": [
-    "생활/적립"
-   ],
-   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19152",
-   "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
-  },
-  {
-   "card_id": "hana-c9077eab",
-   "name": "MOVING카드 ONLINE모드",
-   "issuer": "하나카드",
-   "type": "신용",
-   "annual_fee": 20000,
-   "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": 0,
-   "benefits": [
-    "간편결제 최대 3%, AI 구독 50% 청구할인(특화 혜택 전월 50만원)"
-   ],
-   "categories": [
-    "간편결제",
-    "OTT/구독"
-   ],
-   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19150",
-   "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
-  },
-  {
-   "card_id": "hana-bb55f434",
-   "name": "MOVING카드 PLAY모드",
-   "issuer": "하나카드",
-   "type": "신용",
-   "annual_fee": 20000,
-   "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": 500000,
-   "benefits": [
-    "커피 최대 60%, 편의점 최대 20% 청구할인"
-   ],
-   "categories": [
-    "카페",
-    "편의점"
-   ],
-   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19151",
-   "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "aliases": [
+    "MOVING카드 ALLDAY",
+    "MOVING카드 GLOBAL",
+    "MOVING카드 LIFE",
+    "MOVING카드 ONLINE",
+    "MOVING카드 PLAY"
+   ]
   },
   {
    "card_id": "hana-d102ab84",
@@ -32954,7 +32466,7 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 100000,
    "benefits": [
     "대중교통 기후동행 혜택"
    ],
@@ -32964,7 +32476,8 @@
    ],
    "official_url": null,
    "source_url": "https://card.ambitstock.com/issuers/hana/",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "전월 10만원 이상 시 편의점·서점·베이커리 1만원 이상 결제 건 1,000원 캐시백 등 혜택 적용"
   },
   {
    "card_id": "hana-07e65637",
@@ -33782,7 +33295,7 @@
    "type": "신용",
    "annual_fee": 10000,
    "annual_fee_note": "비교공시 연회비: 국내전용 : 5,000원 해외겸용(Master) : 10,000원. 대표값은 해외겸용 우선.",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
     "국내외 가맹점 청구할인(DA@카드의정석)"
    ],
@@ -33791,7 +33304,8 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "discontinued"
+   "status": "discontinued",
+   "prev_month_note": "DA@카드의정석 기본 할인 전월실적 조건 없음(연회비 10,000원)"
   },
   {
    "card_id": "woori-missing-044",
@@ -33830,25 +33344,6 @@
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current",
    "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
-  },
-  {
-   "card_id": "woori-missing-046",
-   "name": "K-패스 우리카드(체크)",
-   "issuer": "우리카드",
-   "type": "체크",
-   "annual_fee": 0,
-   "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": 300000,
-   "benefits": [
-    "버스·지하철 10% 캐시백",
-    "스타벅스·폴바셋, CU·GS25 10% 캐시백"
-   ],
-   "categories": [
-    "교통"
-   ],
-   "official_url": null,
-   "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
   },
   {
    "card_id": "woori-missing-047",
@@ -35726,29 +35221,6 @@
    "status": "current"
   },
   {
-   "card_id": "nh-missing-072",
-   "name": "K-패스카드(체크)",
-   "issuer": "NH농협카드",
-   "type": "체크",
-   "annual_fee": 0,
-   "annual_fee_note": "국내전용 없음 / 해외겸용 없음",
-   "prev_month_min": 200000,
-   "benefits": [
-    "[모빌리티 서비스] 버스/지하철 10% 캐시백, 렌터카/카쉐어링/전기차 충전 5% 캐시백",
-    "[라이프 서비스] 이동통신요금/커피전문점/편의점 5% 캐시백"
-   ],
-   "categories": [
-    "교통",
-    "통신",
-    "카페",
-    "편의점",
-    "포인트/적립"
-   ],
-   "official_url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010470",
-   "source_url": "https://www.card-gorilla.com/card/detail/2561",
-   "status": "current"
-  },
-  {
    "card_id": "nh-missing-073",
    "name": "KT수퍼할부카드(비씨)",
    "issuer": "NH농협카드",
@@ -35863,7 +35335,10 @@
    ],
    "official_url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010020",
    "source_url": "https://card.tickettime.co.kr/card/%EB%86%8D%ED%98%91%EC%B9%B4%EB%93%9C-New-%EA%B2%BD%EA%B8%B0%EC%95%84%EC%9D%B4%ED%94%8C%EB%9F%AC%EC%8A%A4%EB%8B%A4%EC%9E%90%EB%85%80%EC%B9%B4%EB%93%9C%EC%8B%A0%EC%9A%A9-115",
-   "status": "current"
+   "status": "current",
+   "aliases": [
+    "NEW 경기 아이플러스카드"
+   ]
   },
   {
    "card_id": "nh-missing-078",
@@ -36885,7 +36360,7 @@
    "type": "신용",
    "annual_fee": 12000,
    "annual_fee_note": "UnionPay 10,000원 / Visa 12,000원(모바일전용 별도 상품)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
     "정액 캐시백 지급(일년의 설렘)"
    ],
@@ -36894,7 +36369,8 @@
    ],
    "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=310&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113100001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "연간 이용금액 구간별 정액 캐시백이 핵심 혜택으로 전월실적 조건 없음. 금융우대서비스는 전월 조건 별도 확인 필요"
   },
   {
    "card_id": "ibk-missing-003",
@@ -36999,8 +36475,8 @@
    "name": "IBK hi 카드",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 2000,
+   "annual_fee_note": "IBK hi 카드 연회비 2,000원(복수 2차 출처 일치). 전월실적은 출처 간 20만원/30만원 충돌로 확정하지 않음",
    "prev_month_min": null,
    "benefits": [
     "생활영역 할인(IBK hi)"
@@ -38676,24 +38152,6 @@
    "official_url": "https://www.bccard.com/app/card/CardIntdMain.do?gdsno=103955",
    "source_url": "https://www.bccard.com/app/card/CardIntdMain.do?gdsno=103955",
    "status": "current"
-  },
-  {
-   "card_id": "hana-bc-missing-005",
-   "name": "하나 청년취업카드",
-   "issuer": "하나카드",
-   "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
-   "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
-   ],
-   "categories": [
-    "공공/정책"
-   ],
-   "official_url": null,
-   "source_url": "https://cardtyranno.com/cards-bc",
-   "status": "discontinued"
   },
   {
    "card_id": "bnk-gyeongnam-missing-002",
@@ -40426,7 +39884,7 @@
    ],
    "official_url": null,
    "source_url": "https://card.ambitstock.com/cards/nonghyup-credit-1000023209/",
-   "status": "current"
+   "status": "discontinued"
   },
   {
    "card_id": "nh-missing-124",
@@ -40453,7 +39911,7 @@
    ],
    "official_url": null,
    "source_url": "https://card.ambitstock.com/cards/nonghyup-check-1000023211/",
-   "status": "current"
+   "status": "discontinued"
   },
   {
    "card_id": "nh-missing-125",
@@ -40552,33 +40010,6 @@
    ],
    "official_url": null,
    "source_url": "https://www.card-gorilla.com/card/detail/530",
-   "status": "current"
-  },
-  {
-   "card_id": "nh-missing-129",
-   "name": "NEW 경기 아이플러스카드",
-   "issuer": "NH농협카드",
-   "type": "신용",
-   "annual_fee": 7000,
-   "annual_fee_note": "해외겸용 : 7,000원 / 9,000원 (UnionPay / VISA)",
-   "prev_month_min": 300000,
-   "benefits": [
-    "GS칼텍스 — 주유소 이용 시 리터당 80원 할인",
-    "커피 전문점 5% 할인",
-    "롯데 백화점, 신세계 백화점, 이마트 등 — 백화점 및 대형할인점 이용 시 5% 할인",
-    "G마켓, 옥션, 11번가, 쿠팡, 티몬 — 온라인 쇼핑몰 5% 할인",
-    "아웃백 , 온더보더, VIPS — 패밀리 레스토랑 5% 할인"
-   ],
-   "categories": [
-    "공공/정책",
-    "카페",
-    "마트",
-    "백화점",
-    "온라인쇼핑",
-    "주유"
-   ],
-   "official_url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010020",
-   "source_url": "https://card.tickettime.co.kr/card/%EB%86%8D%ED%98%91%EC%B9%B4%EB%93%9C-New-%EA%B2%BD%EA%B8%B0%EC%95%84%EC%9D%B4%ED%94%8C%EB%9F%AC%EC%8A%A4%EB%8B%A4%EC%9E%90%EB%85%80%EC%B9%B4%EB%93%9C%EC%8B%A0%EC%9A%A9-115",
    "status": "current"
   },
   {
@@ -40802,7 +40233,8 @@
    ],
    "official_url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=230981&mbkNo=023",
    "source_url": "https://card.ambitstock.com/cards/sc-check-1000022172/",
-   "status": "discontinued"
+   "status": "discontinued",
+   "prev_month_note": "전월실적이 아닌 '최근 3개월 30만원 이상 이용' 시 할인서비스 제공(최초 3개월 전 회원 적용, 면세점·환율우대 제외). prev_month_min으로 환산하지 않음"
   },
   {
    "card_id": "sc-bank-missing-010",
@@ -41048,8 +40480,8 @@
    "name": "레포츠카드",
    "issuer": "BC카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "Visa/MasterCard 15,000원 (BC 공식 안내장 기준)",
    "prev_month_min": null,
    "benefits": [
     "여행, 레포츠업종 등 무이자 할부서비스"
@@ -41106,8 +40538,8 @@
    "name": "비씨 다이아몬드 골프야드 카드",
    "issuer": "BC카드",
    "type": "신용",
-   "annual_fee": 50000,
-   "annual_fee_note": "300,000원 가족카드 50,000원",
+   "annual_fee": 300000,
+   "annual_fee_note": "본인 연회비 300,000원 (가족카드 50,000원)",
    "prev_month_min": null,
    "benefits": [
     "다이아몬드 등급 VIP 서비스"
@@ -41124,8 +40556,8 @@
    "name": "비씨 다이아몬드 스카이패스 카드",
    "issuer": "BC카드",
    "type": "신용",
-   "annual_fee": 50000,
-   "annual_fee_note": "300,000원 가족카드 50,000원",
+   "annual_fee": 300000,
+   "annual_fee_note": "본인 연회비 300,000원 (가족카드 50,000원)",
    "prev_month_min": null,
    "benefits": [
     "다이아몬드 등급 VIP 서비스"
@@ -41142,8 +40574,8 @@
    "name": "비씨 다이아몬드 TOP 카드",
    "issuer": "BC카드",
    "type": "신용",
-   "annual_fee": 50000,
-   "annual_fee_note": "300,000원 (가족카드 50,000원)",
+   "annual_fee": 300000,
+   "annual_fee_note": "본인 연회비 300,000원 (가족카드 50,000원)",
    "prev_month_min": null,
    "benefits": [
     "다이아몬드 등급 VIP 서비스"
@@ -41160,8 +40592,8 @@
    "name": "쉬즈 카드",
    "issuer": "BC카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "Visa/MasterCard 15,000원 (BC 공식 안내장 기준)",
    "prev_month_min": null,
    "benefits": [
     "백화점, 대형마트 최대 3개월 무이자 할부"
@@ -41179,8 +40611,8 @@
    "name": "스카이패스카드",
    "issuer": "BC카드",
    "type": "신용",
-   "annual_fee": 150000,
-   "annual_fee_note": "연회비 1,000,000원(가족카드 150,000원)",
+   "annual_fee": 1000000,
+   "annual_fee_note": "본인 연회비 1,000,000원 (가족카드 150,000원)",
    "prev_month_min": null,
    "benefits": [
     "마일리지 1,500원당 1마일 적립"
@@ -41239,8 +40671,8 @@
    "name": "아시아나클럽카드",
    "issuer": "BC카드",
    "type": "신용",
-   "annual_fee": 150000,
-   "annual_fee_note": "연회비 1,000,000원(가족카드 150,000원)",
+   "annual_fee": 1000000,
+   "annual_fee_note": "본인 연회비 1,000,000원 (가족카드 150,000원)",
    "prev_month_min": null,
    "benefits": [
     "마일리지 1,000원당 1마일 적립"
@@ -41258,8 +40690,8 @@
    "name": "인피니트 스카이패스 카드",
    "issuer": "BC카드",
    "type": "신용",
-   "annual_fee": 150000,
-   "annual_fee_note": "연회비 1,000,000원(가족카드 150,000원)",
+   "annual_fee": 1000000,
+   "annual_fee_note": "본인 연회비 1,000,000원 (가족카드 150,000원)",
    "prev_month_min": null,
    "benefits": [
     "인피니트 등급 VIP 서비스"
@@ -41276,8 +40708,8 @@
    "name": "인피니트 아시아나클럽 카드",
    "issuer": "BC카드",
    "type": "신용",
-   "annual_fee": 150000,
-   "annual_fee_note": "연회비 1,000,000원(가족카드 150,000원)",
+   "annual_fee": 1000000,
+   "annual_fee_note": "본인 연회비 1,000,000원 (가족카드 150,000원)",
    "prev_month_min": null,
    "benefits": [
     "인피니트 등급 VIP 서비스"
@@ -41294,8 +40726,8 @@
    "name": "인피니트 TOP 카드",
    "issuer": "BC카드",
    "type": "신용",
-   "annual_fee": 150000,
-   "annual_fee_note": "1,000,000원(가족카드 150,000원)",
+   "annual_fee": 1000000,
+   "annual_fee_note": "본인 연회비 1,000,000원 (가족카드 150,000원)",
    "prev_month_min": null,
    "benefits": [
     "인피니트 등급 VIP 서비스"
@@ -41414,10 +40846,13 @@
    "issuer": "우리카드",
    "type": "체크",
    "annual_fee": 0,
-   "annual_fee_note": "K-패스 우리카드(체크)와의 동일 상품 여부 확인 필요",
+   "annual_fee_note": "체크카드 연회비 없음",
    "prev_month_min": 300000,
    "benefits": [
-    "버스·지하철 10% 캐시백"
+    "버스·지하철 10% 캐시백",
+    "스타벅스·폴바셋 10% 캐시백",
+    "CU·GS25 10% 캐시백",
+    "전월 국내실적 30만원 이상, 통합한도 구간별 생활 2,000~5,000원·대중교통 3,000~5,000원"
    ],
    "categories": [
     "교통"
@@ -41442,7 +40877,11 @@
    ],
    "official_url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010471",
    "source_url": "https://mycardpick.com/guide/modu-card-compare",
-   "status": "current"
+   "status": "current",
+   "aliases": [
+    "K-패스카드 (신용)",
+    "NH농협 K-패스카드"
+   ]
   },
   {
    "card_id": "nh-missing-132",
@@ -41465,7 +40904,10 @@
    ],
    "official_url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010470&WRS_TUP_C=F20517&IMG_UYN=0&menu_id=IPCC010101",
    "source_url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010470&WRS_TUP_C=F20517&IMG_UYN=0&menu_id=IPCC010101",
-   "status": "current"
+   "status": "current",
+   "aliases": [
+    "K-패스카드(체크)"
+   ]
   },
   {
    "card_id": "bc-missing-023",
@@ -41670,16 +41112,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "BC 회원은행 상품 — BC 담당과 중복 가능",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "전월실적 없이 해외신판 1,000원당 아시아나 1마일리지",
+    "2030 업종 3,000원당 1마일리지, 기타 국내 가맹점 5,000원당 1마일리지"
    ],
    "categories": [
     "생활"
    ],
    "official_url": null,
    "source_url": "https://namu.wiki/w/%EA%B4%91%EC%A3%BC%EC%9D%80%ED%96%89/%EC%B9%B4%EB%93%9C",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "gwangju-1st-y-check",
@@ -44261,7 +43704,7 @@
    "type": "체크",
    "annual_fee": null,
    "annual_fee_note": "우체국 체크카드(BC망) — BC 담당과 중복 가능; 개인 19종 중 기존 개이득 제외",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
     "국고보조금 수령 개인용 체크카드",
     "부가서비스 없음"
@@ -44271,7 +43714,8 @@
    ],
    "official_url": null,
    "source_url": "https://bank.theplace.io.kr/epost-check-card-types-benefits/",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "부가서비스 없음(국고보조금 수령 전용)이라 전월실적 조건 없음"
   },
   {
    "card_id": "post-13",
@@ -44322,8 +43766,8 @@
    "name": "우체국 하이브리드 여행 체크카드",
    "issuer": "우체국",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": "우체국 체크카드(BC망) — BC 담당과 중복 가능; 개인 19종 중 기존 개이득 제외",
+   "annual_fee": 0,
+   "annual_fee_note": "연회비 없음(우체국 체크카드 공통, 하이브리드 포함)",
    "prev_month_min": 300000,
    "benefits": [
     "결제금액 10% 캐시백",
@@ -44397,7 +43841,7 @@
    "categories": [
     "포인트/적립"
    ],
-   "official_url": null,
+   "official_url": "https://og.kakaobank.io/download/1c796c1b-9aed-4b0f-9c53-eeadaad21958",
    "source_url": "https://blog.kakaobank.com/posts/apple-pay-use",
    "status": "current"
   },
@@ -44408,16 +43852,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드, 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "통행료, 주차 0원 포인트 적립"
+    "선불 하이패스카드 자동충전(카카오뱅크 앱 발급·관리)",
+    "발급수수료 4,000원, 연회비·배송비 없음"
    ],
    "categories": [
     "포인트/적립"
    ],
    "official_url": null,
    "source_url": "https://blog.kakaobank.com/posts/apple-pay-use",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "kbank-01",
@@ -44464,10 +43909,10 @@
   {
    "card_id": "kbank-03",
    "name": "케이뱅크 히든카드",
-   "issuer": "케이뱅크",
+   "issuer": "BC카드",
    "type": "신용",
    "annual_fee": 25000,
-   "annual_fee_note": "히든/SIMPLE은 BC PLCC — BC 담당과 중복 가능(SIMPLE은 기존 수록)",
+   "annual_fee_note": "국내전용·해외겸용 25,000원. BC바로×케이뱅크 PLCC(케이뱅크 앱 신청, 케이뱅크 계좌 전용) — 발급사 표기를 SIMPLE과 동일하게 BC카드로 통일",
    "prev_month_min": 400000,
    "benefits": [
     "온라인 간편결제 6% 할인",
@@ -44479,7 +43924,10 @@
    ],
    "official_url": null,
    "source_url": "https://gachi.packagingteam.site/catalog",
-   "status": "current"
+   "status": "current",
+   "aliases": [
+    "케이뱅크 히든카드 (BC바로 PLCC)"
+   ]
   },
   {
    "card_id": "tossbank-01",
@@ -44861,11 +44309,11 @@
   },
   {
    "card_id": "forest-01",
-   "name": "산림조합 체크카드",
+   "name": "SJ산림조합 체크카드 포레스트카드",
    "issuer": "산림조합",
    "type": "체크",
    "annual_fee": 0,
-   "annual_fee_note": "현대카드망 제휴 여부 재확인 필요",
+   "annual_fee_note": "연회비 없음. SJ스마트뱅킹 발급신청, BC망(ISP 선택 시 BC카드)",
    "prev_month_min": 0,
    "benefits": [
     "전월실적 무관, 숙박·배달·카페·편의점·정기구독 등 4개 그룹 가맹점 1만원 이상 결제 시 5% 캐시백",
@@ -44876,7 +44324,10 @@
    ],
    "official_url": null,
    "source_url": "https://ko.wikipedia.org/wiki/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98_%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C%EC%82%AC_%EB%AA%A9%EB%A1%9D",
-   "status": "current"
+   "status": "current",
+   "aliases": [
+    "산림조합 체크카드"
+   ]
   },
   {
    "card_id": "gwangju-modu-green",
@@ -44940,11 +44391,967 @@
    "source_url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156782706",
    "status": "current",
    "status_note": "2026-10월 출시 6개 발급사(BC·광주·제주·경남·수협·iM) 중 하나, 기후에너지환경부·국토교통부 보도자료 기준"
+  },
+  {
+   "card_id": "shinhan-final-cheoeum-credit",
+   "name": "신한카드 처음",
+   "issuer": "신한카드",
+   "type": "신용",
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 / 해외겸용 18,000원",
+   "prev_month_min": 300000,
+   "benefits": [
+    "음식점·카페·편의점·온라인쇼핑 5% 마이신한포인트 적립",
+    "생활·여행·패션 5% 적립",
+    "통신 10%·OTT 15%·멤버십 20% 적립",
+    "계획소비/즉시결제 소비관리 보너스 적립"
+   ],
+   "categories": [
+    "음식점",
+    "카페",
+    "편의점",
+    "온라인쇼핑",
+    "통신",
+    "OTT/구독"
+   ],
+   "status": "current",
+   "official_url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227020_2207.html",
+   "source_url": "https://cardbara.com/cards/shinhancard-BSCDJ1/"
+  },
+  {
+   "card_id": "shinhan-final-cheoeum-prepaid",
+   "name": "신한카드 처음(선불)",
+   "issuer": "신한카드",
+   "type": "선불",
+   "annual_fee": null,
+   "annual_fee_note": "연회비 공식 근거 미확인",
+   "prev_month_min": null,
+   "benefits": [
+    "10대 전용(만 10~18세) 선불카드, 티머니 선불 기능",
+    "고정 카드 서비스 없이 출석체크 등 유동 혜택 운영(보도 기준)"
+   ],
+   "categories": [
+    "교통",
+    "청소년"
+   ],
+   "status": "current",
+   "official_url": null,
+   "source_url": "https://strongbird.tistory.com/entry/10%EB%8C%84-%EC%A0%84%EC%9A%A9-%EA%B8%88%EC%9C%B5-%ED%94%8C%EB%9E%AB%ED%8F%BC-%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EC%B2%98%EC%9D%8C-%EC%84%A0%EB%B6%88%EC%B9%B4%EB%93%9C-%EC%B4%9D%EC%A0%95%EB%A6%AC",
+   "prev_month_note": "전월실적 조건 공식 근거 미확인"
+  },
+  {
+   "card_id": "shinhan-final-pick-e-prepaid",
+   "name": "신한카드 Pick E 선불",
+   "issuer": "신한카드",
+   "type": "선불",
+   "annual_fee": 0,
+   "annual_fee_note": "카드바라 목록 연회비 없음 표기(상세는 국내 비공개/해외 없음 표기 상충)",
+   "prev_month_min": 200000,
+   "benefits": [
+    "4대 편의점 10% 적립",
+    "커피 업종 10% 적립",
+    "놀이 영역 10% 적립",
+    "One Pick 맛집 최대 3,000포인트"
+   ],
+   "categories": [
+    "편의점",
+    "카페",
+    "음식점"
+   ],
+   "status": "current",
+   "official_url": "https://www.shinhancard.com/pconts/html/card/apply/prepaid/1221539_2387.html",
+   "source_url": "https://cardbara.com/cards/shinhancard-pick-e-8CDD8O/"
+  },
+  {
+   "card_id": "shinhan-final-pick-i-prepaid",
+   "name": "신한카드 Pick I 선불",
+   "issuer": "신한카드",
+   "type": "선불",
+   "annual_fee": 0,
+   "annual_fee_note": "카드바라 목록 연회비 없음 표기(상세는 국내 비공개 표기 상충)",
+   "prev_month_min": 200000,
+   "benefits": [
+    "4대 편의점 10% 적립",
+    "커피 업종 10% 적립",
+    "디지털 구독 영역 10% 적립",
+    "One Pick 온라인 쇼핑몰 최대 3,000포인트"
+   ],
+   "categories": [
+    "편의점",
+    "카페",
+    "OTT/구독",
+    "온라인쇼핑"
+   ],
+   "status": "current",
+   "official_url": "https://www.shinhancard.com/pconts/html/card/apply/prepaid/1221540_2387.html",
+   "source_url": "https://cardbara.com/cards/shinhancard-pick-i-8CED8P/"
+  },
+  {
+   "card_id": "shinhan-final-meme-prepaid",
+   "name": "신한 Meme(밈)",
+   "issuer": "신한카드",
+   "type": "선불",
+   "annual_fee": 0,
+   "annual_fee_note": "연회비 없음(카드바라 표기)",
+   "prev_month_min": 100000,
+   "benefits": [
+    "특별적립 가맹점 5% 적립",
+    "전가맹점 0.1% 적립",
+    "모바일 교통/금융기능, 발급 대상 만 7~18세"
+   ],
+   "categories": [
+    "전가맹점",
+    "교통",
+    "청소년"
+   ],
+   "status": "current",
+   "official_url": "https://www.shinhancard.com/pconts/html/card/apply/prepaid/1217196_2387.html",
+   "source_url": "https://cardbara.com/cards/shinhancard-meme-8CACQ8/"
+  },
+  {
+   "card_id": "shinhan-final-ttaenggyeoyo-credit",
+   "name": "땡겨요 신한카드",
+   "issuer": "신한카드",
+   "type": "신용",
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 / 해외겸용 18,000원",
+   "prev_month_min": 300000,
+   "benefits": [
+    "땡겨요 앱 10% 포인트 적립",
+    "편의점 5% 포인트 적립"
+   ],
+   "categories": [
+    "배달",
+    "편의점"
+   ],
+   "status": "discontinued",
+   "official_url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1215112_2207.html",
+   "source_url": "https://cardbara.com/cards/shinhancard-BOBCT2/",
+   "prev_month_note": "공식 페이지에 신규발급 및 유효기간 연장 중단 명시"
+  },
+  {
+   "card_id": "shinhan-final-the-classic-plus",
+   "name": "신한카드 The CLASSIC+",
+   "issuer": "신한카드",
+   "type": "신용",
+   "annual_fee": 120000,
+   "annual_fee_note": "국내전용 120,000원 / 해외겸용 125,000원",
+   "prev_month_min": 300000,
+   "benefits": [
+    "대한항공 1,500원당 1마일 / 아시아나 1,000원당 1마일 적립",
+    "연 1회 Gift Option",
+    "JDC 면세점 8% 할인",
+    "공항 라운지 무료 이용",
+    "GS칼텍스 리터당 40원 할인",
+    "스타벅스 3,000원 할인"
+   ],
+   "categories": [
+    "항공/마일리지",
+    "여행",
+    "주유",
+    "카페"
+   ],
+   "status": "discontinued",
+   "official_url": null,
+   "source_url": "https://www.mk.co.kr/news/economy/12213425",
+   "prev_month_note": "2026-10-22 신규 발급 중단(매일경제 보도)"
+  },
+  {
+   "card_id": "shinhan-final-the-best-f",
+   "name": "신한카드 The BEST-F",
+   "issuer": "신한카드",
+   "type": "신용",
+   "annual_fee": 202000,
+   "annual_fee_note": "캐시백형 국내 202,000원/해외 205,000원, 항공·마일리지형 국내 222,000원/해외 225,000원",
+   "prev_month_min": null,
+   "benefits": [
+    "연 1회 Gift Option",
+    "JDC 면세점 8% 할인",
+    "공항 라운지 무료 이용",
+    "백화점·할인점·아울렛 5% 할인",
+    "대한항공 1,500원당 1마일 또는 1% 캐시백(선택형)"
+   ],
+   "categories": [
+    "항공/마일리지",
+    "여행",
+    "쇼핑"
+   ],
+   "status": "active_unverified",
+   "official_url": null,
+   "source_url": "https://cardtyranno.com/card-1863",
+   "prev_month_note": "전월실적 출처 상충(없음/30만원)이라 미기재, 발급 상태 미확인"
+  },
+  {
+   "card_id": "shinhan-final-labe",
+   "name": "신한카드 LABE",
+   "issuer": "신한카드",
+   "type": "신용",
+   "annual_fee": 200000,
+   "annual_fee_note": "연회비 200,000원",
+   "prev_month_min": null,
+   "benefits": [
+    "골프 바우처 기프트 옵션(연 1회 선택)",
+    "골핑/GDR아카데미 10% 할인",
+    "국내 골프장·해외 결제 1,500원당 3마일 적립",
+    "공항 라운지/골프장 커피 선택 혜택"
+   ],
+   "categories": [
+    "골프",
+    "항공/마일리지",
+    "여행"
+   ],
+   "status": "active_unverified",
+   "official_url": null,
+   "source_url": "https://www.card-gorilla.com/contents/detail/1873",
+   "prev_month_note": "전월실적 출처 상충(30만원/50만원)이라 미기재"
+  },
+  {
+   "card_id": "shinhan-final-gyeonggipass-credit",
+   "name": "K-패스 신한카드(경기패스)",
+   "issuer": "신한카드",
+   "type": "신용",
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용 7,000원 / 해외겸용 10,000원",
+   "prev_month_min": 300000,
+   "benefits": [
+    "대중교통 10% 할인",
+    "간편결제 5% 할인",
+    "생활부문(배달앱·편의점·커피·올리브영·병원/약국·OTT 등) 5% 할인"
+   ],
+   "categories": [
+    "교통",
+    "배달",
+    "편의점",
+    "카페"
+   ],
+   "status": "current",
+   "official_url": null,
+   "source_url": "https://ggultips.meodle.com/2026-k-pass/"
+  },
+  {
+   "card_id": "shinhan-final-gyeonggipass-check",
+   "name": "K-패스 신한카드(경기패스) 체크",
+   "issuer": "신한카드",
+   "type": "체크",
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 200000,
+   "benefits": [
+    "대중교통 10% 할인",
+    "간편결제 2% 할인",
+    "생활부문 2% 할인"
+   ],
+   "categories": [
+    "교통",
+    "배달",
+    "편의점",
+    "카페"
+   ],
+   "status": "current",
+   "official_url": null,
+   "source_url": "https://ggultips.meodle.com/2026-k-pass/"
+  },
+  {
+   "card_id": "shinhan-final-incheonpass-credit",
+   "name": "K-패스 신한카드(인천패스)",
+   "issuer": "신한카드",
+   "type": "신용",
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용 7,000원 / 해외겸용 10,000원",
+   "prev_month_min": 200000,
+   "benefits": [
+    "대중교통 10% 할인",
+    "간편결제 5% 할인",
+    "생활부문 5% 할인"
+   ],
+   "categories": [
+    "교통",
+    "배달",
+    "편의점",
+    "카페"
+   ],
+   "status": "current",
+   "official_url": null,
+   "source_url": "https://ggultips.meodle.com/2026-k-pass/"
+  },
+  {
+   "card_id": "shinhan-final-incheonpass-check",
+   "name": "K-패스 신한카드(인천패스) 체크",
+   "issuer": "신한카드",
+   "type": "체크",
+   "annual_fee": 0,
+   "annual_fee_note": "체크카드 연회비 없음",
+   "prev_month_min": 200000,
+   "benefits": [
+    "대중교통 10% 할인",
+    "간편결제·생활부문 2% 할인"
+   ],
+   "categories": [
+    "교통",
+    "배달",
+    "편의점",
+    "카페"
+   ],
+   "status": "current",
+   "official_url": null,
+   "source_url": "https://ggultips.meodle.com/2026-k-pass/"
+  },
+  {
+   "card_id": "shinhan-final-marriott-classic",
+   "name": "메리어트 본보이 더 클래식 신한카드",
+   "issuer": "신한카드",
+   "type": "신용",
+   "annual_fee": 144000,
+   "annual_fee_note": "국내전용 144,000원 / Visa 147,000원",
+   "prev_month_min": null,
+   "benefits": [
+    "메리어트 본보이 실버 엘리트 등급 제공",
+    "연간 15,000포인트 기프트"
+   ],
+   "categories": [
+    "호텔",
+    "여행"
+   ],
+   "status": "discontinued",
+   "official_url": null,
+   "source_url": "https://www.tripflowy.com/ko/hotels/marriott-bonvoy-credit-card-korea-guide",
+   "prev_month_note": "2026-04-23 신규 발급 중단, 기존 회원 갱신만 가능(출처 기준). 전월실적 미확인"
+  },
+  {
+   "card_id": "shinhan-final-shinsegae-best-fit",
+   "name": "신세계 신한카드 Best Fit",
+   "issuer": "신한카드",
+   "type": "신용",
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용 15,000원 / 해외겸용 18,000원",
+   "prev_month_min": 300000,
+   "benefits": [
+    "신세계백화점 2.5% 할인, SSGPAY 결제 시 3% 할인",
+    "SSG.COM 신세계백화점몰 1% 할인",
+    "국내 가맹점 0.7% 적립",
+    "해외 2% 할인"
+   ],
+   "categories": [
+    "백화점",
+    "쇼핑",
+    "해외"
+   ],
+   "status": "current",
+   "official_url": null,
+   "source_url": "https://www.asiae.co.kr/lang/print.htm?idxno=2025111310033879399&lang=en"
+  },
+  {
+   "card_id": "shinhan-final-kiwoom-legendary-hero",
+   "name": "키움증권 Legendary HERO 신한카드",
+   "issuer": "신한카드",
+   "type": "신용",
+   "annual_fee": 697000,
+   "annual_fee_note": "국내전용 697,000원 / 해외겸용 700,000원, 히어로 멤버십 L·SSS 등급 전용",
+   "prev_month_min": 300000,
+   "benefits": [
+    "연 1회 400,000원 상당 기프트 옵션",
+    "대한항공 1,500원당 1마일 적립",
+    "호텔·해외·면세점 1% 적립",
+    "GS칼텍스 3% 할인",
+    "공항 라운지 무료 이용"
+   ],
+   "categories": [
+    "항공/마일리지",
+    "여행",
+    "주유"
+   ],
+   "status": "current",
+   "official_url": null,
+   "source_url": "https://www.asiae.co.kr/en/article/2025102408485868637"
+  },
+  {
+   "card_id": "shinhan-final-kiwoom-super-hero",
+   "name": "키움증권 Super HERO 신한카드",
+   "issuer": "신한카드",
+   "type": "신용",
+   "annual_fee": 297000,
+   "annual_fee_note": "국내전용 297,000원 / 해외겸용 300,000원, 히어로 멤버십 SS·S 등급 전용",
+   "prev_month_min": 300000,
+   "benefits": [
+    "연 1회 200,000원 상당 기프트 옵션",
+    "대한항공 1,500원당 1마일 적립",
+    "호텔·해외·면세점 1% 적립",
+    "GS칼텍스 3% 할인",
+    "공항 라운지 무료 이용"
+   ],
+   "categories": [
+    "항공/마일리지",
+    "여행",
+    "주유"
+   ],
+   "status": "current",
+   "official_url": null,
+   "source_url": "https://www.asiae.co.kr/en/article/2025102408485868637"
+  },
+  {
+   "card_id": "shinhan-final-discount-plan",
+   "name": "신한카드 Discount Plan",
+   "issuer": "신한카드",
+   "type": "신용",
+   "annual_fee": 15000,
+   "annual_fee_note": "국내전용/해외겸용 15,000원",
+   "prev_month_min": 400000,
+   "benefits": [
+    "Time Plan 카페·음식점·편의점·배달앱 10% 할인",
+    "Daily Plan 쇼핑 10%·교통/생활 5% 할인",
+    "Monthly Plan 공과금 10%·구독/멤버십 20% 할인",
+    "영화 5,000원 할인(월 1회)"
+   ],
+   "categories": [
+    "카페",
+    "음식점",
+    "편의점",
+    "배달",
+    "공과금",
+    "OTT/구독"
+   ],
+   "status": "current",
+   "official_url": null,
+   "source_url": "https://luizehandknow.com/shinhan-card-discount-plan-vs-plus-benefits/",
+   "prev_month_note": "기존 shinhan-discount-plan 항목은 연회비 50,000원으로 Discount Plan+ 값이라 개명 업데이트로 분리하고 기본형은 신규 추가"
+  },
+  {
+   "card_id": "shinhan-final-point-plan",
+   "name": "신한카드 Point Plan",
+   "issuer": "신한카드",
+   "type": "신용",
+   "annual_fee": 20000,
+   "annual_fee_note": "국내전용 20,000원 기준(해외겸용 표기 출처 상충)",
+   "prev_month_min": 0,
+   "benefits": [
+    "국내 건당 최대 3% 포인트 적립(전월실적 없음)",
+    "해외 1% 적립",
+    "주말 음식점/배달앱 1,000포인트 적립",
+    "공과금·통신 자동납부 적립",
+    "OTT 적립"
+   ],
+   "categories": [
+    "전가맹점",
+    "해외",
+    "음식점",
+    "공과금",
+    "OTT/구독"
+   ],
+   "status": "current",
+   "official_url": null,
+   "source_url": "https://www.ajd.co.kr/contents/basic-tip/detail/신용카드_추천_클리앙_'여기서'_확인해야_합니다!-60387",
+   "prev_month_note": "기존 shinhan-488dcc02는 연회비 30,000원·전월 40만원으로 Point Plan+ 값이라 개명 업데이트로 분리"
+  },
+  {
+   "card_id": "shinhan-final-hi-point-plan",
+   "name": "신한카드 Hi-Point Plan",
+   "issuer": "신한카드",
+   "type": "신용",
+   "annual_fee": 20000,
+   "annual_fee_note": "국내전용 20,000원 / 해외겸용 23,000원",
+   "prev_month_min": 0,
+   "benefits": [
+    "국내외 가맹점 최대 1.5% 기본 적립",
+    "생활밀착 가맹점 최대 5% 특별 적립(월 한도 50,000포인트)",
+    "포인트 리필 월 1,000포인트"
+   ],
+   "categories": [
+    "전가맹점",
+    "마트",
+    "카페",
+    "주유",
+    "통신"
+   ],
+   "status": "current",
+   "official_url": null,
+   "source_url": "https://www.asiae.co.kr/en/article/2026081210440216979",
+   "prev_month_note": "기존 shinhan-f14e0c79는 연회비 50,000원으로 Hi-Point Plan+ 값이라 개명 업데이트로 분리. 전월실적 구간별 적립률 차등"
+  },
+  {
+   "card_id": "shinhan-final-sol-plan",
+   "name": "신한카드 SOL Plan",
+   "issuer": "신한카드",
+   "type": "신용",
+   "annual_fee": 30000,
+   "annual_fee_note": "국내전용 30,000원 / 해외겸용 33,000원",
+   "prev_month_min": 400000,
+   "benefits": [
+    "주유·온라인쇼핑·배달 특별 적립 최대 5% SOL포인트",
+    "기본 적립 최대 1.5%",
+    "OTT·멤버십 자동납부 적립",
+    "포인트박스 10% 추가 입금"
+   ],
+   "categories": [
+    "주유",
+    "온라인쇼핑",
+    "배달",
+    "OTT/구독"
+   ],
+   "status": "current",
+   "official_url": null,
+   "source_url": "https://smartmlab.com/2026/06/shinhancard-sol-plan-plus-benefits/",
+   "prev_month_note": "기존 shinhan-sol-plan은 연회비 50,000원으로 SOL Plan+ 값이라 개명 업데이트로 분리"
+  },
+  {
+   "card_id": "nh-e1-nhnonghyeopkadeu",
+   "name": "E1 NH농협카드",
+   "issuer": "NH농협카드",
+   "type": "신용",
+   "annual_fee": 17000,
+   "annual_fee_note": "국내전용 모바일 17,000원/일반 23,000원, 해외겸용(Mastercard) 모바일 19,000원/일반 25,000원",
+   "prev_month_min": 500000,
+   "benefits": [
+    "E1 충전소 LPG 10%·수소/전기차 충전 15% 청구할인 (전월 50만원 이상, 월 최대 1.5만원; 전월 100만원 이상 수소·전기 20%, 월 최대 2.5만원)",
+    "E1 티티워시 세차권 50% 할인 (월 1회, 최대 5천원)",
+    "10개 생활영역(대리운전·세차·대중교통·온라인쇼핑·농협판매장·편의점·카페·베이커리·영화·통신) 0.5~1% 할인 (월 통합 최대 2만원)"
+   ],
+   "categories": [
+    "주유/충전",
+    "자동차/교통"
+   ],
+   "official_url": null,
+   "source_url": "https://smartmlab.com/2026/11/e1-nh-card-benefits/",
+   "status": "current",
+   "status_note": "2026-11-25 출시. NH 공식 상품코드(CD_WRS_SQNO) 미확정이라 official_url null (추정 금지). card_id는 기존 명명 규칙으로 신규 부여."
+  },
+  {
+   "card_id": "nh-zgm-easykadeu",
+   "name": "zgm Easy카드",
+   "issuer": "NH농협카드",
+   "type": "신용",
+   "annual_fee": 18000,
+   "annual_fee_note": "모바일카드 18,000원, 일반카드 24,000원 (국내전용/해외겸용 Mastercard 동일)",
+   "prev_month_min": 0,
+   "benefits": [
+    "국내 온라인 결제 2% NH포인트 적립",
+    "국내 오프라인·해외 결제 1% NH포인트 적립",
+    "전월실적 조건 없음, 월 통합 적립한도 10만P"
+   ],
+   "categories": [
+    "온라인쇼핑",
+    "포인트/적립"
+   ],
+   "official_url": null,
+   "source_url": "https://m.ajupress.com/amp/20261019091270674",
+   "status": "current",
+   "status_note": "2026-10-19 출시, 비대면 전용. NH 공식 상품코드 미확정이라 official_url null. card_id 신규 부여."
+  },
+  {
+   "card_id": "samsung-sinrarijeoju-samseongkadeu",
+   "name": "신라리워즈 삼성카드",
+   "issuer": "삼성카드",
+   "type": "신용",
+   "annual_fee": 700000,
+   "annual_fee_note": "국내전용/해외겸용(Visa) 동일 700,000원",
+   "prev_month_min": 0,
+   "benefits": [
+    "전월실적·적립한도 없이 1,000원당 12 신라삼성포인트 기본 적립",
+    "이용처별 1,000원당 최대 50 신라삼성포인트 적립 (신라호텔/스테이/해외 등)",
+    "연 1회 신라호텔 1박 숙박권/신라스테이 2박 숙박권/50만 신라삼성포인트 중 택1",
+    "신라리워즈 골드 등급, 공항라운지 등 프리미엄 혜택"
+   ],
+   "categories": [
+    "여행/해외",
+    "프리미엄",
+    "포인트/적립"
+   ],
+   "official_url": null,
+   "source_url": "https://viva100.com/list/56?page=17",
+   "status": "current",
+   "status_note": "2025-11-03 출시 보도. 삼성 공식 상품코드 미확정이라 official_url null (추정 금지). card_id 신규 부여."
+  },
+  {
+   "card_id": "samsung-urieunhaeng-wave-samseongkadeu",
+   "name": "우리은행 WAVE 삼성카드",
+   "issuer": "삼성카드",
+   "type": "신용",
+   "annual_fee": 10000,
+   "annual_fee_note": "10,000원 (2차 출처 기준)",
+   "prev_month_min": null,
+   "benefits": [
+    "국내외 가맹점 0.5~1% 포인트 적립",
+    "온라인쇼핑몰·홈쇼핑·의료 결제 추가 0.5~1% 포인트 적립",
+    "커피전문점 20% 할인",
+    "영화 5,000원 할인"
+   ],
+   "categories": [
+    "온라인쇼핑",
+    "카페",
+    "영화"
+   ],
+   "official_url": null,
+   "source_url": "https://en.sedaily.com/finance/2026/02/23/woori-bank-partners-with-samsung-card-to-launch-five-credit",
+   "status": "current",
+   "status_note": "2026-02-23 우리은행 제휴 5종 중 하나 (SAVE/LIVE만 카탈로그 존재). 전월실적·공식 상품코드 미확정이라 null 유지. card_id 신규 부여."
+  },
+  {
+   "card_id": "samsung-urieunhaeng-wide-samseongkadeu",
+   "name": "우리은행 WIDE 삼성카드",
+   "issuer": "삼성카드",
+   "type": "신용",
+   "annual_fee": 10000,
+   "annual_fee_note": "10,000원 (2차 출처 기준)",
+   "prev_month_min": null,
+   "benefits": [
+    "국내외 가맹점 최대 2% 포인트 적립",
+    "디지털콘텐츠·멤버십 50% 할인",
+    "여행 업종 연간 최대 6만원 할인"
+   ],
+   "categories": [
+    "여행/해외",
+    "OTT/구독"
+   ],
+   "official_url": null,
+   "source_url": "https://en.sedaily.com/finance/2026/02/23/woori-bank-partners-with-samsung-card-to-launch-five-credit",
+   "status": "current",
+   "status_note": "2026-02-23 우리은행 제휴 5종 중 하나. 전월실적·공식 상품코드 미확정이라 null 유지. card_id 신규 부여."
+  },
+  {
+   "card_id": "samsung-urieunhaeng-drive-samseongkadeu",
+   "name": "우리은행 DRIVE 삼성카드",
+   "issuer": "삼성카드",
+   "type": "신용",
+   "annual_fee": null,
+   "annual_fee_note": null,
+   "prev_month_min": null,
+   "benefits": [
+    "주유 리터당 60~150원 할인",
+    "편의점·커피전문점 10% 할인",
+    "해외 가맹점 1.5% 할인"
+   ],
+   "categories": [
+    "주유/충전",
+    "편의점",
+    "카페"
+   ],
+   "official_url": null,
+   "source_url": "https://en.sedaily.com/finance/2026/02/23/woori-bank-partners-with-samsung-card-to-launch-five-credit",
+   "status": "current",
+   "status_note": "2026-02-23 우리은행 제휴 5종 중 하나. 연회비·전월실적·공식 상품코드 미확정이라 null 유지 (taptap DRIVE와 혼동 금지). card_id 신규 부여."
+  },
+  {
+   "card_id": "lotte-aiaen-dijiroka",
+   "name": "아이앤 디지로카",
+   "issuer": "롯데카드",
+   "type": "신용",
+   "annual_fee": 30000,
+   "annual_fee_note": "국내전용/해외겸용 동일 30,000원",
+   "prev_month_min": 500000,
+   "benefits": [
+    "육아 제휴몰(아이베·맘큐·베베쿡·청연·번개장터) 10% 결제일 할인 (전월 50만원 이상 월 최대 1.5만원, 100만원 이상 월 최대 2.5만원)",
+    "생활서비스(커피·편의점·디지털구독) 10% 할인 (월 최대 2천원/4천원)",
+    "국내 가맹점 5만원 이상 2~3개월 무이자 할부"
+   ],
+   "categories": [
+    "교육/육아",
+    "카페",
+    "편의점"
+   ],
+   "official_url": null,
+   "source_url": "https://global.newspim.com/news/view/20261016000269",
+   "status": "current",
+   "status_note": "2026-11-02 신청 개시. 롯데 공식 상품코드(vtCdKndC) 미확정이라 official_url null. card_id 신규 부여."
+  },
+  {
+   "card_id": "hana-kiwoom-securities",
+   "name": "키움증권 하나카드",
+   "issuer": "하나카드",
+   "type": "신용",
+   "annual_fee": 20000,
+   "annual_fee_note": "기본연회비 20,000원, 제휴연회비 0원",
+   "prev_month_min": 0,
+   "prev_month_note": "전월실적 조건 없음. 당월 영역별 이용금액 30만원 이상부터 캐시백 구간 적용",
+   "benefits": [
+    "해외·온라인 영역 당월 30만원 이상 구간별 최대 50,000원 캐시백",
+    "오프라인 생활영역 당월 30만원 이상 구간별 최대 30,000원 캐시백",
+    "합계 월 최대 80,000원, 키움증권 계좌로 지급",
+    "신청은 키움증권 앱에서만 가능"
+   ],
+   "categories": [
+    "캐시백",
+    "증권"
+   ],
+   "official_url": null,
+   "source_url": "https://ir.newspim.com/news/view/20261116000514",
+   "status": "current",
+   "status_note": "2026-11-16 출시. 공식 상품코드 미확인으로 official_url 추정하지 않음."
+  },
+  {
+   "card_id": "ibk-i-pokemon-credit",
+   "name": "I-포켓몬(신용)",
+   "issuer": "IBK기업은행",
+   "type": "신용",
+   "annual_fee": 18000,
+   "annual_fee_note": "국내전용(BC) 15,000원 / 해외겸용(VISA·Mastercard) 18,000원",
+   "prev_month_min": 300000,
+   "prev_month_note": "전월 30만원 이상부터 할인, 통합한도 30만원 구간 15,000원·50만원 25,000원·100만원 50,000원",
+   "benefits": [
+    "구독서비스 30% 청구할인",
+    "패션·편의점 10% 청구할인",
+    "음식점·카페·생활·교통·온라인쇼핑·배달앱 5% 청구할인",
+    "비대면 전용, 디자인 6종"
+   ],
+   "categories": [
+    "구독",
+    "쇼핑",
+    "음식점"
+   ],
+   "official_url": null,
+   "source_url": "https://blog.ibk.co.kr/569734",
+   "status": "current",
+   "status_note": "2026-10-22 출시. 카탈로그의 I-포켓몬(체크)과 별도 상품. 공식 상품코드 미확인."
+  },
+  {
+   "card_id": "ibk-coway-2",
+   "name": "코웨이 IBK 2.0",
+   "issuer": "IBK기업은행",
+   "type": "신용",
+   "annual_fee": 23000,
+   "annual_fee_note": "국내전용(BC) 20,000원 / 해외겸용(Mastercard) 23,000원",
+   "prev_month_min": 400000,
+   "prev_month_note": "전월 40만원 이상 15,000원, 100만원 이상 20,000원, 150만원 이상 25,000원 할인",
+   "benefits": [
+    "코웨이 렌탈료 자동납부 시 전월실적 구간별 월 최대 25,000원 청구할인",
+    "비대면 전용, 개인회원 본인만 발급"
+   ],
+   "categories": [
+    "렌탈",
+    "생활"
+   ],
+   "official_url": null,
+   "source_url": "https://www.yna.co.kr/amp/view/AKR20261110118800002",
+   "status": "current",
+   "status_note": "2026-11-10 출시. 기존 코웨이 IBK 카드의 후속 상품. 공식 상품코드 미확인."
+  },
+  {
+   "card_id": "woori-jeongseok2-teen-way",
+   "name": "카드의정석2 TEEN WAY",
+   "issuer": "우리카드",
+   "type": "신용",
+   "annual_fee": null,
+   "annual_fee_note": "공식 검색 결과에서 연회비 직접 근거 미확보, 추정 금지",
+   "prev_month_min": 0,
+   "prev_month_note": "기본 혜택은 전월 10만원 미만에도 1% 제공. 전월 10만원 이상 시 3% 구간 적용",
+   "benefits": [
+    "편의점·커피·패스트푸드 3개 영역 청구할인",
+    "전월 국내실적 10만원 이상: 3%, 영역별 한도 2,000원, 통합 월 6,000원",
+    "전월 10만원 미만: 1%, 영역별 한도 1,000원, 통합 월 3,000원",
+    "혁신금융서비스 청소년 가족 신용카드: 신청 본인회원(부모), 발급 만 12~18세 직계 자녀, 월 한도 기본 10만원·최대 50만원"
+   ],
+   "categories": [
+    "청소년",
+    "편의점",
+    "카페"
+   ],
+   "official_url": null,
+   "source_url": "https://pc.wooricard.com/dcpc/totSearch.do?searchTerm=%EC%B2%AD%EC%86%8C%EB%85%84%20%EA%B0%80%EC%A1%B1%EC%B9%B4%EB%93%9C&gubn=01&mGubn=W",
+   "status": "current",
+   "status_note": "공식 상품 출시일 2026-06-26 확인. 상품코드·연회비 미확인으로 추정하지 않음."
+  },
+  {
+   "card_id": "ibk-modu-youth",
+   "name": "모두의카드(청소년)",
+   "issuer": "IBK기업은행",
+   "type": "미확인",
+   "annual_fee": null,
+   "annual_fee_note": "공식 상세 미확인, 추정 금지",
+   "prev_month_min": null,
+   "prev_month_note": "정부 모두의카드 환급과 카드사 자체 혜택 조건 구분 필요, 공식 상세 미확인",
+   "benefits": [
+    "대중교통 이용 시 마일리지 지급(IBK 공식 목록 설명)",
+    "정부 모두의카드: 정률형 환급 20%, 정액형 수도권 일반형 월 62,000원 초과분 환급, 만 13~18세 청소년 2026-12-01부터 이용 가능"
+   ],
+   "categories": [
+    "교통",
+    "청소년",
+    "정책/복지"
+   ],
+   "official_url": null,
+   "source_url": "https://www.ibk.co.kr/cardbiz/listBizNew.ibk",
+   "status": "current",
+   "status_note": "IBK 공식 목록(135건)에 등재 확인. type·연회비·전월실적·상품코드는 공식 상세 미확인으로 비워 둠."
+  },
+  {
+   "card_id": "jeonbuk-jb-skypass",
+   "name": "전북은행 JB스카이패스 신용카드",
+   "issuer": "전북은행",
+   "type": "신용",
+   "annual_fee": 43000,
+   "annual_fee_note": "국내전용 43,000원 / 국내외겸용 45,000원",
+   "prev_month_min": null,
+   "benefits": [
+    "대한항공 스카이패스 마일리지 적립(전북은행 최초 대한항공 제휴카드)"
+   ],
+   "categories": [
+    "여행/해외",
+    "포인트/적립"
+   ],
+   "official_url": null,
+   "status": "current",
+   "source_url": "https://www.asiae.co.kr/article/honam/2026111117362602676",
+   "status_note": "2026-11-11 출시 보도. 마일리지 적립률·전월실적 조건·official_url 미확인(프로모션 누적 50만원 조건을 전월실적으로 추정하지 않음)."
+  },
+  {
+   "card_id": "gwangju-kia-champions-check",
+   "name": "광주은행 기아챔피언스 체크카드",
+   "issuer": "광주은행",
+   "type": "체크",
+   "annual_fee": null,
+   "annual_fee_note": "연회비 미확인(체크카드)",
+   "prev_month_min": 200000,
+   "benefits": [
+    "KIA 홈경기 입장권 최대 3,500원 할인(전월실적 무관)",
+    "구장 내 매장·편의점·식음료 10% 캐시백(전월 20만원 이상, 월 최대 2만원)",
+    "영화·커피·철도 등 생활영역 월 최대 1만원(전월 20만원 이상), 통합 월 최대 3만원"
+   ],
+   "categories": [
+    "스포츠",
+    "생활"
+   ],
+   "official_url": null,
+   "status": "current",
+   "source_url": "https://en.sedaily.com/society/2026/03/27/kwangju-bank-launches-kia-champions-check-card-for-baseball",
+   "status_note": "2026-03-27 출시, 만 12세 이상. 기존 기아챔피언스카드(신용, gwangju-missing-003)와 별개 체크 상품. 연회비·official_url 미확인."
+  },
+  {
+   "card_id": "shinhyup-bap-check",
+   "name": "신협 밥 체크카드",
+   "issuer": "신협",
+   "type": "체크",
+   "annual_fee": 0,
+   "annual_fee_note": "연회비 없음",
+   "prev_month_min": 100000,
+   "benefits": [
+    "음식점·편의점·배달 건당 1만원 이상 기본 1% 캐시백",
+    "점심(11~14시)·저녁(17~20시) 10% 캐시백",
+    "전월 10만원→월한도 3천원, 20만원→7천원, 30만원→1만원",
+    "VISA형 해외수수료 면제 혜택"
+   ],
+   "categories": [
+    "외식",
+    "편의점",
+    "배달"
+   ],
+   "official_url": null,
+   "status": "current",
+   "source_url": "https://en.nocutnews.co.kr/news/6576640",
+   "status_note": "2026-09-11 신협중앙회 출시. official_url 미확보."
+  },
+  {
+   "card_id": "im-bank-zenith",
+   "name": "iM뱅크 ZENITH(제니스) 카드",
+   "issuer": "iM뱅크",
+   "type": "신용",
+   "annual_fee": 117000,
+   "annual_fee_note": "BC 국내전용 117,000원 / VISA 120,000원(최저 기준)",
+   "prev_month_min": 500000,
+   "benefits": [
+    "연 10만원 바우처 선택 제공",
+    "대한항공 마일리지 국내 1,500원당 1마일, 해외·백화점·골프 2마일(요약 기준)",
+    "공항라운지 연 3회",
+    "생활영역 할인(전월 50만원 구간)"
+   ],
+   "categories": [
+    "여행/해외",
+    "포인트/적립",
+    "프리미엄"
+   ],
+   "official_url": null,
+   "status": "current",
+   "source_url": "https://smartmlab.com/2026/09/imbank-zenith-card-benefits/",
+   "status_note": "2026-08-31 출시 프리미엄 신용카드. official_url 미확보, 세부 한도는 안내장 재확인 필요."
+  },
+  {
+   "card_id": "im-bank-daepyo",
+   "name": "iM대표카드",
+   "issuer": "iM뱅크",
+   "type": "신용",
+   "annual_fee": null,
+   "annual_fee_note": "연회비 미확인",
+   "prev_month_min": 500000,
+   "benefits": [
+    "사업경비 5% BC 기업포인트 적립(전월 50/100/150만원 구간)",
+    "일반 국내 1%·해외 2% 적립(전월 50만원 이상)"
+   ],
+   "categories": [
+    "사업자",
+    "포인트/적립"
+   ],
+   "official_url": null,
+   "status": "current",
+   "source_url": "https://www.asiae.co.kr/en/article/2026091811275643996",
+   "status_note": "2026-09-18 출시 개인사업자 전용 신용카드. 연회비·official_url 미확인. 사업자 전용 상품 포함 여부는 카탈로그 규약 확인 필요."
+  },
+  {
+   "card_id": "post-luck-key-check",
+   "name": "우체국 LUCK-KEY 체크카드",
+   "issuer": "우체국",
+   "type": "체크",
+   "annual_fee": 0,
+   "annual_fee_note": "연회비 없음",
+   "prev_month_min": 100000,
+   "benefits": [
+    "편의점(GS25·CU·세븐일레븐·이마트24) 10% 캐시백",
+    "간편결제(삼성·네이버·토스·카카오페이) 7% 캐시백",
+    "커피·패스트푸드 7% 캐시백(건당 7,000원 이상)"
+   ],
+   "categories": [
+    "편의점",
+    "간편결제",
+    "카페"
+   ],
+   "official_url": null,
+   "status": "current",
+   "source_url": "https://cardbara.com/cards/p/4/",
+   "status_note": "2026 비교 출처에서 현행 확인. 우체국 개인 체크 19종(2025-12 기준) 중 카탈로그 누락분으로 추정되는 상품. official_url 미확보."
+  },
+  {
+   "card_id": "post-my-type-check",
+   "name": "우체국 MY-TYPE 체크카드",
+   "issuer": "우체국",
+   "type": "체크",
+   "annual_fee": 0,
+   "annual_fee_note": "연회비 없음",
+   "prev_month_min": 300000,
+   "benefits": [
+    "기본: 통신료·공과금 자동납부 각 3천원 캐시백(건당 5만원 이상, 월 1회), 약국·보험료 7% 캐시백(건당 1만원 이상, 월 4천원 한도)",
+    "선택(월 1회 변경): 활동형 음식점 11~14시·스포츠/영화/전시공연 7%, 일상형 배달앱·편의점/커피 7%, 계획형 멤버십/OTT 10%·운동/교육 7%, 힐링형 여행·미용/온라인쇼핑 7% (각 통합 월 1만원)"
+   ],
+   "categories": [
+    "공과금",
+    "통신",
+    "생활"
+   ],
+   "official_url": "https://www.epost.go.kr/main.retrieveNoticeContent.comm?news_seq_no=2552",
+   "status": "current",
+   "source_url": "https://www.epost.go.kr/main.retrieveNoticeContent.comm?news_seq_no=2552",
+   "status_note": "2026-04-27 인터넷우체국 공식 출시 이벤트 공지. 만 39세 이하, 5만장 한정 판매 보도. official_url은 공식 출시 공지이며 개별 상품 상세페이지가 아님."
+  },
+  {
+   "card_id": "bnk-gyeongnam-mymoment-check",
+   "name": "BNK경남은행 MyMoment 체크카드",
+   "issuer": "BNK경남은행",
+   "type": "체크",
+   "annual_fee": null,
+   "annual_fee_note": "연회비 미확인(아동 체크카드)",
+   "prev_month_min": null,
+   "benefits": [
+    "편의점·패스트푸드·카페·올리브영·다이소 5% 할인",
+    "사과·바나나·딸기 콘셉트 6종 디자인"
+   ],
+   "categories": [
+    "아동/청소년",
+    "생활"
+   ],
+   "official_url": null,
+   "status": "current",
+   "source_url": "https://global.newspim.com/news/view/20260629001167",
+   "status_note": "2026-06 출시, 만 7세 이상 아동 체크카드(부모가 모바일뱅킹 '내 아이 계좌 만들기'로 발급). 연회비·전월실적·official_url 미확인."
   }
  ],
  "collected_at": "2026-12-12",
- "count": 2124,
- "note": "2026-12-12 상세 보완 2차까지 전 발급사 잔여 혜택·연회비·전월실적·발급상태·공식 URL을 보완했다. 최종 중복·오분류·누락 정리를 진행 중이며 확인 불가 값은 추정하지 않는다.",
+ "count": 2135,
+ "note": "2026-12-12 상세 보완 최종: 2,124종에서 신규 41종 추가, 진성 중복·오분류 30종 병합/삭제해 총 2,135종(신용 1,533·체크 597·선불 4·미확인 1). 전 발급사 혜택·연회비·전월실적·발급상태·공식 URL을 카드사 공식 목록/상세와 카드고릴라·비교공시 등으로 교차 보완했다. 잔여: 혜택 미수집 59종, 연회비 null 78종, 전월실적 null 166종, official_url 없음 526종, status unknown 78종/active_unverified 35종. 확인 불가 값은 추정하지 않고 null/미수집/unknown으로 유지했다. 디자인/캐릭터·지역/리워드 variant는 검색명 보존을 위해 유지했고, 진성 중복 구명칭은 aliases에 보존했다. status: current=현행 확인, discontinued=발급 종료(보유자 검색용 유지), active_unverified/unknown=현재 발급 여부 미확정.",
  "sources": [
   "https://m.card-gorilla.com/contents/detail/2524",
   "https://m.card-gorilla.com/contents/detail/4252",
