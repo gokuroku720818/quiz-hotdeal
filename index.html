@@ -5150,7 +5150,7 @@
       return;
     }
     list.textContent = "";
-    posts.slice(0, 10).forEach(function (post, idx) {
+    posts.slice(0, 20).forEach(function (post, idx) {
       var rank = Number(post.rank) || (idx + 1);
       var title = String(post.title || "").trim();
       if (!title) { return; }
