@@ -1,0 +1,587 @@
+#!/usr/bin/env python3
+"""Single-source-of-truth HTML builder for quiz-hotdeal.
+
+Rebuilds generated regions inside root index.html and the two self-contained
+mini-app HTML files from trends.json, feed.json, and cards.json while strictly
+preserving room-specific markup/theme/filters outside generated markers.
+
+Constraints enforced:
+- C1: Static <a href> markup for mini-apps (no JS-only clickable links).
+- C2: Room 1 / Room 2 differences outside markers remain untouched.
+- C4: Canonical mini-app paths are updated atomically via os.replace().
+- C6: cards.json null fields (annual_fee, prev_month_min) are never coerced.
+- G1: Deterministic, idempotent output (second run produces 0 diff).
+
+Designed with Gemini 4 Neon (2026-12-12), supervisor-verified against the
+live repo. Feed/cards renderers are marker-gated and dormant until their
+DOM templates are verified (Phase 2); trends is the active section.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import os
+import re
+import sys
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Sequence
+
+ROOT = Path(__file__).resolve().parent.parent
+
+TRENDS_PATH = ROOT / "trends.json"
+FEED_PATH = ROOT / "feed.json"
+CARDS_PATH = ROOT / "cards.json"
+
+HTML_MARKERS = {
+    "TRENDS_LIST": ("<!-- GEN:TRENDS_LIST:START -->", "<!-- GEN:TRENDS_LIST:END -->"),
+    "DEALS_LIST": ("<!-- GEN:DEALS_LIST:START -->", "<!-- GEN:DEALS_LIST:END -->"),
+    "QUIZZES_LIST": ("<!-- GEN:QUIZZES_LIST:START -->", "<!-- GEN:QUIZZES_LIST:END -->"),
+    "CARDS_LIST": ("<!-- GEN:CARDS_LIST:START -->", "<!-- GEN:CARDS_LIST:END -->"),
+}
+
+JS_MARKERS = {
+    "FALLBACK_TRENDS": ("/* GEN:FALLBACK_TRENDS:START */", "/* GEN:FALLBACK_TRENDS:END */"),
+    "FALLBACK_FEED": ("/* GEN:FALLBACK_FEED:START */", "/* GEN:FALLBACK_FEED:END */"),
+    "CARDS_DATA": ("/* GEN:CARDS_DATA:START */", "/* GEN:CARDS_DATA:END */"),
+}
+
+LEGACY_TRENDS_START = '<div class="trends-list" id="trendsList" aria-live="polite">'
+LEGACY_TRENDS_END = "\n    </div>\n  </section>"
+LEGACY_FALLBACK_TRENDS_RE = re.compile(r"var FALLBACK_TRENDS = \{.*\};")
+
+
+@dataclass(frozen=True)
+class TargetSpec:
+    name: str
+    path: Path
+    kind: str  # "web" | "mini-app"
+    trends_required: bool
+
+
+DEFAULT_TARGETS: tuple[TargetSpec, ...] = (
+    TargetSpec(
+        name="mini-room1",
+        path=ROOT / "mini-apps" / "toss-quiz-hotdeal" / "index.html",
+        kind="mini-app",
+        trends_required=True,
+    ),
+    TargetSpec(
+        name="mini-room2",
+        path=ROOT / "mini-apps" / "toss-quiz-hotdeal-3" / "index.html",
+        kind="mini-app",
+        trends_required=True,
+    ),
+    TargetSpec(
+        name="web-root",
+        path=ROOT / "index.html",
+        kind="web",
+        # Supervisor-verified 2026-12-12: root index.html matches the legacy
+        # trends pattern exactly, so drift must fail loudly like the rooms.
+        trends_required=True,
+    ),
+)
+
+
+def display_path(path: Path) -> str:
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
+def esc(value: object) -> str:
+    return html.escape(str(value if value is not None else ""), quote=True)
+
+
+def compact_json_for_script(data: object) -> str:
+    raw = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return raw.replace("</", "<\\/")
+
+
+def detect_newline(text: str) -> str:
+    return "\r\n" if "\r\n" in text else "\n"
+
+
+def atomic_write_text(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as fh:
+            fh.write(content)
+        os.replace(tmp_path, path)
+    except Exception:
+        if tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+        raise
+
+
+# ---------------------------------------------------------------------------
+# Trends Renderers (Verified against tools/apply_static_trends_trends_tab.py)
+# ---------------------------------------------------------------------------
+def rank_class(rank: int) -> str:
+    if rank == 1:
+        return "trend-rank rank1"
+    if rank in (2, 3):
+        return "trend-rank top3"
+    return "trend-rank"
+
+
+def change_badge(item: dict) -> str:
+    change = item.get("rank_change")
+    if change == "NEW":
+        return '<span class="trend-change is-new">NEW</span>'
+    try:
+        num = int(change)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return '<span class="trend-change is-same">-</span>'
+    if num > 0:
+        return f'<span class="trend-change is-up">&#9650;{num}</span>'
+    if num < 0:
+        return f'<span class="trend-change is-down">&#9660;{abs(num)}</span>'
+    return '<span class="trend-change is-same">-</span>'
+
+
+def render_keyword_card(item: dict) -> str:
+    rank = int(item.get("rank") or 0)
+    naver = esc(item.get("naver_url"))
+    google = esc(item.get("google_url"))
+    axes = "".join(
+        f'\n          <span class="trend-axis-chip">{esc(label)}</span>'
+        for label in (item.get("axis_labels") or [])
+    )
+    source_count = item.get("source_count")
+    if source_count:
+        axes += f'\n          <span class="trend-axis-chip count">{esc(source_count)}곳 교차</span>'
+    news = item.get("representative_news") or {}
+    news_html = ""
+    if news.get("url") and news.get("title"):
+        news_html = (
+            f'\n        <a class="trend-news" href="{esc(news.get("url"))}" '
+            f'target="_blank" rel="noopener noreferrer">'
+            f'<span class="trend-news-src">[{esc(news.get("source"))}]</span>'
+            f'{esc(news.get("title"))}</a>'
+        )
+    return (
+        f'      <article class="trend-card" data-set="keywords">\n'
+        f'        <div class="trend-row">\n'
+        f'          <div class="trend-main">\n'
+        f'            <span class="{rank_class(rank)}">{rank}</span>\n'
+        f'            <a class="trend-keyword" href="{naver}" target="_blank" rel="noopener noreferrer">{esc(item.get("keyword"))}</a>\n'
+        f'          </div>\n'
+        f'          <div class="trend-badges">\n'
+        f'            {change_badge(item)}\n'
+        f'            <span class="trend-cat">{esc(item.get("category"))}</span>\n'
+        f'          </div>\n'
+        f'        </div>\n'
+        f'        <p class="trend-summary">{esc(item.get("summary"))}</p>\n'
+        f'        <div class="trend-axes">{axes}\n'
+        f'        </div>{news_html}\n'
+        f'        <div class="trend-actions">\n'
+        f'          <a class="trend-link-btn primary" href="{naver}" target="_blank" rel="noopener noreferrer">네이버 검색 ↗</a>\n'
+        f'          <a class="trend-link-btn" href="{google}" target="_blank" rel="noopener noreferrer">구글 검색 ↗</a>\n'
+        f'        </div>\n'
+        f'      </article>'
+    )
+
+
+def render_community_card(item: dict) -> str:
+    rank = int(item.get("rank") or 0)
+    url = esc(item.get("url"))
+    source = re.sub(r"[^a-z0-9_-]", "", str(item.get("source") or "").lower())
+    return (
+        f'      <article class="trend-card" data-set="community" hidden>\n'
+        f'        <div class="trend-row">\n'
+        f'          <div class="trend-main">\n'
+        f'            <span class="{rank_class(rank)}">{rank}</span>\n'
+        f'            <a class="trend-keyword" href="{url}" target="_blank" rel="noopener noreferrer">{esc(item.get("title"))}</a>\n'
+        f'          </div>\n'
+        f'          <div class="trend-badges">\n'
+        f'            <span class="trend-cat">{esc(item.get("category"))}</span>\n'
+        f'          </div>\n'
+        f'        </div>\n'
+        f'        <p class="trend-summary">{esc(item.get("one_liner"))}</p>\n'
+        f'        <div class="trend-axes">\n'
+        f'          <span class="comm-src-chip src-{source}">{esc(item.get("source_label"))}</span>\n'
+        f'        </div>\n'
+        f'        <div class="trend-actions">\n'
+        f'          <a class="trend-link-btn primary" href="{url}" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>\n'
+        f'        </div>\n'
+        f'      </article>'
+    )
+
+
+def render_trends_block(data: dict) -> str:
+    cards = [render_keyword_card(i) for i in (data.get("items") or [])]
+    community = data.get("community_top20") or data.get("community_top10") or []
+    cards += [render_community_card(i) for i in community]
+    header = (
+        "    <!-- 실시간 검색어/커뮤글: 피클 앱 안에서도 눌리도록 정적 <a href> 카드로 직접 써 둔다.\n"
+        "         FALLBACK_TRENDS(스크립트)와 이 블록은 같은 trends.json 스냅샷에서 만든다.\n"
+        "         tools/build.py 가 자동 생성하므로 직접 편집하지 않는다. -->\n"
+    )
+    return "\n" + header + "\n".join(cards) + "\n"
+
+
+# ---------------------------------------------------------------------------
+# Feed & Cards Renderers (Phase 2: Marker-gated; DOM classes require verification)
+# ---------------------------------------------------------------------------
+def render_deal_card(deal: dict) -> str:
+    """UNVERIFIED DOM classes: verify against actual #dealList markup before inserting GEN:DEALS_LIST markers."""
+    deal_id = esc(deal.get("id"))
+    title = esc(deal.get("title"))
+    tag = esc(deal.get("tag"))
+    price = esc(deal.get("price"))
+    origin_price = esc(deal.get("originPrice"))
+    discount = esc(deal.get("discount"))
+    desc = esc(deal.get("note") or deal.get("summary") or "")
+    partners_url = esc(deal.get("partners_url"))
+    hot_attr = "1" if deal.get("hot") else "0"
+
+    tag_html = f'<span class="deal-tag">{tag}</span>' if tag else ""
+    disc_html = f'<span class="deal-discount">{discount}</span>' if discount else ""
+    origin_html = f'<del class="deal-origin">{origin_price}</del>' if origin_price else ""
+    link_html = (
+        f'\n        <div class="deal-actions">'
+        f'<a class="deal-link-btn" data-deal-id="{deal_id}" href="{partners_url}" '
+        f'target="_blank" rel="noopener noreferrer">최저가 보기 ↗</a></div>'
+        if partners_url
+        else ""
+    )
+    return (
+        f'      <article class="deal-card" data-deal-id="{deal_id}" data-hot="{hot_attr}">\n'
+        f'        <div class="deal-head">{tag_html}{disc_html}</div>\n'
+        f'        <h3 class="deal-title">{title}</h3>\n'
+        f'        <div class="deal-price-row"><strong class="deal-price">{price}</strong>{origin_html}</div>\n'
+        f'        <p class="deal-note">{desc}</p>{link_html}\n'
+        f'      </article>'
+    )
+
+
+def render_deals_block(feed: dict) -> str:
+    deals = feed.get("hotdeals") or []
+    return "\n" + "\n".join(render_deal_card(d) for d in deals) + "\n"
+
+
+def render_quiz_card(quiz: dict) -> str:
+    """UNVERIFIED DOM classes: verify against actual quiz markup before inserting GEN:QUIZZES_LIST markers."""
+    qid = esc(quiz.get("id"))
+    app = esc(quiz.get("app"))
+    kind = esc(quiz.get("kind"))
+    qtime = esc(quiz.get("time"))
+    title = esc(quiz.get("title"))
+    prize = esc(quiz.get("prizePool"))
+    hot_attr = "1" if quiz.get("hot") else "0"
+    return (
+        f'      <article class="quiz-card" data-quiz-id="{qid}" data-kind="{kind}" data-hot="{hot_attr}">\n'
+        f'        <div class="quiz-meta"><span class="quiz-app">{app}</span><span class="quiz-time">{qtime}</span></div>\n'
+        f'        <h3 class="quiz-title">{title}</h3>\n'
+        f'        <p class="quiz-prize">{prize}</p>\n'
+        f'      </article>'
+    )
+
+
+def render_quizzes_block(feed: dict) -> str:
+    quizzes = feed.get("quizzes") or []
+    return "\n" + "\n".join(render_quiz_card(q) for q in quizzes) + "\n"
+
+
+# ---------------------------------------------------------------------------
+# Region Replacement Engine
+# ---------------------------------------------------------------------------
+def replace_between_markers(text: str, start_marker: str, end_marker: str, body: str, path: Path) -> tuple[str, bool]:
+    s_count = text.count(start_marker)
+    e_count = text.count(end_marker)
+    if s_count == 0 and e_count == 0:
+        return text, False
+    if s_count != 1 or e_count != 1:
+        raise SystemExit(
+            f"{path}: malformed marker count for {start_marker!r} (start={s_count}, end={e_count})"
+        )
+    s_idx = text.index(start_marker)
+    e_idx = text.index(end_marker)
+    if e_idx < s_idx:
+        raise SystemExit(f"{path}: end marker precedes start marker for {start_marker!r}")
+    inner_start = s_idx + len(start_marker)
+    updated = text[:inner_start] + body + text[e_idx:]
+    return updated, True
+
+
+def apply_trends_to_text(
+    text: str,
+    trends: dict,
+    path: Path,
+    *,
+    required: bool,
+    bootstrap_markers: bool,
+) -> tuple[str, list[str]]:
+    notes: list[str] = []
+    compact = compact_json_for_script(trends)
+    js_assign = f"var FALLBACK_TRENDS = {compact};"
+
+    # 1) FALLBACK_TRENDS
+    js_start, js_end = JS_MARKERS["FALLBACK_TRENDS"]
+    text, matched_js = replace_between_markers(text, js_start, js_end, js_assign, path)
+    if matched_js:
+        notes.append("FALLBACK_TRENDS(marker)")
+    else:
+        replacement = f"{js_start}{js_assign}{js_end}" if bootstrap_markers else js_assign
+        text, n = LEGACY_FALLBACK_TRENDS_RE.subn(lambda _m: replacement, text, count=1)
+        if n == 1:
+            notes.append("FALLBACK_TRENDS(bootstrap)" if bootstrap_markers else "FALLBACK_TRENDS(legacy)")
+        elif required:
+            raise SystemExit(f"{path}: FALLBACK_TRENDS marker/assignment not found")
+        else:
+            notes.append("SKIP:FALLBACK_TRENDS(no_marker)")
+
+    # 2) #trendsList static HTML block
+    html_start, html_end = HTML_MARKERS["TRENDS_LIST"]
+    block = render_trends_block(trends)
+    # Supervisor fix (2026-12-12): marker-mode body must byte-match the
+    # bootstrap inner content (block + indent before END marker), otherwise
+    # build --check reports drift forever after bootstrapping.
+    text, matched_html = replace_between_markers(text, html_start, html_end, block + "    ", path)
+    if matched_html:
+        notes.append("TRENDS_LIST(marker)")
+    else:
+        pos = text.find(LEGACY_TRENDS_START)
+        if pos >= 0:
+            inner_start = pos + len(LEGACY_TRENDS_START)
+            end = text.find(LEGACY_TRENDS_END, inner_start)
+            if end < 0:
+                if required:
+                    raise SystemExit(f"{path}: #trendsList closing block not found")
+                notes.append("SKIP:TRENDS_LIST(legacy_end_not_found)")
+            else:
+                injected = (
+                    f"\n    {html_start}{block}    {html_end}\n"
+                    if bootstrap_markers
+                    else block
+                )
+                text = text[:inner_start] + injected + text[end:]
+                notes.append("TRENDS_LIST(bootstrap)" if bootstrap_markers else "TRENDS_LIST(legacy)")
+        elif required:
+            raise SystemExit(f"{path}: #trendsList marker/container not found")
+        else:
+            notes.append("SKIP:TRENDS_LIST(no_marker)")
+
+    return text, notes
+
+
+def apply_feed_to_text(
+    text: str,
+    feed: dict,
+    path: Path,
+    *,
+    strict_markers: bool,
+) -> tuple[str, list[str]]:
+    notes: list[str] = []
+    compact = compact_json_for_script(feed)
+
+    js_start, js_end = JS_MARKERS["FALLBACK_FEED"]
+    text, ok_js = replace_between_markers(text, js_start, js_end, f"var FALLBACK_FEED = {compact};", path)
+    notes.append("FALLBACK_FEED(marker)" if ok_js else "SKIP:FALLBACK_FEED(no_marker)")
+
+    d_start, d_end = HTML_MARKERS["DEALS_LIST"]
+    text, ok_deals = replace_between_markers(text, d_start, d_end, render_deals_block(feed), path)
+    notes.append("DEALS_LIST(marker)" if ok_deals else "SKIP:DEALS_LIST(no_marker)")
+
+    q_start, q_end = HTML_MARKERS["QUIZZES_LIST"]
+    text, ok_quiz = replace_between_markers(text, q_start, q_end, render_quizzes_block(feed), path)
+    notes.append("QUIZZES_LIST(marker)" if ok_quiz else "SKIP:QUIZZES_LIST(no_marker)")
+
+    if strict_markers and not (ok_deals or ok_js):
+        raise SystemExit(f"{path}: strict-markers enabled but no feed markers found")
+    return text, notes
+
+
+def apply_cards_to_text(
+    text: str,
+    cards_data: dict,
+    path: Path,
+    *,
+    strict_markers: bool,
+) -> tuple[str, list[str]]:
+    """Inject cards.json snapshot strictly preserving null fields (C6).
+
+    WARNING (Phase 2): this writes the full cards.json. The mini-apps embed a
+    slimmed subset (~204KB vs 1.6MB); do not insert CARDS_DATA markers until
+    the slimming rule is reverse-engineered and implemented here.
+    """
+    notes: list[str] = []
+    compact = compact_json_for_script(cards_data)
+    js_start, js_end = JS_MARKERS["CARDS_DATA"]
+    text, ok_js = replace_between_markers(text, js_start, js_end, compact, path)
+    notes.append("CARDS_DATA(marker)" if ok_js else "SKIP:CARDS_DATA(no_marker)")
+    if strict_markers and not ok_js:
+        raise SystemExit(f"{path}: strict-markers enabled but CARDS_DATA markers not found")
+    return text, notes
+
+
+def load_json(path: Path) -> dict:
+    if not path.exists():
+        raise SystemExit(f"missing source file: {path}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def parse_sections(raw: str) -> set[str]:
+    parts = {p.strip().lower() for p in raw.split(",") if p.strip()}
+    if "all" in parts:
+        return {"trends", "feed", "cards"}
+    valid = {"trends", "feed", "cards"}
+    unknown = parts - valid
+    if unknown:
+        raise SystemExit(f"unknown sections: {sorted(unknown)}")
+    return parts
+
+
+def resolve_targets(custom_paths: Sequence[str] | None) -> list[TargetSpec]:
+    if not custom_paths:
+        return list(DEFAULT_TARGETS)
+    resolved: list[TargetSpec] = []
+    for idx, p in enumerate(custom_paths):
+        path = Path(p)
+        if not path.is_absolute():
+            path = (ROOT / path).resolve()
+        is_mini = "mini-apps" in path.parts
+        resolved.append(
+            TargetSpec(
+                name=f"custom-{idx}",
+                path=path,
+                kind="mini-app" if is_mini else "web",
+                trends_required=True,
+            )
+        )
+    return resolved
+
+
+def run_build(
+    *,
+    sections: set[str],
+    trends_path: Path = TRENDS_PATH,
+    feed_path: Path = FEED_PATH,
+    cards_path: Path = CARDS_PATH,
+    targets: Sequence[TargetSpec] = DEFAULT_TARGETS,
+    check_only: bool = False,
+    bootstrap_markers: bool = False,
+    strict_markers: bool = False,
+) -> int:
+    trends_data: dict | None = None
+    feed_data: dict | None = None
+    cards_data: dict | None = None
+
+    if "trends" in sections:
+        trends_data = load_json(trends_path)
+        if not trends_data.get("items"):
+            raise SystemExit(f"{trends_path}: no items; refusing to blank trends")
+    if "feed" in sections:
+        feed_data = load_json(feed_path)
+        if not feed_data.get("hotdeals"):
+            raise SystemExit(f"{feed_path}: no hotdeals; refusing to blank deals")
+    if "cards" in sections:
+        cards_data = load_json(cards_path)
+        if not cards_data.get("cards"):
+            raise SystemExit(f"{cards_path}: no cards; refusing to blank cards")
+
+    changed_files: list[Path] = []
+    for spec in targets:
+        if not spec.path.exists():
+            raise SystemExit(f"target HTML missing: {spec.path}")
+        raw_text = spec.path.read_text(encoding="utf-8")
+        nl = detect_newline(raw_text)
+        work = raw_text.replace("\r\n", "\n")
+        all_notes: list[str] = []
+
+        if trends_data is not None:
+            work, notes = apply_trends_to_text(
+                work,
+                trends_data,
+                spec.path,
+                required=spec.trends_required or strict_markers,
+                bootstrap_markers=bootstrap_markers,
+            )
+            all_notes.extend(notes)
+
+        if feed_data is not None:
+            work, notes = apply_feed_to_text(
+                work,
+                feed_data,
+                spec.path,
+                strict_markers=strict_markers,
+            )
+            all_notes.extend(notes)
+
+        if cards_data is not None:
+            work, notes = apply_cards_to_text(
+                work,
+                cards_data,
+                spec.path,
+                strict_markers=strict_markers,
+            )
+            all_notes.extend(notes)
+
+        final_text = work.replace("\n", nl) if nl != "\n" else work
+        if final_text != raw_text:
+            changed_files.append(spec.path)
+            if check_only:
+                print(f"[DRIFT] {display_path(spec.path)} :: {', '.join(all_notes)}")
+            else:
+                atomic_write_text(spec.path, final_text)
+                print(f"[UPDATED] {display_path(spec.path)} :: {', '.join(all_notes)}")
+        else:
+            print(f"[UNCHANGED] {display_path(spec.path)} :: {', '.join(all_notes)}")
+
+    if check_only and changed_files:
+        print(f"build --check failed: {len(changed_files)} file(s) out of sync", file=sys.stderr)
+        return 1
+    return 0
+
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description="Build quiz-hotdeal HTML targets from SSOT JSON.")
+    p.add_argument(
+        "--sections",
+        default="trends",
+        help="Comma-separated sections to build: trends,feed,cards,all (default: trends)",
+    )
+    p.add_argument("--trends", type=Path, default=TRENDS_PATH, help="Path to trends.json")
+    p.add_argument("--feed", type=Path, default=FEED_PATH, help="Path to feed.json")
+    p.add_argument("--cards", type=Path, default=CARDS_PATH, help="Path to cards.json")
+    p.add_argument("--targets", nargs="*", help="Optional explicit HTML target paths")
+    p.add_argument(
+        "--check",
+        action="store_true",
+        help="Dry-run idempotency check; exit 1 if any target would change",
+    )
+    p.add_argument(
+        "--bootstrap-markers",
+        action="store_true",
+        help="Wrap legacy trends blocks with explicit GEN:* markers on update",
+    )
+    p.add_argument(
+        "--strict-markers",
+        action="store_true",
+        help="Fail if expected markers are missing on any target",
+    )
+    return p
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = build_arg_parser().parse_args(argv)
+    return run_build(
+        sections=parse_sections(args.sections),
+        trends_path=args.trends,
+        feed_path=args.feed,
+        cards_path=args.cards,
+        targets=resolve_targets(args.targets),
+        check_only=args.check,
+        bootstrap_markers=args.bootstrap_markers,
+        strict_markers=args.strict_markers,
+    )
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

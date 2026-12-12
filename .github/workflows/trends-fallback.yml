@@ -1,13 +1,21 @@
-name: Realtime Trends TOP 10 (Fallback)
+name: Realtime Trends TOP 10 (Fallback + Mini-App Sync)
 
 on:
   schedule:
-    # PC가 매시 정각(XX:00) 실행하므로 15분(XX:15)에 깨어나 45분 Freshness Gate 검사
+    # PC가 매시 정각(XX:00) 실행하므로 15분(XX:15)에 깨어나 45분 Freshness Gate 검사 (C5)
     - cron: "15 * * * *"
   workflow_dispatch:
     inputs:
       force:
         description: "Freshness Gate 무시하고 강제 갱신"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      sync_only:
+        description: "수집 없이 현재 trends.json 기준으로 HTML만 재빌드·검증"
         required: false
         default: "false"
         type: choice
@@ -25,21 +33,25 @@ concurrency:
 jobs:
   update-trends:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements-trends.txt
 
       - name: Install dependencies
         run: pip install -r requirements-trends.txt
 
       - name: Run realtime trends fallback pipeline
+        if: ${{ github.event.inputs.sync_only != 'true' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -57,30 +69,93 @@ jobs:
       # trends.json이 단일 원본: 웹(index.html)과 미니앱 2종의 정적 실검 블록 +
       # FALLBACK_TRENDS를 같은 스냅샷으로 재생성한다 (수동 동기화 제거).
       # trends가 안 바뀌어도 HTML 드리프트가 있으면 여기서 고쳐져 커밋된다.
-      - name: Build static trends into HTML (web + mini-apps)
-        run: python tools/apply_static_trends_trends_tab.py
+      - name: Rebuild HTML from trends.json (SSOT)
+        run: python tools/build.py --sections trends
 
-      - name: Commit and push if updated
+      - name: Validate trends & mini-apps (schema, C1, C2, C4, C8, idempotency)
+        run: python tools/validate.py --scope trends --check-idempotent
+
+      - name: Commit and push with conflict resolution
         run: |
-          PATHS="trends.json trends_history.json index.html mini-apps/toss-quiz-hotdeal/index.html mini-apps/toss-quiz-hotdeal-3/index.html"
-          if git diff --quiet -- $PATHS; then
-            echo "No changes (skipped or identical)."
+          TARGET_FILES=(
+            trends.json
+            trends_history.json
+            index.html
+            mini-apps/toss-quiz-hotdeal/index.html
+            mini-apps/toss-quiz-hotdeal-3/index.html
+          )
+
+          # 빈 커밋 방지
+          if [ -z "$(git status --porcelain -- "${TARGET_FILES[@]}")" ]; then
+            echo "No changes (freshness gate skipped or already synced)."
+            echo "### Trends Fallback: Skipped (No Changes)" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add $PATHS
+
+          # 생성된 trends 산출물을 임시 백업 (비-trends 충돌 시 재생성용)
+          TMP_BACKUP=$(mktemp -d)
+          cp trends.json trends_history.json "$TMP_BACKUP/"
+          BASE_SHA=$(git rev-parse HEAD)
           STAMP=$(TZ=Asia/Seoul date +"%Y-%m-%d %H:%M")
-          git commit -m "chore(trends): update realtime top10 + static HTML ($STAMP KST, actions fallback)"
-          if git push; then
-            exit 0
+
+          MAX_RETRIES=2
+          for ATTEMPT in 0 1 2; do
+            git add -- "${TARGET_FILES[@]}"
+            if git diff --cached --quiet; then
+              echo "Nothing staged after rebase; exiting cleanly."
+              exit 0
+            fi
+            git commit -m "chore(trends): update realtime top10 & sync HTML ($STAMP KST, actions fallback)"
+
+            if git push origin HEAD:main; then
+              echo "Pushed successfully on attempt $ATTEMPT."
+              echo "### Trends Fallback: Updated ($STAMP KST)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+
+            echo "Push conflict detected (attempt $ATTEMPT/$MAX_RETRIES). Inspecting remote main..."
+            # shallow checkout이라 충돌 시에만 전체 히스토리를 가져온다
+            # (depth 제한 fetch는 동시 커밋이 많으면 BASE_SHA와 연결이 끊긴다)
+            git fetch origin main
+
+            # 규칙 1: 원격에서 trends.json이 갱신됨 (PC 정각 full run 우선) -> 조용히 스킵 (exit 0)
+            if ! git diff --quiet "$BASE_SHA" origin/main -- trends.json; then
+              echo "Remote trends.json updated concurrently (likely PC full run); skipping fallback."
+              echo "### Trends Fallback: Skipped (Remote trends.json Newer)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+
+            if [ "$ATTEMPT" -eq "$MAX_RETRIES" ]; then
+              echo "::error::Push failed after $MAX_RETRIES retries on non-trends conflict."
+              exit 1
+            fi
+
+            # 규칙 2: 원격 변경이 비-trends 파일(예: Muse의 feed.json/web.js) -> origin/main 기준 재빌드·재검증 후 재시도
+            echo "Remote changed non-trends files only; resetting to origin/main and rebuilding..."
+            git reset --hard origin/main
+            BASE_SHA=$(git rev-parse HEAD)
+            cp "$TMP_BACKUP/trends.json" "$TMP_BACKUP/trends_history.json" .
+            python tools/build.py --sections trends
+            python tools/validate.py --scope trends --check-idempotent
+            sleep $(( (ATTEMPT + 1) * 5 ))
+          done
+
+      - name: Failure diagnostics & optional webhook alert
+        if: failure()
+        env:
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+        run: |
+          {
+            echo "### Trends Fallback FAILED"
+            echo "- Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "- Commit: ${{ github.sha }}"
+            echo "- Action: No commit pushed (remote main untouched / auto-rolled back)."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$ALERT_WEBHOOK_URL" ]; then
+            curl -fsS -X POST -H "Content-Type: application/json" \
+              -d "{\"content\":\"[quiz-hotdeal] trends-fallback FAILED: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" \
+              "$ALERT_WEBHOOK_URL" || true
           fi
-          # 동시 푸시(PC full run·콘텐츠 커밋)와 겹친 경우: rebase 후 1회 재시도.
-          # 충돌하면 중단하고 스킵한다 (다음 회차가 freshness gate로 다시 판단).
-          echo "Push rejected (concurrent update); rebasing and retrying once."
-          if git pull --rebase origin main && git push; then
-            exit 0
-          fi
-          git rebase --abort 2>/dev/null || true
-          echo "Rebase/push failed; skipping fallback push."
-          exit 0

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# .githooks/pre-push — 활성화: git config core.hooksPath .githooks
+# 푸시 전 통합 검증 (스키마·C1·C2·C4·C6·C8·멱등성). 실패 시 푸시 차단.
+set -euo pipefail
+
+python3 tools/validate.py --scope all --check-idempotent
+
+# scripts/trends 변경 시 단위 테스트 실행 (pytest 있을 때만)
+if git diff --name-only origin/main..HEAD 2>/dev/null | grep -q '^scripts/trends/'; then
+  if command -v pytest >/dev/null 2>&1; then
+    pytest -q tests/test_trends_*.py
+  else
+    echo "[WARN] pytest 없음: trends 테스트 건너뜀" >&2
+  fi
+fi

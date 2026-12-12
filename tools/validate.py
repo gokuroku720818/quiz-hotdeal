@@ -1,0 +1,422 @@
+#!/usr/bin/env python3
+"""Pre-push & CI validator for quiz-hotdeal.
+
+Validates:
+1. JSON schemas: feed.json, trends.json, cards.json (C6 null preservation)
+2. HTML constraints: C1 (self-contained mini-apps + static <a href>), C2 (room diff),
+   C4 (canonical paths), marker balance, FALLBACK_TRENDS parity & XSS safety
+3. Secret leak guard (C8): blocks plaintext token/API key patterns
+4. Idempotency (G1): optional --check-idempotent via tools/build.py --check
+
+Designed with Gemini 4 Neon (2026-12-12), supervisor-verified against the
+live repo (root index parity + import path fixes).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from datetime import datetime
+from pathlib import Path
+from typing import Sequence
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+ROOM1_PATH = ROOT / "mini-apps" / "toss-quiz-hotdeal" / "index.html"
+ROOM2_PATH = ROOT / "mini-apps" / "toss-quiz-hotdeal-3" / "index.html"
+WEB_ROOT_PATH = ROOT / "index.html"
+
+SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("github_classic_pat", re.compile(r"\bghp_[A-Za-z0-9]{20,}\b")),
+    ("github_fine_pat", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b")),
+    ("google_api_key", re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b")),
+    ("openai_like_key", re.compile(r"\bsk-[A-Za-z0-9]{20,}\b")),
+    ("aws_access_key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+)
+
+C6_FORBIDDEN_GUESS_TOKENS = ("추정", "예상", "약 ", "TBD", "TODO", "?")
+URL_RE = re.compile(r"^https?://\S+$")
+TITLE_RE = re.compile(r"<title>(.*?)</title>", re.IGNORECASE | re.DOTALL)
+FALLBACK_TRENDS_RE = re.compile(r"var FALLBACK_TRENDS = (\{.*\});")
+EXT_SCRIPT_RE = re.compile(r'<script[^>]+src=["\']([^"\']+)["\']', re.IGNORECASE)
+EXT_CSS_RE = re.compile(r'<link[^>]+rel=["\']stylesheet["\'][^>]+href=["\']([^"\']+)["\']', re.IGNORECASE)
+GEN_MARKER_RE = re.compile(r"(?:<!--|/\*)\s*GEN:([A-Z0-9_]+):(START|END)\s*(?:-->|\*/)")
+
+
+class ValidationReport:
+    def __init__(self) -> None:
+        self.passes: list[str] = []
+        self.warns: list[str] = []
+        self.fails: list[str] = []
+
+    def ok(self, msg: str) -> None:
+        self.passes.append(msg)
+
+    def warn(self, msg: str) -> None:
+        self.warns.append(msg)
+
+    def fail(self, msg: str) -> None:
+        self.fails.append(msg)
+
+    def print_summary(self) -> None:
+        for m in self.passes:
+            print(f"[PASS] {m}")
+        for m in self.warns:
+            print(f"[WARN] {m}")
+        for m in self.fails:
+            print(f"[FAIL] {m}", file=sys.stderr)
+        print(
+            f"SUMMARY: pass={len(self.passes)} warn={len(self.warns)} fail={len(self.fails)}"
+        )
+
+
+def load_json_checked(path: Path, report: ValidationReport) -> dict | None:
+    if not path.exists():
+        report.fail(f"missing file: {path.relative_to(ROOT)}")
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        report.fail(f"invalid JSON in {path.relative_to(ROOT)}: {exc}")
+        return None
+    if not isinstance(data, dict):
+        report.fail(f"root of {path.relative_to(ROOT)} must be JSON object")
+        return None
+    return data
+
+
+def validate_trends_json(report: ValidationReport) -> dict | None:
+    data = load_json_checked(ROOT / "trends.json", report)
+    if data is None:
+        return None
+
+    if data.get("version") != 2:
+        report.fail(f"trends.json: expected version=2, got {data.get('version')!r}")
+    updated_at = data.get("updated_at")
+    try:
+        datetime.fromisoformat(str(updated_at))
+    except Exception:
+        report.fail(f"trends.json: invalid ISO8601 updated_at={updated_at!r}")
+
+    items = data.get("items")
+    if not isinstance(items, list) or len(items) == 0:
+        report.fail("trends.json: items must be non-empty list")
+        return data
+
+    if len(items) != 10:
+        report.warn(f"trends.json: items count is {len(items)} (expected 10)")
+
+    seen_ranks: set[int] = set()
+    for idx, item in enumerate(items, 1):
+        for key in ("keyword", "summary", "category", "naver_url", "google_url", "rank"):
+            if not item.get(key) and item.get(key) != 0:
+                report.fail(f"trends.json: items[{idx}] missing {key}")
+        rank = item.get("rank")
+        if isinstance(rank, int):
+            if rank in seen_ranks:
+                report.fail(f"trends.json: duplicate keyword rank {rank}")
+            seen_ranks.add(rank)
+        for ukey in ("naver_url", "google_url"):
+            uval = str(item.get(ukey) or "")
+            if not URL_RE.match(uval):
+                report.fail(f"trends.json: items[{idx}].{ukey} invalid URL: {uval!r}")
+        rep = item.get("representative_news") or {}
+        if rep.get("url") and not URL_RE.match(str(rep.get("url"))):
+            report.fail(f"trends.json: items[{idx}].representative_news.url invalid")
+
+    comm = data.get("community_top20") or data.get("community_top10") or []
+    if not isinstance(comm, list) or len(comm) == 0:
+        report.fail("trends.json: community_top20/community_top10 must be non-empty")
+    else:
+        for idx, c in enumerate(comm, 1):
+            for key in ("title", "category", "source", "source_label", "url", "rank"):
+                if not c.get(key) and c.get(key) != 0:
+                    report.fail(f"trends.json: community[{idx}] missing {key}")
+            if not URL_RE.match(str(c.get("url") or "")):
+                report.fail(f"trends.json: community[{idx}].url invalid")
+
+    report.ok(f"trends.json schema valid (items={len(items)}, community={len(comm)})")
+    return data
+
+
+def validate_feed_json(report: ValidationReport) -> dict | None:
+    data = load_json_checked(ROOT / "feed.json", report)
+    if data is None:
+        return None
+
+    for key in ("version", "updated_at", "disclosure", "quizzes", "hotdeals"):
+        if key not in data:
+            report.fail(f"feed.json: missing top-level key {key}")
+
+    hotdeals = data.get("hotdeals") or []
+    quizzes = data.get("quizzes") or []
+    if not isinstance(hotdeals, list) or len(hotdeals) == 0:
+        report.fail("feed.json: hotdeals must be non-empty list")
+    if not isinstance(quizzes, list) or len(quizzes) == 0:
+        report.fail("feed.json: quizzes must be non-empty list")
+
+    deal_ids: set[str] = set()
+    for idx, d in enumerate(hotdeals, 1):
+        did = str(d.get("id") or "")
+        if not did:
+            report.fail(f"feed.json: hotdeals[{idx}] missing id")
+        elif did in deal_ids:
+            report.fail(f"feed.json: duplicate hotdeal id {did}")
+        deal_ids.add(did)
+
+        if not d.get("title") or not d.get("price"):
+            report.fail(f"feed.json: hotdeals[{idx}] ({did}) missing title or price")
+
+        if did.startswith("deal-"):
+            purl = str(d.get("partners_url") or "")
+            if not URL_RE.match(purl):
+                report.fail(f"feed.json: hotdeals[{idx}] ({did}) missing/invalid partners_url")
+            if d.get("origin_url") and not URL_RE.match(str(d.get("origin_url"))):
+                report.fail(f"feed.json: hotdeals[{idx}] ({did}) invalid origin_url")
+        elif did.startswith("card-"):
+            if not d.get("summary") and not d.get("note"):
+                report.warn(f"feed.json: card deal {did} has neither summary nor note")
+
+    quiz_ids: set[str] = set()
+    for idx, q in enumerate(quizzes, 1):
+        qid = str(q.get("id") or "")
+        if not qid or qid in quiz_ids:
+            report.fail(f"feed.json: invalid/duplicate quiz id at index {idx}: {qid!r}")
+        quiz_ids.add(qid)
+        for key in ("app", "kind", "title", "prizePool"):
+            if not q.get(key):
+                report.fail(f"feed.json: quizzes[{idx}] ({qid}) missing {key}")
+
+    report.ok(f"feed.json schema valid (hotdeals={len(hotdeals)}, quizzes={len(quizzes)})")
+    return data
+
+
+def validate_cards_json(report: ValidationReport) -> None:
+    path = ROOT / "cards.json"
+    if not path.exists():
+        report.warn("cards.json not present; skipped")
+        return
+    data = load_json_checked(path, report)
+    if data is None:
+        return
+
+    cards = data.get("cards")
+    count = data.get("count")
+    if not isinstance(cards, list):
+        report.fail("cards.json: cards must be list")
+        return
+    if count != len(cards):
+        report.fail(f"cards.json: count={count} != len(cards)={len(cards)}")
+
+    seen_ids: set[str] = set()
+    null_fee = 0
+    null_prev = 0
+    for idx, card in enumerate(cards, 1):
+        cid = str(card.get("card_id") or "")
+        if not cid or cid in seen_ids:
+            report.fail(f"cards.json: invalid/duplicate card_id at index {idx}")
+            break
+        seen_ids.add(cid)
+
+        # C6 guard: null is valid & must stay null; disallow guessed placeholders.
+        # Supervisor-verified 2026-12-12: values are int or null only.
+        for fld in ("annual_fee", "prev_month_min"):
+            val = card.get(fld)
+            if val is None:
+                if fld == "annual_fee":
+                    null_fee += 1
+                else:
+                    null_prev += 1
+            elif isinstance(val, str):
+                if any(tok in val for tok in C6_FORBIDDEN_GUESS_TOKENS):
+                    report.fail(f"cards.json: C6 violation suspected in {cid}.{fld}={val!r}")
+            elif not isinstance(val, int):
+                report.fail(f"cards.json: {cid}.{fld} must be int or null, got {type(val).__name__}")
+
+    report.ok(
+        f"cards.json schema/C6 valid (count={len(cards)}, null_annual_fee={null_fee}, null_prev_month_min={null_prev})"
+    )
+
+
+def check_markers_balanced(path: Path, text: str, report: ValidationReport) -> None:
+    stack: dict[str, list[str]] = {}
+    for m in GEN_MARKER_RE.finditer(text):
+        name, kind = m.group(1), m.group(2)
+        stack.setdefault(name, []).append(kind)
+    for name, seq in stack.items():
+        if seq != ["START", "END"]:
+            report.fail(f"{path.relative_to(ROOT)}: unbalanced GEN:{name} markers: {seq}")
+    if stack:
+        report.ok(f"{path.relative_to(ROOT)}: markers balanced ({', '.join(sorted(stack))})")
+
+
+def validate_html_targets(trends: dict | None, report: ValidationReport, *, scope: str) -> None:
+    # C4: Canonical paths exist
+    for p in (WEB_ROOT_PATH, ROOM1_PATH, ROOM2_PATH):
+        if not p.exists() or p.stat().st_size == 0:
+            report.fail(f"C4 canonical target missing or empty: {p.relative_to(ROOT)}")
+            return
+
+    r1_text = ROOM1_PATH.read_text(encoding="utf-8")
+    r2_text = ROOM2_PATH.read_text(encoding="utf-8")
+    web_text = WEB_ROOT_PATH.read_text(encoding="utf-8")
+
+    # C2: Room differentiation
+    t1 = TITLE_RE.search(r1_text)
+    t2 = TITLE_RE.search(r2_text)
+    if not t1 or "(2번방)" in t1.group(1):
+        report.fail(f"C2 Room 1 <title> invalid: {t1.group(1) if t1 else None!r}")
+    if not t2 or "(2번방)" not in t2.group(1):
+        report.fail(f"C2 Room 2 <title> must contain '(2번방)': {t2.group(1) if t2 else None!r}")
+    h1 = hashlib.sha256(r1_text.encode("utf-8")).hexdigest()
+    h2 = hashlib.sha256(r2_text.encode("utf-8")).hexdigest()
+    if h1 == h2:
+        report.fail("C2 Room 1 and Room 2 HTML files are identical (room diff overwritten)")
+    else:
+        report.ok("C2 Room 1 / Room 2 title & content differentiation preserved")
+
+    # C1: Mini-apps self-contained (no external script/stylesheet refs)
+    for label, path, text in (("Room1", ROOM1_PATH, r1_text), ("Room2", ROOM2_PATH, r2_text)):
+        ext_scripts = EXT_SCRIPT_RE.findall(text)
+        ext_css = EXT_CSS_RE.findall(text)
+        if ext_scripts:
+            report.fail(f"C1 {label} contains external <script src>: {ext_scripts}")
+        if ext_css:
+            report.fail(f"C1 {label} contains external stylesheet <link>: {ext_css}")
+        if not ext_scripts and not ext_css:
+            report.ok(f"C1 {label} self-contained (0 external script/css refs)")
+
+    # Marker balance across all 3 HTML files
+    for p, txt in ((WEB_ROOT_PATH, web_text), (ROOM1_PATH, r1_text), (ROOM2_PATH, r2_text)):
+        check_markers_balanced(p, txt, report)
+
+    # Trends parity & static <a href> verification (C1).
+    # Supervisor extension: root index.html is a build target too (since
+    # fa351ea), so it gets the same parity check as the rooms.
+    if trends is not None and scope in ("all", "trends", "html"):
+        exp_kw = len(trends.get("items") or [])
+        exp_comm = len(trends.get("community_top20") or trends.get("community_top10") or [])
+        exp_ts = trends.get("updated_at")
+
+        for label, path, text in (
+            ("WebRoot", WEB_ROOT_PATH, web_text),
+            ("Room1", ROOM1_PATH, r1_text),
+            ("Room2", ROOM2_PATH, r2_text),
+        ):
+            m = FALLBACK_TRENDS_RE.search(text)
+            if not m:
+                report.fail(f"{label}: FALLBACK_TRENDS not found")
+            else:
+                try:
+                    snap = json.loads(m.group(1).replace("<\\/", "</"))
+                    if snap.get("updated_at") != exp_ts:
+                        report.fail(
+                            f"{label}: FALLBACK_TRENDS updated_at={snap.get('updated_at')!r} != trends.json {exp_ts!r}"
+                        )
+                    else:
+                        report.ok(f"{label}: FALLBACK_TRENDS snapshot synced ({exp_ts})")
+                except json.JSONDecodeError as exc:
+                    report.fail(f"{label}: FALLBACK_TRENDS invalid JSON: {exc}")
+
+            kw_cards = len(re.findall(r'<article class="trend-card" data-set="keywords">', text))
+            comm_cards = len(re.findall(r'<article class="trend-card" data-set="community"', text))
+            if kw_cards != exp_kw:
+                report.fail(f"{label}: static keyword cards={kw_cards} != trends.json={exp_kw}")
+            if comm_cards != exp_comm:
+                report.fail(f"{label}: static community cards={comm_cards} != trends.json={exp_comm}")
+            if kw_cards == exp_kw and comm_cards == exp_comm:
+                report.ok(f"{label}: static #trendsList counts match (kw={kw_cards}, comm={comm_cards})")
+
+            # Static <a href> sanity inside trendsList
+            t_start = text.find('id="trendsList"')
+            if t_start >= 0:
+                t_slice = text[t_start : t_start + 80000]
+                bad_hrefs = re.findall(r'href=["\'](?:\s*|javascript:[^"\']*)["\']', t_slice, re.IGNORECASE)
+                if bad_hrefs:
+                    report.fail(f"{label}: unsafe/empty href in #trendsList: {bad_hrefs[:3]}")
+
+
+def validate_no_secrets(report: ValidationReport) -> None:
+    scan_targets = [
+        ROOT / "feed.json",
+        ROOT / "trends.json",
+        WEB_ROOT_PATH,
+        ROOM1_PATH,
+        ROOM2_PATH,
+        ROOT / "tools" / "build.py",
+        ROOT / "tools" / "validate.py",
+    ]
+    wf_dir = ROOT / ".github" / "workflows"
+    if wf_dir.exists():
+        scan_targets.extend(wf_dir.glob("*.yml"))
+        scan_targets.extend(wf_dir.glob("*.yaml"))
+
+    hits = 0
+    for p in scan_targets:
+        if not p.exists():
+            continue
+        text = p.read_text(encoding="utf-8", errors="ignore")
+        for pname, pat in SECRET_PATTERNS:
+            if pat.search(text):
+                report.fail(f"C8 potential plaintext secret ({pname}) in {p.relative_to(ROOT)}")
+                hits += 1
+    if hits == 0:
+        report.ok(f"C8 secret scan clean ({len(scan_targets)} files checked)")
+
+
+def validate_idempotency(scope: str, report: ValidationReport) -> None:
+    from tools import build as ssot_build
+
+    section = "trends" if scope in ("trends", "html") else scope
+    if section not in ("trends", "feed", "cards", "all"):
+        section = "trends"
+    # Default safe check uses trends unless feed/cards explicitly requested
+    check_section = "trends" if scope == "all" else section
+    rc = ssot_build.main(["--sections", check_section, "--check"])
+    if rc != 0:
+        report.fail(f"G1 idempotency check failed (build --sections {check_section} --check != 0)")
+    else:
+        report.ok(f"G1 idempotency check passed (--sections {check_section}, diff=0)")
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Validate quiz-hotdeal SSOT data & HTML outputs.")
+    parser.add_argument(
+        "--scope",
+        choices=("all", "trends", "feed", "cards", "html"),
+        default="all",
+        help="Validation scope (default: all)",
+    )
+    parser.add_argument(
+        "--check-idempotent",
+        action="store_true",
+        help="Verify tools/build.py --check produces 0 diff",
+    )
+    args = parser.parse_args(argv)
+
+    report = ValidationReport()
+    trends_data: dict | None = None
+
+    if args.scope in ("all", "trends", "html"):
+        trends_data = validate_trends_json(report)
+    if args.scope in ("all", "feed"):
+        validate_feed_json(report)
+    if args.scope in ("all", "cards"):
+        validate_cards_json(report)
+
+    validate_html_targets(trends_data, report, scope=args.scope)
+    validate_no_secrets(report)
+
+    if args.check_idempotent:
+        validate_idempotency(args.scope, report)
+
+    report.print_summary()
+    return 1 if report.fails else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,94 @@
+# quiz-hotdeal 운영 프로토콜 (SSOT 빌드 체계)
+
+> 2026-12-12 제정. Gemini 4 Neon 설계 + Muse 감독 검증.
+> 목표: 데이터만 고치면 HTML이 따라오고, 승인 카드 없이, 충돌 없이 푸시한다.
+
+## 1. 단일 진실 공급원 (SSOT)
+
+| 원본 (사람/파이프라인이 고치는 것) | 생성물 (직접 편집 금지) | 생성기 | 상태 |
+|---|---|---|---|
+| `trends.json` | `index.html`·미니앱 2종의 `GEN:TRENDS_LIST` + `GEN:FALLBACK_TRENDS` 구역 | `tools/build.py --sections trends` | **가동 중** (PC 정각 + Actions :15) |
+| `feed.json` | HTML 3종 `#dealList` 정적 카드 | `tools/build.py --sections feed` | Phase 2 (아래 전제조건) |
+| `cards.json` | 루트 정적 카드 55장, 미니앱 cards-data | `tools/build.py --sections cards` | Phase 2 (아래 전제조건) |
+
+### 생성 구역 마커 규약
+- HTML: `<!-- GEN:<ID>:START -->` ~ `<!-- GEN:<ID>:END -->`
+- JS: `/* GEN:<ID>:START */` ~ `/* GEN:<ID>:END */`
+- 생성기는 마커 내부만 치환한다. 마커 밖(테마·필터·title·JS 로직)은 1바이트도 안 건드린다.
+- 마커는 파일당 각 1회. 개수 불일치 시 빌드 즉시 중단.
+- 타임스탬프는 원본 JSON `updated_at`만 쓴다 → 재실행 diff 0 (멱등).
+- 파일 기록은 임시 파일 + `os.replace()` 원자 교체 (피클 5분 감시가 반쪽 파일을 읽지 않음).
+
+### Phase 2 전제조건 (feed/cards 빌드 활성화 전 필수)
+1. **feed**: 현재 정적 핫딜 카드 마크업(`article.card[data-tags]`, badge-tier, 개당 가격, 상품번호, ship-note)은 `feed.json` 필드만으로 재생성 불가. feed 스키마에 배지 문구·개당가·상품번호 등을 먼저 넣고, 렌더러 출력이 기존 마크업과 바이트 단위로 맞는지 검증한 뒤 `GEN:DEALS_LIST` 마커를 삽입한다. 그 전까지 마커 삽입 금지 (정보 손실).
+2. **cards**: 미니앱 cards-data는 슬림 서브셋(~204KB)이고 `cards.json`은 1.6MB 전체다. 슬림 규칙을 역공학해 `build.py`에 구현하기 전 `GEN:CARDS_DATA` 마커 삽입 금지 (미니앱 8배 비대화).
+3. 연회비/전월실적 미확인 값은 `null` 유지. 추정 금지 (validate.py가 타입·플레이스홀더 검사).
+
+## 2. 푸시 경로 (승인 카드 0회)
+
+| 작업 | 경로 | 금지 |
+|---|---|---|
+| 전부 (데이터·HTML·스크립트·workflow) | 로컬 git + gh CLI | GitHub 커넥터 쓰기 (매번 승인 카드) |
+| Secrets | Repo Settings → Secrets 직접 등록 | 코드·문서·커밋 평문 (validate.py C8 스캔) |
+
+- gh 토큰 스코프: `gist, read:org, repo, workflow` (2026-12-12 사용자 승인으로 workflow 추가).
+- **최소 권한 유지**: workflow 파일은 필요할 때만 수정하고, 수정 시 `sync_only=true` 디스패치로 즉시 검증한다.
+- 향후 조이기 (사용자 결정 사항): quiz-hotdeal 단일 레포 한정 Fine-grained PAT(Contents RW + Workflows RW, 90일 만료)로 교체하면 계정 전체 접근을 단일 레포로 축소할 수 있다. 현 토큰 폐기와 세트로만 의미 있음.
+
+## 3. 커밋 묶음 규칙
+
+| ID | 규칙 |
+|---|---|
+| B1 | 원본 JSON 변경 + 빌드된 HTML 변경은 **단일 커밋**. "sync mini-apps HTML" 류 수동 동기화 커밋 금지 |
+| B2 | 코드/인프라(`tools/*`, `web/*`, `scripts/*`, workflow)와 데이터 갱신은 커밋 분리 (롤백 격리) |
+| B3 | 핫딜 다건은 로컬에서 전건 수정 후 1회 빌드·검증·푸시 (피클 배포 폭주 방지) |
+| B4 | 메시지: `<type>(<scope>): <summary>` — `feat(deals):` `chore(trends):` `feat(cards):` `fix(tools):` `chore(ops):` |
+
+## 4. 푸시 전 검증 (자동)
+
+```bash
+git config core.hooksPath .githooks   # 최초 1회 활성화
+python3 tools/validate.py --scope all --check-idempotent   # 수동 실행도 가능
+```
+
+validate.py 검사: JSON 스키마(feed/trends/cards), C1 미니앱 자급자족, C2 방별 차이(title·해시),
+C4 경로, 마커 균형, FALLBACK_TRENDS 동기화(웹+2방), 정적 카드 카운트, C6 null 보존,
+C8 비밀 스캔, 빌드 멱등성. pre-push 훅이 실패 시 푸시를 차단한다.
+`scripts/trends/` 변경 시 trends 테스트 27종도 실행 (pytest 있을 때).
+
+## 5. 동시 작업 충돌 방지
+
+| 주체 | 쓰기 소유권 |
+|---|---|
+| PC 정각 full run | `trends.json`, `trends_history.json` + HTML trends 구역 (build.py 경유) |
+| Actions :15 fallback | 동일. freshness gate 45분: PC가 최신이면 수집 스킵, HTML 드리프트만 자가 복구 |
+| Muse | `feed.json`, `cards.json`, `web/*`, `tools/*`, workflow + 해당 HTML 구역 |
+| 피클 | 읽기 전용 감시 (5분, mini-apps 2종 변경 시 자동 배포) |
+
+- 작업 전: `git pull --rebase origin main`
+- HTML 충돌 시 수동 3-way 병합 금지: 원본 JSON 충돌만 해소 → HTML은 한쪽 선택 →
+  `python3 tools/build.py --sections trends` 재생성 → validate 통과 후 continue.
+- Actions push 충돌: 원격 trends.json이 바뀌었으면(PC 우선) 스킵, 비-trends 충돌이면
+  origin/main 기준 재빌드·재검증 후 최대 2회 재시도.
+- **중복 구현 방지**: 신규 스크립트 전 `git log -n 10` + `ls tools/ scripts/` 확인.
+  HTML 주입·빌드는 `tools/build.py` 단일 진입점에만 추가. 독립 주입 스크립트 신설 금지.
+  (`apply_static_trends_trends_tab.py`는 build.py 위임 shim으로만 유지)
+
+## 6. 롤백
+
+| 상황 | 절차 | 금지 |
+|---|---|---|
+| 직전 커밋 깨짐 | `git revert --no-edit <bad_sha>` → validate → push (피클 반영 ≤5분) | `git push --force` |
+| 원본 JSON만 복원 | `git checkout <good_sha> -- feed.json` → build → validate → 커밋·푸시 | HTML만 되돌리고 원본 방치 |
+| workflow 장애 | 직전 정상 커밋으로 workflow 복원 또는 Actions 탭에서 임시 Disable (PC 정각은 독립 작동) | 장애 cron 방치 |
+
+## 7. Actions 운영 규칙
+
+- concurrency `quiz-hotdeal-trends`, cancel-in-progress false (순차 대기).
+- 빈 커밋 방지: 대상 파일 무변경이면 커밋 없이 종료.
+- 실패 시: 푸시 미수행(원격 무손상) + Step Summary 기록. `ALERT_WEBHOOK_URL` secret
+  등록 시 웹훅 알림 자동 활성화 (현재 미등록).
+- 액션 버전은 최신 메이저 유지 (checkout v7, setup-python v7 — 2026-12-12 기준).
+  버전 업 후에는 `sync_only=true` 디스패치로 검증하고 나서 cron에 맡긴다.
+- 수동 검증: `gh workflow run trends-fallback.yml -f sync_only=true` (수집 없이 빌드·검증만),
+  강제 수집: `-f force=true`.

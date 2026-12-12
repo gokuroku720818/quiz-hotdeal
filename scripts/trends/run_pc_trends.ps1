@@ -37,9 +37,13 @@ if ($LASTEXITCODE -ne 0 -or $CurrentBranch -ne "main") {
     exit 1
 }
 
-# 3. 이전 실행 실패로 trends.json / trends_history.json만 dirty·staged 상태라면 자동 정리
-git reset HEAD -- trends.json trends_history.json 2>&1 | Out-Null
-git checkout -- trends.json trends_history.json 2>&1 | Out-Null
+# 3. 이전 실행 실패로 trends 산출물·생성 HTML만 dirty·staged 상태라면 자동 정리
+# (HTML 3종은 tools/build.py 생성물이라 버리고 재생성해도 안전하다)
+$GenPaths = @("trends.json", "trends_history.json", "index.html",
+              "mini-apps/toss-quiz-hotdeal/index.html",
+              "mini-apps/toss-quiz-hotdeal-3/index.html")
+git reset HEAD -- $GenPaths 2>&1 | Out-Null
+git checkout -- $GenPaths 2>&1 | Out-Null
 
 # 4. 원격 최신 상태 동기화 (trends 산출물 외 작업 중 파일이 없을 때)
 $FetchOut = git -c http.sslBackend=openssl fetch origin main 2>&1 | Out-String
@@ -69,21 +73,35 @@ if ($LASTEXITCODE -ne 0) {
 }
 Write-RunLog "Pipeline OK: $($PipeOut.Trim())"
 
-# 6. 변경 있을 때만 커밋·푸시
-git diff --quiet -- trends.json trends_history.json 2>&1 | Out-Null
+# 5b. trends.json 단일 원본으로 웹+미니앱 2종 정적 HTML 재생성·검증 (SSOT)
+# 실패하면 반쪽 상태로 푸시하지 않고 중단한다 (다음 :15 Actions가 복구).
+$BuildOut = python tools/build.py --sections trends 2>&1 | Out-String
+if ($LASTEXITCODE -ne 0) {
+    Write-RunLog "ERROR: build.py failed (code $LASTEXITCODE): $($BuildOut.Trim())"
+    exit $LASTEXITCODE
+}
+$ValOut = python tools/validate.py --scope trends --check-idempotent 2>&1 | Out-String
+if ($LASTEXITCODE -ne 0) {
+    Write-RunLog "ERROR: validate.py failed (code $LASTEXITCODE): $($ValOut.Trim())"
+    exit $LASTEXITCODE
+}
+Write-RunLog "Build+validate OK"
+
+# 6. 변경 있을 때만 커밋·푸시 (trends + 생성 HTML 한 묶음)
+git diff --quiet -- $GenPaths 2>&1 | Out-Null
 if ($LASTEXITCODE -eq 0) {
     Write-RunLog "No trends changes to commit."
     exit 0
 }
 
-git -c core.safecrlf=false add trends.json trends_history.json 2>&1 | Out-Null
+git -c core.safecrlf=false add $GenPaths 2>&1 | Out-Null
 if ($LASTEXITCODE -ne 0) {
     Write-RunLog "ERROR: git add failed"
     exit 1
 }
 
 $Stamp = Get-Date -Format "yyyy-MM-dd HH:mm"
-$CommitOut = git commit -m "chore(trends): update realtime top10 ($Stamp KST, pc)" 2>&1 | Out-String
+$CommitOut = git commit -m "chore(trends): update realtime top10 & sync HTML ($Stamp KST, pc)" 2>&1 | Out-String
 if ($LASTEXITCODE -ne 0) {
     Write-RunLog "ERROR: git commit failed: $($CommitOut.Trim())"
     exit 1
@@ -108,8 +126,20 @@ if ($LASTEXITCODE -ne 0) {
     Copy-Item -Path $TmpHist -Destination "trends_history.json" -Force
     Remove-Item -Force -ErrorAction SilentlyContinue $TmpTrends, $TmpHist
 
-    git -c core.safecrlf=false add trends.json trends_history.json 2>&1 | Out-Null
-    git commit -m "chore(trends): update realtime top10 ($Stamp KST, pc)" 2>&1 | Out-Null
+    # 최신 origin/main 기준으로 HTML 재생성·검증 후 재커밋
+    $BuildOut2 = python tools/build.py --sections trends 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) {
+        Write-RunLog "ERROR: retry build.py failed: $($BuildOut2.Trim())"
+        exit 1
+    }
+    $ValOut2 = python tools/validate.py --scope trends --check-idempotent 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) {
+        Write-RunLog "ERROR: retry validate.py failed: $($ValOut2.Trim())"
+        exit 1
+    }
+
+    git -c core.safecrlf=false add $GenPaths 2>&1 | Out-Null
+    git commit -m "chore(trends): update realtime top10 & sync HTML ($Stamp KST, pc)" 2>&1 | Out-Null
     if ($LASTEXITCODE -ne 0) {
         Write-RunLog "ERROR: retry commit failed"
         exit 1
