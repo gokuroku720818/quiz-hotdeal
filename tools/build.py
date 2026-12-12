@@ -337,7 +337,7 @@ def render_deal_card(deal: dict, *, spec: TargetSpec) -> str:
     price_label = r.get("price_label")
     if price_label:
         price_parts.append(
-            f'<span style="font-size:12px;font-weight:800;color:var(--red);align-self:center">{esc(price_label)}</span>',
+            f'<span class="deal-price-label">{esc(price_label)}</span>',
         )
     price_parts.append(f'<span class="deal-price">{price}</span>')
     if origin_price:

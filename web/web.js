@@ -528,6 +528,8 @@
 
     var priceRow = el("div", "deal-price-row");
     if (deal.discount) { priceRow.appendChild(el("span", "deal-discount", deal.discount)); }
+    var priceLabel = deal.render && deal.render.price_label;
+    if (priceLabel) { priceRow.appendChild(el("span", "deal-price-label", priceLabel)); }
     if (deal.price) { priceRow.appendChild(el("span", "deal-price", deal.price)); }
     if (deal.originPrice) { priceRow.appendChild(el("span", "deal-origin", deal.originPrice)); }
     card.appendChild(priceRow);

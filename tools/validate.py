@@ -208,6 +208,12 @@ def validate_feed_json(report: ValidationReport) -> dict | None:
                 report.fail(f"feed.json: hotdeals[{idx}] ({did}) render_static=True but partners_url invalid")
             # User rule 2026-12-12: every published hotdeal must carry price-history
             # gauge data (min/avg/max labels + render.gauge). gauge: null is banned.
+            # 2026-12-12: 와우가 라벨 누락 시 비와우 방문자에게 가격이 다르게 보임 -> 필수
+            if did.startswith("deal-") and not str((d.get("render") or {}).get("price_label") or "").strip():
+                report.fail(
+                    f"feed.json: hotdeals[{idx}] ({did}) render.price_label required "
+                    "(와우 회원가 등 가격 기준 라벨 필수)"
+                )
             gauge = (d.get("render") or {}).get("gauge") if isinstance(d.get("render"), dict) else None
             if not isinstance(gauge, dict):
                 report.fail(
