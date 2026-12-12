@@ -18,7 +18,11 @@
       · 카드: 기존 카드는 제자리에서 값만 갱신하고, 새 카드는 뒤에 덧붙인다. 덧붙인 뒤에는
         페이지의 검색 인덱스를 다시 만들게(window.__cdReindex) 해서 cards.json 의 697종 전체가
         검색창·카테고리·카드사 칩에 바로 걸린다. 카드사 칩은 이벤트 위임이라 새 카드에도 그대로 동작한다.
-   3) 홈 화면 추가(PWA) — manifest·service worker 는 저장소에 따로 있고, 여기서는
+   3) 파트너스 링크 클릭 집계 — 쿠팡 파트너스 링크(a[href*="link.coupang.com"]) 클릭을
+      이벤트 위임으로 잡아 sendBeacon(text/plain JSON, fallback fetch keepalive)으로
+      Render /api/quiz-analytics/click 에 {item_id, title, url}만 보낸다. 이동을 막지 않고
+      실패해도 조용히 버린다. ?real=1(실측 확인)에서는 세지 않는다.
+   4) 홈 화면 추가(PWA) — manifest·service worker 는 저장소에 따로 있고, 여기서는
       beforeinstallprompt 를 잡아 두었다가 '설치' 팝업을 띄우고, 지원하지 않는 브라우저
       (iOS Safari·PC 등)에는 단계별 안내 모달과 주소 복사 버튼을 보여 준다.
 
@@ -32,6 +36,7 @@
   var CARDS_URL = RAW_BASE + "cards.json";
   var ANALYTICS_PING = "https://ai-debate-room-us.onrender.com/api/quiz-analytics/ping";
   var ANALYTICS_STATS = "https://ai-debate-room-us.onrender.com/api/quiz-analytics/stats";
+  var ANALYTICS_CLICK = "https://ai-debate-room-us.onrender.com/api/quiz-analytics/click";
   var SID_KEY = "quiz_web_sid_v1";
   var PING_INTERVAL_MS = 60000;
   var SKIP_PREFIXES = ["card-", "notice-"];
@@ -272,6 +277,36 @@
     window.setInterval(function () { ping("beat"); }, PING_INTERVAL_MS);
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "visible") { ping("beat"); }
+    });
+  }
+
+  /* ── 1-1) 파트너스 링크 클릭 집계 ──────────────────────────────────── */
+  function initPartnerClickTracking() {
+    if (isRealMode()) { return; }
+    document.addEventListener("click", function (event) {
+      try {
+        var target = event.target;
+        var link = target && target.closest ? target.closest('a[href*="link.coupang.com"]') : null;
+        if (!link) { return; }
+        var url = String(link.href || "");
+        if (url.indexOf("https://link.coupang.com/a/") !== 0) { return; }
+        var card = link.closest ? link.closest("article.card") : null;
+        var itemId = card ? String(card.getAttribute("data-deal-id") || "") : "";
+        if (!itemId) { itemId = url.split("/").pop() || ""; }
+        var titleNode = card ? card.querySelector(".q-title") : null;
+        var title = titleNode ? String(titleNode.textContent || "").trim().slice(0, 120) : "";
+        var body = JSON.stringify({ item_id: itemId, title: title, url: url });
+        var sent = false;
+        if (navigator.sendBeacon) {
+          sent = navigator.sendBeacon(ANALYTICS_CLICK, new Blob([body], { type: "text/plain" }));
+        }
+        if (!sent && window.fetch) {
+          fetch(ANALYTICS_CLICK, {
+            method: "POST", mode: "cors", cache: "no-store", credentials: "omit",
+            keepalive: true, headers: { "Content-Type": "text/plain" }, body: body
+          }).catch(function () { /* 집계 실패는 이동에 영향 없음 */ });
+        }
+      } catch (e) { /* 집계는 절대 클릭을 막지 않는다 */ }
     });
   }
 
@@ -907,6 +942,7 @@
     });
 
     initLiveCounter();
+    initPartnerClickTracking();
     initInstall();
     registerServiceWorker();
     kickTrends();
