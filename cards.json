@@ -1,5 +1,5 @@
 {
- "batch": "14차분 (상세 보완 2차 진행 중)",
+ "batch": "14차분 (상세 보완 2차 반영, 최종 정리 진행 중)",
  "cards": [
   {
    "annual_fee": 15000,
@@ -158,7 +158,7 @@
    ],
    "issuer": "하나카드",
    "name": "JADE Classic",
-   "official_url": "https://www.hanacard.co.kr/OPI42000000D.web?title=STEP0&CD_PD_SEQ=18574&CARD_CDOE=14955",
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=17504",
    "prev_month_min": 500000,
    "prev_month_note": "바우처·라운지 기준 50만원(기본 1% 적립은 실적 조건 없음)",
    "source_url": "https://m.card-gorilla.com/contents/detail/4252",
@@ -278,11 +278,12 @@
    ],
    "issuer": "IBK기업은행",
    "name": "K-패스 (신용)",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=258&PDCD=0004&WHBN_VCD=***********&ALL_PDCD=12112580004",
    "prev_month_min": 200000,
    "source_url": "https://www.card-gorilla.com/contents/detail/4277",
    "type": "신용",
-   "status": "current"
+   "status": "current",
+   "annual_fee_note": "국내전용 2,000원 / 해외겸용 4,000원"
   },
   {
    "annual_fee": 7000,
@@ -743,7 +744,7 @@
     "온라인쇼핑 10%·패스트푸드/어학시험/서점/기차/고속·시외버스 5% 할인",
     "Basic 혜택은 전월실적 10만원 이상 시 제공"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=94334",
    "source_url": "https://www.card-gorilla.com/contents/detail/2108",
    "status": "current"
   },
@@ -880,8 +881,8 @@
    "issuer": "하나카드",
    "name": "CLUB SK 카드",
    "type": "신용",
-   "annual_fee": 5000,
-   "annual_fee_note": "VISA 기준, 브랜드별 상이(BC 10,000원 / MASTER 15,000원)",
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용/UPI 6,000원, Visa/Mastercard/Amex 7,000원, JCB 25,000원",
    "prev_month_min": 400000,
    "categories": [
     "주유",
@@ -892,9 +893,10 @@
     "SKT 요금 할인(월 최대 15,000원)",
     "스피드메이트 엔진오일 2만5천원 할인"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=1544",
    "source_url": "https://www.card-gorilla.com/contents/detail/3610",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "주요 혜택 전월 40만원 이상 구간. 비교공시 전월실적 없음 표기와 충돌."
   },
   {
    "card_id": "samsung-id-auto",
@@ -1062,8 +1064,8 @@
    "issuer": "IBK기업은행",
    "name": "IBK무민카드(신용)",
    "type": "신용",
-   "annual_fee": null,
-   "prev_month_min": null,
+   "annual_fee": 12000,
+   "prev_month_min": 500000,
    "categories": [
     "주유"
    ],
@@ -1072,7 +1074,9 @@
     "통합 할인한도 월 4만원"
    ],
    "official_url": null,
-   "source_url": "https://www.card-gorilla.com/contents/detail/3610"
+   "source_url": "https://www.card-gorilla.com/contents/detail/3610",
+   "annual_fee_note": "국내전용/UnionPay 10,000원 / Mastercard 12,000원",
+   "prev_month_note": "전월 50만원 이상, 통합할인한도 구간 50/70/100만원."
   },
   {
    "card_id": "bc-baroreward-plus",
@@ -1108,7 +1112,7 @@
     "주유 리터당 50/60원 할인(월 최대 1만원 할인)",
     "3개월 연속 사용 시 우대서비스 적용"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=8553",
    "source_url": "https://www.card-gorilla.com/contents/detail/3610",
    "annual_fee_note": "해외겸용 12,000원",
    "status": "current"
@@ -1145,7 +1149,7 @@
     "주유 리터당 150원 적립(월 최대 1만점 적립)",
     "주유+EV충전 통합 적립한도 적용"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=17769",
    "source_url": "https://www.card-gorilla.com/contents/detail/3610",
    "annual_fee_note": "국내외겸용 300,000원(국내전용 295,000원)",
    "status": "current"
@@ -1200,7 +1204,7 @@
     "전월실적 40만원 미만 시 간편결제 1% 기본할인",
     "월 최대 할인 62,000원(전월실적 120만원 구간)"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500106",
    "source_url": "https://benefitshub.co.kr/%ec%9a%b0%eb%a6%ac%ec%b9%b4%eb%93%9c-%ec%b9%b4%eb%93%9c%ec%9d%98%ec%a0%95%ec%84%9d2-%ed%8e%98%ec%9d%b4/",
    "status": "current"
   },
@@ -1223,7 +1227,7 @@
     "쇼핑 멤버십(쿠팡 와우·네이버플러스·컬리멤버스) 50% 할인(월 한도 5천원)",
     "월 최대 할인 65,000원(전월실적 200만원 구간, 쇼핑 40만원+멤버십 1만원 기준)"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104151",
    "source_url": "https://billgeelee.co.kr/spend-guide/woori-card-jeongseok2-shopper/",
    "status": "current"
   },
@@ -1273,7 +1277,7 @@
     "온라인 간편결제 건당 1,000원 할인",
     "해외 가맹점 1.5% 할인"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500045",
    "source_url": "https://benefitshub.co.kr/%ec%9a%b0%eb%a6%ac%ec%b9%b4%eb%93%9c-%ec%b9%b4%eb%93%9c%ec%9d%98%ec%a0%95%ec%84%9d2-%eb%a3%a8%ed%8b%b4-%ed%98%9c%ed%83%9d/",
    "status": "current"
   },
@@ -1299,7 +1303,7 @@
     "공항라운지 연 4회 무료(월 2회, 동반 1인 포함)",
     "공항 주차 1만원 할인(월 2회·연 8회)"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500102",
    "source_url": "https://www.card-gorilla.com/contents/detail/4370",
    "status": "current"
   },
@@ -1972,7 +1976,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "BLISS. 5 카드",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=286&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12112860001",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-BLISS-5-%EC%B9%B4%EB%93%9C-132",
    "type": "신용",
@@ -1996,7 +2000,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "BOC(福) 카드",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=352&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113520001",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-BOC%E7%A6%8F-%EC%B9%B4%EB%93%9C-170",
    "type": "신용",
@@ -2022,7 +2026,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "CEO카드",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=330&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113300001",
    "prev_month_min": 700000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-CEO%EC%B9%B4%EB%93%9C-1223",
    "type": "신용",
@@ -2042,7 +2046,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "Daily With 카드",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=328&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113280001",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-Daily-With-%EC%B9%B4%EB%93%9C-906",
    "type": "신용",
@@ -2090,11 +2094,11 @@
    ],
    "issuer": "IBK기업은행",
    "name": "I-나눔(동물,환경)",
-   "official_url": null,
-   "prev_month_min": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=338&PDCD=0006&WHBN_VCD=***********&ALL_PDCD=12113380006",
+   "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-I-%EB%82%98%EB%88%94%EB%8F%99%EB%AC%BC%ED%99%98%EA%B2%BD-171",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음",
+   "prev_month_note": "기본 0.5% 기부는 전월 실적조건 없음. LIVING/MEMBERSHIP 할인은 전월 50만원 이상.",
    "status": "current"
   },
   {
@@ -2112,11 +2116,11 @@
    ],
    "issuer": "IBK기업은행",
    "name": "I-나눔(아동,장애)",
-   "official_url": null,
-   "prev_month_min": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=338&PDCD=0005&WHBN_VCD=***********&ALL_PDCD=12113380005",
+   "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-I-%EB%82%98%EB%88%94%EC%95%84%EB%8F%99%EC%9E%A5%EC%95%A0-172",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음",
+   "prev_month_note": "기본 0.5% 기부는 전월 실적조건 없음. LIVING/MEMBERSHIP 할인은 전월 50만원 이상.",
    "status": "current"
   },
   {
@@ -2136,7 +2140,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "IBK I ALL",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=338&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113380001",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-IBK-I-ALL-49",
    "type": "신용",
@@ -2158,7 +2162,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "IBK I-Mileage(대한항공)",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=344&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113440001",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-IBK-I-Mileage%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5-1100",
    "type": "신용",
@@ -2182,7 +2186,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "IBK K-패스(신용)",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=258&PDCD=0004&WHBN_VCD=***********&ALL_PDCD=12112580004",
    "prev_month_min": 200000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-IBK-K-%ED%8C%A8%EC%8A%A4%EC%8B%A0%EC%9A%A9-12",
    "type": "신용",
@@ -2204,7 +2208,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "IBK KaPick",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=338&PDCD=0007&WHBN_VCD=***********&ALL_PDCD=12113380007",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-IBK-KaPick-143",
    "type": "신용",
@@ -2226,7 +2230,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "IBK 국민행복카드(신용)",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=293&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12112930001",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-IBK-%EA%B5%AD%EB%AF%BC%ED%96%89%EB%B3%B5%EC%B9%B4%EB%93%9C%EC%8B%A0%EC%9A%A9-1077",
    "type": "신용",
@@ -2252,7 +2256,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "IBK 일상의 기쁨카드",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=309&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113090001",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-IBK-%EC%9D%BC%EC%83%81%EC%9D%98-%EA%B8%B0%EC%81%A8%EC%B9%B4%EB%93%9C-10",
    "type": "신용",
@@ -2272,7 +2276,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "IBK 포인트 카드",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=347&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113470001",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-IBK-%ED%8F%AC%EC%9D%B8%ED%8A%B8-%EC%B9%B4%EB%93%9C-1103",
    "type": "신용",
@@ -2293,7 +2297,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "IBK 포인트3.8 토스 제휴카드",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=347&PDCD=0004&WHBN_VCD=***********&ALL_PDCD=12113470004",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-IBK-%ED%8F%AC%EC%9D%B8%ED%8A%B838-%ED%86%A0%EC%8A%A4-%EC%A0%9C%ED%9C%B4%EC%B9%B4%EB%93%9C-1105",
    "type": "신용",
@@ -2312,7 +2316,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "IBK 후불 하이패스 카드(개인)",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=247&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12112470001",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-IBK-%ED%9B%84%EB%B6%88-%ED%95%98%EC%9D%B4%ED%8C%A8%EC%8A%A4-%EC%B9%B4%EB%93%9C%EA%B0%9C%EC%9D%B8-1224",
    "type": "신용",
@@ -2332,7 +2336,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "IBK-Hybrid 카드",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=314&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113140001",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-IBK-Hybrid-%EC%B9%B4%EB%93%9C-892",
    "type": "신용",
@@ -2357,7 +2361,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "IBK나라사랑카드",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=296&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12112960001",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-IBK%EB%82%98%EB%9D%BC%EC%82%AC%EB%9E%91%EC%B9%B4%EB%93%9C-1490",
    "type": "신용",
@@ -2377,7 +2381,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "IBK포인트(신용)",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=347&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113470001",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-IBK%ED%8F%AC%EC%9D%B8%ED%8A%B8%EC%8B%A0%EC%9A%A9-1492",
    "type": "신용",
@@ -2395,7 +2399,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "대한항공 SKYPASS 카드",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=200&PDCD=0240&WHBN_VCD=***********&ALL_PDCD=12112000240",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5-SKYPASS-%EC%B9%B4%EB%93%9C-1225",
    "type": "신용",
@@ -2415,7 +2419,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "모바일전용 일년의 설렘",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=310&PDCD=0120&WHBN_VCD=***********&ALL_PDCD=12113100120",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-%EB%AA%A8%EB%B0%94%EC%9D%BC%EC%A0%84%EC%9A%A9-%EC%9D%BC%EB%85%84%EC%9D%98-%EC%84%A4%EB%A0%98-1226",
    "type": "신용",
@@ -2442,7 +2446,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "용인시민카드(신용)",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=300&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113000001",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-%EC%9A%A9%EC%9D%B8%EC%8B%9C%EB%AF%BC%EC%B9%B4%EB%93%9C%EC%8B%A0%EC%9A%A9-433",
    "type": "신용",
@@ -2494,7 +2498,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "참! 좋은 kt wiz 카드",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=273&PDCD=0297&WHBN_VCD=***********&ALL_PDCD=12112730297",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-%EC%B0%B8-%EC%A2%8B%EC%9D%80-kt-wiz-%EC%B9%B4%EB%93%9C-17",
    "type": "신용",
@@ -2517,11 +2521,11 @@
    ],
    "issuer": "IBK기업은행",
    "name": "참! 좋은 kt wiz 카드(신용)",
-   "official_url": null,
-   "prev_month_min": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=273&PDCD=0297&WHBN_VCD=***********&ALL_PDCD=12112730297",
+   "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-%EC%B0%B8-%EC%A2%8B%EC%9D%80-kt-wiz-%EC%B9%B4%EB%93%9C%EC%8B%A0%EC%9A%A9-435",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음",
+   "prev_month_note": "주유·마트 등 주요 할인은 전월 30만원 이상. 기본 TOP포인트 0.2%는 실적 무관 구간 있음.",
    "status": "current"
   },
   {
@@ -2561,7 +2565,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "한국감정평가사협회 THE HIGHNESS",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=348&PDCD=0006&WHBN_VCD=***********&ALL_PDCD=12113480006",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-%ED%95%9C%EA%B5%AD%EA%B0%90%EC%A0%95%ED%8F%89%EA%B0%80%EC%82%AC%ED%98%91%ED%9A%8C-THE-HIGHNESS-1228",
    "type": "신용",
@@ -2586,7 +2590,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "한국감정평가사협회 THE VALUE",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=348&PDCD=0005&WHBN_VCD=***********&ALL_PDCD=12113480005",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/IBK%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-%ED%95%9C%EA%B5%AD%EA%B0%90%EC%A0%95%ED%8F%89%EA%B0%80%EC%82%AC%ED%98%91%ED%9A%8C-THE-VALUE-1229",
    "type": "신용",
@@ -10778,7 +10782,7 @@
    ],
    "issuer": "우리카드",
    "name": "ALL 우리카드 Infinite",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103187",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-ALL-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-Infinite-1150",
    "type": "신용",
@@ -10798,7 +10802,7 @@
    ],
    "issuer": "우리카드",
    "name": "ALL 우리카드 Premium",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103188",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-ALL-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-Premium-1359",
    "type": "신용",
@@ -10823,7 +10827,7 @@
    ],
    "issuer": "우리카드",
    "name": "D4카드의정석 II",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103305",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-D4%EC%B9%B4%EB%93%9C%EC%9D%98%EC%A0%95%EC%84%9D-II-53",
    "type": "신용",
@@ -10844,10 +10848,10 @@
    "issuer": "우리카드",
    "name": "DA카드의정석Ⅱ",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-DA%EC%B9%B4%EB%93%9C%EC%9D%98%EC%A0%95%EC%84%9D%E2%85%A1-939",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음",
+   "prev_month_note": "기본 0.8% 청구할인은 전월 이용금액·한도 제한 없음(비교공시). 생활업종 추가·라운지는 별도 조건.",
    "status": "current"
   },
   {
@@ -10866,7 +10870,7 @@
    ],
    "issuer": "우리카드",
    "name": "GS칼텍스 화물복지카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=100930",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-GS%EC%B9%BC%ED%85%8D%EC%8A%A4-%ED%99%94%EB%AC%BC%EB%B3%B5%EC%A7%80%EC%B9%B4%EB%93%9C-1625",
    "type": "신용",
@@ -10909,7 +10913,7 @@
    ],
    "issuer": "우리카드",
    "name": "KREAM Platinum 우리카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104156",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-KREAM-Platinum-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-1361",
    "type": "신용",
@@ -10928,7 +10932,7 @@
    ],
    "issuer": "우리카드",
    "name": "KREAM 우리카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102098",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-KREAM-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-1149",
    "type": "신용",
@@ -10947,7 +10951,7 @@
    ],
    "issuer": "우리카드",
    "name": "KT 36 Plus 우리카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104168",
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-KT-36-Plus-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-1658",
    "type": "신용",
@@ -10991,7 +10995,7 @@
    ],
    "issuer": "우리카드",
    "name": "KT Plus 우리카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103750",
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-KT-Plus-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-1362",
    "type": "신용",
@@ -11010,7 +11014,7 @@
    ],
    "issuer": "우리카드",
    "name": "LG전자 우리카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102535",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-LG%EC%A0%84%EC%9E%90-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-1118",
    "type": "신용",
@@ -11053,7 +11057,7 @@
    ],
    "issuer": "우리카드",
    "name": "SK LPG 화물복지카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103757",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-SK-LPG-%ED%99%94%EB%AC%BC%EB%B3%B5%EC%A7%80%EC%B9%B4%EB%93%9C-1364",
    "type": "신용",
@@ -11078,7 +11082,7 @@
    ],
    "issuer": "우리카드",
    "name": "SK 주유 400 우리카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104167",
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-SK-%EC%A3%BC%EC%9C%A0-400-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-366",
    "type": "신용",
@@ -11096,7 +11100,7 @@
    ],
    "issuer": "우리카드",
    "name": "SK인텔릭스 우리카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102859",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-SK%EC%9D%B8%ED%85%94%EB%A6%AD%EC%8A%A4-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-367",
    "type": "신용",
@@ -11120,7 +11124,7 @@
    ],
    "issuer": "우리카드",
    "name": "the OPUS silver",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103500",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-the-OPUS-silver-157",
    "type": "신용",
@@ -11142,7 +11146,7 @@
    ],
    "issuer": "우리카드",
    "name": "TWO CHAIRS W",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103726",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-TWO-CHAIRS-W-1365",
    "type": "신용",
@@ -11163,7 +11167,7 @@
    ],
    "issuer": "우리카드",
    "name": "T라이트 우리카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103749",
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-T%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-1366",
    "type": "신용",
@@ -11182,7 +11186,7 @@
    ],
    "issuer": "우리카드",
    "name": "U+ X 우리카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103751",
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-U-X-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-1367",
    "type": "신용",
@@ -11208,11 +11212,11 @@
    ],
    "issuer": "우리카드",
    "name": "갤러리아 Platinum 우리카드",
-   "official_url": null,
-   "prev_month_min": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103483",
+   "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EA%B0%A4%EB%9F%AC%EB%A6%AC%EC%95%84-Platinum-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-368",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음",
+   "prev_month_note": "공식 상세 최소 실적 구간 50만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요).",
    "status": "current"
   },
   {
@@ -11235,11 +11239,11 @@
    ],
    "issuer": "우리카드",
    "name": "국민연금증 우리카드",
-   "official_url": null,
-   "prev_month_min": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104140",
+   "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EC%A6%9D-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-369",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요).",
    "status": "current"
   },
   {
@@ -11261,7 +11265,7 @@
    ],
    "issuer": "우리카드",
    "name": "국민행복카드 S2(신용)",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=100860",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EA%B5%AD%EB%AF%BC%ED%96%89%EB%B3%B5%EC%B9%B4%EB%93%9C-S2%EC%8B%A0%EC%9A%A9-104",
    "type": "신용",
@@ -11286,7 +11290,7 @@
    ],
    "issuer": "우리카드",
    "name": "그린카드 (서울형)",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=204288",
    "prev_month_min": 200000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EA%B7%B8%EB%A6%B0%EC%B9%B4%EB%93%9C-%EC%84%9C%EC%9A%B8%ED%98%95-370",
    "type": "신용",
@@ -11327,7 +11331,7 @@
    ],
    "issuer": "우리카드",
    "name": "바디프랜드 우리카드 Ⅱ",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102858",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EB%B0%94%EB%94%94%ED%94%84%EB%9E%9C%EB%93%9C-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%E2%85%A1-1599",
    "type": "신용",
@@ -11348,10 +11352,10 @@
    "issuer": "우리카드",
    "name": "사원증 카드의정석 EVERY1 POINT",
    "official_url": null,
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EC%82%AC%EC%9B%90%EC%A6%9D-%EC%B9%B4%EB%93%9C%EC%9D%98%EC%A0%95%EC%84%9D-EVERY1-POINT-1627",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음",
+   "prev_month_note": "국내외 1% 기본 적립은 실적 조건 없음으로 판단(비교공시 혜택 구조). 온라인 간편결제 추가 적립은 전월 40만원 이상.",
    "status": "current"
   },
   {
@@ -11366,7 +11370,7 @@
    ],
    "issuer": "우리카드",
    "name": "삼성AI구독 우리카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104123",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EC%82%BC%EC%84%B1AI%EA%B5%AC%EB%8F%85-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-371",
    "type": "신용",
@@ -11384,7 +11388,7 @@
    ],
    "issuer": "우리카드",
    "name": "세라젬 구독 우리카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104147",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EC%84%B8%EB%9D%BC%EC%A0%AC-%EA%B5%AC%EB%8F%85-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-1368",
    "type": "신용",
@@ -11426,7 +11430,7 @@
    ],
    "issuer": "우리카드",
    "name": "예다함 우리카드+",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103728",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EC%98%88%EB%8B%A4%ED%95%A8-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-372",
    "type": "신용",
@@ -11467,11 +11471,11 @@
    ],
    "issuer": "우리카드",
    "name": "우리화물차유류구매카드(개인신용)",
-   "official_url": null,
-   "prev_month_min": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103443",
+   "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EC%9A%B0%EB%A6%AC%ED%99%94%EB%AC%BC%EC%B0%A8%EC%9C%A0%EB%A5%98%EA%B5%AC%EB%A7%A4%EC%B9%B4%EB%93%9C%EA%B0%9C%EC%9D%B8%EC%8B%A0%EC%9A%A9-680",
    "type": "신용",
-   "prev_month_note": "혜택별 실적 조건 있음",
+   "prev_month_note": "S-OIL·HD현대오일뱅크 현장할인 및 알뜰주유소 기본할인은 전월 이용실적·한도 제한 없음. 청구할인 구간은 전월 30만원 이상부터.",
    "status": "current"
   },
   {
@@ -11491,7 +11495,7 @@
    ],
    "issuer": "우리카드",
    "name": "웅진프리드라이프 우리카드+",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103458",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EC%9B%85%EC%A7%84%ED%94%84%EB%A6%AC%EB%93%9C%EB%9D%BC%EC%9D%B4%ED%94%84-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-373",
    "type": "신용",
@@ -11510,7 +11514,7 @@
    ],
    "issuer": "우리카드",
    "name": "청호나이스 우리카드Ⅱ",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103725",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EC%B2%AD%ED%98%B8%EB%82%98%EC%9D%B4%EC%8A%A4-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C%E2%85%A1-1647",
    "type": "신용",
@@ -11553,7 +11557,7 @@
    ],
    "issuer": "우리카드",
    "name": "카드의정석 EVERY MILE SKYPASS",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102488",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EC%B9%B4%EB%93%9C%EC%9D%98%EC%A0%95%EC%84%9D-EVERY-MILE-SKYPASS-927",
    "type": "신용",
@@ -11601,7 +11605,7 @@
    ],
    "issuer": "우리카드",
    "name": "카드의정석 I&U+",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102717",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EC%B9%B4%EB%93%9C%EC%9D%98%EC%A0%95%EC%84%9D-IU-949",
    "type": "신용",
@@ -11627,7 +11631,7 @@
    ],
    "issuer": "우리카드",
    "name": "카드의정석 TEN",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103686",
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EC%B9%B4%EB%93%9C%EC%9D%98%EC%A0%95%EC%84%9D-TEN-1110",
    "type": "신용",
@@ -11699,7 +11703,7 @@
    ],
    "issuer": "우리카드",
    "name": "카드의정석 화물복지카드+",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102862",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EC%B9%B4%EB%93%9C%EC%9D%98%EC%A0%95%EC%84%9D-%ED%99%94%EB%AC%BC%EB%B3%B5%EC%A7%80%EC%B9%B4%EB%93%9C-150",
    "type": "신용",
@@ -11758,7 +11762,7 @@
    ],
    "issuer": "우리카드",
    "name": "카드의정석2",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102997",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EC%B9%B4%EB%93%9C%EC%9D%98%EC%A0%95%EC%84%9D2-1113",
    "type": "신용",
@@ -11782,7 +11786,7 @@
    ],
    "issuer": "우리카드",
    "name": "카드의정석2 SHOPPING+",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102492",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EC%B9%B4%EB%93%9C%EC%9D%98%EC%A0%95%EC%84%9D2-SHOPPING-948",
    "type": "신용",
@@ -11839,7 +11843,7 @@
    ],
    "issuer": "우리카드",
    "name": "쿠쿠 우리카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102857",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%EC%BF%A0%EC%BF%A0-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-1133",
    "type": "신용",
@@ -11858,7 +11862,7 @@
    ],
    "issuer": "우리카드",
    "name": "트래블월렛 우리카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102722",
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%ED%8A%B8%EB%9E%98%EB%B8%94%EC%9B%94%EB%A0%9B-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-1091",
    "type": "신용",
@@ -11877,7 +11881,7 @@
    ],
    "issuer": "우리카드",
    "name": "하이마트 우리카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102734",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-1372",
    "type": "신용",
@@ -11895,7 +11899,7 @@
    ],
    "issuer": "우리카드",
    "name": "현대렌탈서비스 우리카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103263",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-%ED%98%84%EB%8C%80%EB%A0%8C%ED%83%88%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%9A%B0%EB%A6%AC%EC%B9%B4%EB%93%9C-1373",
    "type": "신용",
@@ -11921,7 +11925,7 @@
    ],
    "issuer": "하나카드",
    "name": "# MY WAY",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19109",
    "prev_month_min": 200000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-MY-WAY-137",
    "type": "신용",
@@ -11953,7 +11957,7 @@
    ],
    "issuer": "하나카드",
    "name": "#tag1카드 Orange",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=8551",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-tag1%EC%B9%B4%EB%93%9C-Orange-44",
    "type": "신용",
@@ -11980,7 +11984,7 @@
    ],
    "issuer": "하나카드",
    "name": "1Q Special+",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=7968",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-1Q-Special-1011",
    "type": "신용",
@@ -11998,7 +12002,7 @@
    ],
    "issuer": "하나카드",
    "name": "BS렌탈(비에스렌탈) 플러스 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=11810",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-BS%EB%A0%8C%ED%83%88%EB%B9%84%EC%97%90%EC%8A%A4%EB%A0%8C%ED%83%88-%ED%94%8C%EB%9F%AC%EC%8A%A4-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-1007",
    "type": "신용",
@@ -12023,7 +12027,7 @@
    ],
    "issuer": "하나카드",
    "name": "Club Leaders 10",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=16909",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-Club-Leaders-10-159",
    "type": "신용",
@@ -12047,7 +12051,7 @@
    ],
    "issuer": "하나카드",
    "name": "Club Leaders 15",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=16911",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-Club-Leaders-15-160",
    "type": "신용",
@@ -12070,7 +12074,7 @@
    ],
    "issuer": "하나카드",
    "name": "Club Leaders 3",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=16763",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-Club-Leaders-3-1183",
    "type": "신용",
@@ -12096,7 +12100,7 @@
    ],
    "issuer": "하나카드",
    "name": "Club Leaders 5",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=16761",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-Club-Leaders-5-161",
    "type": "신용",
@@ -12121,7 +12125,7 @@
    ],
    "issuer": "하나카드",
    "name": "Club Leaders 8",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=16759",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-Club-Leaders-8-162",
    "type": "신용",
@@ -12143,7 +12147,7 @@
    ],
    "issuer": "하나카드",
    "name": "CLUB Primus Skypass 카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=12258",
    "prev_month_min": null,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-CLUB-Primus-Skypass-%EC%B9%B4%EB%93%9C-1694",
    "type": "신용",
@@ -12151,8 +12155,8 @@
    "status": "current"
   },
   {
-   "annual_fee": 6000,
-   "annual_fee_note": "국내전용 6,000원",
+   "annual_fee": 7000,
+   "annual_fee_note": "국내전용/UPI 6,000원, Visa/Mastercard/Amex 7,000원, JCB 25,000원",
    "benefits": [
     "SK텔레콤 이동통신 요금 할인",
     "주유/충전 — SK 주유소/충전소 주유 할인",
@@ -12172,7 +12176,7 @@
    ],
    "issuer": "하나카드",
    "name": "CLUB SK 카드(클럽SK)",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=1544",
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EB%82%98-%ED%81%B4%EB%9F%BDSK%EC%B9%B4%EB%93%9CCLUB-SK-2",
    "type": "신용",
@@ -12194,7 +12198,7 @@
    ],
    "issuer": "하나카드",
    "name": "CLUB1카드 200(스카이패스)",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=759",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-CLUB1%EC%B9%B4%EB%93%9C-200%EC%8A%A4%EC%B9%B4%EC%9D%B4%ED%8C%A8%EC%8A%A4-1703",
    "type": "신용",
@@ -12238,7 +12242,7 @@
    ],
    "issuer": "하나카드",
    "name": "JADE First",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=17770",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-JADE-First-1184",
    "type": "신용",
@@ -12261,7 +12265,7 @@
    ],
    "issuer": "하나카드",
    "name": "JADE First Centum",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=17771",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-JADE-First-Centum-1185",
    "type": "신용",
@@ -12282,7 +12286,7 @@
    ],
    "issuer": "하나카드",
    "name": "K-패스 하나 신용카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=17016",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-K-%ED%8C%A8%EC%8A%A4-%ED%95%98%EB%82%98-%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C-1160",
    "type": "신용",
@@ -12301,7 +12305,7 @@
    ],
    "issuer": "하나카드",
    "name": "LG전자 플러스 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=16956",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-LG%EC%A0%84%EC%9E%90-%ED%94%8C%EB%9F%AC%EC%8A%A4-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-1095",
    "type": "신용",
@@ -12322,7 +12326,7 @@
    ],
    "issuer": "하나카드",
    "name": "Mile 1.6 대한항공",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=8317",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-Mile-16-%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5-797",
    "type": "신용",
@@ -12342,7 +12346,7 @@
    ],
    "issuer": "하나카드",
    "name": "My Trip SKYPASS 카드 My Flight",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=9911",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-My-Trip-SKYPASS-%EC%B9%B4%EB%93%9C-My-Flight-901",
    "type": "신용",
@@ -12363,7 +12367,7 @@
    ],
    "issuer": "하나카드",
    "name": "NEW 렌탈 플러스 카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=14966",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-NEW-%EB%A0%8C%ED%83%88-%ED%94%8C%EB%9F%AC%EC%8A%A4-%EC%B9%B4%EB%93%9C-1718",
    "type": "신용",
@@ -12388,7 +12392,7 @@
    ],
    "issuer": "하나카드",
    "name": "국민연금증 연금하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=16728",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EC%A6%9D-%EC%97%B0%EA%B8%88%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-163",
    "type": "신용",
@@ -12408,7 +12412,7 @@
    ],
    "issuer": "하나카드",
    "name": "국민행복카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=12792",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EA%B5%AD%EB%AF%BC%ED%96%89%EB%B3%B5%EC%B9%B4%EB%93%9C-1016",
    "type": "신용",
@@ -12430,7 +12434,7 @@
    ],
    "issuer": "하나카드",
    "name": "뇌새김 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=8000",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EB%87%8C%EC%83%88%EA%B9%80-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-164",
    "type": "신용",
@@ -12472,7 +12476,7 @@
    ],
    "issuer": "하나카드",
    "name": "대명아임레디 플러스 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=15349",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EB%8C%80%EB%AA%85%EC%95%84%EC%9E%84%EB%A0%88%EB%94%94-%ED%94%8C%EB%9F%AC%EC%8A%A4-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-1187",
    "type": "신용",
@@ -12493,7 +12497,7 @@
    ],
    "issuer": "하나카드",
    "name": "로마드 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=14783",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EB%A1%9C%EB%A7%88%EB%93%9C-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-1188",
    "type": "신용",
@@ -12511,7 +12515,7 @@
    ],
    "issuer": "하나카드",
    "name": "마이 코웨이 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=17403",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EB%A7%88%EC%9D%B4-%EC%BD%94%EC%9B%A8%EC%9D%B4-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-1153",
    "type": "신용",
@@ -12535,7 +12539,7 @@
    ],
    "issuer": "하나카드",
    "name": "모두의 신세계 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=13836",
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EB%AA%A8%EB%91%90%EC%9D%98-%EC%8B%A0%EC%84%B8%EA%B3%84-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-116",
    "type": "신용",
@@ -12559,7 +12563,7 @@
    ],
    "issuer": "하나카드",
    "name": "밀리언달러 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=14409",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EB%B0%80%EB%A6%AC%EC%96%B8%EB%8B%AC%EB%9F%AC-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-165",
    "type": "신용",
@@ -12581,7 +12585,7 @@
    ],
    "issuer": "하나카드",
    "name": "바디프랜드 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=5865",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EB%B0%94%EB%94%94%ED%94%84%EB%9E%9C%EB%93%9C-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-1008",
    "type": "신용",
@@ -12623,7 +12627,7 @@
    ],
    "issuer": "하나카드",
    "name": "삼성 AI 구독 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=18068",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EC%82%BC%EC%84%B1-AI-%EA%B5%AC%EB%8F%85-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-1189",
    "type": "신용",
@@ -12643,7 +12647,7 @@
    ],
    "issuer": "하나카드",
    "name": "스피킹맥스 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=12557",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EC%8A%A4%ED%94%BC%ED%82%B9%EB%A7%A5%EC%8A%A4-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-1190",
    "type": "신용",
@@ -12665,7 +12669,7 @@
    ],
    "issuer": "하나카드",
    "name": "애터미 Any PLUS 카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=11584",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EC%95%A0%ED%84%B0%EB%AF%B8-Any-PLUS-%EC%B9%B4%EB%93%9C-1032",
    "type": "신용",
@@ -12686,7 +12690,7 @@
    ],
    "issuer": "하나카드",
    "name": "에너지 더블 카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=16772",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EC%97%90%EB%84%88%EC%A7%80-%EB%8D%94%EB%B8%94-%EC%B9%B4%EB%93%9C-1191",
    "type": "신용",
@@ -12711,7 +12715,7 @@
    ],
    "issuer": "하나카드",
    "name": "원더 K리그 축덕 카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=17582",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EC%9B%90%EB%8D%94-K%EB%A6%AC%EA%B7%B8-%EC%B6%95%EB%8D%95-%EC%B9%B4%EB%93%9C-1192",
    "type": "신용",
@@ -12738,7 +12742,7 @@
    ],
    "issuer": "하나카드",
    "name": "원더카드 2.0 LIVING",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=15863",
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EC%9B%90%EB%8D%94%EC%B9%B4%EB%93%9C-20-LIVING-1121",
    "type": "신용",
@@ -12758,7 +12762,7 @@
    ],
    "issuer": "하나카드",
    "name": "원더카드 2.0 FREE",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=15859",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EC%9B%90%EB%8D%94%EC%B9%B4%EB%93%9C-20-FREE-1165",
    "type": "신용",
@@ -12785,7 +12789,7 @@
    ],
    "issuer": "하나카드",
    "name": "원더카드 2.0 T",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=15865",
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EC%9B%90%EB%8D%94%EC%B9%B4%EB%93%9C-20-T-1166",
    "type": "신용",
@@ -12812,7 +12816,7 @@
    ],
    "issuer": "하나카드",
    "name": "원더카드2.0 DAILY",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=15857",
    "prev_month_min": 400000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EC%9B%90%EB%8D%94%EC%B9%B4%EB%93%9C20-DAILY-166",
    "type": "신용",
@@ -12836,7 +12840,7 @@
    ],
    "issuer": "하나카드",
    "name": "원더카드2.0 FREE+",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=16947",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EC%9B%90%EB%8D%94%EC%B9%B4%EB%93%9C20-FREE-1115",
    "type": "신용",
@@ -12862,7 +12866,7 @@
    ],
    "issuer": "하나카드",
    "name": "원더카드2.0 HAPPY",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=15861",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EC%9B%90%EB%8D%94%EC%B9%B4%EB%93%9C20-HAPPY-1193",
    "type": "신용",
@@ -12884,7 +12888,7 @@
    ],
    "issuer": "하나카드",
    "name": "웰릭스렌탈 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=11808",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EC%9B%B0%EB%A6%AD%EC%8A%A4%EB%A0%8C%ED%83%88-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-998",
    "type": "신용",
@@ -12905,7 +12909,7 @@
    ],
    "issuer": "하나카드",
    "name": "청호나이스 플러스 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=5863",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EC%B2%AD%ED%98%B8%EB%82%98%EC%9D%B4%EC%8A%A4-%ED%94%8C%EB%9F%AC%EC%8A%A4-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-1086",
    "type": "신용",
@@ -12947,7 +12951,7 @@
    ],
    "issuer": "하나카드",
    "name": "쿠쿠 프리멤버쉽 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=5866",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%EC%BF%A0%EC%BF%A0-%ED%94%84%EB%A6%AC%EB%A9%A4%EB%B2%84%EC%89%BD-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-999",
    "type": "신용",
@@ -12965,7 +12969,7 @@
    ],
    "issuer": "하나카드",
    "name": "토스뱅크 하나카드 Day",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=18669",
    "prev_month_min": 500000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%86%A0%EC%8A%A4%EB%B1%85%ED%81%AC-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-Day-1194",
    "type": "신용",
@@ -12984,7 +12988,7 @@
    ],
    "issuer": "하나카드",
    "name": "트래블로그 신용카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=16787",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%8A%B8%EB%9E%98%EB%B8%94%EB%A1%9C%EA%B7%B8-%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C-928",
    "type": "신용",
@@ -13074,7 +13078,7 @@
    ],
    "issuer": "하나카드",
    "name": "하나 더 넥스트 멤버스",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=18394",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EB%82%98-%EB%8D%94-%EB%84%A5%EC%8A%A4%ED%8A%B8-%EB%A9%A4%EB%B2%84%EC%8A%A4-167",
    "type": "신용",
@@ -13101,7 +13105,7 @@
    ],
    "issuer": "하나카드",
    "name": "하나 더 소호 카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=18409",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EB%82%98-%EB%8D%94-%EC%86%8C%ED%98%B8-%EC%B9%B4%EB%93%9C-1196",
    "type": "신용",
@@ -13124,7 +13128,7 @@
    ],
    "issuer": "하나카드",
    "name": "하나 소상공인 특례 햇살론카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=18680",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EB%82%98-%EC%86%8C%EC%83%81%EA%B3%B5%EC%9D%B8-%ED%8A%B9%EB%A1%80-%ED%96%87%EC%82%B4%EB%A1%A0%EC%B9%B4%EB%93%9C-1735",
    "type": "신용",
@@ -13144,7 +13148,7 @@
    ],
    "issuer": "하나카드",
    "name": "하나 스카이패스 아멕스 플래티늄 카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=13912",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EB%82%98-%EC%8A%A4%EC%B9%B4%EC%9D%B4%ED%8C%A8%EC%8A%A4-%EC%95%84%EB%A9%95%EC%8A%A4-%ED%94%8C%EB%9E%98%ED%8B%B0%EB%8A%84-%EC%B9%B4%EB%93%9C-914",
    "type": "신용",
@@ -13168,7 +13172,7 @@
    ],
    "issuer": "하나카드",
    "name": "하나골드클럽멤버스Ⅱ",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=17111",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EB%82%98%EA%B3%A8%EB%93%9C%ED%81%B4%EB%9F%BD%EB%A9%A4%EB%B2%84%EC%8A%A4%E2%85%A1-1197",
    "type": "신용",
@@ -13194,7 +13198,7 @@
    ],
    "issuer": "하나카드",
    "name": "하나로마트 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=7867",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-1198",
    "type": "신용",
@@ -13217,7 +13221,7 @@
    ],
    "issuer": "하나카드",
    "name": "하나멤버스 1Q 카드 Special Auto(원큐 스페셜 오토)",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=11746",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EB%82%98%EB%A9%A4%EB%B2%84%EC%8A%A4-1Q-%EC%B9%B4%EB%93%9C-Special-Auto%EC%9B%90%ED%81%90-%EC%8A%A4%ED%8E%98%EC%85%9C-%EC%98%A4%ED%86%A0-1050",
    "type": "신용",
@@ -13238,7 +13242,7 @@
    ],
    "issuer": "하나카드",
    "name": "하나멤버스 1Q(원큐) 카드 ALL in",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=4984",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EB%82%98%EB%A9%A4%EB%B2%84%EC%8A%A4-1Q%EC%9B%90%ED%81%90-%EC%B9%B4%EB%93%9C-ALL-in-1039",
    "type": "신용",
@@ -13264,7 +13268,7 @@
    ],
    "issuer": "하나카드",
    "name": "하나멤버스 1Q(원큐) 카드 Business",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=5229",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EB%82%98%EB%A9%A4%EB%B2%84%EC%8A%A4-1Q%EC%9B%90%ED%81%90-%EC%B9%B4%EB%93%9C-Business-1021",
    "type": "신용",
@@ -13292,7 +13296,7 @@
    ],
    "issuer": "하나카드",
    "name": "하나멤버스 1Q(원큐) 카드 Special",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=4986",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EB%82%98%EB%A9%A4%EB%B2%84%EC%8A%A4-1Q%EC%9B%90%ED%81%90-%EC%B9%B4%EB%93%9C-Special-1054",
    "type": "신용",
@@ -13311,7 +13315,7 @@
    ],
    "issuer": "하나카드",
    "name": "하나원큐카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=12942",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EB%82%98%EC%9B%90%ED%81%90%EC%B9%B4%EB%93%9C-1072",
    "type": "신용",
@@ -13338,7 +13342,7 @@
    ],
    "issuer": "하나카드",
    "name": "하나증권 캐시백 투자 카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=16936",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EB%82%98%EC%A6%9D%EA%B6%8C-%EC%BA%90%EC%8B%9C%EB%B0%B1-%ED%88%AC%EC%9E%90-%EC%B9%B4%EB%93%9C-1199",
    "type": "신용",
@@ -13357,7 +13361,7 @@
    ],
    "issuer": "하나카드",
    "name": "하이마트 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=18463",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-1200",
    "type": "신용",
@@ -13376,7 +13380,7 @@
    ],
    "issuer": "하나카드",
    "name": "햇살론 카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=14246",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%96%87%EC%82%B4%EB%A1%A0-%EC%B9%B4%EB%93%9C-1713",
    "type": "신용",
@@ -13395,7 +13399,7 @@
    ],
    "issuer": "하나카드",
    "name": "현대렌탈서비스 하나카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=12395",
    "prev_month_min": 300000,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%98%84%EB%8C%80%EB%A0%8C%ED%83%88%EC%84%9C%EB%B9%84%EC%8A%A4-%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-1201",
    "type": "신용",
@@ -13414,7 +13418,7 @@
    ],
    "issuer": "하나카드",
    "name": "후불하이패스 카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=3154",
    "prev_month_min": 0,
    "source_url": "https://card.tickettime.co.kr/card/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C-%ED%9B%84%EB%B6%88%ED%95%98%EC%9D%B4%ED%8C%A8%EC%8A%A4-%EC%B9%B4%EB%93%9C-1202",
    "type": "신용",
@@ -15159,7 +15163,7 @@
    ],
    "issuer": "하나카드",
    "name": "국민행복 체크카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=11607",
    "prev_month_min": 250000,
    "source_url": "https://visualbank.io/cards/hana/kookmin-happy-check/",
    "type": "체크",
@@ -15178,7 +15182,7 @@
    ],
    "issuer": "하나카드",
    "name": "하나카드 트래블로그 체크카드",
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=15414",
    "prev_month_min": 0,
    "source_url": "https://visualbank.io/cards/hana/travlog-check/",
    "type": "체크",
@@ -15197,7 +15201,7 @@
    ],
    "issuer": "IBK기업은행",
    "name": "IBK I-Campus 체크카드(자기개발형)",
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=345&PDCD=0002&WHBN_VCD=***********&ALL_PDCD=12113450002",
    "prev_month_min": 200000,
    "source_url": "https://visualbank.io/cards/ibk/i-campus-check/",
    "type": "체크",
@@ -15578,7 +15582,7 @@
    ],
    "issuer": "우리카드",
    "name": "카드의정석 오하CHECK",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500054",
    "prev_month_min": 200000,
    "source_url": "https://visualbank.io/cards/woori/jeongseok-oha-check/",
    "type": "체크",
@@ -15599,7 +15603,7 @@
    ],
    "issuer": "우리카드",
    "name": "카드의정석2 원더라이프 CHECK",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500002",
    "prev_month_min": 0,
    "prev_month_note": "기본 혜택 전월실적 없음, 특화 혜택은 전월 30만원 이상 시 적용",
    "source_url": "https://visualbank.io/cards/woori/jeongseok2-wonderlife-check/",
@@ -15620,7 +15624,7 @@
    ],
    "issuer": "우리카드",
    "name": "우리WON모바일 체크카드",
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103687",
    "prev_month_min": 300000,
    "source_url": "https://visualbank.io/cards/woori/won-mobile-check/",
    "type": "체크",
@@ -15806,8 +15810,8 @@
    "type": "신용",
    "annual_fee": 0,
    "annual_fee_note": "연회비 없음(보조 출처 기준)",
-   "prev_month_min": null,
-   "prev_month_note": "전월실적 미확인",
+   "prev_month_min": 200000,
+   "prev_month_note": "국내 가맹점 에코머니 적립 구간은 전월 20만원 이상부터. 녹색소비·일부 캐시백은 실적 무관. 출처 간 표기 상이해 대표값은 20만원으로 둠.",
    "benefits": [
     "버스·지하철 10~20% 에코머니 적립",
     "KTX·고속버스 5% 적립",
@@ -15818,9 +15822,9 @@
     "마트",
     "카페"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=93",
    "source_url": "https://cardtyranno.com/attribute-transit?spend=300&view=rate",
-   "status": "unknown",
+   "status": "current",
    "status_note": "보조 출처에만 노출, 카드고릴라·하나 공식 페이지에서 직접 확인 못 함"
   },
   {
@@ -15853,8 +15857,8 @@
    "name": "우리카드 그린카드",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": "연회비 미확인 · 발급 종료 상품(보조 출처 기준)",
+   "annual_fee": 0,
+   "annual_fee_note": "비교공시 연회비: 해외겸용(UPI, Visa) : 없음. 대표값은 해외겸용 우선.",
    "prev_month_min": 200000,
    "prev_month_note": "전월실적 20만원 이상(보조 출처 기준)",
    "benefits": [
@@ -16107,9 +16111,9 @@
     "카페",
     "온라인쇼핑"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=307&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113070001",
    "source_url": "https://www.card-gorilla.com/special/greencard",
-   "status": "active_unverified",
+   "status": "current",
    "status_note": "카드고릴라 그린카드v2 목록에 현행 상품으로 노출(2026-12-12)"
   },
   {
@@ -16237,9 +16241,9 @@
     "카페",
     "주유"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=343&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113430001",
    "source_url": "https://www.card-gorilla.com/contents/detail/2705",
-   "status": "active_unverified",
+   "status": "current",
    "status_note": "카드고릴라 콘텐츠에 현행 상품으로 노출, 개별 상세 URL은 미확인"
   },
   {
@@ -16361,9 +16365,9 @@
     "여행/해외",
     "라운지"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102033",
    "source_url": "https://resources.dinersclub.com/news/woori-card-launches-two-diners-club-premium-cards",
-   "status": "active_unverified",
+   "status": "current",
    "status_note": "발급 종료 공지를 찾지 못했고 THE LOUNGE 현행 대상 카드 목록에 포함되나, 우리카드 공식 상품 페이지 URL은 검색으로 확인 못 함"
   },
   {
@@ -31318,18 +31322,20 @@
    "name": "건설올패스 MULTI Any 체크카드",
    "issuer": "하나카드",
    "type": "체크",
-   "annual_fee": null,
+   "annual_fee": 0,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "국내외 일반 가맹점 0.2% 하나머니 적립",
+    "간편결제 0.4%, 마트·SSM·백화점 0.6%, 배달 0.8%, 대중교통 1.0% 적립",
+    "전월 실적 없이 적립 가능"
    ],
    "categories": [
     "기타"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "hana-b448ed65",
@@ -31347,7 +31353,7 @@
     "통신",
     "렌탈/교육"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19574",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31367,7 +31373,7 @@
     "편의점",
     "제휴/복지"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=94130",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31376,11 +31382,13 @@
    "name": "글로벌 페이(블루) 체크카드",
    "issuer": "하나카드",
    "type": "체크",
-   "annual_fee": null,
+   "annual_fee": 0,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "해외 물품구매 이용 수수료 면제",
+    "해외 ATM 출금수수료 건당 US $3",
+    "전월 이용조건 없음(해외 전용 외화 체크카드)"
    ],
    "categories": [
     "여행/항공"
@@ -31404,7 +31412,7 @@
     "간편결제",
     "생활/적립"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=94080",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31423,7 +31431,7 @@
    "categories": [
     "기타"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=10222",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31432,11 +31440,12 @@
    "name": "꿈사다리 장학금 Young Hana 체크카드 with Okcashbag",
    "issuer": "하나카드",
    "type": "체크",
-   "annual_fee": null,
+   "annual_fee": 0,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "꿈사다리 장학생 전용 학업장려금 포인트 지급",
+    "장학금 사용처 제한 카드"
    ],
    "categories": [
     "교통/주유",
@@ -31445,7 +31454,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "hana-46d16437",
@@ -31463,7 +31472,7 @@
     "편의점",
     "배달/외식"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=94257",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31472,18 +31481,19 @@
    "name": "대전광역시 어르신 무임교통 대전사랑 1Q 체크카드",
    "issuer": "하나카드",
    "type": "체크",
-   "annual_fee": null,
+   "annual_fee": 0,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "만 70세 이상 대전 주민 대상 무임교통",
+    "대전사랑카드 연계 혜택"
    ],
    "categories": [
     "지역"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "hana-e3d82e00",
@@ -31500,7 +31510,7 @@
     "제휴/복지",
     "생활/적립"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=18806",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31520,7 +31530,7 @@
     "통신",
     "카페"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=18271",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31540,7 +31550,7 @@
     "렌탈/교육",
     "공과금"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=16952",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31560,7 +31570,7 @@
     "교통/주유",
     "정책/복지"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=16350",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31601,7 +31611,7 @@
    "categories": [
     "편의점"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=11415",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31624,7 +31634,7 @@
     "OTT/구독",
     "교통/주유"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19715",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31643,7 +31653,7 @@
     "병원/약국",
     "생활/적립"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=13539",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31662,7 +31672,7 @@
     "간편결제",
     "생활/적립"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=12782",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31702,7 +31712,7 @@
     "여행/항공",
     "생활/적립"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=207",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31721,7 +31731,7 @@
     "여행/항공",
     "쇼핑/마트"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19227",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31730,11 +31740,12 @@
    "name": "스포츠꿈나무 특기장려금 1Q 체크카드",
    "issuer": "하나카드",
    "type": "체크",
-   "annual_fee": null,
+   "annual_fee": 0,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "스포츠꿈나무 특기장려금 월 40만원 이내 포인트 지급",
+    "장려금 사용처 제한 카드"
    ],
    "categories": [
     "교통/주유",
@@ -31742,7 +31753,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "hana-a34e6a27",
@@ -31751,16 +31762,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
     "신세계 시코르 등 쇼핑 영역 혜택"
    ],
    "categories": [
     "쇼핑/마트"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=11282",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "시코르/스타벅스 5%·후불교통 7% 캐시백은 지난달 20만원 이상(공식 약관). 신세계포인트 0.2%는 실적 무관."
   },
   {
    "card_id": "hana-71db8601",
@@ -31769,7 +31781,7 @@
    "type": "신용",
    "annual_fee": 20000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
     "신세계·여행 영역 할인/적립 혜택"
    ],
@@ -31777,9 +31789,10 @@
     "여행/항공",
     "쇼핑/마트"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=18398",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "신세계백화점·국내외 적립은 전월실적 없음. 라운지는 지난달 50만원 이상."
   },
   {
    "card_id": "hana-86948d05",
@@ -31795,7 +31808,7 @@
    "categories": [
     "쇼핑/마트"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=11284",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31813,7 +31826,7 @@
    "categories": [
     "쇼핑/마트"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=94339",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31860,7 +31873,7 @@
    "type": "신용",
    "annual_fee": 19900,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
     "생활영역 청구할인(원더카드 2.0 시리즈)"
    ],
@@ -31869,7 +31882,8 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "원더카드 2.0 LIFE 맞춤조합 전월 40/80/120만원 구간. LIVING과 별도 조합."
   },
   {
    "card_id": "hana-d0fe3d87",
@@ -31904,7 +31918,7 @@
     "통신/구독",
     "문화/스포츠"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=15168",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31925,7 +31939,7 @@
     "카페",
     "교통/주유"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=14145",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31936,16 +31950,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 250000,
    "benefits": [
     "카카오페이 결제 혜택"
    ],
    "categories": [
     "기타"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=267",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "전월 25만원 이상부터 혜택 제공, 40만원 이상 구간 한도 증가."
   },
   {
    "card_id": "hana-3d90075f",
@@ -31961,7 +31976,7 @@
    "categories": [
     "여행/항공"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=18243",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -31972,16 +31987,17 @@
    "type": "신용",
    "annual_fee": 23000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "코웨이 렌탈요금 자동납부 할인"
    ],
    "categories": [
     "렌탈/교육"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19410",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "hana-651a98eb",
@@ -31997,7 +32013,7 @@
    "categories": [
     "기타"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=17669",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32008,16 +32024,17 @@
    "type": "신용",
    "annual_fee": 20000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
     "토스뱅크 제휴 생활영역 혜택"
    ],
    "categories": [
     "기타"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=18023",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "discontinued",
+   "prev_month_note": "지난달 40만원 미만도 1% 청구할인(40만원 이상 2%). 단 공식 상세에 발급 중단 문구 확인."
   },
   {
    "card_id": "hana-7327a62a",
@@ -32035,7 +32052,7 @@
    "categories": [
     "여행/항공"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=94235",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32054,7 +32071,7 @@
    "categories": [
     "여행/항공"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=94234",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32073,7 +32090,7 @@
    "categories": [
     "여행/항공"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=94350",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32092,7 +32109,7 @@
    "categories": [
     "여행/항공"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=94264",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32101,18 +32118,20 @@
    "name": "페이머니 하나 체크카드",
    "issuer": "하나카드",
    "type": "체크",
-   "annual_fee": null,
+   "annual_fee": 0,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "네이버페이 포인트 1.2% 적립(월 최대 1만 포인트)",
+    "네이버페이 머니 통장 연계 시 최대 3% 이자 혜택",
+    "현장결제 2배·온라인 최대 3% 적립"
    ],
    "categories": [
     "기타"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "hana-d8cba243",
@@ -32121,16 +32140,17 @@
    "type": "신용",
    "annual_fee": 12000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "펫프렌즈 반려동물 쇼핑 할인"
    ],
    "categories": [
     "제휴/복지"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19077",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "hana-5cc7fb21",
@@ -32139,16 +32159,17 @@
    "type": "신용",
    "annual_fee": 150000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
     "프리미엄 바우처·공항라운지 등 CLUB H 리저브 혜택"
    ],
    "categories": [
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=15124",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "국내 마일리지 적립은 지난달 실적 없음. 해외 2마일·라운지는 지난달 50만원 이상."
   },
   {
    "card_id": "hana-8263520e",
@@ -32157,16 +32178,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
     "하나멤버스 하나머니 적립"
    ],
    "categories": [
     "기타"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=282",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "편의점·베이커리·커피/대중교통 5% 적립 기준 전월 20만원."
   },
   {
    "card_id": "hana-b003a48c",
@@ -32182,7 +32204,7 @@
    "categories": [
     "기타"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=9400",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32241,7 +32263,7 @@
    "categories": [
     "기타"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=151",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32261,7 +32283,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "discontinued"
   },
   {
    "card_id": "hana-978cea54",
@@ -32295,7 +32317,7 @@
    "categories": [
     "기타"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=126",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32306,7 +32328,7 @@
    "type": "신용",
    "annual_fee": 145000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
     "SKYPASS 마일리지 적립·프리미엄 바우처·공항라운지 혜택"
    ],
@@ -32314,9 +32336,10 @@
     "여행/항공",
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=9892",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "기본 1마일 적립은 지난달 실적 없음. 특별적립(의료/골프 1.5마일)은 지난달 50만원 이상."
   },
   {
    "card_id": "hana-67459037",
@@ -32333,7 +32356,7 @@
     "쇼핑/마트",
     "문화/스포츠"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=94316",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32352,7 +32375,7 @@
     "통신/구독",
     "문화/스포츠"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19064",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32361,8 +32384,8 @@
    "name": "JADE Prime 골드클럽멤버스",
    "issuer": "하나카드",
    "type": "신용",
-   "annual_fee": 295000,
-   "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
+   "annual_fee": 300000,
+   "annual_fee_note": "해외겸용 본인 300,000원 / 국내전용 본인 295,000원",
    "prev_month_min": 500000,
    "benefits": [
     "프리미엄 바우처·하나머니 적립·전세계 공항라운지(JADE Prime 골드클럽멤버스 variant)"
@@ -32370,7 +32393,7 @@
    "categories": [
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19218",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32409,7 +32432,7 @@
     "문화/스포츠",
     "생활/적립"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=94210",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32427,7 +32450,7 @@
    "categories": [
     "기타"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=11376",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32446,7 +32469,7 @@
     "교통/주유",
     "정책/복지"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=16883",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32466,7 +32489,7 @@
     "배달/외식",
     "교통/주유"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19149",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32484,7 +32507,7 @@
    "categories": [
     "여행/항공"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19153",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32502,7 +32525,7 @@
    "categories": [
     "생활/적립"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19152",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32521,7 +32544,7 @@
     "간편결제",
     "OTT/구독"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19150",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32540,7 +32563,7 @@
     "카페",
     "편의점"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19151",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32558,7 +32581,7 @@
    "categories": [
     "기타"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=13823",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32578,7 +32601,7 @@
     "교통/주유",
     "정책/복지"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=12932",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32587,36 +32610,40 @@
    "name": "ONE PICK PLAY 하나 체크카드",
    "issuer": "하나카드",
    "type": "체크",
-   "annual_fee": null,
+   "annual_fee": 0,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "기본 ONE PICK 캐시백(지난달 실적 조건 없음)",
+    "ONE MORE 대중교통 캐시백(지난달 10만원 이상)",
+    "놀이공원 혜택(지난달 20만원 이상)"
    ],
    "categories": [
     "생활/적립"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "hana-cc0ead0a",
    "name": "ONE PICK STYLE 하나 체크카드",
    "issuer": "하나카드",
    "type": "체크",
-   "annual_fee": null,
+   "annual_fee": 0,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "기본 ONE PICK 캐시백(지난달 실적 조건 없음)",
+    "ONE MORE 대중교통 캐시백(지난달 10만원 이상)",
+    "놀이공원 혜택(지난달 20만원 이상)"
    ],
    "categories": [
     "생활/적립"
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "hana-d07cee64",
@@ -32625,7 +32652,7 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "PBA 당구·문화 영역 혜택"
    ],
@@ -32633,9 +32660,10 @@
     "통신/구독",
     "문화/스포츠"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19522",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "hana-0dc6e684",
@@ -32644,16 +32672,17 @@
    "type": "신용",
    "annual_fee": 120000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "신세계 프리미엄 바우처·하나머니 적립·공항라운지(JADE 제휴)"
    ],
    "categories": [
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=19360",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "hana-c729bf8d",
@@ -32662,16 +32691,17 @@
    "type": "신용",
    "annual_fee": 25000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "SK인텔릭스 렌탈요금 할인"
    ],
    "categories": [
     "렌탈/교육"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=17398",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "hana-8036760d",
@@ -32698,16 +32728,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
     "해외·국내 가맹점 캐시백(VIVA X)"
    ],
    "categories": [
     "기타"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=11582",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "해외 수수료 면제는 실적 무관. 국내 캐시백은 전월 30만원 이상."
   },
   {
    "card_id": "hana-23de3950",
@@ -32716,16 +32747,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
     "해외·국내 가맹점 캐시백(VIVA+)"
    ],
    "categories": [
     "기타"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=11321",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "해외 수수료 면제는 실적 무관. 국내 캐시백은 전월 30만원 이상."
   },
   {
    "card_id": "hana-074fea3d",
@@ -32734,9 +32766,30 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음(카드모아 목록 기준)",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
     "전 가맹점 포인트 적립(VIVA+ Allpoint)"
+   ],
+   "categories": [
+    "생활/적립"
+   ],
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=11442",
+   "source_url": "https://cardtyranno.com/cards-hana?page=3",
+   "status": "current",
+   "prev_month_note": "해외 수수료 면제는 실적 무관. 국내 캐시백은 전월 30만원 이상."
+  },
+  {
+   "card_id": "hana-cdfa1460",
+   "name": "Young Hana 체크카드 OK캐쉬백 국제학생증 ISIC",
+   "issuer": "하나카드",
+   "type": "체크",
+   "annual_fee": 0,
+   "annual_fee_note": null,
+   "prev_month_min": 0,
+   "benefits": [
+    "ISIC 국제학생증 기능(항공·교통·숙소·문화 학생 혜택)",
+    "커피·편의점·대중교통·외식·영화·쇼핑·어학 등 하나머니 5~20% 적립",
+    "놀이공원 자유이용권 50% 할인"
    ],
    "categories": [
     "생활/적립"
@@ -32744,24 +32797,6 @@
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
-  },
-  {
-   "card_id": "hana-cdfa1460",
-   "name": "Young Hana 체크카드 OK캐쉬백 국제학생증 ISIC",
-   "issuer": "하나카드",
-   "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
-   "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
-   ],
-   "categories": [
-    "생활/적립"
-   ],
-   "official_url": null,
-   "source_url": "https://cardtyranno.com/cards-hana?page=3",
-   "status": "unknown"
   },
   {
    "card_id": "hana-fd555c08",
@@ -32777,7 +32812,7 @@
    "categories": [
     "생활/적립"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=10024",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32795,7 +32830,7 @@
    "categories": [
     "생활/적립"
    ],
-   "official_url": null,
+   "official_url": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=13798",
    "source_url": "https://cardtyranno.com/cards-hana?page=3",
    "status": "current"
   },
@@ -32806,7 +32841,7 @@
    "type": "신용",
    "annual_fee": 20000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "카카오T 택시·모빌리티 할인"
    ],
@@ -32815,7 +32850,8 @@
    ],
    "official_url": null,
    "source_url": "https://card.ambitstock.com/issuers/hana/",
-   "status": "current"
+   "status": "discontinued",
+   "prev_month_note": "비교공시 발급 종료 절 전월 30만원 이상."
   },
   {
    "card_id": "hana-9f82bdd0",
@@ -32861,7 +32897,7 @@
    "type": "신용",
    "annual_fee": 12000,
    "annual_fee_note": "카드모아 목록 기준(해외겸용/국내 구분은 상세 확인 필요)",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "kt 통신요금 할인 혜택"
    ],
@@ -32871,7 +32907,8 @@
    ],
    "official_url": null,
    "source_url": "https://card.ambitstock.com/issuers/hana/",
-   "status": "current"
+   "status": "discontinued",
+   "prev_month_note": "비교공시 발급 종료 절 전월 30만원 이상."
   },
   {
    "card_id": "hana-5d0ae7a8",
@@ -32946,25 +32983,27 @@
    ],
    "official_url": null,
    "source_url": "https://card.ambitstock.com/issuers/hana/",
-   "status": "current"
+   "status": "discontinued"
   },
   {
    "card_id": "hana-d1d8f185",
    "name": "이응패스 하나 여민전 체크카드",
    "issuer": "하나카드",
    "type": "체크",
-   "annual_fee": null,
+   "annual_fee": 0,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "편의점·베이커리·커피 1만원 이상 사용 시 건당 5% 적립",
+    "대중교통 월 5만원 이상 시 5% 적립",
+    "실적 조건 20만원 이상, 월 최대 5천 하나머니"
    ],
    "categories": [
     "지역"
    ],
    "official_url": null,
    "source_url": "https://www.xn--hu1bkkk2mi9o9ti.kr/hana-card-modoocard-guide/",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "woori-missing-001",
@@ -32980,7 +33019,7 @@
    "categories": [
     "렌탈/구독"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103737",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -32998,7 +33037,7 @@
    "categories": [
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=100861",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33016,7 +33055,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=227977",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33034,7 +33073,7 @@
    "categories": [
     "렌탈/구독"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104176",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33043,18 +33082,19 @@
    "name": "넥센타이어 우리카드 Ⅱ",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
+   "annual_fee": 15000,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "넥센타이어 렌탈/타이어 할인"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102724",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-007",
@@ -33072,7 +33112,7 @@
     "마일리지",
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=225501",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33081,9 +33121,9 @@
    "name": "바디프랜드 Platinum 우리카드",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
+   "annual_fee": 45000,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 1000000,
    "benefits": [
     "바디프랜드 렌탈요금 할인"
    ],
@@ -33091,63 +33131,67 @@
     "렌탈/구독",
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500095",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 100만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-009",
    "name": "수호천사 동양생명 우리카드",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
+   "annual_fee": 20000,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "동양생명 보험료·생활 할인"
    ],
    "categories": [
     "보험/금융"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104137",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-010",
    "name": "스타트래블 우리카드",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
+   "annual_fee": 28000,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "여행·온라인쇼핑·서점·뷰티 영역 혜택"
    ],
    "categories": [
     "여행"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104171",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-011",
    "name": "아정당 우리카드",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
+   "annual_fee": 23000,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "아정당 제휴 생활서비스 할인"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500040",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-012",
@@ -33163,7 +33207,7 @@
    "categories": [
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104172",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33174,7 +33218,7 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "국민연금증 연계 생활 혜택"
    ],
@@ -33182,9 +33226,10 @@
     "공공/정책",
     "보험/금융"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=221287",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-014",
@@ -33218,7 +33263,7 @@
    "categories": [
     "여행"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500096",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33229,25 +33274,26 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "화물차 유류구매 할인"
    ],
    "categories": [
     "주유"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103444",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-017",
    "name": "우리 GS칼텍스 55 화물복지카드",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
+   "annual_fee": 0,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
     "화물복지 주유 할인"
    ],
@@ -33255,9 +33301,10 @@
     "주유",
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104146",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세에 전월실적 조건 없음 문구 확인."
   },
   {
    "card_id": "woori-missing-018",
@@ -33273,7 +33320,7 @@
    "categories": [
     "마일리지"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104153",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33282,18 +33329,19 @@
    "name": "우리WON모바일 카드",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
+   "annual_fee": 20000,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
     "우리WON모바일 통신요금 캐시백"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103457",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 40만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-020",
@@ -33310,7 +33358,7 @@
    "categories": [
     "여행"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103489",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33329,7 +33377,7 @@
    "categories": [
     "여행"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103490",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33340,7 +33388,7 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "화물복지 주유 할인"
    ],
@@ -33348,9 +33396,10 @@
     "주유",
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102863",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-023",
@@ -33366,7 +33415,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102490",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33384,7 +33433,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103116",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33393,9 +33442,9 @@
    "name": "카드의정석 NEW우리V카드",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 5000,
+   "annual_fee_note": "비교공시 연회비: 국내전용 : 2,000원 해외겸용 : 2,000원 (UnionPay) 해외겸용 : 5,000원 (Master/VISA). 대표값은 해외겸용 우선.",
+   "prev_month_min": 300000,
    "benefits": [
     "생활영역 할인(NEW우리V)"
    ],
@@ -33404,7 +33453,8 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "discontinued",
+   "prev_month_note": "비교공시 발급 종료 절 전월 30만원 이상."
   },
   {
    "card_id": "woori-missing-026",
@@ -33420,7 +33470,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103755",
    "source_url": "https://m.wooricard.com/dcmw/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30005371",
    "status": "current"
   },
@@ -33439,7 +33489,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500001",
    "source_url": "https://m.wooricard.com/dcmw/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30005371",
    "status": "current"
   },
@@ -33457,7 +33507,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102482",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33468,16 +33518,17 @@
    "type": "신용",
    "annual_fee": 20000,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
     "자동차·주유 영역 할인(카드의정석2 AUTO)"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500010",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 40만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-030",
@@ -33494,7 +33545,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500058",
    "source_url": "https://m.wooricard.com/dcmw/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30005371",
    "status": "current"
   },
@@ -33503,8 +33554,8 @@
    "name": "카드의정석2 EVERY DISCOUNT",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 12000,
+   "annual_fee_note": "실물 12,000원 / 모바일카드 6,000원",
    "prev_month_min": 0,
    "benefits": [
     "국내외 가맹점 0.8% 청구할인",
@@ -33551,7 +33602,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500055",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33562,16 +33613,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
     "해외 ATM 인출수수료 건당 500원"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103496",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 20만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-035",
@@ -33588,7 +33640,7 @@
     "마일리지",
     "포인트/적립"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104154",
    "source_url": "https://m.wooricard.com/dcmw/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30005371",
    "status": "current"
   },
@@ -33606,7 +33658,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500107",
    "source_url": "https://m.wooricard.com/dcmw/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30005371",
    "status": "current"
   },
@@ -33625,7 +33677,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500103",
    "source_url": "https://m.wooricard.com/dcmw/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30005371",
    "status": "current"
   },
@@ -33636,7 +33688,7 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
     "프로배구 입장권 30% 캐시백",
     "구단 굿즈 캐시백"
@@ -33644,9 +33696,10 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500104",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 20만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-039",
@@ -33662,7 +33715,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500044",
    "source_url": "https://m.wooricard.com/dcmw/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30005371",
    "status": "current"
   },
@@ -33673,34 +33726,36 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
     "온라인쇼핑·간편결제·배달·스트리밍·티켓 5% 캐시백(T1 제휴)"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500053",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 20만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-041",
    "name": "코웨이 ICON 우리카드",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
+   "annual_fee": 25000,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "코웨이 렌탈요금 할인"
    ],
    "categories": [
     "렌탈/구독"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500004",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-042",
@@ -33716,7 +33771,7 @@
    "categories": [
     "렌탈/구독"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103738",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33725,8 +33780,8 @@
    "name": "DA@카드의정석 DISCOUNT",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 10000,
+   "annual_fee_note": "비교공시 연회비: 국내전용 : 5,000원 해외겸용(Master) : 10,000원. 대표값은 해외겸용 우선.",
    "prev_month_min": null,
    "benefits": [
     "국내외 가맹점 청구할인(DA@카드의정석)"
@@ -33736,25 +33791,26 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "discontinued"
   },
   {
    "card_id": "woori-missing-044",
    "name": "E1 우리카드",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
+   "annual_fee": 20000,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
     "E1 주유 할인"
    ],
    "categories": [
     "주유"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103564",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 40만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-045",
@@ -33763,16 +33819,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "FC EXPRESS 제휴 혜택"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=835453",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-046",
@@ -33807,7 +33864,7 @@
    "categories": [
     "쇼핑"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103117",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33816,36 +33873,38 @@
    "name": "LG전자 Platinum 우리카드",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
+   "annual_fee": 25000,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 1000000,
    "benefits": [
     "LG전자 구독/렌탈 할인"
    ],
    "categories": [
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104169",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 100만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-049",
    "name": "LG헬로비전 언제나 우리카드",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
+   "annual_fee": 20000,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "LG헬로비전 통신요금 할인"
    ],
    "categories": [
     "통신"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500091",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-050",
@@ -33861,7 +33920,7 @@
    "categories": [
     "통신"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104173",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33879,7 +33938,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500108",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33890,16 +33949,17 @@
    "type": "신용",
    "annual_fee": 20000,
    "annual_fee_note": "해외겸용 20,000원",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
     "국내외 가맹점 기본 0.5% 적립(사업자)"
    ],
    "categories": [
     "사업자"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=101655",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "기본 0.5% 적립은 전월실적 조건 없음. OWNER/OPERATION 5%·라운지는 전월 50만원 이상."
   },
   {
    "card_id": "woori-missing-053",
@@ -33908,16 +33968,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
     "온라인쇼핑·간편결제·스타벅스·OTT·공연 5% 캐시백"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 20만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-054",
@@ -33935,7 +33996,7 @@
     "마일리지",
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=833841",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -33944,27 +34005,28 @@
    "name": "S-OIL 주유 400 우리카드",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
+   "annual_fee": 25000,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
     "S-OIL 주유 할인"
    ],
    "categories": [
     "주유"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500039",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 40만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-056",
    "name": "SKT 우리카드+",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "비교공시 연회비: 국내전용 : 10,000원 해외겸용(UPI) : 10,000원 해외겸용(Master) : 15,000원. 대표값은 해외겸용 우선.",
+   "prev_month_min": 300000,
    "benefits": [
     "SKT 통신요금 할인"
    ],
@@ -33973,7 +34035,8 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "discontinued",
+   "prev_month_note": "비교공시 발급 종료 절 전월 30만원 이상."
   },
   {
    "card_id": "woori-missing-057",
@@ -33990,7 +34053,7 @@
    "categories": [
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500049",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -34010,7 +34073,7 @@
     "사업자",
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500007",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
    "status": "current"
   },
@@ -34021,52 +34084,55 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "생활영역 캐시백/적립"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102861",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-060",
    "name": "U+ X 36 우리카드",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
+   "annual_fee": 25000,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
     "LG U+ 통신요금 할인"
    ],
    "categories": [
     "통신"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500056",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 40만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "woori-missing-061",
    "name": "ZEROSE 우리카드",
    "issuer": "우리카드",
    "type": "신용",
-   "annual_fee": null,
+   "annual_fee": 30000,
    "annual_fee_note": null,
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "생활영역 할인(ZEROSE)"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500047",
    "source_url": "https://cardtyranno.com/cards-woori?page=5",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "nh-missing-001",
@@ -36808,7 +36874,7 @@
    "categories": [
     "포인트/적립"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=347&PDCD=0003&WHBN_VCD=***********&ALL_PDCD=12113470003",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -36826,7 +36892,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=310&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113100001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -36837,16 +36903,17 @@
    "type": "신용",
    "annual_fee": 19000,
    "annual_fee_note": "국내전용 18,000원 / Master 19,000원",
-   "prev_month_min": null,
+   "prev_month_min": 400000,
    "benefits": [
     "반려동물 병원·쇼핑 등 펫 영역 할인"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=342&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113420001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 40만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-004",
@@ -36864,7 +36931,7 @@
     "마일리지",
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=358&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113580001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -36884,7 +36951,7 @@
     "포인트/적립",
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=357&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113570001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -36904,7 +36971,7 @@
    "categories": [
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=270&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12112700001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "discontinued"
   },
@@ -36913,18 +36980,19 @@
    "name": "I-나눔(일반)",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "공식 상세 연회비: BC(국내전용):14,000원 / Master(해외겸용):15,000원. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 0,
    "benefits": [
     "나눔·기부 연계 생활 혜택"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=338&PDCD=0004&WHBN_VCD=***********&ALL_PDCD=12113380004",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "기본 0.5% 기부는 전월 실적조건 없음. LIVING/MEMBERSHIP 할인은 전월 50만원 이상."
   },
   {
    "card_id": "ibk-missing-009",
@@ -36949,18 +37017,19 @@
    "name": "IBK 웰릭스 카드",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "공식 상세 연회비: BC : 15,000 / UnionPay : 15,000. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 300000,
    "benefits": [
     "웰릭스 렌탈요금 할인"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=331&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113310001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-011",
@@ -36969,16 +37038,17 @@
    "type": "신용",
    "annual_fee": 5000,
    "annual_fee_note": "해외겸용 5,000원",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "Syrup 멤버십·생활영역 할인"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=287&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12112870001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "active_unverified"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-012",
@@ -36994,46 +37064,54 @@
    "categories": [
     "마일리지"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=340&PDCD=0002&WHBN_VCD=***********&ALL_PDCD=12113400002",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "active_unverified"
+   "status": "current"
   },
   {
    "card_id": "ibk-missing-014",
    "name": "THE Fine 플래티늄 카드(대한항공)",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 130000,
+   "annual_fee_note": "공식 상세 연회비: VISA, Master : 130,000원 가족 : 50,000원. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대한항공 1,500원당 1마일 적립",
+    "프리미엄 Golf·Travel 서비스(골프/항공/호텔/라운지)",
+    "Culture·Life 프리미엄 서비스",
+    "SK주유소 리터당 최대 40원 할인",
+    "휴대폰 통화료 5% 할인"
    ],
    "categories": [
     "마일리지",
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=205&PDCD=0013&WHBN_VCD=***********&ALL_PDCD=12112050013",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "discontinued"
   },
   {
    "card_id": "ibk-missing-015",
    "name": "kt텔레캅 안심 Plus 카드",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "공식 상세 연회비: UnionPay : 10,000원 / VISA : 15,000원. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "교통(대중·일반) 3% 할인",
+    "마트 5% 할인",
+    "영화관 2천원 할인",
+    "kt텔레캅 서비스 자동이체 청구할인(전월 30만원 이상 5천원, 70만원 이상 1만원)"
    ],
    "categories": [
     "통신"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=306&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113060001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-016",
@@ -37042,70 +37120,81 @@
    "type": "신용",
    "annual_fee": 10000,
    "annual_fee_note": "해외겸용 10,000원",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "kt 통신요금 할인(olleh Super DC)"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=283&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12112830001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "active_unverified"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-018",
    "name": "다이아몬드 카드",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 300000,
+   "annual_fee_note": "공식 상세 연회비: Master : 300,000 (법인:10,000). 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대한항공/아시아나/골프야드 마일리지 택일 적립(1,500원당 2마일)",
+    "프리미엄 특화서비스"
    ],
    "categories": [
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=211&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12112110001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "기본 마일리지 적립(1,500원당 2마일 택일)은 실적 조건 명시 없음."
   },
   {
    "card_id": "ibk-missing-019",
    "name": "마일앤조이카드(대한항공)",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 30000,
+   "annual_fee_note": "공식 상세 연회비: UnionPay : 30,000원. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대한항공 기본 1,500원당 1마일(실적 무관)",
+    "추가 마일리지 해외 2마일·면세점 3마일(전월 30만원 이상)",
+    "KTX/SRT 10% 할인(연 2회)",
+    "BC 투어멤버스 여행 혜택"
    ],
    "categories": [
     "마일리지"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=313&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113130001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "discontinued",
+   "prev_month_note": "기본 마일리지(1,500원당 1마일)는 전월 이용실적 없이 적립. 추가 마일리지·여행할인은 전월 30만원 이상."
   },
   {
    "card_id": "ibk-missing-020",
    "name": "마일앤조이카드(아시아나)",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 30000,
+   "annual_fee_note": "공식 상세 연회비: UnionPay : 30,000원. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "아시아나 기본 1,000원당 1마일(실적 무관)",
+    "추가 마일리지 해외 2마일·면세점 3마일(전월 30만원 이상)",
+    "KTX/SRT 10% 할인(연 2회)",
+    "BC 투어멤버스 여행 혜택"
    ],
    "categories": [
     "마일리지"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=313&PDCD=0002&WHBN_VCD=***********&ALL_PDCD=12113130002",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "discontinued",
+   "prev_month_note": "기본 마일리지(1,000원당 1마일)는 전월 이용실적 없이 적립. 추가 마일리지·여행할인은 전월 30만원 이상."
   },
   {
    "card_id": "ibk-missing-021",
@@ -37122,7 +37211,7 @@
    "categories": [
     "쇼핑"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=322&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113220001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37131,74 +37220,83 @@
    "name": "아시아나클럽카드",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 15000,
+   "annual_fee_note": "공식 상세 연회비: BC(국내전용) 일반 : 12,000 , 우량 : 12,000 VISA 우량 : 15,000 Master 우량 : 15,000. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "국내외 1,000원당 아시아나 1마일 적립"
    ],
    "categories": [
     "마일리지"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=200&PDCD=0243&WHBN_VCD=***********&ALL_PDCD=12112000243",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "discontinued",
+   "prev_month_note": "비교공시 전월실적 없음."
   },
   {
    "card_id": "ibk-missing-023",
    "name": "원에어(UniMile) 카드",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 10000,
+   "annual_fee_note": "공식 상세 연회비: UnionPay:10,000원 (23.4.3부터 신규, 추가 발급중단). 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "국내 가맹점 1,500원당 10 유니마일 기본적립",
+    "통신/해외 20, 6대 저비용항공 30 유니마일 특별적립"
    ],
    "categories": [
     "마일리지"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=327&PDCD=0002&WHBN_VCD=***********&ALL_PDCD=12113270002",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "discontinued",
+   "prev_month_note": "기본 유니마일 적립(1,500원당 10)은 실적 조건 명시 없음."
   },
   {
    "card_id": "ibk-missing-024",
    "name": "인피니트카드(INFINITE CARD)",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 1000000,
+   "annual_fee_note": "공식 상세 연회비: VISA : 1,000,000 / 가족 150,000 / 법인 : 10,000. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "대한항공 1,500원당 1마일 또는 아시아나 1,000원당 1마일 택일 적립",
+    "프리미엄 특화서비스"
    ],
    "categories": [
     "프리미엄"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=200&PDCD=0271&WHBN_VCD=***********&ALL_PDCD=12112000271",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "기본 마일리지 적립은 실적 조건 명시 없음. 라운지 등 프리미엄 서비스는 별도 조건."
   },
   {
    "card_id": "ibk-missing-025",
    "name": "제주항공 Refresh Point 카드",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 22000,
+   "annual_fee_note": "공식 상세 연회비: BC글로벌 : 20,000 / UnionPay : 22,000 / Master : 22,000. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "Refresh Point 기본 1,000원당 10pt(실적 무관)",
+    "해외 Double 20pt·국내 Triple 30pt(전월 30/50만원 이상)",
+    "국내 공항라운지 연 2회(전월 30만원 이상)",
+    "제주항공 기내식 최대 3,000원 청구할인"
    ],
    "categories": [
     "마일리지",
     "포인트/적립",
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=320&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113200001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "기본 Refresh Point 적립(1,000원당 10pt)은 이용실적 상관없음. Double/Triple·라운지는 전월 30/50만원 이상."
   },
   {
    "card_id": "ibk-missing-026",
@@ -37215,7 +37313,7 @@
    "categories": [
     "쇼핑"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=312&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113120001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37224,36 +37322,38 @@
    "name": "참! 좋은 친구 청년동행카드(신용)",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 5000,
+   "annual_fee_note": "공식 상세 연회비: BC글로벌 : 2,000 / UnionPay : 2,000 / VISA : 5,000 / Master : 5,000. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 300000,
    "benefits": [
     "청년동행 정책 연계 혜택"
    ],
    "categories": [
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=273&PDCD=0536&WHBN_VCD=***********&ALL_PDCD=12112730536",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-028",
    "name": "파이팅코리아플러스카드",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 500000,
+   "annual_fee_note": "공식 상세 연회비: BC(국내전용) : 49만원 (법인회원:9천원) / Master : 50만원 (법인회원:1만원). 대표값은 본인 해외겸용 우선(가족/법인 제외).",
    "prev_month_min": null,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "Air Money 포인트 30만점 매년 적립(제공조건 충족 시)",
+    "항공권 구입 포인트 사용"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=324&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113240001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "ibk-missing-029",
@@ -37269,7 +37369,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=356&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113560001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37280,16 +37380,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
     "국제학생증(ISIC) 연계 혜택"
    ],
    "categories": [
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=301&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113010001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 전월실적 조건 없음."
   },
   {
    "card_id": "ibk-missing-031",
@@ -37298,16 +37399,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 0,
    "benefits": [
     "국제청소년증(IYTC) 연계 혜택"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=301&PDCD=0002&WHBN_VCD=***********&ALL_PDCD=12113010002",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 전월실적 조건 없음."
   },
   {
    "card_id": "ibk-missing-032",
@@ -37323,7 +37425,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=338&PDCD=0012&WHBN_VCD=***********&ALL_PDCD=12113380012",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37334,16 +37436,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
     "군·공공 제휴 생활 혜택(I-HEROES)"
    ],
    "categories": [
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=345&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113450001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 20만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-034",
@@ -37378,7 +37481,7 @@
    "categories": [
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=293&PDCD=0002&WHBN_VCD=***********&ALL_PDCD=12112930002",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37396,7 +37499,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=323&PDCD=0005&WHBN_VCD=***********&ALL_PDCD=12113230005",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37414,7 +37517,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=303&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113030001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37432,7 +37535,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=273&PDCD=0541&WHBN_VCD=***********&ALL_PDCD=12112730541",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37443,7 +37546,7 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
     "용인 주요 놀이공원 50~60% 할인",
     "외식·커피·쇼핑·영화·교통 통합 할인"
@@ -37451,9 +37554,10 @@
    "categories": [
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=300&PDCD=0002&WHBN_VCD=***********&ALL_PDCD=12113000002",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 20만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-040",
@@ -37469,7 +37573,7 @@
    "categories": [
     "여행"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=284&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12112840001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37488,7 +37592,7 @@
    "categories": [
     "쇼핑"
    ],
-   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=312&PDCD=0002&ALL_PDCD=12113120002&pageId=CA01010000",
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=312&PDCD=0002&WHBN_VCD=***********&ALL_PDCD=12113120002",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37506,7 +37610,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=294&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12112940001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37517,53 +37621,58 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 100000,
    "benefits": [
     "청소년 생활영역 혜택"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=329&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113290001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 10만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-044",
    "name": "B-F&B",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 25000,
+   "annual_fee_note": "공식 상세 연회비: BC(국내전용): 23,000원 Master: 25,000원. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "국내 가맹점 1%·해외 2% 포인트 적립(전월 50만원 이상)",
+    "사업영역(4대보험/공과금/통신/온라인쇼핑/유통) 2% 적립(전월 100만원 이상)"
    ],
    "categories": [
     "사업자"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=354&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113540001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 50만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-045",
    "name": "B-GLOBAL (체크)",
    "issuer": "IBK기업은행",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "공식 상세에 연회비 항목 없음. 체크카드로 0원 처리, 재확인 필요.",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "해외 가맹점 캐시백 소기업·지자체 2.0%, 대·중기업 0.5%",
+    "국내 가맹점 0.1% 캐시백"
    ],
    "categories": [
     "여행",
     "사업자"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=351&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113510001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "공식 상세에 전월실적 조건 명시 없음(건별 금액 조건만 있음)."
   },
   {
    "card_id": "ibk-missing-046",
@@ -37589,18 +37698,20 @@
    "name": "B-RETAIL",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 25000,
+   "annual_fee_note": "공식 상세 연회비: BC(국내전용): 23,000원 Master: 25,000원. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "국내 가맹점 1%·해외 2% 포인트 적립(전월 50만원 이상)",
+    "사업영역(4대보험/공과금/통신/온라인쇼핑/유통/주유) 2% 적립(전월 100만원 이상)"
    ],
    "categories": [
     "사업자"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=353&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113530001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 50만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-048",
@@ -37609,16 +37720,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "캠퍼스 생활영역 할인"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=309&PDCD=0884&WHBN_VCD=***********&ALL_PDCD=12113090884",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-049",
@@ -37627,16 +37739,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "캠퍼스 생활영역 할인(호서대 학생증)"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=309&PDCD=0885&WHBN_VCD=***********&ALL_PDCD=12113090885",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "discontinued"
+   "status": "discontinued",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-050",
@@ -37645,25 +37758,26 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
     "캠퍼스 자기개발 영역 할인(호서대 학생증)"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=345&PDCD=0003&WHBN_VCD=***********&ALL_PDCD=12113450003",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "discontinued"
+   "status": "discontinued",
+   "prev_month_note": "공식 상세 최소 실적 구간 20만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-051",
    "name": "I-Travel (아이트래블)",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "공식 상세 연회비: BC글로벌 / Master : 0원. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 500000,
    "benefits": [
     "여행 영역 할인(I-Travel)"
    ],
@@ -37671,9 +37785,10 @@
     "여행",
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=350&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113500001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 50만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-052",
@@ -37707,7 +37822,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=338&PDCD=0016&WHBN_VCD=***********&ALL_PDCD=12113380016",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37718,16 +37833,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 200000,
    "benefits": [
     "외국인 고객 생활·금융 혜택"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=349&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113490001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 20만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-055",
@@ -37736,34 +37852,36 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "모임서비스 전용 혜택"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=323&PDCD=0007&WHBN_VCD=***********&ALL_PDCD=12113230007",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-056",
    "name": "IBK컴퍼니카드(일반)",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "공식 상세 연회비: 면제 발급대상 기업공용 (사용자지정카드 발급가능) 브랜드 연회비 VISA,Master,BC(국내전용):없음 * BC는 일시중단. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 0,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "기업 포인트 0.1% 적립(전월실적조건 없음, 한도 제한없음)"
    ],
    "categories": [
     "사업자"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=305&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113050001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "기업 포인트 0.1% 적립 전월실적조건 없음(공식 상세 명시)."
   },
   {
    "card_id": "ibk-missing-057",
@@ -37780,7 +37898,7 @@
    "categories": [
     "포인트/적립"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=347&PDCD=0002&WHBN_VCD=***********&ALL_PDCD=12113470002",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37789,18 +37907,20 @@
    "name": "KT으랏차차 IBK카드",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 30000,
+   "annual_fee_note": "공식 상세 연회비: BC(국내전용): 27,000원 Master: 30,000원. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 500000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "국내 1%·해외 2% 청구할인(전월 50만원 이상)",
+    "KT통신요금 5%, 4대보험/공과금/온라인쇼핑/유통 2% 특별할인(전월 100만원 이상)"
    ],
    "categories": [
     "통신"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=355&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113550001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 50만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-059",
@@ -37816,7 +37936,7 @@
    "categories": [
     "마일리지"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=302&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113020001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37825,8 +37945,8 @@
    "name": "소상공인 비즈플러스카드",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 4000,
+   "annual_fee_note": "BC국내전용 4,000원. Master 10,000원은 발급중단 표기라 대표값에서 제외.",
    "prev_month_min": null,
    "benefits": [
     "소상공인 사업자 혜택"
@@ -37835,7 +37955,7 @@
     "공공/정책",
     "사업자"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=200&PDCD=0910&WHBN_VCD=***********&ALL_PDCD=12112000910",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37853,9 +37973,9 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=325&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113250001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "ibk-missing-062",
@@ -37864,7 +37984,7 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "기본교통·재기지원 혜택"
    ],
@@ -37872,9 +37992,10 @@
     "교통",
     "포인트/적립"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=323&PDCD=0006&WHBN_VCD=***********&ALL_PDCD=12113230006",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-063",
@@ -37890,7 +38011,7 @@
    "categories": [
     "포인트/적립"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=323&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113230001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37909,7 +38030,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=309&PDCD=0002&WHBN_VCD=***********&ALL_PDCD=12113090002",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37918,8 +38039,8 @@
    "name": "제주 소상공인 3플러스 희망드림카드",
    "issuer": "IBK기업은행",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 4000,
+   "annual_fee_note": "공식 상세 연회비: BC(국내전용) : 4천원. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
    "prev_month_min": null,
    "benefits": [
     "제주 소상공인 정책 혜택"
@@ -37928,7 +38049,7 @@
     "공공/정책",
     "사업자"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=200&PDCD=0915&WHBN_VCD=***********&ALL_PDCD=12112000915",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -37937,18 +38058,19 @@
    "name": "해피메이트 IBK카드 기업(신용)",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 25000,
+   "annual_fee_note": "공식 상세 연회비: BC(국내전용): 23,000원 VISA: 25,000원. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 500000,
    "benefits": [
     "해피포인트 적립(기업)"
    ],
    "categories": [
     "사업자"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=354&PDCD=0002&WHBN_VCD=***********&ALL_PDCD=12113540002",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 50만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-067",
@@ -37957,24 +38079,25 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "Syrup 멤버십·생활영역 할인"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=287&PDCD=0002&WHBN_VCD=***********&ALL_PDCD=12112870002",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-068",
    "name": "경기 소상공인 힘내GO 카드",
    "issuer": "IBK기업은행",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
+   "annual_fee": 0,
+   "annual_fee_note": "공식 상세 연회비: BC 국내전용(없음). 대표값은 본인 해외겸용 우선(가족/법인 제외).",
    "prev_month_min": null,
    "benefits": [
     "경기 소상공인 정책 혜택"
@@ -37983,7 +38106,7 @@
     "공공/정책",
     "사업자"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=200&PDCD=0878&WHBN_VCD=***********&ALL_PDCD=12112000878",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -38001,9 +38124,9 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=298&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12112980001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "ibk-missing-070",
@@ -38019,7 +38142,7 @@
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=239&PDCD=0009&WHBN_VCD=***********&ALL_PDCD=12112390009",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -38028,18 +38151,22 @@
    "name": "나사렛대학교 학생증 나의알파체크(TOP)",
    "issuer": "IBK기업은행",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "공식 상세에 연회비 항목 없음. 체크카드로 0원 처리, 재확인 필요.",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "TOP포인트 최대 0.5% 적립",
+    "CGV 1,500원 현장할인",
+    "ATM수수료 면제(전월 20만원 이상)",
+    "놀이공원 자유이용권 50% 할인"
    ],
    "categories": [
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=239&PDCD=0191&WHBN_VCD=***********&ALL_PDCD=12112390191",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 20만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-072",
@@ -38055,9 +38182,9 @@
    "categories": [
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=239&PDCD=0008&WHBN_VCD=***********&ALL_PDCD=12112390008",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "ibk-missing-073",
@@ -38074,27 +38201,30 @@
     "공공/정책",
     "보험/금융"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=239&PDCD=0306&WHBN_VCD=***********&ALL_PDCD=12112390306",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "ibk-missing-074",
    "name": "나의알파 체크카드",
    "issuer": "IBK기업은행",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "공식 상세 연회비: BC(국내전용) : 0. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "TOP포인트/OK캐쉬백/주유할인 중 택1 적립·할인",
+    "CGV 1,500원 현장할인",
+    "불고기브라더스 20% 현장할인"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=239&PDCD=0006&WHBN_VCD=***********&ALL_PDCD=12112390006",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 20만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-075",
@@ -38110,27 +38240,31 @@
    "categories": [
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=309&PDCD=0829&WHBN_VCD=***********&ALL_PDCD=12113090829",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "ibk-missing-076",
    "name": "일상의 기쁨 (주)자란다 제휴카드",
    "issuer": "IBK기업은행",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "공식 상세에 연회비 항목 없음. 체크카드로 0원 처리, 재확인 필요.",
+   "prev_month_min": 300000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "버스·지하철 건당 100원 할인",
+    "편의점·올리브영 5%, 소셜커머스 10% 할인",
+    "영화 4천원, 커피 10% 할인",
+    "금융수수료 면제·환율 우대"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=309&PDCD=0424&WHBN_VCD=***********&ALL_PDCD=12113090424",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-077",
@@ -38139,16 +38273,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "일상의 기쁨 Dream 생활영역 할인"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=309&PDCD=0660&WHBN_VCD=***********&ALL_PDCD=12113090660",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-078",
@@ -38157,16 +38292,17 @@
    "type": "체크",
    "annual_fee": 0,
    "annual_fee_note": "체크카드 연회비 없음",
-   "prev_month_min": null,
+   "prev_month_min": 300000,
    "benefits": [
     "일상의 기쁨 More 생활영역 할인"
    ],
    "categories": [
     "생활"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=309&PDCD=0843&WHBN_VCD=***********&ALL_PDCD=12113090843",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 30만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-079",
@@ -38182,9 +38318,9 @@
    "categories": [
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=309&PDCD=0309&WHBN_VCD=***********&ALL_PDCD=12113090309",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "ibk-missing-080",
@@ -38200,7 +38336,7 @@
    "categories": [
     "통신"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=273&PDCD=0298&WHBN_VCD=***********&ALL_PDCD=12112730298",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
    "status": "current"
   },
@@ -38209,73 +38345,85 @@
    "name": "참! 좋은 친구 청년동행카드(체크)",
    "issuer": "IBK기업은행",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "공식 상세 연회비: BC(국내전용) : 0원 / UnionPay : 0원. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 200000,
    "benefits": [
     "청년동행 정책 연계 혜택"
    ],
    "categories": [
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=273&PDCD=0537&WHBN_VCD=***********&ALL_PDCD=12112730537",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "current"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 20만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-082",
    "name": "참! 좋은 친구(체크) 신안산대학교 학생증카드",
    "issuer": "IBK기업은행",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "공식 상세 연회비: BC(국내전용) : 없음. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "소셜커머스 20% 할인",
+    "영화 4천원 할인",
+    "패밀리레스토랑 20% 할인",
+    "학생증 기능"
    ],
    "categories": [
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=273&PDCD=0472&WHBN_VCD=***********&ALL_PDCD=12112730472",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 20만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-083",
    "name": "참!좋은친구(체크) 김해대학교 학생증 제휴카드",
    "issuer": "IBK기업은행",
    "type": "체크",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 0,
+   "annual_fee_note": "공식 상세에 연회비 항목 없음. 체크카드로 0원 처리, 재확인 필요.",
+   "prev_month_min": 200000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "소셜커머스 20% 할인",
+    "영화 4천원 할인",
+    "패밀리레스토랑 20% 할인",
+    "학생증 제휴 기능"
    ],
    "categories": [
     "공공/정책"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=273&PDCD=0280&WHBN_VCD=***********&ALL_PDCD=12112730280",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 20만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "ibk-missing-084",
    "name": "B-Oil",
    "issuer": "IBK기업은행",
    "type": "신용",
-   "annual_fee": null,
-   "annual_fee_note": null,
-   "prev_month_min": null,
+   "annual_fee": 5000,
+   "annual_fee_note": "공식 상세 연회비: BC(국내전용):3천원 / Master:5천원. 대표값은 본인 해외겸용 우선(가족/법인 제외).",
+   "prev_month_min": 1000000,
    "benefits": [
-    "혜택 상세 미수집 · 출처 링크에서 확인 필요"
+    "주유 리터당 100원 청구할인",
+    "전기차·수소차 충전 10% 청구할인",
+    "전월실적 100만원 이상부터 할인한도 구간 적용"
    ],
    "categories": [
     "주유",
     "사업자"
    ],
-   "official_url": null,
+   "official_url": "https://www.ibk.co.kr/cardbiz/detailBizNew.ibk?PDLN_CD=12&PDGR_CD=11&PDTM_CD=359&PDCD=0001&WHBN_VCD=***********&ALL_PDCD=12113590001",
    "source_url": "https://cardtyranno.com/cards-index-issuer-ibk-1",
-   "status": "unknown"
+   "status": "current",
+   "prev_month_note": "공식 상세 최소 실적 구간 100만원 이상을 대표값으로 적용(혜택별 구간은 공식 상세 확인 필요)."
   },
   {
    "card_id": "gwangju-missing-001",
@@ -38545,7 +38693,7 @@
    ],
    "official_url": null,
    "source_url": "https://cardtyranno.com/cards-bc",
-   "status": "current"
+   "status": "discontinued"
   },
   {
    "card_id": "bnk-gyeongnam-missing-002",
@@ -41274,9 +41422,9 @@
    "categories": [
     "교통"
    ],
-   "official_url": null,
+   "official_url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102865",
    "source_url": "https://mycardpick.com/guide/modu-card-compare",
-   "status": "unknown"
+   "status": "current"
   },
   {
    "card_id": "nh-missing-131",
@@ -44796,7 +44944,7 @@
  ],
  "collected_at": "2026-12-12",
  "count": 2124,
- "note": "2026-12-12 상세 보완 2차 진행 중: 전 발급사 1차 보완과 삼성·현대, BC·지역·핀테크, 롯데·NH, KB, 신한 잔여 보완을 반영했다. 확인 불가 값은 추정하지 않는다.",
+ "note": "2026-12-12 상세 보완 2차까지 전 발급사 잔여 혜택·연회비·전월실적·발급상태·공식 URL을 보완했다. 최종 중복·오분류·누락 정리를 진행 중이며 확인 불가 값은 추정하지 않는다.",
  "sources": [
   "https://m.card-gorilla.com/contents/detail/2524",
   "https://m.card-gorilla.com/contents/detail/4252",
