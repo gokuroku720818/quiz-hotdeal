@@ -9,7 +9,8 @@
 |---|---|---|---|
 | `trends.json` | `index.html`·미니앱 2종의 `GEN:TRENDS_LIST` + `GEN:FALLBACK_TRENDS` 구역 | `tools/build.py --sections trends` | **가동 중** (PC 정각 + Actions :15) |
 | `feed.json` | HTML 3종 `#dealList` 정적 카드 | `tools/build.py --sections feed` | Phase 2 (아래 전제조건) |
-| `cards.json` | 루트 정적 카드 55장, 미니앱 cards-data | `tools/build.py --sections cards` | Phase 2 (아래 전제조건) |
+| `cards.json` | 루트 정적 카드 55장 | `tools/build.py --sections cards` | Phase 2 (아래 전제조건) |
+| `cards.json` | 미니앱 2종 `cards-data.js` (`CARDS_META`·`CARD_DATA`, 약 0.8MB) | `tools/build_cards_data.py` | **가동 중** (2026-12-12, validate.py가 동기화 강제) |
 
 ### 생성 구역 마커 규약
 - HTML: `<!-- GEN:<ID>:START -->` ~ `<!-- GEN:<ID>:END -->`
@@ -21,7 +22,7 @@
 
 ### Phase 2 전제조건 (feed/cards 빌드 활성화 전 필수)
 1. **feed**: 현재 정적 핫딜 카드 마크업(`article.card[data-tags]`, badge-tier, 개당 가격, 상품번호, ship-note)은 `feed.json` 필드만으로 재생성 불가. feed 스키마에 배지 문구·개당가·상품번호 등을 먼저 넣고, 렌더러 출력이 기존 마크업과 바이트 단위로 맞는지 검증한 뒤 `GEN:DEALS_LIST` 마커를 삽입한다. 그 전까지 마커 삽입 금지 (정보 손실).
-2. **cards**: 미니앱 cards-data는 슬림 서브셋(~204KB)이고 `cards.json`은 1.6MB 전체다. 슬림 규칙을 역공학해 `build.py`에 구현하기 전 `GEN:CARDS_DATA` 마커 삽입 금지 (미니앱 8배 비대화).
+2. **cards**: 미니앱 cards-data는 별도 파일 `cards-data.js`로 분리됐다(2026-12-12, `tools/build_cards_data.py`가 `cards.json`에서 생성, 위치 배열 레코드·URL 필드 제외로 1.6MB→약 0.8MB, 카드 탭 첫 진입 시 지연 로딩). HTML 인라인 `GEN:CARDS_DATA` 마커는 여전히 삽입 금지. `cards.json` 수정 시 생성기를 다시 돌려 두 `cards-data.js`를 같은 커밋에 포함한다(validate.py가 불일치 시 푸시 차단). 루트 정적 카드 55장 빌드는 Phase 2 유지.
 3. 연회비/전월실적 미확인 값은 `null` 유지. 추정 금지 (validate.py가 타입·플레이스홀더 검사).
 
 ## 2. 푸시 경로 (승인 카드 0회)

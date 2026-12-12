@@ -241,6 +241,24 @@ def validate_cards_json(report: ValidationReport) -> None:
         f"cards.json schema/C6 valid (count={len(cards)}, null_annual_fee={null_fee}, null_prev_month_min={null_prev})"
     )
 
+    # Mini-app cards-data.js must byte-match tools/build_cards_data.py output
+    # so a cards.json edit can never ship with stale mini-app card data.
+    sys.path.insert(0, str(ROOT / "tools"))
+    try:
+        import build_cards_data
+
+        expected = build_cards_data.build_text()
+        for target in build_cards_data.TARGETS:
+            rel = target.relative_to(ROOT)
+            if not target.exists():
+                report.fail(f"{rel} missing; run tools/build_cards_data.py")
+            elif target.read_text(encoding="utf-8") != expected:
+                report.fail(f"{rel} stale vs cards.json; run tools/build_cards_data.py")
+            else:
+                report.ok(f"{rel} in sync with cards.json")
+    except Exception as exc:  # generator broken == validation failure
+        report.fail(f"build_cards_data check failed: {exc}")
+
 
 def check_markers_balanced(path: Path, text: str, report: ValidationReport) -> None:
     stack: dict[str, list[str]] = {}
