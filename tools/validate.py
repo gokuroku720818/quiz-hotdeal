@@ -367,6 +367,22 @@ def validate_html_targets(trends: dict | None, report: ValidationReport, *, scop
         if not ext_scripts and not ext_css:
             report.ok(f"C1 {label} self-contained (0 external script/css refs)")
 
+    # P1: 웹=앱 동일 세팅 패리티 (2026-12-12 사용자 지시).
+    # 허용 차이: 테마(1번방 화이트/2번방 다크), 2번방 필터, 고유 title(C2).
+    # 그 외 탭·섹션·핫딜 카드·시세 게이지 구성이 한쪽에만 있으면 실패.
+    parity = {}
+    for label, text in (("WebRoot", web_text), ("Room1", r1_text), ("Room2", r2_text)):
+        parity[label] = (
+            tuple(sorted(re.findall(r'id="(tab-[^"]+)"', text))),
+            tuple(sorted(re.findall(r'id="(sec-[^"]+)"', text))),
+            text.count('class="price-gauge"'),
+            len(re.findall(r'<article class="card"', text)),
+        )
+    if len(set(parity.values())) == 1:
+        report.ok(f"P1 web/app parity (tabs/sections/gauges/cards identical: {parity['WebRoot']})")
+    else:
+        report.fail(f"P1 web/app parity broken (웹=앱 동일 세팅 위반): {parity}")
+
     # Marker balance across all 3 HTML files
     for p, txt in ((WEB_ROOT_PATH, web_text), (ROOM1_PATH, r1_text), (ROOM2_PATH, r2_text)):
         check_markers_balanced(p, txt, report)
