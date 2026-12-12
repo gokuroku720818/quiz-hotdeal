@@ -14,7 +14,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-from scripts.trends.clusterer import cluster_and_pick_community, fallback_community_top10
+from scripts.trends.clusterer import (
+    COMMUNITY_TOP_LIMIT,
+    cluster_and_pick_community,
+    fallback_community_top,
+)
 from scripts.trends.collectors import collect_all
 from scripts.trends.models import (
     KST,
@@ -118,11 +122,11 @@ def run_pipeline(
 
     resolved_key = api_key if api_key is not None else os.getenv("GEMINI_API_KEY", "").strip()
     if clusterer is None:
-        candidates, community_top10, clustering_mode = cluster_and_pick_community(items, resolved_key)
+        candidates, community_top20, clustering_mode = cluster_and_pick_community(items, resolved_key)
     else:
         candidates, clustering_mode = clusterer(items, resolved_key)
-        community_top10 = fallback_community_top10(items, limit=10)
-        for idx, row in enumerate(community_top10, start=1):
+        community_top20 = fallback_community_top(items, limit=COMMUNITY_TOP_LIMIT)
+        for idx, row in enumerate(community_top20, start=1):
             row["rank"] = idx
     if not candidates:
         return {
@@ -154,7 +158,10 @@ def run_pipeline(
         "sources_ok": [s.source for s in statuses if s.ok],
         "sources_failed": [s.source for s in statuses if not s.ok],
         "items": top10,
-        "community_top10": community_top10,
+        # 2026-12-12: 커뮤 핫글을 10건 → 20건으로 확장. 옛 소비처(웹·다른 스크립트·피드)가
+        # 깨지지 않도록 상위 10건은 `community_top10`에도 그대로 같이 실어 보낸다.
+        "community_top20": community_top20,
+        "community_top10": community_top20[:10],
     }
 
     if not dry_run:

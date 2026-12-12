@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>🔥 오늘의 실시간검색어 &amp; 커뮤니티베스트탑10</title>
+<title>🔥 오늘의 실시간검색어 &amp; 커뮤니티베스트탑20</title>
 <link rel="manifest" href="./manifest.webmanifest?v=20261212b">
 <meta name="theme-color" content="#3182F6">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1986,7 +1986,7 @@
       <button type="button" id="tab-pickle" class="hero-quick-btn" role="tab" aria-selected="false" aria-controls="sec-pickle" tabindex="0" data-tab="pickle" aria-label="피클 알림설정"><span class="hq-ico" aria-hidden="true">🤖</span><span class="hq-lbl">알림설정</span></button>
       <button type="button" class="hero-quick-btn is-web-only" data-install-trigger="1" aria-label="홈 화면에 앱 추가"><span class="hq-ico" aria-hidden="true">📲</span><span class="hq-lbl">홈화면 추가</span></button>
     </div>
-    <h1>🔥 오늘의 실시간검색어 &amp; 커뮤니티베스트탑10</h1>
+    <h1>🔥 오늘의 실시간검색어 &amp; 커뮤니티베스트탑20</h1>
     <p class="hero-desc">역대급 쿠팡 핫딜 · 실시간 검색어 · 직접 챙기는 알짜를 한 화면에.</p>
   </header>
 
@@ -2002,7 +2002,7 @@
   <section class="section" id="sec-trends" role="tabpanel" aria-labelledby="tab-trends">
     <div class="trends-subtabs" role="tablist" aria-label="실시간 트렌드 보기 전환">
       <button type="button" id="subtab-keywords" class="trends-subtab-btn active" role="tab" aria-selected="true" data-subtab="keywords">🔥 실시간 검색어 TOP 10</button>
-      <button type="button" id="subtab-community" class="trends-subtab-btn" role="tab" aria-selected="false" data-subtab="community">💬 핫한 커뮤글 TOP 10</button>
+      <button type="button" id="subtab-community" class="trends-subtab-btn" role="tab" aria-selected="false" data-subtab="community">💬 핫한 커뮤글 TOP 20</button>
     </div>
     <div class="trends-head">
       <div class="trends-head-top">
@@ -5078,10 +5078,10 @@
     var titleEl = document.getElementById("trendsPanelTitle");
     var subEl = document.getElementById("trendsPanelSub");
     var isComm = activeTrendsSubtab === "community";
-    if (titleEl) { titleEl.textContent = isComm ? "💬 핫한 커뮤글 TOP 10" : "📈 실시간 인기검색어 TOP 10"; }
+    if (titleEl) { titleEl.textContent = isComm ? "💬 핫한 커뮤글 TOP 20" : "📈 실시간 인기검색어 TOP 10"; }
     if (subEl) {
       subEl.textContent = isComm
-        ? "더쿠·디시·클리앙·뽐뿌·엠팍·보배드림·인벤 인기글 중 비속어·공지 제외 엄선 · 매시간 자동 갱신 · 누르면 원글로 바로 이동해요."
+        ? "더쿠·디시·클리앙·뽐뿌·엠팍·보배드림·인벤 인기글 중 비속어·공지 제외 엄선한 TOP 20 · 매시간 자동 갱신 · 누르면 원글로 바로 이동해요."
         : "포털·커뮤니티·뉴스·소셜 4축 교차 검증 · 매시간 자동 갱신 · 검색어를 누르면 네이버 검색으로 바로 이동해요.";
     }
     if (!trendsLiveOk) {
@@ -5090,7 +5090,7 @@
     }
     var data = trendsPayloadCache || FALLBACK_TRENDS || {};
     if (isComm) {
-      renderCommunityItems(data.community_top10 || []);
+      renderCommunityItems(data.community_top20 || data.community_top10 || []);
     } else {
       renderTrendsItems(data.items || []);
     }

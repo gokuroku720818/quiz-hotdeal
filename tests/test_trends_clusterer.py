@@ -115,7 +115,7 @@ def test_default_gemini_request_uses_schema_thinking_budget_and_skips_thought_pa
     gen_cfg = captured["json"]["generationConfig"]
     assert "responseSchema" in gen_cfg
     assert gen_cfg["thinkingConfig"]["thinkingBudget"] == 0
-    assert "community_top10" in gen_cfg["responseSchema"]["properties"]
+    assert "community_top20" in gen_cfg["responseSchema"]["properties"]
 
 
 def test_cluster_and_pick_community_extracts_valid_community_posts_and_blocks_non_community_ids():
@@ -178,16 +178,16 @@ def test_cluster_and_pick_community_fallback_balances_sources_and_caps_per_sourc
     assert len({c["source"] for c in comm[:3]}) == 3
 
 
-def test_community_top10_caps_one_source_even_when_llm_picks_are_skewed():
-    """더쿠 1곳이 9개를 독식하던 문제 — LLM이 몰아 골라도 코드가 출처 상한을 강제한다."""
+def test_community_top20_caps_one_source_even_when_llm_picks_are_skewed():
+    """더쿠 1곳이 목록을 독식하던 문제 — LLM이 몰아 골라도 코드가 출처 상한을 강제한다(TOP20)."""
     from scripts.trends.clusterer import MAX_POSTS_PER_SOURCE, cluster_and_pick_community
 
     sources = ("theqoo", "dcinside", "clien", "ppomppu", "mlbpark", "bobae", "inven")
     items = []
     iid = 1
     for src in sources:
-        # 더쿠만 9건, 나머지는 3건씩 — 실제 수집처럼 한 곳이 물량으로 앞서는 상황
-        for n in range(1, (10 if src == "theqoo" else 4)):
+        # 더쿠만 9건, 나머지는 5건씩 — 실제 수집처럼 한 곳이 물량으로 앞서는 상황
+        for n in range(1, (10 if src == "theqoo" else 6)):
             items.append(RawItem(iid, "community", src, f"{src} 화제글 {n} 제목", f"https://ex/{src}/{n}"))
             iid += 1
 
@@ -198,18 +198,18 @@ def test_community_top10_caps_one_source_even_when_llm_picks_are_skewed():
     )
 
     def fake_requester(model: str, prompt: str, api_key: str) -> str:
-        return '{"clusters":[{"keyword":"테스트","canonical_key":"테스트","summary":"요약","category":"이슈","item_ids":[1]}],"community_top10":[' + skew_picks + "]}"
+        return '{"clusters":[{"keyword":"테스트","canonical_key":"테스트","summary":"요약","category":"이슈","item_ids":[1]}],"community_top20":[' + skew_picks + "]}"
 
     _, comm, mode = cluster_and_pick_community(items, api_key="test-k", requester=fake_requester)
     assert mode == "gemini_flash"
-    assert len(comm) == 10
+    assert len(comm) == 20
     counts = {}
     for row in comm:
         counts[row["source"]] = counts.get(row["source"], 0) + 1
     assert counts.get("theqoo", 0) <= MAX_POSTS_PER_SOURCE
     assert max(counts.values()) <= MAX_POSTS_PER_SOURCE
     assert len(counts) >= 5
-    assert [row["rank"] for row in comm] == list(range(1, 11))
-    assert len({row["item_id"] for row in comm}) == 10
+    assert [row["rank"] for row in comm] == list(range(1, 21))
+    assert len({row["item_id"] for row in comm}) == 20
 
 

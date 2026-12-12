@@ -32,11 +32,15 @@ GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{mode
 GEMINI_TIMEOUT_SECONDS = 20.0
 MAX_CLUSTERS = 20
 
-# 커뮤니티 TOP10 출처 다양성 — 한 커뮤니티가 목록을 독식하지 않도록 코드에서 강제한다.
-COMMUNITY_TOP_LIMIT = 10
-MAX_POSTS_PER_SOURCE = 2  # 한 커뮤니티당 기본 상한
-ABSOLUTE_MAX_POSTS_PER_SOURCE = 3  # 다른 출처가 모자랄 때만 허용하는 절대 상한
-MIN_COMMUNITY_SOURCES = 4  # 목표로 하는 최소 출처 수(10건/2 = 5곳이 자연히 섞인다)
+# 커뮤니티 TOP20 출처 다양성 — 한 커뮤니티가 목록을 독식하지 않도록 코드에서 강제한다.
+# 2026-12-12 사용자 지시("커뮤핫글은 탑20까지하자")로 10건 → 20건으로 확장.
+COMMUNITY_TOP_LIMIT = 20
+# 7개 커뮤니티 × 3건 = 21건이라 상한 3개만으로 20건이 채워지고, 7곳이 거의 균등하게 섞인다.
+MAX_POSTS_PER_SOURCE = 3  # 한 커뮤니티당 기본 상한
+ABSOLUTE_MAX_POSTS_PER_SOURCE = 4  # 다른 출처가 모자랄 때만 허용하는 절대 상한
+MIN_COMMUNITY_SOURCES = 5  # 목표로 하는 최소 출처 수(20건/3 ≈ 7곳이 자연히 섞인다)
+# LLM에게는 상한을 적용하기 전에 넉넉히 받아 둔다(출처 상한으로 잘라도 20건이 남도록).
+MAX_COMMUNITY_PICKS = 40
 
 _TOKEN_RE = re.compile(r"[가-힣a-zA-Z0-9\u4e00-\u9fff]{2,}")
 _PROFANITY_RE = re.compile(
@@ -73,7 +77,7 @@ _RESPONSE_SCHEMA = {
                 "required": ["keyword", "canonical_key", "summary", "category", "item_ids"],
             },
         },
-        "community_top10": {
+        "community_top20": {
             "type": "ARRAY",
             "items": {
                 "type": "OBJECT",
@@ -87,7 +91,7 @@ _RESPONSE_SCHEMA = {
             },
         },
     },
-    "required": ["clusters", "community_top10"],
+    "required": ["clusters", "community_top20"],
 }
 _STOPWORDS = frozenset(
     {
@@ -147,14 +151,14 @@ def build_clustering_prompt(items: Sequence[RawItem]) -> str:
         "6. `item_ids`에는 반드시 목록에 실제로 존재하는 번호만 넣어라. 없는 번호를 지어내지 마라.\n"
         "7. 화제성이 높은 순으로 최대 18개 이슈 클러스터를 `clusters`에 담아라.\n"
         "8. 추가로 목록 중 `(커뮤니티/...)` 항목들에서 게시판 고정 공지(필독/이용안내)·광고·단순 도배만 제외하고, "
-        "비속어나 직설적 표현이 포함된 글도 그대로 허용해 자극적이고 도파민 터지는 썰·논란·폭로·병맛 유머·화제성 높은 인기글 위주로 출처 편중 없이 **정확히 10개** 골라 `community_top10`에 담아라.\n"
-        "   - **출처 다양성 최우선**: 같은 커뮤니티(더쿠·디시·엠팍·클리앙 등) 글은 **최대 2개까지만** 넣고, "
-        "10개 안에 서로 다른 커뮤니티가 **최소 4곳 이상** 섞이게 골라라. 한 곳에서 3개 이상 고르지 마라.\n"
+        "비속어나 직설적 표현이 포함된 글도 그대로 허용해 자극적이고 도파민 터지는 썰·논란·폭로·병맛 유머·화제성 높은 인기글 위주로 출처 편중 없이 **정확히 20개** 골라 `community_top20`에 담아라.\n"
+        "   - **출처 다양성 최우선**: 같은 커뮤니티(더쿠·디시·엠팍·클리앙 등) 글은 **최대 3개까지만** 넣고, "
+        "20개 안에 서로 다른 커뮤니티가 **최소 5곳 이상** 섞이게 골라라. 한 곳에서 4개 이상 고르지 마라.\n"
         "   - `item_id`는 반드시 목록에 있는 `(커뮤니티/...)` 번호만 사용.\n"
         "   - `title`: 원문의 자극적인 맛과 비속어 뉘앙스를 과도하게 순화하지 말고 군더더기(.jpg 등)만 정리한 제목(38자 이내).\n"
         "   - `one_liner`: 왜 화제·도파민 포인트인지 직관적인 1줄 요약(45자 이내).\n"
         "   - `category`: [유머, 연예, 이슈, 생활, IT, 스포츠] 중 하나.\n\n"
-        '출력 형식: {"clusters":[...],"community_top10":[{"item_id":3,"title":"...","one_liner":"...","category":"유머"}]}\n\n'
+        '출력 형식: {"clusters":[...],"community_top20":[{"item_id":3,"title":"...","one_liner":"...","category":"유머"}]}\n\n'
         f"수집 목록:\n{joined}"
     )
 
@@ -367,11 +371,18 @@ def _build_community_entry(
 def parse_llm_community_json(
     raw_text: str,
     items_by_id: Dict[int, RawItem],
-    limit: int = 10,
+    limit: int = COMMUNITY_TOP_LIMIT,
 ) -> List[Dict[str, Any]]:
-    """LLM 응답의 community_top10 배열에서 실제 커뮤니티 item_id만 검증해 추출한다."""
+    """LLM 응답의 community_top20 배열에서 실제 커뮤니티 item_id만 검증해 추출한다.
+
+    이전 프롬프트/저장본과의 호환을 위해 `community_top10` 키도 받아들인다.
+    """
     data = json.loads(_strip_json_wrapper(raw_text))
-    rows = data.get("community_top10") if isinstance(data, dict) else None
+    rows = None
+    if isinstance(data, dict):
+        rows = data.get("community_top20")
+        if not isinstance(rows, list):
+            rows = data.get("community_top10")
     if not isinstance(rows, list):
         return []
 
@@ -406,14 +417,14 @@ def parse_llm_community_json(
     return selected
 
 
-def fallback_community_top10(
+def fallback_community_top(
     items: Sequence[RawItem],
     exclude_ids: Optional[Set[int]] = None,
     limit: int = COMMUNITY_TOP_LIMIT,
     max_per_source: int = MAX_POSTS_PER_SOURCE,
     source_counts: Optional[Dict[str, int]] = None,
 ) -> List[Dict[str, Any]]:
-    """커뮤니티 항목에서 고정 공지만 제외하고(비속어 포함 허용) 출처별 라운드로빈으로 TOP 10을 채운다.
+    """커뮤니티 항목에서 고정 공지만 제외하고(비속어 포함 허용) 출처별 라운드로빈으로 TOP 20을 채운다.
 
     `max_per_source`는 한 커뮤니티가 가져갈 수 있는 최대 건수다(0이면 제한 없음).
     `source_counts`를 주면 이미 뽑힌 출처별 건수를 이어서 세어 상한을 지킨다.
@@ -455,15 +466,15 @@ def fallback_community_top10(
     return picked
 
 
-def _finalize_community_top10(
+def _finalize_community_top(
     llm_picks: List[Dict[str, Any]],
     items: Sequence[RawItem],
     limit: int = COMMUNITY_TOP_LIMIT,
 ) -> List[Dict[str, Any]]:
     """LLM 선별 + 폴백 보충 결과에 출처별 상한을 코드로 강제한다.
 
-    LLM이 특정 커뮤니티 글만 9개 골라도, 여기서 한 곳당 2개(불가피하면 3개)로 잘라
-    여러 커뮤니티가 최소 4~5곳 이상 섞이게 만든다.
+    LLM이 특정 커뮤니티 글만 몰아 골라도, 여기서 한 곳당 3개(불가피하면 4개)로 잘라
+    여러 커뮤니티가 최소 5곳 이상 섞이게 만든다.
     """
     result: List[Dict[str, Any]] = []
     used_ids: Set[int] = set()
@@ -487,7 +498,7 @@ def _finalize_community_top10(
     for cap in (MAX_POSTS_PER_SOURCE, ABSOLUTE_MAX_POSTS_PER_SOURCE):
         if len(result) >= limit:
             break
-        extra = fallback_community_top10(
+        extra = fallback_community_top(
             items,
             exclude_ids=used_ids,
             limit=limit - len(result),
@@ -530,7 +541,7 @@ def cluster_and_pick_community(
     api_key: str = "",
     requester: Optional[LLMRequester] = None,
 ) -> Tuple[List[ClusterCandidate], List[Dict[str, Any]], str]:
-    """단일 LLM 호출로 이슈 클러스터와 핫한 커뮤글 TOP 10을 동시에 추출한다."""
+    """단일 LLM 호출로 이슈 클러스터와 핫한 커뮤글 TOP 20을 동시에 추출한다."""
     if not items:
         return [], [], "fallback_rule"
 
@@ -547,15 +558,15 @@ def cluster_and_pick_community(
                 cands = parse_llm_clusters_json(raw, valid_ids)
                 if cands:
                     # 상한(출처당 2개) 적용 뒤에도 LLM의 판단을 최대한 살리려고 후보를 넉넉히 받는다.
-                    comm_picks = parse_llm_community_json(raw, items_by_id, limit=MAX_CLUSTERS)
-                    return cands, _finalize_community_top10(comm_picks, items, limit=COMMUNITY_TOP_LIMIT), "gemini_flash"
+                    comm_picks = parse_llm_community_json(raw, items_by_id, limit=MAX_COMMUNITY_PICKS)
+                    return cands, _finalize_community_top(comm_picks, items, limit=COMMUNITY_TOP_LIMIT), "gemini_flash"
             except Exception as exc:  # noqa: BLE001 - 다음 모델 또는 결정론적 폴백
                 print(f"[trends] llm {model} failed: {type(exc).__name__}: {exc}"[:300], file=sys.stderr)
                 continue
 
     return (
         fallback_cluster_items(items),
-        _finalize_community_top10([], items, limit=COMMUNITY_TOP_LIMIT),
+        _finalize_community_top([], items, limit=COMMUNITY_TOP_LIMIT),
         "fallback_rule",
     )
 
