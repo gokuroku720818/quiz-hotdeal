@@ -38,7 +38,6 @@ CARDS_PATH = ROOT / "cards.json"
 HTML_MARKERS = {
     "TRENDS_LIST": ("<!-- GEN:TRENDS_LIST:START -->", "<!-- GEN:TRENDS_LIST:END -->"),
     "DEALS_LIST": ("<!-- GEN:DEALS_LIST:START -->", "<!-- GEN:DEALS_LIST:END -->"),
-    "QUIZZES_LIST": ("<!-- GEN:QUIZZES_LIST:START -->", "<!-- GEN:QUIZZES_LIST:END -->"),
     "CARDS_LIST": ("<!-- GEN:CARDS_LIST:START -->", "<!-- GEN:CARDS_LIST:END -->"),
 }
 
@@ -363,29 +362,6 @@ def render_deals_block(feed: dict, *, spec: TargetSpec) -> str:
     return "\n" + "\n".join(render_deal_card(d, spec=spec) for d in deals) + "\n"
 
 
-def render_quiz_card(quiz: dict) -> str:
-    """UNVERIFIED DOM classes: verify against actual quiz markup before inserting GEN:QUIZZES_LIST markers."""
-    qid = esc(quiz.get("id"))
-    app = esc(quiz.get("app"))
-    kind = esc(quiz.get("kind"))
-    qtime = esc(quiz.get("time"))
-    title = esc(quiz.get("title"))
-    prize = esc(quiz.get("prizePool"))
-    hot_attr = "1" if quiz.get("hot") else "0"
-    return (
-        f'      <article class="quiz-card" data-quiz-id="{qid}" data-kind="{kind}" data-hot="{hot_attr}">\n'
-        f'        <div class="quiz-meta"><span class="quiz-app">{app}</span><span class="quiz-time">{qtime}</span></div>\n'
-        f'        <h3 class="quiz-title">{title}</h3>\n'
-        f'        <p class="quiz-prize">{prize}</p>\n'
-        f'      </article>'
-    )
-
-
-def render_quizzes_block(feed: dict) -> str:
-    quizzes = feed.get("quizzes") or []
-    return "\n" + "\n".join(render_quiz_card(q) for q in quizzes) + "\n"
-
-
 # ---------------------------------------------------------------------------
 # Region Replacement Engine
 # ---------------------------------------------------------------------------
@@ -511,10 +487,6 @@ def apply_feed_to_text(
         notes.append("DEALS_LIST(bootstrap)")
     else:
         notes.append("SKIP:DEALS_LIST(no_marker)")
-
-    q_start, q_end = HTML_MARKERS["QUIZZES_LIST"]
-    text, ok_quiz = replace_between_markers(text, q_start, q_end, render_quizzes_block(feed), path)
-    notes.append("QUIZZES_LIST(marker)" if ok_quiz else "SKIP:QUIZZES_LIST(no_marker)")
 
     if strict_markers and not (ok_deals or ok_js):
         raise SystemExit(f"{path}: strict-markers enabled but no feed markers found")

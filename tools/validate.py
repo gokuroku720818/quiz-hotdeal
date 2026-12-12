@@ -148,16 +148,16 @@ def validate_feed_json(report: ValidationReport) -> dict | None:
     if data is None:
         return None
 
-    for key in ("version", "updated_at", "disclosure", "quizzes", "hotdeals"):
+    for key in ("version", "updated_at", "disclosure", "hotdeals"):
         if key not in data:
             report.fail(f"feed.json: missing top-level key {key}")
 
+    # Quiz feature removed 2026-12-12: the key must not come back.
+    if "quizzes" in data:
+        report.fail("feed.json: deprecated key 'quizzes' must not exist (quiz feature removed)")
     hotdeals = data.get("hotdeals") or []
-    quizzes = data.get("quizzes") or []
     if not isinstance(hotdeals, list) or len(hotdeals) == 0:
         report.fail("feed.json: hotdeals must be non-empty list")
-    if not isinstance(quizzes, list) or len(quizzes) == 0:
-        report.fail("feed.json: quizzes must be non-empty list")
 
     deal_ids: set[str] = set()
     for idx, d in enumerate(hotdeals, 1):
@@ -193,17 +193,7 @@ def validate_feed_json(report: ValidationReport) -> dict | None:
         elif not d.get("render_exclude_reason"):
             report.warn(f"feed.json: hotdeals[{idx}] ({did}) render_static=False without render_exclude_reason")
 
-    quiz_ids: set[str] = set()
-    for idx, q in enumerate(quizzes, 1):
-        qid = str(q.get("id") or "")
-        if not qid or qid in quiz_ids:
-            report.fail(f"feed.json: invalid/duplicate quiz id at index {idx}: {qid!r}")
-        quiz_ids.add(qid)
-        for key in ("app", "kind", "title", "prizePool"):
-            if not q.get(key):
-                report.fail(f"feed.json: quizzes[{idx}] ({qid}) missing {key}")
-
-    report.ok(f"feed.json schema valid (hotdeals={len(hotdeals)}, quizzes={len(quizzes)})")
+    report.ok(f"feed.json schema valid (hotdeals={len(hotdeals)})")
     return data
 
 
