@@ -74,7 +74,7 @@ if ($LASTEXITCODE -ne 0) {
 Write-RunLog "Pipeline OK: $($PipeOut.Trim())"
 
 # 5b. trends.json 단일 원본으로 웹+미니앱 2종 정적 HTML 재생성·검증 (SSOT)
-# 실패하면 반쪽 상태로 푸시하지 않고 중단한다 (다음 :15 Actions가 복구).
+# 실패하면 반쪽 상태로 푸시하지 않고 중단한다 (다음 정각·30분 Actions가 복구).
 $BuildOut = python tools/build.py --sections trends 2>&1 | Out-String
 if ($LASTEXITCODE -ne 0) {
     Write-RunLog "ERROR: build.py failed (code $LASTEXITCODE): $($BuildOut.Trim())"

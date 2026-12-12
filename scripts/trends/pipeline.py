@@ -1,6 +1,6 @@
 """실시간 인기검색어 TOP 10 파이프라인 CLI 진입점.
 
-Windows PC(기본, `--mode pc`)와 GitHub Actions(폴백, `--mode fallback --max-age-minutes 45`)가
+Windows PC(기본, `--mode pc`, 매시 정각)와 GitHub Actions(정각·30분, `--mode fallback --max-age-minutes 20`)가
 동일한 코드를 공유하며 `trends.json` + `trends_history.json`을 원자적으로 갱신한다.
 """
 

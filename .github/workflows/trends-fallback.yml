@@ -2,8 +2,9 @@ name: Realtime Trends TOP 10 (Fallback + Mini-App Sync)
 
 on:
   schedule:
-    # PC가 매시 정각(XX:00) 실행하므로 15분(XX:15)에 깨어나 45분 Freshness Gate 검사 (C5)
-    - cron: "15 * * * *"
+    # 30분 주기: 매시 정각·30분(KST, UTC와 분 동일). 정각은 PC 수집 우선,
+    # 20분 Freshness Gate로 PC가 막 갱신했으면 Actions는 스킵한다 (C5, 2026-12-12)
+    - cron: "0,30 * * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -56,7 +57,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
-          MAX_AGE=45
+          MAX_AGE=20
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             MAX_AGE=0
           fi
