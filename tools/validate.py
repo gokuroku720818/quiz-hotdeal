@@ -181,6 +181,18 @@ def validate_feed_json(report: ValidationReport) -> dict | None:
             if not d.get("summary") and not d.get("note"):
                 report.warn(f"feed.json: card deal {did} has neither summary nor note")
 
+        # Phase 2: static render contract must be explicit on every deal
+        rs = d.get("render_static")
+        if not isinstance(rs, bool):
+            report.fail(f"feed.json: hotdeals[{idx}] ({did}) render_static must be bool")
+        elif rs:
+            if not isinstance(d.get("render"), dict):
+                report.fail(f"feed.json: hotdeals[{idx}] ({did}) render_static=True but no render object")
+            if not URL_RE.match(str(d.get("partners_url") or "")):
+                report.fail(f"feed.json: hotdeals[{idx}] ({did}) render_static=True but partners_url invalid")
+        elif not d.get("render_exclude_reason"):
+            report.warn(f"feed.json: hotdeals[{idx}] ({did}) render_static=False without render_exclude_reason")
+
     quiz_ids: set[str] = set()
     for idx, q in enumerate(quizzes, 1):
         qid = str(q.get("id") or "")
@@ -193,6 +205,33 @@ def validate_feed_json(report: ValidationReport) -> dict | None:
 
     report.ok(f"feed.json schema valid (hotdeals={len(hotdeals)}, quizzes={len(quizzes)})")
     return data
+
+
+def validate_static_deals(feed: dict | None, report: ValidationReport) -> None:
+    """Phase 2: GEN:DEALS_LIST static cards must match feed render_static set."""
+    if not feed:
+        return
+    static = [d for d in (feed.get("hotdeals") or []) if d.get("render_static") is True]
+    expected_urls = [str(d.get("partners_url") or "") for d in static]
+    for label, path in (("WebRoot", WEB_ROOT_PATH), ("Room1", ROOM1_PATH), ("Room2", ROOM2_PATH)):
+        if not path.exists():
+            report.fail(f"{label}: missing {path}")
+            continue
+        text = path.read_text(encoding="utf-8")
+        i = text.find('id="dealList"')
+        seg = text[i:] if i >= 0 else ""
+        cards = re.findall(r'<article class="card"', seg)
+        # dealList ends at feed-banner; count only cards before it
+        banner = seg.find('class="feed-banner"')
+        seg_cards = seg[:banner] if banner >= 0 else seg
+        n_cards = len(re.findall(r'<article class="card"', seg_cards))
+        hrefs = re.findall(r'class="deal-link" href="([^"]+)"', seg_cards)
+        if n_cards != len(static):
+            report.fail(f"{label}: static deal cards={n_cards} != feed render_static={len(static)}")
+        elif hrefs != expected_urls:
+            report.fail(f"{label}: static deal-link hrefs diverge from feed partners_url order")
+        else:
+            report.ok(f"{label}: static deals parity (cards={n_cards}, links match feed)")
 
 
 def validate_cards_json(report: ValidationReport) -> None:
@@ -392,8 +431,8 @@ def validate_idempotency(scope: str, report: ValidationReport) -> None:
     section = "trends" if scope in ("trends", "html") else scope
     if section not in ("trends", "feed", "cards", "all"):
         section = "trends"
-    # Default safe check uses trends unless feed/cards explicitly requested
-    check_section = "trends" if scope == "all" else section
+    # Phase 2: all sections are marker-gated/idempotent; check everything
+    check_section = "trends,feed,cards" if scope == "all" else section
     rc = ssot_build.main(["--sections", check_section, "--check"])
     if rc != 0:
         report.fail(f"G1 idempotency check failed (build --sections {check_section} --check != 0)")
@@ -418,11 +457,13 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     report = ValidationReport()
     trends_data: dict | None = None
+    feed_data: dict | None = None
 
     if args.scope in ("all", "trends", "html"):
         trends_data = validate_trends_json(report)
     if args.scope in ("all", "feed"):
-        validate_feed_json(report)
+        feed_data = validate_feed_json(report)
+        validate_static_deals(feed_data, report)
     if args.scope in ("all", "cards"):
         validate_cards_json(report)
 

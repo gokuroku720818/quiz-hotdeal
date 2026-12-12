@@ -45,7 +45,6 @@ HTML_MARKERS = {
 JS_MARKERS = {
     "FALLBACK_TRENDS": ("/* GEN:FALLBACK_TRENDS:START */", "/* GEN:FALLBACK_TRENDS:END */"),
     "FALLBACK_FEED": ("/* GEN:FALLBACK_FEED:START */", "/* GEN:FALLBACK_FEED:END */"),
-    "CARDS_DATA": ("/* GEN:CARDS_DATA:START */", "/* GEN:CARDS_DATA:END */"),
 }
 
 LEGACY_TRENDS_START = '<div class="trends-list" id="trendsList" aria-live="polite">'
@@ -59,6 +58,10 @@ class TargetSpec:
     path: Path
     kind: str  # "web" | "mini-app"
     trends_required: bool
+    include_deal_id: bool = False
+    include_gauge_src: bool = False
+    wrap_deal_detail: bool = True
+    deal_title_tag: str = "div"
 
 
 DEFAULT_TARGETS: tuple[TargetSpec, ...] = (
@@ -67,12 +70,20 @@ DEFAULT_TARGETS: tuple[TargetSpec, ...] = (
         path=ROOT / "mini-apps" / "toss-quiz-hotdeal" / "index.html",
         kind="mini-app",
         trends_required=True,
+        include_deal_id=False,
+        include_gauge_src=False,
+        wrap_deal_detail=True,
+        deal_title_tag="div",
     ),
     TargetSpec(
         name="mini-room2",
         path=ROOT / "mini-apps" / "toss-quiz-hotdeal-3" / "index.html",
         kind="mini-app",
         trends_required=True,
+        include_deal_id=False,
+        include_gauge_src=False,
+        wrap_deal_detail=True,
+        deal_title_tag="div",
     ),
     TargetSpec(
         name="web-root",
@@ -81,6 +92,10 @@ DEFAULT_TARGETS: tuple[TargetSpec, ...] = (
         # Supervisor-verified 2026-12-12: root index.html matches the legacy
         # trends pattern exactly, so drift must fail loudly like the rooms.
         trends_required=True,
+        include_deal_id=True,
+        include_gauge_src=True,
+        wrap_deal_detail=False,
+        deal_title_tag="div",
     ),
 )
 
@@ -229,41 +244,123 @@ def render_trends_block(data: dict) -> str:
 # ---------------------------------------------------------------------------
 # Feed & Cards Renderers (Phase 2: Marker-gated; DOM classes require verification)
 # ---------------------------------------------------------------------------
-def render_deal_card(deal: dict) -> str:
-    """UNVERIFIED DOM classes: verify against actual #dealList markup before inserting GEN:DEALS_LIST markers."""
-    deal_id = esc(deal.get("id"))
-    title = esc(deal.get("title"))
-    tag = esc(deal.get("tag"))
+def render_price_gauge(gauge: dict, *, include_src: bool) -> str:
+    head_title = esc(gauge.get("head_title"))
+    head_now = esc(gauge.get("head_now"))
+    aria_label = esc(gauge.get("aria_label"))
+    pin_left = esc(gauge.get("pin_left"))
+    pin_extra = str(gauge.get("pin_class") or "").strip()
+    pin_cls = f"gauge-pin {esc(pin_extra)}" if pin_extra else "gauge-pin"
+    labels = gauge.get("labels") or []
+    labels_html = "".join(f"<span>{esc(lb)}</span>" for lb in labels)
+
+    lines = [
+        '        <div class="price-gauge">',
+        f'          <div class="gauge-head"><span>{head_title}</span><span class="gauge-now">{head_now}</span></div>',
+        f'          <div class="gauge-track" role="img" aria-label="{aria_label}"><span class="{pin_cls}" style="left: {pin_left}"></span></div>',
+        f'          <div class="gauge-labels">{labels_html}</div>',
+    ]
+    src_text = gauge.get("src")
+    if include_src and src_text:
+        lines.append(f'          <div class="gauge-src">{esc(src_text)}</div>')
+    lines.append("        </div>")
+    return "\n".join(lines)
+
+
+def render_deal_card(deal: dict, *, spec: TargetSpec) -> str:
+    """Render a single static hotdeal card matching verified article.card DOM.
+
+    Phase 2 (2026-12-12): feed.json render object is the SSOT for badge/flame/
+    gauge/hint/ship fields. Supervisor extension: render.title overrides the
+    feed title when the static card title differs (5 deals, spaced "x" form).
+    """
+    r = deal.get("render")
+    if not isinstance(r, dict):
+        raise SystemExit(
+            f"feed.json: deal {deal.get('id')!r} has render_static=True but missing 'render' object"
+        )
+
+    deal_id = str(deal.get("id") or "")
+    title = esc(r.get("title") or deal.get("title"))
     price = esc(deal.get("price"))
-    origin_price = esc(deal.get("originPrice"))
-    discount = esc(deal.get("discount"))
-    desc = esc(deal.get("note") or deal.get("summary") or "")
+    origin_price = deal.get("originPrice")
+    discount = deal.get("discount")
     partners_url = esc(deal.get("partners_url"))
-    hot_attr = "1" if deal.get("hot") else "0"
+    if not partners_url:
+        raise SystemExit(f"feed.json: static deal {deal_id!r} missing partners_url")
 
-    tag_html = f'<span class="deal-tag">{tag}</span>' if tag else ""
-    disc_html = f'<span class="deal-discount">{discount}</span>' if discount else ""
-    origin_html = f'<del class="deal-origin">{origin_price}</del>' if origin_price else ""
-    link_html = (
-        f'\n        <div class="deal-actions">'
-        f'<a class="deal-link-btn" data-deal-id="{deal_id}" href="{partners_url}" '
-        f'target="_blank" rel="noopener noreferrer">최저가 보기 ↗</a></div>'
-        if partners_url
-        else ""
-    )
-    return (
-        f'      <article class="deal-card" data-deal-id="{deal_id}" data-hot="{hot_attr}">\n'
-        f'        <div class="deal-head">{tag_html}{disc_html}</div>\n'
-        f'        <h3 class="deal-title">{title}</h3>\n'
-        f'        <div class="deal-price-row"><strong class="deal-price">{price}</strong>{origin_html}</div>\n'
-        f'        <p class="deal-note">{desc}</p>{link_html}\n'
-        f'      </article>'
-    )
+    tags_list = r.get("tags") or (["hot"] if deal.get("hot") else [])
+    data_tags = esc(" ".join(str(t) for t in tags_list if t))
+    deal_id_attr = f' data-deal-id="{esc(deal_id)}"' if spec.include_deal_id else ""
+
+    tier_cls = esc(r.get("badge_tier_class") or "t1")
+    tier_txt = esc(r.get("badge_tier_text"))
+    deal_badge = esc(r.get("badge_deal"))
+
+    title_tag = spec.deal_title_tag
+
+    price_parts: list[str] = []
+    if discount:
+        price_parts.append(f'<span class="deal-discount">{esc(discount)}</span>')
+    price_label = r.get("price_label")
+    if price_label:
+        price_parts.append(
+            f'<span style="font-size:12px;font-weight:800;color:var(--red);align-self:center">{esc(price_label)}</span>',
+        )
+    price_parts.append(f'<span class="deal-price">{price}</span>')
+    if origin_price:
+        price_parts.append(f'<span class="deal-origin">{esc(origin_price)}</span>')
+    lowest_flame = r.get("lowest_flame")
+    if lowest_flame:
+        price_parts.append(f'<span class="lowest-flame">{esc(lowest_flame)}</span>')
+    price_row_html = "".join(price_parts)
+
+    lines = [
+        f'      <article class="card" data-tags="{data_tags}"{deal_id_attr}>',
+        f'        <div class="card-head"><div><span class="badge badge-tier {tier_cls}">{tier_txt}</span><span class="badge badge-deal">{deal_badge}</span></div></div>',
+        f'        <{title_tag} class="q-title">{title}</{title_tag}>',
+        f'        <div class="deal-price-row">{price_row_html}</div>',
+    ]
+
+    gauge = r.get("gauge")
+    if isinstance(gauge, dict):
+        lines.append(render_price_gauge(gauge, include_src=spec.include_gauge_src))
+
+    hint_text = r.get("hint") if r.get("hint") is not None else (deal.get("note") or "")
+    # Supervisor: mini-apps only wrap long-hint cards in the detail toggle
+    # (cards 0-2 unwrapped in both rooms); explicit per-deal flag, no guessing.
+    if spec.wrap_deal_detail and r.get("detail_toggle", True):
+        lines.extend([
+            '        <div class="deal-detail">',
+            f'          <div class="q-hint">{esc(hint_text)}</div>',
+            '          <button type="button" class="deal-more" aria-expanded="false">상세 보기</button>',
+            '        </div>',
+        ])
+    else:
+        lines.append(f'        <div class="q-hint">{esc(hint_text)}</div>')
+
+    ship_note = r.get("ship_note")
+    if ship_note:
+        lines.append(f'        <div class="ship-note">{esc(ship_note)}</div>')
+
+    lines.extend([
+        '        <div class="deal-actions">',
+        f'          <a class="deal-link" href="{partners_url}" target="_blank" rel="noopener noreferrer">🛒 쿠팡 특가 보러가기</a>',
+        f'          <button type="button" class="deal-copy-btn" data-url="{partners_url}">🔗 복사</button>',
+        '        </div>',
+        '      </article>',
+    ])
+    return "\n".join(lines)
 
 
-def render_deals_block(feed: dict) -> str:
-    deals = feed.get("hotdeals") or []
-    return "\n" + "\n".join(render_deal_card(d) for d in deals) + "\n"
+def render_deals_block(feed: dict, *, spec: TargetSpec) -> str:
+    deals = [
+        d for d in (feed.get("hotdeals") or [])
+        if d.get("render_static") is True
+    ]
+    if not deals:
+        raise SystemExit("feed.json: 0 deals with render_static=True; refusing to blank #dealList")
+    return "\n" + "\n".join(render_deal_card(d, spec=spec) for d in deals) + "\n"
 
 
 def render_quiz_card(quiz: dict) -> str:
@@ -371,13 +468,23 @@ def apply_trends_to_text(
     return text, notes
 
 
+LEGACY_DEALS_RE = re.compile(
+    r'(<div class="grid two-col" id="dealList">)\n'
+    r"(      <article class=\"card\".*?</article>)"
+    r"(\n      <button type=\"button\" class=\"feed-banner\")",
+    re.DOTALL,
+)
+
+
 def apply_feed_to_text(
     text: str,
     feed: dict,
-    path: Path,
+    spec: TargetSpec,
     *,
     strict_markers: bool,
+    bootstrap_markers: bool = False,
 ) -> tuple[str, list[str]]:
+    path = spec.path
     notes: list[str] = []
     compact = compact_json_for_script(feed)
 
@@ -386,8 +493,24 @@ def apply_feed_to_text(
     notes.append("FALLBACK_FEED(marker)" if ok_js else "SKIP:FALLBACK_FEED(no_marker)")
 
     d_start, d_end = HTML_MARKERS["DEALS_LIST"]
-    text, ok_deals = replace_between_markers(text, d_start, d_end, render_deals_block(feed), path)
-    notes.append("DEALS_LIST(marker)" if ok_deals else "SKIP:DEALS_LIST(no_marker)")
+    deals_body = render_deals_block(feed, spec=spec) + "    "
+    text, ok_deals = replace_between_markers(text, d_start, d_end, deals_body, path)
+    if ok_deals:
+        notes.append("DEALS_LIST(marker)")
+    elif bootstrap_markers:
+        # Wrap existing static cards with GEN markers (feed-banner stays
+        # outside), then let marker mode normalize content in the same pass.
+        text, n = LEGACY_DEALS_RE.subn(
+            lambda m: f"{m.group(1)}\n    {d_start}\n{m.group(2)}\n    {d_end}{m.group(3)}",
+            text,
+            count=1,
+        )
+        if n != 1:
+            raise SystemExit(f"{path}: #dealList legacy block not found for bootstrap")
+        text, ok_deals = replace_between_markers(text, d_start, d_end, deals_body, path)
+        notes.append("DEALS_LIST(bootstrap)")
+    else:
+        notes.append("SKIP:DEALS_LIST(no_marker)")
 
     q_start, q_end = HTML_MARKERS["QUIZZES_LIST"]
     text, ok_quiz = replace_between_markers(text, q_start, q_end, render_quizzes_block(feed), path)
@@ -398,27 +521,8 @@ def apply_feed_to_text(
     return text, notes
 
 
-def apply_cards_to_text(
-    text: str,
-    cards_data: dict,
-    path: Path,
-    *,
-    strict_markers: bool,
-) -> tuple[str, list[str]]:
-    """Inject cards.json snapshot strictly preserving null fields (C6).
-
-    WARNING (Phase 2): this writes the full cards.json. The mini-apps embed a
-    slimmed subset (~204KB vs 1.6MB); do not insert CARDS_DATA markers until
-    the slimming rule is reverse-engineered and implemented here.
-    """
-    notes: list[str] = []
-    compact = compact_json_for_script(cards_data)
-    js_start, js_end = JS_MARKERS["CARDS_DATA"]
-    text, ok_js = replace_between_markers(text, js_start, js_end, compact, path)
-    notes.append("CARDS_DATA(marker)" if ok_js else "SKIP:CARDS_DATA(no_marker)")
-    if strict_markers and not ok_js:
-        raise SystemExit(f"{path}: strict-markers enabled but CARDS_DATA markers not found")
-    return text, notes
+# Phase 2: inline cards.json injection removed; mini-apps load slimmed
+# sibling cards-data.js via tools/build_cards_data.py (--sections cards delegates).
 
 
 def load_json(path: Path) -> dict:
@@ -453,6 +557,10 @@ def resolve_targets(custom_paths: Sequence[str] | None) -> list[TargetSpec]:
                 path=path,
                 kind="mini-app" if is_mini else "web",
                 trends_required=True,
+                include_deal_id=not is_mini,
+                include_gauge_src=not is_mini,
+                wrap_deal_detail=is_mini,
+                deal_title_tag="div",
             )
         )
     return resolved
@@ -471,7 +579,6 @@ def run_build(
 ) -> int:
     trends_data: dict | None = None
     feed_data: dict | None = None
-    cards_data: dict | None = None
 
     if "trends" in sections:
         trends_data = load_json(trends_path)
@@ -481,10 +588,8 @@ def run_build(
         feed_data = load_json(feed_path)
         if not feed_data.get("hotdeals"):
             raise SystemExit(f"{feed_path}: no hotdeals; refusing to blank deals")
-    if "cards" in sections:
-        cards_data = load_json(cards_path)
-        if not cards_data.get("cards"):
-            raise SystemExit(f"{cards_path}: no cards; refusing to blank cards")
+    # cards section delegates to tools/build_cards_data.py after HTML targets
+    # (mini-apps load slimmed sibling cards-data.js; no inline injection).
 
     changed_files: list[Path] = []
     for spec in targets:
@@ -509,17 +614,9 @@ def run_build(
             work, notes = apply_feed_to_text(
                 work,
                 feed_data,
-                spec.path,
+                spec,
                 strict_markers=strict_markers,
-            )
-            all_notes.extend(notes)
-
-        if cards_data is not None:
-            work, notes = apply_cards_to_text(
-                work,
-                cards_data,
-                spec.path,
-                strict_markers=strict_markers,
+                bootstrap_markers=bootstrap_markers,
             )
             all_notes.extend(notes)
 
@@ -534,10 +631,20 @@ def run_build(
         else:
             print(f"[UNCHANGED] {display_path(spec.path)} :: {', '.join(all_notes)}")
 
+    cards_rc = 0
+    if "cards" in sections:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from tools import build_cards_data
+
+        # build_cards_data uses fixed repo paths (cards.json -> both mini-app
+        # folders); custom --targets/--cards do not apply to this section.
+        cards_rc = build_cards_data.main(["--check"] if check_only else [])
+
     if check_only and changed_files:
         print(f"build --check failed: {len(changed_files)} file(s) out of sync", file=sys.stderr)
         return 1
-    return 0
+    return cards_rc
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
