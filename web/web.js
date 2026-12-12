@@ -53,13 +53,56 @@
     return node;
   }
 
-  function fetchJson(url) {
-    var sep = url.indexOf("?") >= 0 ? "&" : "?";
-    var busted = url + sep + "t=" + Math.floor(Date.now() / 60000);
-    return fetch(busted, { mode: "cors", cache: "no-store", credentials: "omit" }).then(function (res) {
-      if (!res.ok) { throw new Error("HTTP " + res.status); }
-      return res.json();
-    });
+  // 타임아웃 + ETag 조건부 캐시(no-cache: 변경 없으면 304로 본문 0B) + 재시도.
+  // raw.githubusercontent.com은 ETag/Cache-Control을 제공함을 실측 확인(2026-12-12).
+  function fetchJson(url, opts) {
+    opts = opts || {};
+    var timeoutMs = typeof opts.timeoutMs === "number" ? opts.timeoutMs : 8000;
+    var cacheMode = opts.cache || "no-cache";
+    var retries = typeof opts.retries === "number" ? opts.retries : 0;
+    var retryDelayMs = typeof opts.retryDelayMs === "number" ? opts.retryDelayMs : 1200;
+    var targetUrl = url;
+    if (opts.bust) {
+      var sep = url.indexOf("?") >= 0 ? "&" : "?";
+      targetUrl = url + sep + "t=" + Date.now();
+    }
+    function attempt(left, step) {
+      var controller = typeof AbortController === "function" ? new AbortController() : null;
+      var timer = null;
+      var fetchOpts = { mode: "cors", cache: cacheMode, credentials: "omit" };
+      if (controller) {
+        fetchOpts.signal = controller.signal;
+        timer = window.setTimeout(function () {
+          try { controller.abort(); } catch (e) { /* 무시 */ }
+        }, timeoutMs);
+      }
+      function clear() {
+        if (timer !== null) { window.clearTimeout(timer); timer = null; }
+      }
+      return fetch(targetUrl, fetchOpts).then(function (res) {
+        if (!res.ok) {
+          var err = new Error("HTTP " + res.status);
+          err.status = res.status;
+          err.retryable = res.status >= 500 || res.status === 429;
+          throw err;
+        }
+        return res.json();
+      }).then(function (data) {
+        clear();
+        return data;
+      }, function (err) {
+        clear();
+        var canRetry = left > 0 && (!err || err.retryable !== false) &&
+          (typeof navigator === "undefined" || navigator.onLine !== false);
+        if (canRetry) {
+          return new Promise(function (resolve) {
+            window.setTimeout(resolve, retryDelayMs * step);
+          }).then(function () { return attempt(left - 1, step + 1); });
+        }
+        throw err;
+      });
+    }
+    return attempt(retries, 1);
   }
 
   function copyText(text) {
@@ -220,6 +263,14 @@
   function initLiveCounter() {
     if (!$("webLiveBadge")) { return; }
     var retryLeft = 2;
+    var lastSyncMs = 0;
+    // 앱 전환 반복 시 중복 요청 방지(15초 스로틀). 60초 주기 ping은 그대로.
+    function onVisible(fn) {
+      var now = Date.now();
+      if (now - lastSyncMs < 15000) { return; }
+      lastSyncMs = now;
+      fn();
+    }
 
     function ping(event) {
       var body = JSON.stringify({ sid: readSid(), page: "quiz-hotdeal", ev: event });
@@ -250,7 +301,7 @@
 
     // ?real=1 은 ping 없이 서버가 이미 세어 둔 실측 값만 읽는다(내 방문이 집계에 더해지지 않게).
     function readStats() {
-      fetchJson(ANALYTICS_STATS).then(function (data) {
+      fetchJson(ANALYTICS_STATS, { timeoutMs: 15000, cache: "no-store", bust: true }).then(function (data) {
         if (!data || data.ok === false) { throw new Error("bad payload"); }
         retryLeft = 2;
         paintLive(data);
@@ -265,18 +316,20 @@
     }
 
     if (isRealMode()) {
+      lastSyncMs = Date.now();
       readStats();
       window.setInterval(readStats, PING_INTERVAL_MS);
       document.addEventListener("visibilitychange", function () {
-        if (document.visibilityState === "visible") { readStats(); }
+        if (document.visibilityState === "visible") { onVisible(readStats); }
       });
       return;
     }
 
+    lastSyncMs = Date.now();
     ping("view");
     window.setInterval(function () { ping("beat"); }, PING_INTERVAL_MS);
     document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible") { ping("beat"); }
+      if (document.visibilityState === "visible") { onVisible(function () { ping("beat"); }); }
     });
   }
 
@@ -576,7 +629,7 @@
   }
 
   function syncFeed() {
-    fetchJson(FEED_URL).then(function (feed) {
+    fetchJson(FEED_URL, { timeoutMs: 6000, cache: "no-cache", retries: 1, retryDelayMs: 1200 }).then(function (feed) {
       var deals = feedDeals(feed);
       if (!deals.length) { return; }
       if (!needsDealRender(deals, feed)) { applyFeedStamp(feed); return; }
@@ -791,7 +844,7 @@
   function syncCards(force) {
     if (!force && (cardsSyncState === "loading" || cardsSyncState === "loaded")) { return; }
     cardsSyncState = "loading";
-    fetchJson(CARDS_URL).then(function (payload) {
+    fetchJson(CARDS_URL, { timeoutMs: 12000, cache: "no-cache", retries: 2, retryDelayMs: 1500 }).then(function (payload) {
       var cards = payload && Array.isArray(payload.cards) ? payload.cards : null;
       if (!cards || !cards.length) {
         cardsSyncState = "idle";
@@ -819,6 +872,8 @@
   /* 2026-12-12: 첫 화면은 핫딜 탭이다. 실검 탭을 눌러 데이터를 받게 한 뒤,
      곧바로 기본 탭(핫딜)으로 되돌려 화면이 실검에 머무르지 않게 한다. */
   function kickTrends() {
+    var secDeal = $("sec-deal");
+    if (secDeal && !secDeal.classList.contains("active")) { return; }
     var tab = $("tab-trends");
     if (!tab) { return; }
     try { tab.click(); } catch (e) { /* 무시 */ }
@@ -945,8 +1000,13 @@
     initPartnerClickTracking();
     initInstall();
     registerServiceWorker();
-    kickTrends();
     syncFeed();
+    // 첫 화면(핫딜) 렌더를 막지 않게 실검 깨우기는 유휴 시간으로 미룬다.
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(function () { kickTrends(); }, { timeout: 600 });
+    } else {
+      window.setTimeout(kickTrends, 150);
+    }
     // cards.json(545KB)은 초기 로드에서 받지 않고 카드 탭 최초 진입 시 지연 로드한다(R2-1).
     window.__cdOnTabOpen = ensureCardsSynced;
     var secCards = $("sec-cards");

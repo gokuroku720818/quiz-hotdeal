@@ -17,7 +17,10 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 from typing import Sequence
@@ -29,6 +32,7 @@ if str(ROOT) not in sys.path:
 ROOM1_PATH = ROOT / "mini-apps" / "toss-quiz-hotdeal" / "index.html"
 ROOM2_PATH = ROOT / "mini-apps" / "toss-quiz-hotdeal-3" / "index.html"
 WEB_ROOT_PATH = ROOT / "index.html"
+WEB_JS_PATH = ROOT / "web" / "web.js"
 
 SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("github_classic_pat", re.compile(r"\bghp_[A-Za-z0-9]{20,}\b")),
@@ -45,6 +49,11 @@ FALLBACK_TRENDS_RE = re.compile(r"var FALLBACK_TRENDS = (\{.*\});")
 EXT_SCRIPT_RE = re.compile(r'<script[^>]+src=["\']([^"\']+)["\']', re.IGNORECASE)
 EXT_CSS_RE = re.compile(r'<link[^>]+rel=["\']stylesheet["\'][^>]+href=["\']([^"\']+)["\']', re.IGNORECASE)
 GEN_MARKER_RE = re.compile(r"(?:<!--|/\*)\s*GEN:([A-Z0-9_]+):(START|END)\s*(?:-->|\*/)")
+INLINE_SCRIPT_RE = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.IGNORECASE | re.DOTALL)
+SCRIPT_SRC_ATTR_RE = re.compile(r"\bsrc\s*=", re.IGNORECASE)
+SCRIPT_TYPE_ATTR_RE = re.compile(r'\btype\s*=\s*["\']?([^"\'\s>]+)', re.IGNORECASE)
+JS_SCRIPT_TYPES = frozenset({"", "text/javascript", "application/javascript",
+                             "application/ecmascript", "text/ecmascript", "module"})
 
 
 class ValidationReport:
@@ -382,12 +391,19 @@ def validate_html_targets(trends: dict | None, report: ValidationReport, *, scop
             else:
                 try:
                     snap = json.loads(m.group(1).replace("<\\/", "</"))
+                    snap_kw = len(snap.get("items") or [])
+                    snap_comm = len(snap.get("community_top20") or snap.get("community_top10") or [])
                     if snap.get("updated_at") != exp_ts:
                         report.fail(
                             f"{label}: FALLBACK_TRENDS updated_at={snap.get('updated_at')!r} != trends.json {exp_ts!r}"
                         )
+                    elif snap_kw != exp_kw or snap_comm != exp_comm:
+                        report.fail(
+                            f"{label}: FALLBACK_TRENDS counts (kw={snap_kw}, comm={snap_comm}) "
+                            f"!= trends.json (kw={exp_kw}, comm={exp_comm})"
+                        )
                     else:
-                        report.ok(f"{label}: FALLBACK_TRENDS snapshot synced ({exp_ts})")
+                        report.ok(f"{label}: FALLBACK_TRENDS snapshot synced ({exp_ts}, kw={snap_kw}, comm={snap_comm})")
                 except json.JSONDecodeError as exc:
                     report.fail(f"{label}: FALLBACK_TRENDS invalid JSON: {exc}")
 
@@ -407,6 +423,88 @@ def validate_html_targets(trends: dict | None, report: ValidationReport, *, scop
                 bad_hrefs = re.findall(r'href=["\'](?:\s*|javascript:[^"\']*)["\']', t_slice, re.IGNORECASE)
                 if bad_hrefs:
                     report.fail(f"{label}: unsafe/empty href in #trendsList: {bad_hrefs[:3]}")
+
+
+
+def _node_check_file(node_bin: str, js_path: Path) -> str | None:
+    try:
+        proc = subprocess.run(
+            [node_bin, "--check", str(js_path)],
+            capture_output=True, text=True, timeout=15,
+        )
+    except subprocess.TimeoutExpired:
+        return "node --check timed out (15s)"
+    if proc.returncode != 0:
+        err = (proc.stderr or proc.stdout or f"exit {proc.returncode}").strip()
+        return " | ".join(line.strip() for line in err.splitlines()[:3])
+    return None
+
+
+def validate_js_syntax(report: ValidationReport) -> None:
+    """S1: JS 문법 검사. 문법 오류 1개가 전 사용자 앱을 멈추는 것을 푸시 전에 차단."""
+    node_bin = shutil.which("node")
+    if not node_bin:
+        report.warn("S1 JS syntax check skipped: 'node' executable not found in PATH")
+        return
+
+    standalone_targets: list[Path] = [WEB_JS_PATH]
+    try:
+        sys.path.insert(0, str(ROOT / "tools"))
+        import build_cards_data
+
+        standalone_targets.extend(build_cards_data.TARGETS)
+    except Exception:
+        standalone_targets.extend([
+            ROOM1_PATH.parent / "cards-data.js",
+            ROOM2_PATH.parent / "cards-data.js",
+        ])
+
+    files_ok = inline_ok = errors = 0
+    for js_path in dict.fromkeys(standalone_targets):
+        if not js_path.exists():
+            report.fail(f"S1 JS syntax check: missing {js_path.relative_to(ROOT)}")
+            errors += 1
+            continue
+        err = _node_check_file(node_bin, js_path)
+        if err:
+            report.fail(f"S1 JS syntax error in {js_path.relative_to(ROOT)}: {err}")
+            errors += 1
+        else:
+            files_ok += 1
+
+    for label, html_path in (("WebRoot", WEB_ROOT_PATH), ("Room1", ROOM1_PATH), ("Room2", ROOM2_PATH)):
+        if not html_path.exists():
+            continue
+        text = html_path.read_text(encoding="utf-8")
+        for idx, match in enumerate(INLINE_SCRIPT_RE.finditer(text), 1):
+            attrs, body = match.group(1), match.group(2)
+            if SCRIPT_SRC_ATTR_RE.search(attrs) or not body.strip():
+                continue
+            t_match = SCRIPT_TYPE_ATTR_RE.search(attrs)
+            script_type = t_match.group(1).lower() if t_match else ""
+            if script_type not in JS_SCRIPT_TYPES:
+                continue
+            suffix = ".mjs" if script_type == "module" else ".js"
+            html_line = text.count("\n", 0, match.start(2)) + 1
+            tmp_path: Path | None = None
+            try:
+                with tempfile.NamedTemporaryFile(
+                    mode="w", encoding="utf-8", suffix=suffix, delete=False
+                ) as fh:
+                    fh.write(body)
+                    tmp_path = Path(fh.name)
+                err = _node_check_file(node_bin, tmp_path)
+            finally:
+                if tmp_path is not None:
+                    tmp_path.unlink(missing_ok=True)
+            if err:
+                report.fail(f"S1 JS syntax error in {label} inline <script>#{idx} (HTML L{html_line}): {err}")
+                errors += 1
+            else:
+                inline_ok += 1
+
+    if errors == 0:
+        report.ok(f"S1 JS syntax valid via node ({files_ok} files, {inline_ok} inline blocks)")
 
 
 def validate_no_secrets(report: ValidationReport) -> None:
@@ -480,6 +578,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         validate_cards_json(report)
 
     validate_html_targets(trends_data, report, scope=args.scope)
+    validate_js_syntax(report)
     validate_no_secrets(report)
 
     if args.check_idempotent:

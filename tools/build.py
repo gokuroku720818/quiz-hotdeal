@@ -46,6 +46,13 @@ JS_MARKERS = {
     "FALLBACK_FEED": ("/* GEN:FALLBACK_FEED:START */", "/* GEN:FALLBACK_FEED:END */"),
 }
 
+FALLBACK_TRENDS_DROP_TOP: frozenset[str] = frozenset({
+    "clustering_mode", "collected_count", "sources_ok", "sources_failed",
+})
+FALLBACK_TRENDS_DROP_ITEM: frozenset[str] = frozenset({
+    "canonical_key", "score", "axes", "mention_count",
+})
+
 LEGACY_TRENDS_START = '<div class="trends-list" id="trendsList" aria-live="polite">'
 LEGACY_TRENDS_END = "\n    </div>\n  </section>"
 LEGACY_FALLBACK_TRENDS_RE = re.compile(r"var FALLBACK_TRENDS = \{.*\};")
@@ -113,6 +120,32 @@ def esc(value: object) -> str:
 def compact_json_for_script(data: object) -> str:
     raw = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     return raw.replace("</", "<\\/")
+
+
+def slim_fallback_trends(trends: dict) -> dict:
+    """인라인 FALLBACK_TRENDS 전용 슬림화: UI 미사용 필드만 제거 (실측 2026-12-12).
+
+    runner는 라이브 fetch 응답에서 쓰이므로 보존하고, community_top20이
+    비어 있으면 community_top10을 폴백으로 보존한다. trends.json 원본과
+    정적 #trendsList 렌더는 건드리지 않는다.
+    """
+    comm20 = trends.get("community_top20")
+    has_comm20 = isinstance(comm20, list) and len(comm20) > 0
+    slim: dict = {}
+    for k, val in trends.items():
+        if k in FALLBACK_TRENDS_DROP_TOP:
+            continue
+        if k == "community_top10" and has_comm20:
+            continue
+        if k == "items" and isinstance(val, list):
+            slim[k] = [
+                {ik: iv for ik, iv in item.items() if ik not in FALLBACK_TRENDS_DROP_ITEM}
+                if isinstance(item, dict) else item
+                for item in val
+            ]
+        else:
+            slim[k] = val
+    return slim
 
 
 def detect_newline(text: str) -> str:
@@ -392,7 +425,7 @@ def apply_trends_to_text(
     bootstrap_markers: bool,
 ) -> tuple[str, list[str]]:
     notes: list[str] = []
-    compact = compact_json_for_script(trends)
+    compact = compact_json_for_script(slim_fallback_trends(trends))
     js_assign = f"var FALLBACK_TRENDS = {compact};"
 
     # 1) FALLBACK_TRENDS
