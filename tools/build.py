@@ -19,6 +19,8 @@ DOM templates are verified (Phase 2); trends is the active section.
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import html
 import json
 import os
@@ -117,6 +119,12 @@ def esc(value: object) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
 
 
+def safe_url(value: object) -> str:
+    """href 에 넣을 URL 은 https 만 허용한다 — feed/trends 오염 시 javascript: 클릭 XSS 차단."""
+    url = str(value or "").strip()
+    return esc(url) if url.lower().startswith("https://") else ""
+
+
 def compact_json_for_script(data: object) -> str:
     raw = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     return raw.replace("</", "<\\/")
@@ -207,7 +215,7 @@ def render_keyword_card(item: dict) -> str:
     news_html = ""
     if news.get("url") and news.get("title"):
         news_html = (
-            f'\n        <a class="trend-news" href="{esc(news.get("url"))}" '
+            f'\n        <a class="trend-news" href="{safe_url(news.get("url"))}" '
             f'target="_blank" rel="noopener noreferrer">'
             f'<span class="trend-news-src">[{esc(news.get("source"))}]</span>'
             f'{esc(news.get("title"))}</a>'
@@ -317,7 +325,7 @@ def render_deal_card(deal: dict, *, spec: TargetSpec) -> str:
     price = esc(deal.get("price"))
     origin_price = deal.get("originPrice")
     discount = deal.get("discount")
-    partners_url = esc(deal.get("partners_url"))
+    partners_url = safe_url(deal.get("partners_url"))
     if not partners_url:
         raise SystemExit(f"feed.json: static deal {deal_id!r} missing partners_url")
 
@@ -625,6 +633,8 @@ def run_build(
             )
             all_notes.extend(notes)
 
+        work = apply_csp(work, spec)
+
         final_text = work.replace("\n", nl) if nl != "\n" else work
         if final_text != raw_text:
             changed_files.append(spec.path)
@@ -650,6 +660,35 @@ def run_build(
         print(f"build --check failed: {len(changed_files)} file(s) out of sync", file=sys.stderr)
         return 1
     return cards_rc
+
+
+CSP_META_RE = re.compile(r'<meta http-equiv="Content-Security-Policy" content="[^"]*" />')
+INLINE_SCRIPT_RE = re.compile(r"<script>(.*?)</script>", re.S)
+
+
+def apply_csp(text: str, spec: TargetSpec) -> str:
+    """CSP meta 를 인라인 스크립트 해시와 함께 재생성한다.
+
+    인라인 스크립트(FALLBACK 데이터 포함)가 빌드마다 바뀌므로 해시는 빌드가
+    계산해야 한다. meta 가 없으면 <head> 바로 뒤에 넣는다. 멱등하다.
+    """
+    hashes = []
+    for body in INLINE_SCRIPT_RE.findall(text):
+        digest = base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode()
+        hashes.append(f"'sha256-{digest}'")
+    connect = "'self' https://raw.githubusercontent.com https://ai-debate-room-us.onrender.com"
+    policy = (
+        "default-src 'self'; "
+        f"script-src 'self' {' '.join(hashes)}; "
+        "style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data: https:; "
+        f"connect-src {connect}; "
+        "object-src 'none'; base-uri 'self'; form-action 'self'"
+    )
+    meta = f'<meta http-equiv="Content-Security-Policy" content="{policy}" />'
+    if CSP_META_RE.search(text):
+        return CSP_META_RE.sub(meta, text, count=1)
+    return text.replace("<head>", "<head>\n" + meta, 1)
 
 
 def build_arg_parser() -> argparse.ArgumentParser:

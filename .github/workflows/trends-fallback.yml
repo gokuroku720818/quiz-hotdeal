@@ -57,11 +57,13 @@ jobs:
       - name: Run realtime trends fallback pipeline
         if: ${{ github.event.inputs.sync_only != 'true' }}
         env:
+          FORCE_INPUT: ${{ github.event.inputs.force }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
           MAX_AGE=25
-          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+          if [ "$FORCE_INPUT" = "true" ]; then
             MAX_AGE=0
           fi
           python -m scripts.trends.pipeline \

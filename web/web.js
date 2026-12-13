@@ -46,6 +46,12 @@
 
   function $(id) { return document.getElementById(id); }
 
+  /* href 에 넣을 URL 은 https 만 허용한다 (feed 오염 시 javascript: 클릭 XSS 차단). */
+  function safeHttpsUrl(value) {
+    var url = String(value || "").trim();
+    return /^https:\/\//i.test(url) ? url : "";
+  }
+
   function el(tag, cls, text) {
     var node = document.createElement(tag);
     if (cls) { node.className = cls; }
@@ -541,7 +547,7 @@
     var ship = shipLine(note);
     if (ship && ship !== note) { card.appendChild(el("div", "ship-note", ship)); }
 
-    var url = String(deal.partners_url || deal.origin_url || "");
+    var url = safeHttpsUrl(deal.partners_url || deal.origin_url || "");
     if (url) {
       var actions = el("div", "deal-actions");
       var link = el("a", "deal-link", "🛒 쿠팡 특가 보러가기");
@@ -755,7 +761,7 @@
     node.appendChild(body);
 
     var link = el("a", "cd-link");
-    link.href = String(card.official_url || card.source_url || "https://www.card-gorilla.com/");
+    link.href = safeHttpsUrl(card.official_url || card.source_url || "https://www.card-gorilla.com/") || "https://www.card-gorilla.com/";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.appendChild(document.createTextNode("상세 보기 "));
@@ -820,7 +826,7 @@
     }
 
     var link = node.querySelector(".cd-link");
-    var url = String(card.official_url || card.source_url || "");
+    var url = safeHttpsUrl(card.official_url || card.source_url || "");
     if (link && url && link.getAttribute("href") !== url) {
       link.setAttribute("href", url);
       changed = true;
