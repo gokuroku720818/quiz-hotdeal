@@ -151,8 +151,9 @@ def build_clustering_prompt(items: Sequence[RawItem]) -> str:
         "5. `category`는 반드시 [이슈, 연예, 스포츠, 경제, 생활, IT] 중 하나.\n"
         "6. `item_ids`에는 반드시 목록에 실제로 존재하는 번호만 넣어라. 없는 번호를 지어내지 마라.\n"
         "7. 화제성이 높은 순으로 최대 18개 이슈 클러스터를 `clusters`에 담아라.\n"
-        "8. 추가로 목록 중 `(커뮤니티/...)` 항목들에서 게시판 고정 공지(필독/이용안내)·광고·단순 도배만 제외하고, "
-        "비속어나 직설적 표현이 포함된 글도 그대로 허용해 자극적이고 도파민 터지는 썰·논란·폭로·병맛 유머·화제성 높은 인기글 위주로 출처 편중 없이 **정확히 20개** 골라 `community_top20`에 담아라.\n"
+        "8. 추가로 목록 중 `(커뮤니티/...)` 항목들에서 게시판 고정 공지(필독/이용안내)·광고·단순 도배를 제외하고, "
+        "**정치글은 절대 고르지 마라**: 정치인·정당·선거·국회·정부 정책·정치 논쟁·이념 대립을 다루는 글은 화제성이 높아도 제외한다. "
+        "비속어나 직설적 표현이 포함된 글도 그대로 허용해 재밌고 자극적인 썰·논란·폭로·병맛 유머·화제성 높은 인기글 위주로 출처 편중 없이 **정확히 20개** 골라 `community_top20`에 담아라.\n"
         "   - **출처 다양성 최우선**: 같은 커뮤니티(더쿠·디시·엠팍·클리앙 등) 글은 **최대 3개까지만** 넣고, "
         "20개 안에 서로 다른 커뮤니티가 **최소 5곳 이상** 섞이게 골라라. 한 곳에서 4개 이상 고르지 마라.\n"
         "   - 담는 순서는 화제성(반응이 터진 정도·도파민 포인트) 높은 순으로 정렬해라. 이 순서가 그대로 1~20위가 된다.\n"
@@ -346,6 +347,21 @@ def _is_community_notice(item: RawItem) -> bool:
     )
 
 
+# 정치글 제외(2026-12-13 사용자 지시): 커뮤니티 인기글은 재밌고 자극적인 것만.
+_POLITICS_TITLE_RE = re.compile(
+    r"대통령|국회의원|국회|정당|여당|야당|선거|공천|탄핵|특검|청문회|"
+    r"민주당|국민의힘|조국혁신당|개혁신당|진보당|"
+    r"이재명|윤석열|한동훈|조국|이준석|김문수|홍준표|오세훈|"
+    r"좌파|우파|보수|진보|빨갱이|수구|종북|"
+    r"정치|정부|장관|총리|지사|시장후보|대선|총선|지방선거"
+)
+
+
+def _is_politics_post(item: RawItem) -> bool:
+    """정치 관련 커뮤니티 글인지 제목으로 판단한다."""
+    return bool(_POLITICS_TITLE_RE.search(item.title))
+
+
 def _build_community_entry(
     item: RawItem,
     title: str,
@@ -409,6 +425,8 @@ def parse_llm_community_json(
         cand_line = clean_text(row.get("one_liner"), max_len=90)
         if (
             _is_community_notice(orig)
+            or _is_politics_post(orig)
+            or _POLITICS_TITLE_RE.search(cand_title)
             or _NOTICE_TITLE_RE.search(cand_title)
         ):
             continue
@@ -439,7 +457,7 @@ def fallback_community_top(
     for item in items:
         if item.axis != "community" or item.id in skip:
             continue
-        if _is_community_notice(item):
+        if _is_community_notice(item) or _is_politics_post(item):
             continue
         if item.source not in by_source:
             by_source[item.source] = []
