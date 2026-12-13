@@ -676,7 +676,7 @@ def apply_csp(text: str, spec: TargetSpec) -> str:
     for body in INLINE_SCRIPT_RE.findall(text):
         digest = base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode()
         hashes.append(f"'sha256-{digest}'")
-    connect = "'self' https://raw.githubusercontent.com https://ai-debate-room-us.onrender.com"
+    connect = "'self' https://raw.githubusercontent.com https://ai-debate-room-sub.onrender.com"
     policy = (
         "default-src 'self'; "
         f"script-src 'self' {' '.join(hashes)}; "

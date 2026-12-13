@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko" data-wide>
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-649ePDldBjibgLisLoRzM7KgVb6qMJPgLuumf74HlJQ=' 'sha256-Y+d0GN7NaInQKCWzeurJEBem5F1LUAebDUWfVUwa8qY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://ai-debate-room-us.onrender.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VXq6XKiHcoHof9AgQjQ3BlYb/ps2sI9RbWeKxyVymIA=' 'sha256-Y+d0GN7NaInQKCWzeurJEBem5F1LUAebDUWfVUwa8qY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://ai-debate-room-sub.onrender.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>🔥 오늘의 실시간검색어 &amp; 커뮤니티베스트탑20</title>
@@ -3833,7 +3833,7 @@
   function initPrompt() {
     var feedUrl = "https://raw.githubusercontent.com/gokuroku720818/quiz-hotdeal/main/feed.json";
     var urlHint = "https://pickle.com/m/_G-Pumc3VAo73l52GLpLgQ";
-    var feedbackUrl = "https://ai-debate-room-us.onrender.com/api/quiz-feedback?msg=";
+    var feedbackUrl = "https://ai-debate-room-sub.onrender.com/api/quiz-feedback?msg=";
     var promptStr = [
       "[쿠팡 역대급 핫딜(1시간) + 매주 월요일 깃허브 트렌딩·AI 기술 소식 자동 알림 설정]",
       "[안내] 이 프롬프트 하나로 역대급 쿠팡 핫딜은 1시간마다, 깃허브 트렌딩·스타 변동/AI 기술 소식은 매주 월요일에 한 번 함께 알람받고, 새 소식이 없을 땐 무료 체크만 돌아 내 피클 사용량(크레딧)이 거의 0에 수렴합니다.",
@@ -3937,7 +3937,7 @@
       if ((parsed.protocol === "http:" || parsed.protocol === "https:") && (host === "localhost" || host === "127.0.0.1")) {
         return parsed.href;
       }
-      if (parsed.protocol === "https:" && (host === "raw.githubusercontent.com" || host === "ai-debate-room-us.onrender.com")) {
+      if (parsed.protocol === "https:" && (host === "raw.githubusercontent.com" || host === "ai-debate-room-sub.onrender.com")) {
         return parsed.href;
       }
     } catch (e) {}
@@ -3956,7 +3956,7 @@
     return resolveUrlParamOrDefault(
       "trends_api",
       "TRENDS_API_URL",
-      "https://ai-debate-room-us.onrender.com/api/trends"
+      "https://ai-debate-room-sub.onrender.com/api/trends"
     );
   }
 

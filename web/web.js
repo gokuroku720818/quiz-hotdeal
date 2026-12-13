@@ -34,9 +34,9 @@
   var RAW_BASE = "https://raw.githubusercontent.com/gokuroku720818/quiz-hotdeal/main/";
   var FEED_URL = RAW_BASE + "feed.json";
   var CARDS_URL = RAW_BASE + "cards.json";
-  var ANALYTICS_PING = "https://ai-debate-room-us.onrender.com/api/quiz-analytics/ping";
-  var ANALYTICS_STATS = "https://ai-debate-room-us.onrender.com/api/quiz-analytics/stats";
-  var ANALYTICS_CLICK = "https://ai-debate-room-us.onrender.com/api/quiz-analytics/click";
+  var ANALYTICS_PING = "https://ai-debate-room-sub.onrender.com/api/quiz-analytics/ping";
+  var ANALYTICS_STATS = "https://ai-debate-room-sub.onrender.com/api/quiz-analytics/stats";
+  var ANALYTICS_CLICK = "https://ai-debate-room-sub.onrender.com/api/quiz-analytics/click";
   var SID_KEY = "quiz_web_sid_v1";
   var PING_INTERVAL_MS = 60000;
   var SKIP_PREFIXES = ["card-", "notice-"];
