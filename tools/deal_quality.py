@@ -40,3 +40,22 @@ def freshness_score(age_hours: float, discount_pct: float, is_30d_low: bool, ver
     d_eff = 0.0 if (discount_pct < 0 or discount_pct > 90) else min(1.0, discount_pct / 50.0)
     score = age_part + 35.0 * d_eff + (10.0 if is_30d_low else 0.0) + (10.0 if verified_src else 0.0)
     return max(0, min(100, round(score)))
+
+
+def unit_price(title: str, price_krw: int):
+    """제목 용량/수량으로 단위가격 계산. 파싱 실패 시 None (추정 금지)."""
+    if price_krw <= 0:
+        return None
+    m = UNIT_RE.search(title.lower())
+    if not m:
+        return None
+    qty, unit = float(m.group(1)), m.group(2).lower()
+    if qty <= 0:
+        return None
+    if unit in ("g", "ml"):
+        return (round(price_krw / qty * 100), f"100{unit}당")
+    if unit == "kg":
+        return (round(price_krw / qty / 10), "100g당")
+    if unit == "l":
+        return (round(price_krw / qty / 10), "100ml당")
+    return (round(price_krw / qty), f"1{unit}당")

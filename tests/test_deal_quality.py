@@ -21,3 +21,9 @@ def test_freshness_bounds():
     assert dq.freshness_score(0, 50, True, True) == 100
     assert dq.freshness_score(1000, 0, False, False) == 0
     assert dq.freshness_score(0, 95, False, False) == 45  # fake-MSRP outlier zeroed
+
+
+def test_unit_price():
+    assert dq.unit_price("햇반 210g 12입", 12600)[1] == "100g당"
+    assert dq.unit_price("물티슈 100매", 5000) == (50, "1매당")
+    assert dq.unit_price("그냥 상품", 5000) is None
