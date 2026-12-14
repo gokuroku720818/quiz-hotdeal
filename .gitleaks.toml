@@ -1,0 +1,10 @@
+title = "quiz-hotdeal gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "trends.json canonical_key is a public keyword slug, not a secret (2026-12-15 FP)"
+regexTarget = "line"
+regexes = ['''"canonical_key"\s*:''']
+paths = ['''trends\.json''']
