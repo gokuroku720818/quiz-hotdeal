@@ -24,7 +24,9 @@ def unit_badge_text(title, price_text):
     if not parsed:
         return None
     value, label = parsed
-    if value <= 0:
+    ranges = {"100g당": (50, 15000), "100ml당": (20, 10000)}
+    lo, hi = ranges.get(label, (5, 50000))
+    if value < lo or value > hi:
         return None
     return f"{value:,}원/{label}"
 
