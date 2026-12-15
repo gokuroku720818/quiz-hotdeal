@@ -1,5 +1,6 @@
 """Match trend items to existing hotdeals; never invent deals."""
-from tools.deal_quality import normalize_title_tokens, jaccard
+from tools.deal_quality import jaccard, normalize_title_tokens
+
 
 def match_trends(trends, hotdeals, threshold=0.35):
     out=[]

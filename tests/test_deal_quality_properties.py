@@ -1,5 +1,7 @@
 import random
-from tools.deal_quality import normalize_title_tokens, jaccard, same_deal, unit_price
+
+from tools.deal_quality import jaccard, normalize_title_tokens, same_deal, unit_price
+
 WORDS=["일리","원두","생수","삼다수","특가","500g","1kg","2l","키보드","세제"]
 def gen(rng): return " ".join(rng.choice(WORDS) for _ in range(rng.randint(1,5)))
 def test_properties():
