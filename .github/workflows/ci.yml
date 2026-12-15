@@ -45,6 +45,9 @@ jobs:
       - name: Run full validation and idempotency check
         run: python tools/validate.py --scope all --check-idempotent
 
+      - name: Invariant gate (feed+trends)
+        run: python tools/validate_invariants.py --feed feed.json --trends trends.json
+
   test-trends:
     name: Pytest (trends)
     if: github.actor != 'github-actions[bot]'
