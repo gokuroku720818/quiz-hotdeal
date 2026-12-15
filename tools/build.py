@@ -32,6 +32,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from tools.badge_format import unit_badge_text  # noqa: E402
 
 TRENDS_PATH = ROOT / "trends.json"
 FEED_PATH = ROOT / "feed.json"
@@ -350,6 +352,13 @@ def render_deal_card(deal: dict, *, spec: TargetSpec) -> str:
     price_parts.append(f'<span class="deal-price">{price}</span>')
     if origin_price:
         price_parts.append(f'<span class="deal-origin">{esc(origin_price)}</span>')
+    if os.environ.get("DISABLE_BADGES") != "1":
+        try:
+            unit_badge = unit_badge_text(r.get("title") or deal.get("title"), deal.get("price"))
+        except Exception:
+            unit_badge = None
+        if unit_badge:
+            price_parts.append(f'<span class="deal-price-label">{esc(unit_badge)}</span>')
     lowest_flame = r.get("lowest_flame")
     if lowest_flame:
         price_parts.append(f'<span class="lowest-flame">{esc(lowest_flame)}</span>')
