@@ -408,7 +408,16 @@ def render_deals_block(feed: dict, *, spec: TargetSpec) -> str:
         if d.get("render_static") is True
     ]
     if not deals:
-        raise SystemExit("feed.json: 0 deals with render_static=True; refusing to blank #dealList")
+        # 골드박스 교체 등으로 라이브 딜이 전부 종료된 정상 상태.
+        # 빈 목록으로 두면 프론트 JS가 localStorage 옛 딜을 되살리므로
+        # .deal-empty 안내를 정적으로 박아 둔다 (CSS·JS 가드 기존재).
+        return "\n" + "\n".join([
+            '      <div class="deal-empty">',
+            '        <div class="deal-empty-ico" aria-hidden="true">🛒</div>',
+            '        <p class="deal-empty-title">지금은 진행 중인 핫딜이 없어요</p>',
+            '        <p class="deal-empty-desc">새 골드박스·특가가 검증되면 여기에 바로 올라옵니다.<br>잠시 뒤 다시 확인해 주세요.</p>',
+            '      </div>',
+        ]) + "\n"
     return "\n" + "\n".join(render_deal_card(d, spec=spec) for d in deals) + "\n"
 
 
