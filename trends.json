@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_at": "2026-12-17T07:59:50+09:00",
-  "runner": "github_actions",
+  "updated_at": "2026-12-17T08:00:21+09:00",
+  "runner": "pc_local",
   "clustering_mode": "gemini_flash",
   "collected_count": 240,
   "sources_ok": [
@@ -12,6 +12,7 @@
     "clien",
     "dcinside",
     "inven",
+    "mlbpark",
     "ppomppu",
     "theqoo",
     "google_news_kr",
@@ -21,16 +22,46 @@
   ],
   "sources_failed": [
     "fmkorea",
-    "mlbpark",
     "youtube_kr"
   ],
   "items": [
     {
-      "keyword": "이상민 이혜영 40억 공방",
-      "canonical_key": "leeesangmin",
-      "summary": "방송인 이상민의 채무 관련 발언에 대해 이혜영이 상처 없는 마무리를 촉구하며 진실 공방이 벌어졌다.",
+      "keyword": "아시아나항공 운항 종료",
+      "canonical_key": "asiana",
+      "summary": "아시아나항공이 마지막 비행을 끝으로 역사 속으로 사라지고 통합 대한항공이 새롭게 출범함.",
+      "category": "경제",
+      "score": 71.38,
+      "burst_label": "",
+      "axes": [
+        "portal",
+        "community",
+        "news",
+        "social"
+      ],
+      "axis_labels": [
+        "포털",
+        "커뮤니티",
+        "뉴스",
+        "소셜"
+      ],
+      "source_count": 6,
+      "mention_count": 7,
+      "representative_news": {
+        "title": "아시아나 마지막 운항 날…환한 미소로 배웅한 사람들 [현장영상]",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5rREsydFhzU3RJRmp6MHZqZVk2N0lmZ2dabnBTMXNRYUJacjlwRm1jZ2F6dzhjUWFROXZza0ZBU1ljNGJoeEtOSEhmYzJDaDRBN25nV1o0MnJTQWM?oc=5",
+        "source": "KBS 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%95%84%EC%8B%9C%EC%95%84%EB%82%98%ED%95%AD%EA%B3%B5%20%EC%9A%B4%ED%95%AD%20%EC%A2%85%EB%A3%8C",
+      "google_url": "https://www.google.com/search?q=%EC%95%84%EC%8B%9C%EC%95%84%EB%82%98%ED%95%AD%EA%B3%B5%20%EC%9A%B4%ED%95%AD%20%EC%A2%85%EB%A3%8C",
+      "rank": 1,
+      "rank_change": 4
+    },
+    {
+      "keyword": "이상민 이혜영 공방",
+      "canonical_key": "leesangmin",
+      "summary": "이상민과 이혜영이 40억 원 채무 및 변제 여부를 두고 진실 공방을 벌임.",
       "category": "연예",
-      "score": 64.66,
+      "score": 70.24,
       "burst_label": "NEW",
       "axes": [
         "portal",
@@ -42,25 +73,25 @@
         "커뮤니티",
         "뉴스"
       ],
-      "source_count": 3,
-      "mention_count": 3,
+      "source_count": 4,
+      "mention_count": 4,
       "representative_news": {
         "title": "이혜영, 40억 대신 변제?...이상민 \"70억 직접 갚았다\" 또 반박",
         "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE02SFVXYW9HaTgzMEtLMWZheFJqbm1nalpkWlRmZV9OSTNXZjNoZ2lfeW9yT3JKa3duV01WTTkxb2w4VHRwTjVHNktWQm5QVVkzQ2JiQ05pSTU1ZTBEbjlLMEw1VExxRnJVWl81aXRjTC1XQ1HSAXhBVV95cUxOUHRCT0twVGl1cTVYNDNxSVhUSHRzWXJrNjlVOXgxZ2VkUDJjMkpsdWxVbXN1TThpTGp4TW10ZkF3T0t3cDZDc2tlc0lCU21wOGhkUVE0WnlxelpqbDJkNDkxdXpWWkxZWHJwN2Q5OEV4RHNxSXAtY3g?oc=5",
         "source": "머니투데이"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%83%81%EB%AF%BC%20%EC%9D%B4%ED%98%9C%EC%98%81%2040%EC%96%B5%20%EA%B3%B5%EB%B0%A9",
-      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%83%81%EB%AF%BC%20%EC%9D%B4%ED%98%9C%EC%98%81%2040%EC%96%B5%20%EA%B3%B5%EB%B0%A9",
-      "rank": 1,
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%83%81%EB%AF%BC%20%EC%9D%B4%ED%98%9C%EC%98%81%20%EA%B3%B5%EB%B0%A9",
+      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%83%81%EB%AF%BC%20%EC%9D%B4%ED%98%9C%EC%98%81%20%EA%B3%B5%EB%B0%A9",
+      "rank": 2,
       "rank_change": "NEW"
     },
     {
-      "keyword": "한미 정상회담 전작권",
-      "canonical_key": "rokus",
-      "summary": "한미 양국이 정상회담을 열고 핵잠수함과 전시작전통제권 전환 목표연도 등 주요 안보 현안을 논의했다.",
+      "keyword": "한미 정상회담 및 전작권",
+      "canonical_key": "opcon",
+      "summary": "한미 양국이 정상회담 및 SCM을 통해 전시작전통제권 전환 논의에 진전을 보임.",
       "category": "이슈",
-      "score": 53.85,
-      "burst_label": "NEW",
+      "score": 56.63,
+      "burst_label": "급상승",
       "axes": [
         "portal",
         "news"
@@ -70,21 +101,21 @@
         "뉴스"
       ],
       "source_count": 3,
-      "mention_count": 5,
+      "mention_count": 6,
       "representative_news": {
-        "title": "미한 18일 네 번째 정상회담…핵잠수함·전작권·대미 투자 등 현안 산적",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9pQjM5WHVGVkhHZGN6TGM4WTRrdXoyT3hudUlUX29GaHp4YVl1MmlHSGNXUld1QW9Ja05zSURIOHRwcE5BX1JSQXo5dnRweXk00gFTQVVfeXFMTUpiYmdqTzdPUGRKTkNVZzJMZmpWZlNpZmRWNTg2ektZWWtCc29oZ0owUm5fWk5INXVXeWNaNFNIeml4Zkk2QjZFbmQzMUxYam9TQlk?oc=5",
-        "source": "VOA 한국어 홈페이지"
+        "title": "李-트럼프 4번째 회담, 핵잠 등 의제… 북미대화 논의될 수도",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5JN0lmQmN0bmhncVNOenJRQ25ILVZlMEJDTlJ0SEY4THZucE9FdklITUNEN3E3Wl9xNEc3NDQzRWpEeFJtVlJYZnAzVGFSX1M4VnY5dlFiUTFMMXE5QmoyS0RDTi1aVndNTjBnU2MzUTNLbHpZYUY00gFmQVVfeXFMTmdlUEV0Zl9kcW9Ua3ItWFJmNktWVEt4dXFJWjUtS19OamUwRlBvLW9qZUlNOXAtOHAtZjU4RU5zNzhnZnhPOWc0Z0FmS3VTcVUtLVhnc1hxUGdpWHNsbFlwNDJQd3pB?oc=5",
+        "source": "동아일보"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EB%AF%B8%20%EC%A0%95%EC%83%81%ED%9A%8C%EB%8B%B4%20%EC%A0%84%EC%9E%91%EA%B6%8C",
-      "google_url": "https://www.google.com/search?q=%ED%95%9C%EB%AF%B8%20%EC%A0%95%EC%83%81%ED%9A%8C%EB%8B%B4%20%EC%A0%84%EC%9E%91%EA%B6%8C",
-      "rank": 2,
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EB%AF%B8%20%EC%A0%95%EC%83%81%ED%9A%8C%EB%8B%B4%20%EB%B0%8F%20%EC%A0%84%EC%9E%91%EA%B6%8C",
+      "google_url": "https://www.google.com/search?q=%ED%95%9C%EB%AF%B8%20%EC%A0%95%EC%83%81%ED%9A%8C%EB%8B%B4%20%EB%B0%8F%20%EC%A0%84%EC%9E%91%EA%B6%8C",
+      "rank": 3,
       "rank_change": "NEW"
     },
     {
-      "keyword": "이재명 대통령 페루 방문",
-      "canonical_key": "leejaemyung",
-      "summary": "G20 정상회의를 마친 이재명 대통령이 페루를 공식 방문해 방산 및 AI 협력 방안을 논의했다.",
+      "keyword": "이재명 페루 방문",
+      "canonical_key": "leeperu",
+      "summary": "이재명 대통령이 G20 일정을 마치고 페루를 방문해 방산 및 AI 협력을 논의함.",
       "category": "이슈",
       "score": 50.57,
       "burst_label": "NEW",
@@ -103,16 +134,43 @@
         "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008896776&plink=RSSLINK&cooper=RSSREADER",
         "source": "SBS"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9E%AC%EB%AA%85%20%EB%8C%80%ED%86%B5%EB%A0%B9%20%ED%8E%98%EB%A3%A8%20%EB%B0%A9%EB%AC%B8",
-      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%9E%AC%EB%AA%85%20%EB%8C%80%ED%86%B5%EB%A0%B9%20%ED%8E%98%EB%A3%A8%20%EB%B0%A9%EB%AC%B8",
-      "rank": 3,
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9E%AC%EB%AA%85%20%ED%8E%98%EB%A3%A8%20%EB%B0%A9%EB%AC%B8",
+      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%9E%AC%EB%AA%85%20%ED%8E%98%EB%A3%A8%20%EB%B0%A9%EB%AC%B8",
+      "rank": 4,
       "rank_change": "NEW"
     },
     {
-      "keyword": "삼성전자 미국 투자 확대",
-      "canonical_key": "samsung",
-      "summary": "삼성전자가 텍사스주 투자를 181조 원 규모로 대폭 확대하고 공장 3곳을 추가 건설한다고 밝혔다.",
-      "category": "경제",
+      "keyword": "모두의 AI 논란",
+      "canonical_key": "modua",
+      "summary": "국내외에서 큰 화제를 모으고 있는 모두의 AI 서비스에 대한 평가와 논란이 엇갈림.",
+      "category": "IT",
+      "score": 46.55,
+      "burst_label": "NEW",
+      "axes": [
+        "community",
+        "social"
+      ],
+      "axis_labels": [
+        "커뮤니티",
+        "소셜"
+      ],
+      "source_count": 3,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "모두의 AI",
+        "url": "https://twitter.com/search?q=%EB%AA%A8%EB%91%90%EC%9D%98%20AI",
+        "source": "X 트렌드"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AA%A8%EB%91%90%EC%9D%98%20AI%20%EB%85%BC%EB%9E%80",
+      "google_url": "https://www.google.com/search?q=%EB%AA%A8%EB%91%90%EC%9D%98%20AI%20%EB%85%BC%EB%9E%80",
+      "rank": 5,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "임웅순 외교부 장관 임명",
+      "canonical_key": "imwoongsoon",
+      "summary": "이재명 대통령이 임웅순 외교부 장관 임명안을 재가해 외교 행보에 힘을 실음.",
+      "category": "이슈",
       "score": 46.55,
       "burst_label": "NEW",
       "axes": [
@@ -123,56 +181,79 @@
         "포털",
         "뉴스"
       ],
-      "source_count": 3,
+      "source_count": 2,
       "mention_count": 3,
       "representative_news": {
-        "title": "삼성전자, 텍사스 투자 181조 원으로 확대‥공장 3곳 추가 건설",
-        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE52V0hZcDZ0YVlaSDVWTWJEMU5oQkNxbzFTbFhYWTd5MGdkZDlpYzBhMTNETHBTMDBwbVZ3YTZpYzlHWVRRdjdmc2hvR1BiR2x4OC1ZaENsRldxQ3VMRGRvUDRrVy1aMWhBUmFkZkZDSlVQMlB1bkHSAXZBVV95cUxOOU8tbXRPeU5ybHZXMU80a1FVYkVldGhnLVNrc242YjNUNl9SSGZqU092cDVZd2pDeldNWkpZWmdUazB5cVRzYzNwaFVpYnFfUFJ3VjMwTlp6YThFaWhOb1VFb1plLW1teng0cmRHVUVkS3hMRmN3?oc=5",
-        "source": "MBC 뉴스"
+        "title": "이 대통령, 임웅순 외교부장관 임명안 재가…한미정상회담 참석할 듯",
+        "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008896891&plink=RSSLINK&cooper=RSSREADER",
+        "source": "SBS"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90%20%EB%AF%B8%EA%B5%AD%20%ED%88%AC%EC%9E%90%20%ED%99%95%EB%8C%80",
-      "google_url": "https://www.google.com/search?q=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90%20%EB%AF%B8%EA%B5%AD%20%ED%88%AC%EC%9E%90%20%ED%99%95%EB%8C%80",
-      "rank": 4,
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9E%84%EC%9B%85%EC%88%9C%20%EC%99%B8%EA%B5%90%EB%B6%80%20%EC%9E%A5%EA%B4%80%20%EC%9E%84%EB%AA%85",
+      "google_url": "https://www.google.com/search?q=%EC%9E%84%EC%9B%85%EC%88%9C%20%EC%99%B8%EA%B5%90%EB%B6%80%20%EC%9E%A5%EA%B4%80%20%EC%9E%84%EB%AA%85",
+      "rank": 6,
       "rank_change": "NEW"
     },
     {
-      "keyword": "아시아나항공 운항 종료",
-      "canonical_key": "asiana",
-      "summary": "아시아나항공이 마지막 비행을 끝으로 역사 속으로 사라지며 항공업계와 이용객들의 작별 인사가 이어졌다.",
-      "category": "경제",
-      "score": 44.75,
+      "keyword": "펄어비스 도깨비 정보",
+      "canonical_key": "dokkaebi",
+      "summary": "펄어비스가 신작 게임 도깨비의 개발 현황을 5년 만에 공개하고 2028년 출시를 예고함.",
+      "category": "IT",
+      "score": 41.38,
+      "burst_label": "NEW",
+      "axes": [
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "커뮤니티",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": {
+        "title": "펄어비스, '도깨비' 개발 현황 5년만에 공개…2028년 출시 예고",
+        "url": "https://www.yna.co.kr/view/AKR20261217022200017",
+        "source": "연합뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%8E%84%EC%96%B4%EB%B9%84%EC%8A%A4%20%EB%8F%84%EA%B9%A8%EB%B9%84%20%EC%A0%95%EB%B3%B4",
+      "google_url": "https://www.google.com/search?q=%ED%8E%84%EC%96%B4%EB%B9%84%EC%8A%A4%20%EB%8F%84%EA%B9%A8%EB%B9%84%20%EC%A0%95%EB%B3%B4",
+      "rank": 7,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "영화 어벤져스 둠스데이",
+      "canonical_key": "doomday",
+      "summary": "개봉한 영화 어벤져스: 둠스데이가 역대 MCU 최저 로튼토마토 지수를 기록하며 화제.",
+      "category": "연예",
+      "score": 23.57,
       "burst_label": "",
       "axes": [
-        "portal",
         "community",
-        "news",
         "social"
       ],
       "axis_labels": [
-        "포털",
         "커뮤니티",
-        "뉴스",
         "소셜"
       ],
       "source_count": 4,
-      "mention_count": 5,
+      "mention_count": 4,
       "representative_news": {
-        "title": "\"추억 속에 남을 것\"…아시아나 마지막 비행에 쏟아진 작별 인사",
-        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5RRWNtc0NpTFVoYnpFQjhuVEVudjhrMDZSNmNJa0RIY1ZSaURlQjh2aVVpQWI5aHkteDJoN0hfbzBEM1gwNXN0NGhJMHNGeVMyYkI0LTNmajVUNUHSAWBBVV95cUxQa2Y3RUpHWm9WX285YWVfWVJtUkdQVE9GYS1JUHl4NW0tZnYyanFyNDNVRkFnV25GaGJRdEdNU2xubGRtRV9lZE9VMERHNnppZXhEdXJtUEpPaW5QbTZIWTQ?oc=5",
-        "source": "연합뉴스"
+        "title": "둠스데이",
+        "url": "https://twitter.com/search?q=%EB%91%A0%EC%8A%A4%EB%8D%B0%EC%9D%B4",
+        "source": "X 트렌드"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%95%84%EC%8B%9C%EC%95%84%EB%82%98%ED%95%AD%EA%B3%B5%20%EC%9A%B4%ED%95%AD%20%EC%A2%85%EB%A3%8C",
-      "google_url": "https://www.google.com/search?q=%EC%95%84%EC%8B%9C%EC%95%84%EB%82%98%ED%95%AD%EA%B3%B5%20%EC%9A%B4%ED%95%AD%20%EC%A2%85%EB%A3%8C",
-      "rank": 5,
-      "rank_change": -1
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94%20%EC%96%B4%EB%B2%A4%EC%A0%B8%EC%8A%A4%20%EB%91%A0%EC%8A%A4%EB%8D%B0%EC%9D%B4",
+      "google_url": "https://www.google.com/search?q=%EC%98%81%ED%99%94%20%EC%96%B4%EB%B2%A4%EC%A0%B8%EC%8A%A4%20%EB%91%A0%EC%8A%A4%EB%8D%B0%EC%9D%B4",
+      "rank": 8,
+      "rank_change": "NEW"
     },
     {
       "keyword": "이스라엘군 유엔시설 피격",
       "canonical_key": "israel",
-      "summary": "이스라엘군의 시리아 유엔시설 피격으로 평화유지군 2명이 사망하면서 국제사회의 비판이 고조됐다.",
+      "summary": "이스라엘군의 시리아 유엔시설 오폭으로 평화유지군 2명이 사망함.",
       "category": "이슈",
-      "score": 41.38,
-      "burst_label": "NEW",
+      "score": 19.78,
+      "burst_label": "",
       "axes": [
         "portal",
         "news"
@@ -190,152 +271,73 @@
       },
       "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%EA%B5%B0%20%EC%9C%A0%EC%97%94%EC%8B%9C%EC%84%A4%20%ED%94%BC%EA%B2%A9",
       "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%EA%B5%B0%20%EC%9C%A0%EC%97%94%EC%8B%9C%EC%84%A4%20%ED%94%BC%EA%B2%A9",
-      "rank": 6,
-      "rank_change": "NEW"
+      "rank": 9,
+      "rank_change": -3
     },
     {
-      "keyword": "청담동 배달 오토바이 제한",
-      "canonical_key": "chungdam",
-      "summary": "배달 오토바이 출입을 거부한 청담동 아파트를 두고 플랫폼 업체와 입주민 간의 갈등이 지속되고 있다.",
+      "keyword": "겨울 폭설 및 강추위",
+      "canonical_key": "snow",
+      "summary": "밤사이 강원 산간 등에 폭설이 내리며 다음 주까지 눈과 추위가 반복될 전망.",
       "category": "생활",
-      "score": 33.62,
-      "burst_label": "NEW",
+      "score": 18.02,
+      "burst_label": "",
       "axes": [
         "news"
       ],
       "axis_labels": [
         "뉴스"
       ],
-      "source_count": 2,
+      "source_count": 3,
       "mention_count": 3,
       "representative_news": {
-        "title": "'배달 오토바이 출입 거부' 청담동 아파트, 경찰에 '집회 제한' 민원 제기",
-        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1nNG1DRVVuczRFM2V6Q0FJSnhIbHpkbE00VmlsakUtUGdVVG9KVW91bFN4RFlVdE5HZlZGenJBbEtxNDBkWF9feEs1Qk9OajJrdXJrcHM5MFh6RVNSMmRsVXlQNTE4Rjhna3RaS0NJbU11VHIwTmJqSNIBeEFVX3lxTFBkSVllejRFOTBiV0N6ZnFzWGVVbWFXcy1rQlhSdWxMYzlDWFpvd0paZG5XNXM1NVByb012Q1VtbGRGZWg2NWQtejNjVldHVVFWUWllbzRERTd5dGNDQnBsaUE1TWhKQlc4a2JpV2Mwck9Ob1ZXT2doMA?oc=5",
-        "source": "MBC 뉴스"
+        "title": "밤사이 강원 산간 또 폭설...다음 주까지 '눈·추위' 반복",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5Yblh0RmZCOHVrMlg5WF9rZkV6WEZ0bG5DdlVyOF9paHVkbFpPTklCSjZqbVl1bENoVF94SkotemZxM0k5MUpHU1ZvaGE4cVFyV3lkME9Hclp1d3NjS3c?oc=5",
+        "source": "YTN"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%B2%AD%EB%8B%B4%EB%8F%99%20%EB%B0%B0%EB%8B%AC%20%EC%98%A4%ED%86%A0%EB%B0%94%EC%9D%B4%20%EC%A0%9C%ED%95%9C",
-      "google_url": "https://www.google.com/search?q=%EC%B2%AD%EB%8B%B4%EB%8F%99%20%EB%B0%B0%EB%8B%AC%20%EC%98%A4%ED%86%A0%EB%B0%94%EC%9D%B4%20%EC%A0%9C%ED%95%9C",
-      "rank": 7,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "엔비디아 AI칩 공급 전략",
-      "canonical_key": "nvidia",
-      "summary": "엔비디아가 콧프를 꺾고 1년 외상 판매 등 우군 확보와 공급망 다변화에 나서고 있다.",
-      "category": "IT",
-      "score": 29.88,
-      "burst_label": "NEW",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 2,
-      "mention_count": 2,
-      "representative_news": {
-        "title": "뉴욕주 검찰도 엔비디아 조사…젠슨황 불륜·칩 밀반출 수사",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBPUHE2Vmt5UXJXaGUyZUtJRkViSHFkQzVCMF9VWlhSWDNzUGM1bHdScjV5YmtuUnY5YURBdmx1WWUxMWlmU3VuWTc0aG5PUjBEM1EtV28xdEVUc0U1bFFWaExaU3RtLWs?oc=5",
-        "source": "연합뉴스TV"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%97%94%EB%B9%84%EB%94%94%EC%95%84%20AI%EC%B9%A9%20%EA%B3%B5%EA%B8%89%20%EC%A0%84%EB%9E%B5",
-      "google_url": "https://www.google.com/search?q=%EC%97%94%EB%B9%84%EB%94%94%EC%95%84%20AI%EC%B9%A9%20%EA%B3%B5%EA%B8%89%20%EC%A0%84%EB%9E%B5",
-      "rank": 8,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "어벤져스 둠스데이 개봉",
-      "canonical_key": "doomsday",
-      "summary": "영화 어벤져스: 둠스데이가 개봉한 가운데 역대 MCU 영화 최저 로튼토마토 지수를 기록하며 호불호가 갈리고 있다.",
-      "category": "이슈",
-      "score": 26.85,
-      "burst_label": "",
-      "axes": [
-        "community",
-        "social"
-      ],
-      "axis_labels": [
-        "커뮤니티",
-        "소셜"
-      ],
-      "source_count": 5,
-      "mention_count": 5,
-      "representative_news": {
-        "title": "둠스데이",
-        "url": "https://twitter.com/search?q=%EB%91%A0%EC%8A%A4%EB%8D%B0%EC%9D%B4",
-        "source": "X 트렌드"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%96%B4%EB%B2%A4%EC%A0%B8%EC%8A%A4%20%EB%91%A0%EC%8A%A4%EB%8D%B0%EC%9D%B4%20%EA%B0%9C%EB%B4%89",
-      "google_url": "https://www.google.com/search?q=%EC%96%B4%EB%B2%A4%EC%A0%B8%EC%8A%A4%20%EB%91%A0%EC%8A%A4%EB%8D%B0%EC%9D%B4%20%EA%B0%9C%EB%B4%89",
-      "rank": 9,
-      "rank_change": -8
-    },
-    {
-      "keyword": "중국 전기차 시승기 화제",
-      "canonical_key": "chinesecar",
-      "summary": "독일 유튜버가 중국산 전기차를 시승한 뒤 뛰어난 성능에 감탄하며 충격을 받은 영상이 주목받고 있다.",
-      "category": "IT",
-      "score": 19.78,
-      "burst_label": "",
-      "axes": [
-        "community",
-        "news"
-      ],
-      "axis_labels": [
-        "커뮤니티",
-        "뉴스"
-      ],
-      "source_count": 2,
-      "mention_count": 2,
-      "representative_news": {
-        "title": "\"너무 잘 만들어 무섭다\"…중국차 시승하다 '우린 문 닫았는데' 오열한 獨 유튜버",
-        "url": "https://n.news.naver.com/article/277/0005857369?ntype=RANKING",
-        "source": "네이버 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A4%91%EA%B5%AD%20%EC%A0%84%EA%B8%B0%EC%B0%A8%20%EC%8B%9C%EC%8A%B9%EA%B8%B0%20%ED%99%94%EC%A0%9C",
-      "google_url": "https://www.google.com/search?q=%EC%A4%91%EA%B5%AD%20%EC%A0%84%EA%B8%B0%EC%B0%A8%20%EC%8B%9C%EC%8A%B9%EA%B8%B0%20%ED%99%94%EC%A0%9C",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B2%A8%EC%9A%B8%20%ED%8F%AD%EC%84%A4%20%EB%B0%8F%20%EA%B0%95%EC%B6%94%EC%9C%84",
+      "google_url": "https://www.google.com/search?q=%EA%B2%A8%EC%9A%B8%20%ED%8F%AD%EC%84%A4%20%EB%B0%8F%20%EA%B0%95%EC%B6%94%EC%9C%84",
       "rank": 10,
-      "rank_change": -3
+      "rank_change": "NEW"
     }
   ],
   "community_top20": [
     {
-      "item_id": 237,
-      "title": "진동팬티 후기",
-      "one_liner": "커뮤니티를 발칵 뒤집은 화제의 진동팬티 실사용 후기.",
+      "item_id": 26,
+      "title": "지금 반응 개난리난리난리난 챌린지...jpg",
+      "one_liner": "온라인 커뮤니티를 폭발시킨 역대급 신개념 챌린지 반응",
       "category": "유머",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2764507",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%84%EB%8F%99%ED%8C%AC%ED%8B%B0%20%ED%9B%84%EA%B8%B0",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4438006270",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%80%EA%B8%88%20%EB%B0%98%EC%9D%91%20%EA%B0%9C%EB%82%9C%EB%A6%AC%EB%82%9C%EB%A6%AC%EB%82%9C%EB%A6%AC%EB%82%9C%20%EC%B1%8C%EB%A6%B0%EC%A7%80...jpg",
       "rank": 1
     },
     {
-      "item_id": 226,
-      "title": "최근 터진 연세대 역대급 부정행위",
-      "one_liner": "연세대학교에서 벌어진 충격적인 부정행위 사건.",
+      "item_id": 65,
+      "title": "남친이 내 앞에서 지가 써온 편지 찢었어",
+      "one_liner": "기념일에 남친이 직접 쓴 편지를 눈앞에서 찢어버린 황당 사연",
       "category": "이슈",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2764098",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%B5%9C%EA%B7%BC%20%ED%84%B0%EC%A7%84%20%EC%97%B0%EC%84%B8%EB%8C%80%20%EC%97%AD%EB%8C%80%EA%B8%89%20%EB%B6%80%EC%A0%95%ED%96%89%EC%9C%84",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4437888340",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%82%A8%EC%B9%9C%EC%9D%B4%20%EB%82%B4%20%EC%95%9E%EC%97%90%EC%84%9C%20%EC%A7%80%EA%B0%80%20%EC%8D%A8%EC%98%A8%20%ED%8E%B8%EC%A7%80%20%EC%B0%A2%EC%97%88%EC%96%B4",
       "rank": 2
     },
     {
-      "item_id": 235,
-      "title": "이주은 싼타걸",
-      "one_liner": "치어리더 이주은의 파격적이고 상큼한 싼타걸 비주얼.",
-      "category": "연예",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2764501",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%A3%BC%EC%9D%80%20%EC%8B%BC%ED%83%80%EA%B1%B8",
+      "item_id": 71,
+      "title": "헐 2030 한녀들 위고비 마운자로 젤 마니 한대",
+      "one_liner": "요즘 젊은 여성들 사이에서 폭발적인 인기를 끌고 있는 다이어트 주사 썰",
+      "category": "생활",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4437849090",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%97%90%202030%20%ED%95%9C%EB%85%80%EB%93%A4%20%EC%9C%84%EA%B3%A0%EB%B9%84%20%EB%A7%88%EC%9A%B4%EC%9E%90%EB%A1%9C%20%EC%A0%A4%20%EB%A7%88%EB%8B%88%20%ED%95%9C%EB%8C%80",
       "rank": 3
     },
     {
-      "item_id": 167,
+      "item_id": 137,
       "title": "방금 오줌싼 변기에 손담금",
-      "one_liner": "디시인사이드 실베를 충격에 빠뜨린 레전드 광기글.",
+      "one_liner": "디시 실베를 경악과 충격에 빠뜨린 레전드 실수담",
       "category": "유머",
       "source": "dcinside",
       "source_label": "디시인사이드",
@@ -344,31 +346,31 @@
       "rank": 4
     },
     {
-      "item_id": 169,
-      "title": "이야 스레드 맵다 매워 ㅋㅋㅋ",
-      "one_liner": "수위 높은 폭로와 썰들로 가득 찬 스레드 실시간 반응.",
+      "item_id": 139,
+      "title": "이야 스레드 맵다 매워 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+      "one_liner": "매운맛 발언들로 폭발적인 반응을 얻고 있는 스레드 실시간 상황",
       "category": "유머",
       "source": "dcinside",
       "source_label": "디시인사이드",
       "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=489925&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%95%BC%20%EC%8A%A4%EB%A0%88%EB%93%9C%20%EB%A7%B5%EB%8B%A4%20%EB%A7%A4%EC%9B%8C%20%E3%85%8B%E3%85%8B%E3%85%8B",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%95%BC%20%EC%8A%A4%EB%A0%88%EB%93%9C%20%EB%A7%B5%EB%8B%A4%20%EB%A7%A4%EC%9B%8C%20%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B",
       "rank": 5
     },
     {
-      "item_id": 173,
-      "title": "전두환 미쳤네 ㅋㅋㅋ",
-      "one_liner": "부동산갤러리를 뒤집어 놓은 황당하고 웃긴 과거 일화.",
+      "item_id": 157,
+      "title": "자동차 앞 와이퍼 가는데 20분 걸렸습니다",
+      "one_liner": "누구나 공감하지만 막상 하려면 묘하게 땀 나는 와이퍼 교체 후기",
       "category": "유머",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=489921&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%84%EB%91%90%ED%99%98%20%EB%AF%B8%EC%B3%A4%EB%84%A4%20%E3%85%8B%E3%85%8B%E3%85%8B",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19309574?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%95%9E%20%EC%99%80%EC%9D%B4%ED%8D%BC%20%EA%B0%80%EB%8A%94%EB%8D%B0%2020%EB%B6%84%20%EA%B1%B8%EB%A0%B8%EC%8A%B5%EB%8B%88%EB%8B%A4",
       "rank": 6
     },
     {
       "item_id": 183,
       "title": "7평 원룸에 사는 브아걸 미료..mp4",
-      "one_liner": "걸그룹 멤버의 소탈하고 현실적인 7평 원룸 자취 라이프.",
+      "one_liner": "걸그룹 멤버의 소탈하고 현실적인 7평 원룸 자취 라이프",
       "category": "연예",
       "source": "ppomppu",
       "source_label": "뽐뿌",
@@ -377,32 +379,32 @@
       "rank": 7
     },
     {
-      "item_id": 187,
-      "title": "개쩌는 건담 기동력 AI ㄷ_ㄷ",
-      "one_liner": "인공지능 기술로 구현된 압도적인 퀄리티의 건담 액션.",
-      "category": "IT",
+      "item_id": 195,
+      "title": "일본에 생긴 X같은 식당 시스템",
+      "one_liner": "관광객들 사이에서 호불호가 극심하게 갈린다는 일본 신종 식당 주문 시스템",
+      "category": "이슈",
       "source": "ppomppu",
       "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=movie&no=92745",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%9C%EC%A9%8C%EB%8A%94%20%EA%B1%B4%EB%8B%B4%20%EA%B8%B0%EB%8F%99%EB%A0%A5%20AI%20%E3%84%B7_%E3%84%B7",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=tour&no=116520",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%BC%EB%B3%B8%EC%97%90%20%EC%83%9D%EA%B8%B4%20X%EA%B0%99%EC%9D%80%20%EC%8B%9D%EB%8B%B9%20%EC%8B%9C%EC%8A%A4%ED%85%9C",
       "rank": 8
     },
     {
-      "item_id": 191,
-      "title": "2027년 형 싼타페도 계기판 삭제 jpg",
-      "one_liner": "파격적인 실내 변화로 논란과 기대를 모으는 신차 디자인.",
+      "item_id": 199,
+      "title": "호불호가 꽤 있다는 빵",
+      "one_liner": "커뮤니티 회원들을 찬반 토론으로 이끌어낸 문제의 빵 정체",
       "category": "생활",
       "source": "ppomppu",
       "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=car&no=985079",
-      "naver_url": "https://search.naver.com/search.naver?query=2027%EB%85%84%20%ED%98%95%20%EC%8B%BC%ED%83%80%ED%8E%98%EB%8F%84%20%EA%B3%84%EA%B8%B0%ED%8C%90%20%EC%82%AD%EC%A0%9C%20jpg",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10226953",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%98%B8%EB%B6%88%ED%98%B8%EA%B0%80%20%EA%BD%A4%20%EC%9E%88%EB%8B%A4%EB%8A%94%20%EB%B9%B5",
       "rank": 9
     },
     {
       "item_id": 205,
       "title": "생긴걸로 사람 판단 할수 없는 이유",
-      "one_liner": "외모와 실제 성품의 괴리 때문에 벌어진 반전 웃음 썰.",
-      "category": "유머",
+      "one_liner": "외모만 보고 사람을 오해했다가 반전 결말을 맞은 훈훈한 썰",
+      "category": "이슈",
       "source": "bobae",
       "source_label": "보배드림",
       "url": "https://www.bobaedream.co.kr/view?code=best&No=1055796&vdate=",
@@ -412,7 +414,7 @@
     {
       "item_id": 208,
       "title": "윗집 정신나간 여자",
-      "one_liner": "층간소음 갈등을 넘어 공포를 선사하는 윗집 이주민 빌런 일화.",
+      "one_liner": "층간소음 갈등을 넘어 역대급 빌런 등극을 알리는 아파트 이웃 썰",
       "category": "이슈",
       "source": "bobae",
       "source_label": "보배드림",
@@ -423,13 +425,79 @@
     {
       "item_id": 210,
       "title": "어제 브레이크 고장 주장하던 30대 여성 버스기사 결과",
-      "one_liner": "블랙박스 분석 결과가 나오며 반전을 맞이한 버스 사고 사건.",
+      "one_liner": "연일 화제가 되었던 버스 기사 급발진 주장 사건의 최종 반전 결과",
       "category": "이슈",
       "source": "bobae",
       "source_label": "보배드림",
       "url": "https://www.bobaedream.co.kr/view?code=best&No=1055775&vdate=",
       "naver_url": "https://search.naver.com/search.naver?query=%EC%96%B4%EC%A0%9C%20%EB%B8%8C%EB%A0%88%EC%9D%B4%ED%81%AC%20%EA%B3%A0%EC%9E%A5%20%EC%A3%BC%EC%9E%A5%ED%95%98%EB%8D%98%2030%EB%8C%80%20%EC%97%AC%EC%84%B1%20%EB%B2%84%EC%8A%A4%EA%B8%B0%EC%82%AC%20%EA%B2%B0%EA%B3%BC",
       "rank": 12
+    },
+    {
+      "item_id": 227,
+      "title": "서울 무인택시 레벨4 맞나요?",
+      "one_liner": "강남 도로 위를 달리는 자율주행 무인택시를 직접 목격한 생생한 후기",
+      "category": "IT",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612170120677028&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%20%EB%AC%B4%EC%9D%B8%ED%83%9D%EC%8B%9C%20%EB%A0%88%EB%B2%A84%20%EB%A7%9E%EB%82%98%EC%9A%94%3F",
+      "rank": 13
+    },
+    {
+      "item_id": 232,
+      "title": "서현숙 치어리더 체포하겠어",
+      "one_liner": "치어리더 서현숙의 압도적인 비주얼과 매력에 정신 나간 팬들 반응",
+      "category": "스포츠",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612170120677013&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%84%9C%ED%98%84%EC%88%99%20%EC%B9%98%EC%96%B4%EB%A6%AC%EB%8D%94%20%EC%B2%B4%ED%8F%AC%ED%95%98%EA%B2%A0%EC%96%B4",
+      "rank": 14
+    },
+    {
+      "item_id": 236,
+      "title": "안경 새로 맞춰야할 듯",
+      "one_liner": "눈이 너무 나빠져서 일상생활에서 겪은 기상천외한 착시 현상",
+      "category": "유머",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612170120676983&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%95%88%EA%B2%BD%20%EC%83%88%EB%A1%9C%20%EB%A7%9E%EC%B6%B0%EC%95%BC%ED%95%A0%20%EB%93%AF",
+      "rank": 15
+    },
+    {
+      "item_id": 95,
+      "title": "[특갤] 제미나이 4 : \"빠르면 2035년 역노화 가능\"",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=489967&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%ED%8A%B9%EA%B0%A4%5D%20%EC%A0%9C%EB%AF%B8%EB%82%98%EC%9D%B4%204%20%3A%20%22%EB%B9%A0%EB%A5%B4%EB%A9%B4%202035%EB%85%84%20%EC%97%AD%EB%85%B8%ED%99%94%20%EA%B0%80%EB%8A%A5%22",
+      "rank": 16
+    },
+    {
+      "item_id": 151,
+      "title": "시립대 토목과 26학번 1학년 하명진학생 응원합니다.",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19309577?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%8B%9C%EB%A6%BD%EB%8C%80%20%ED%86%A0%EB%AA%A9%EA%B3%BC%2026%ED%95%99%EB%B2%88%201%ED%95%99%EB%85%84%20%ED%95%98%EB%AA%85%EC%A7%84%ED%95%99%EC%83%9D%20%EC%9D%91%EC%9B%90%ED%95%A9%EB%8B%88%EB%8B%A4.",
+      "rank": 17
+    },
+    {
+      "item_id": 153,
+      "title": "청와대가 뽑은 올해의 사자성어",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19309576?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%B2%AD%EC%99%80%EB%8C%80%EA%B0%80%20%EB%BD%91%EC%9D%80%20%EC%98%AC%ED%95%B4%EC%9D%98%20%EC%82%AC%EC%9E%90%EC%84%B1%EC%96%B4",
+      "rank": 18
     },
     {
       "item_id": 2,
@@ -440,124 +508,58 @@
       "source_label": "더쿠",
       "url": "https://theqoo.net/event/4435826222",
       "naver_url": "https://search.naver.com/search.naver?query=%3C%EC%8B%A0%EB%B3%91%20%EB%8D%94%20%EB%AC%B4%EB%B9%84%3A%20%EA%B5%B0%EB%B3%91%EC%9B%90%EC%97%90%20%EA%B7%80%EC%8B%A0%EC%9D%B4%20%EC%82%B0%EB%8B%A4%3E%20%EC%8B%A0%EB%B3%91%20%EB%B0%B0%EC%9A%B0%26%EA%B0%90%EB%8F%85%EA%B3%BC%20%ED%95%A8%EA%BB%98%21%20%EB%B8%94%EB%A1%9D%EB%B2%84%EC%8A%A4%ED%84%B0%EA%B8%89%20%EC%97%B0%EB%A7%90%20%EC%8B%9C%EC%82%AC%ED%9A%8C%20%EC%B4%88%EB%8C%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8",
-      "rank": 13
-    },
-    {
-      "item_id": 101,
-      "title": "시립대 토목과 26학번 1학년 하명진학생 응원합니다.",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19309577?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%8B%9C%EB%A6%BD%EB%8C%80%20%ED%86%A0%EB%AA%A9%EA%B3%BC%2026%ED%95%99%EB%B2%88%201%ED%95%99%EB%85%84%20%ED%95%98%EB%AA%85%EC%A7%84%ED%95%99%EC%83%9D%20%EC%9D%91%EC%9B%90%ED%95%A9%EB%8B%88%EB%8B%A4.",
-      "rank": 14
-    },
-    {
-      "item_id": 22,
-      "title": "(심연주의) 실시간 정병 때문에 개싸움난 스포츠 장르 오타쿠들",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4438011087",
-      "naver_url": "https://search.naver.com/search.naver?query=%28%EC%8B%AC%EC%97%B0%EC%A3%BC%EC%9D%98%29%20%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EC%A0%95%EB%B3%91%20%EB%95%8C%EB%AC%B8%EC%97%90%20%EA%B0%9C%EC%8B%B8%EC%9B%80%EB%82%9C%20%EC%8A%A4%ED%8F%AC%EC%B8%A0%20%EC%9E%A5%EB%A5%B4%20%EC%98%A4%ED%83%80%EC%BF%A0%EB%93%A4",
-      "rank": 15
-    },
-    {
-      "item_id": 103,
-      "title": "청와대가 뽑은 올해의 사자성어",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19309576?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%B2%AD%EC%99%80%EB%8C%80%EA%B0%80%20%EB%BD%91%EC%9D%80%20%EC%98%AC%ED%95%B4%EC%9D%98%20%EC%82%AC%EC%9E%90%EC%84%B1%EC%96%B4",
-      "rank": 16
-    },
-    {
-      "item_id": 26,
-      "title": "지금 반응 개난리난리난리난리난리난리난리난리난리난 챌린지...jpg",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4438006270",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%80%EA%B8%88%20%EB%B0%98%EC%9D%91%20%EA%B0%9C%EB%82%9C%EB%A6%AC%EB%82%9C%EB%A6%AC%EB%82%9C%EB%A6%AC%EB%82%9C%EB%A6%AC%EB%82%9C%EB%A6%AC%EB%82%9C%EB%A6%AC%EB%82%9C%EB%A6%AC%EB%82%9C%EB%A6%AC%EB%82%9C%EB%A6%AC%EB%82%9C%20%EC%B1%8C%EB%A6%B0%EC%A7%80...jpg",
-      "rank": 17
-    },
-    {
-      "item_id": 105,
-      "title": "[토마토] 영화 어벤져스 : 둠스데이 - 역대 MCU 영화 최저 로튼토마토 지수 기록",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19309575?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%ED%86%A0%EB%A7%88%ED%86%A0%5D%20%EC%98%81%ED%99%94%20%EC%96%B4%EB%B2%A4%EC%A0%B8%EC%8A%A4%20%3A%20%EB%91%A0%EC%8A%A4%EB%8D%B0%EC%9D%B4%20-%20%EC%97%AD%EB%8C%80%20MCU%20%EC%98%81%ED%99%94%20%EC%B5%9C%EC%A0%80%20%EB%A1%9C%ED%8A%BC%ED%86%A0%EB%A7%88%ED%86%A0%20%EC%A7%80%EC%88%98%20%EA%B8%B0%EB%A1%9D",
-      "rank": 18
-    },
-    {
-      "item_id": 30,
-      "title": "블라인드에서 아시아나 조롱하는 대한항공 직원들.jpg",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4437979305",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%B8%94%EB%9D%BC%EC%9D%B8%EB%93%9C%EC%97%90%EC%84%9C%20%EC%95%84%EC%8B%9C%EC%95%84%EB%82%98%20%EC%A1%B0%EB%A1%B1%ED%95%98%EB%8A%94%20%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5%20%EC%A7%81%EC%9B%90%EB%93%A4.jpg",
       "rank": 19
     },
     {
-      "item_id": 107,
-      "title": "자동차 앞 와이퍼 가는데 20분 걸렸습니다",
+      "item_id": 98,
+      "title": "[특갤] 메타 영상 2세대, 나오자마자 아레나 랭킹 1위",
       "one_liner": "",
       "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19309574?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%95%9E%20%EC%99%80%EC%9D%B4%ED%8D%BC%20%EA%B0%80%EB%8A%94%EB%8D%B0%2020%EB%B6%84%20%EA%B1%B8%EB%A0%B8%EC%8A%B5%EB%8B%88%EB%8B%A4",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=489965&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%ED%8A%B9%EA%B0%A4%5D%20%EB%A9%94%ED%83%80%20%EC%98%81%EC%83%81%202%EC%84%B8%EB%8C%80%2C%20%EB%82%98%EC%98%A4%EC%9E%90%EB%A7%88%EC%9E%90%20%EC%95%84%EB%A0%88%EB%82%98%20%EB%9E%AD%ED%82%B9%201%EC%9C%84",
       "rank": 20
     }
   ],
   "community_top10": [
     {
-      "item_id": 237,
-      "title": "진동팬티 후기",
-      "one_liner": "커뮤니티를 발칵 뒤집은 화제의 진동팬티 실사용 후기.",
+      "item_id": 26,
+      "title": "지금 반응 개난리난리난리난 챌린지...jpg",
+      "one_liner": "온라인 커뮤니티를 폭발시킨 역대급 신개념 챌린지 반응",
       "category": "유머",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2764507",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%84%EB%8F%99%ED%8C%AC%ED%8B%B0%20%ED%9B%84%EA%B8%B0",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4438006270",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%80%EA%B8%88%20%EB%B0%98%EC%9D%91%20%EA%B0%9C%EB%82%9C%EB%A6%AC%EB%82%9C%EB%A6%AC%EB%82%9C%EB%A6%AC%EB%82%9C%20%EC%B1%8C%EB%A6%B0%EC%A7%80...jpg",
       "rank": 1
     },
     {
-      "item_id": 226,
-      "title": "최근 터진 연세대 역대급 부정행위",
-      "one_liner": "연세대학교에서 벌어진 충격적인 부정행위 사건.",
+      "item_id": 65,
+      "title": "남친이 내 앞에서 지가 써온 편지 찢었어",
+      "one_liner": "기념일에 남친이 직접 쓴 편지를 눈앞에서 찢어버린 황당 사연",
       "category": "이슈",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2764098",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%B5%9C%EA%B7%BC%20%ED%84%B0%EC%A7%84%20%EC%97%B0%EC%84%B8%EB%8C%80%20%EC%97%AD%EB%8C%80%EA%B8%89%20%EB%B6%80%EC%A0%95%ED%96%89%EC%9C%84",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4437888340",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%82%A8%EC%B9%9C%EC%9D%B4%20%EB%82%B4%20%EC%95%9E%EC%97%90%EC%84%9C%20%EC%A7%80%EA%B0%80%20%EC%8D%A8%EC%98%A8%20%ED%8E%B8%EC%A7%80%20%EC%B0%A2%EC%97%88%EC%96%B4",
       "rank": 2
     },
     {
-      "item_id": 235,
-      "title": "이주은 싼타걸",
-      "one_liner": "치어리더 이주은의 파격적이고 상큼한 싼타걸 비주얼.",
-      "category": "연예",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2764501",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%A3%BC%EC%9D%80%20%EC%8B%BC%ED%83%80%EA%B1%B8",
+      "item_id": 71,
+      "title": "헐 2030 한녀들 위고비 마운자로 젤 마니 한대",
+      "one_liner": "요즘 젊은 여성들 사이에서 폭발적인 인기를 끌고 있는 다이어트 주사 썰",
+      "category": "생활",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4437849090",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%97%90%202030%20%ED%95%9C%EB%85%80%EB%93%A4%20%EC%9C%84%EA%B3%A0%EB%B9%84%20%EB%A7%88%EC%9A%B4%EC%9E%90%EB%A1%9C%20%EC%A0%A4%20%EB%A7%88%EB%8B%88%20%ED%95%9C%EB%8C%80",
       "rank": 3
     },
     {
-      "item_id": 167,
+      "item_id": 137,
       "title": "방금 오줌싼 변기에 손담금",
-      "one_liner": "디시인사이드 실베를 충격에 빠뜨린 레전드 광기글.",
+      "one_liner": "디시 실베를 경악과 충격에 빠뜨린 레전드 실수담",
       "category": "유머",
       "source": "dcinside",
       "source_label": "디시인사이드",
@@ -566,31 +568,31 @@
       "rank": 4
     },
     {
-      "item_id": 169,
-      "title": "이야 스레드 맵다 매워 ㅋㅋㅋ",
-      "one_liner": "수위 높은 폭로와 썰들로 가득 찬 스레드 실시간 반응.",
+      "item_id": 139,
+      "title": "이야 스레드 맵다 매워 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+      "one_liner": "매운맛 발언들로 폭발적인 반응을 얻고 있는 스레드 실시간 상황",
       "category": "유머",
       "source": "dcinside",
       "source_label": "디시인사이드",
       "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=489925&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%95%BC%20%EC%8A%A4%EB%A0%88%EB%93%9C%20%EB%A7%B5%EB%8B%A4%20%EB%A7%A4%EC%9B%8C%20%E3%85%8B%E3%85%8B%E3%85%8B",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%95%BC%20%EC%8A%A4%EB%A0%88%EB%93%9C%20%EB%A7%B5%EB%8B%A4%20%EB%A7%A4%EC%9B%8C%20%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B",
       "rank": 5
     },
     {
-      "item_id": 173,
-      "title": "전두환 미쳤네 ㅋㅋㅋ",
-      "one_liner": "부동산갤러리를 뒤집어 놓은 황당하고 웃긴 과거 일화.",
+      "item_id": 157,
+      "title": "자동차 앞 와이퍼 가는데 20분 걸렸습니다",
+      "one_liner": "누구나 공감하지만 막상 하려면 묘하게 땀 나는 와이퍼 교체 후기",
       "category": "유머",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=489921&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%84%EB%91%90%ED%99%98%20%EB%AF%B8%EC%B3%A4%EB%84%A4%20%E3%85%8B%E3%85%8B%E3%85%8B",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19309574?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%95%9E%20%EC%99%80%EC%9D%B4%ED%8D%BC%20%EA%B0%80%EB%8A%94%EB%8D%B0%2020%EB%B6%84%20%EA%B1%B8%EB%A0%B8%EC%8A%B5%EB%8B%88%EB%8B%A4",
       "rank": 6
     },
     {
       "item_id": 183,
       "title": "7평 원룸에 사는 브아걸 미료..mp4",
-      "one_liner": "걸그룹 멤버의 소탈하고 현실적인 7평 원룸 자취 라이프.",
+      "one_liner": "걸그룹 멤버의 소탈하고 현실적인 7평 원룸 자취 라이프",
       "category": "연예",
       "source": "ppomppu",
       "source_label": "뽐뿌",
@@ -599,32 +601,32 @@
       "rank": 7
     },
     {
-      "item_id": 187,
-      "title": "개쩌는 건담 기동력 AI ㄷ_ㄷ",
-      "one_liner": "인공지능 기술로 구현된 압도적인 퀄리티의 건담 액션.",
-      "category": "IT",
+      "item_id": 195,
+      "title": "일본에 생긴 X같은 식당 시스템",
+      "one_liner": "관광객들 사이에서 호불호가 극심하게 갈린다는 일본 신종 식당 주문 시스템",
+      "category": "이슈",
       "source": "ppomppu",
       "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=movie&no=92745",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%9C%EC%A9%8C%EB%8A%94%20%EA%B1%B4%EB%8B%B4%20%EA%B8%B0%EB%8F%99%EB%A0%A5%20AI%20%E3%84%B7_%E3%84%B7",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=tour&no=116520",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%BC%EB%B3%B8%EC%97%90%20%EC%83%9D%EA%B8%B4%20X%EA%B0%99%EC%9D%80%20%EC%8B%9D%EB%8B%B9%20%EC%8B%9C%EC%8A%A4%ED%85%9C",
       "rank": 8
     },
     {
-      "item_id": 191,
-      "title": "2027년 형 싼타페도 계기판 삭제 jpg",
-      "one_liner": "파격적인 실내 변화로 논란과 기대를 모으는 신차 디자인.",
+      "item_id": 199,
+      "title": "호불호가 꽤 있다는 빵",
+      "one_liner": "커뮤니티 회원들을 찬반 토론으로 이끌어낸 문제의 빵 정체",
       "category": "생활",
       "source": "ppomppu",
       "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=car&no=985079",
-      "naver_url": "https://search.naver.com/search.naver?query=2027%EB%85%84%20%ED%98%95%20%EC%8B%BC%ED%83%80%ED%8E%98%EB%8F%84%20%EA%B3%84%EA%B8%B0%ED%8C%90%20%EC%82%AD%EC%A0%9C%20jpg",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10226953",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%98%B8%EB%B6%88%ED%98%B8%EA%B0%80%20%EA%BD%A4%20%EC%9E%88%EB%8B%A4%EB%8A%94%20%EB%B9%B5",
       "rank": 9
     },
     {
       "item_id": 205,
       "title": "생긴걸로 사람 판단 할수 없는 이유",
-      "one_liner": "외모와 실제 성품의 괴리 때문에 벌어진 반전 웃음 썰.",
-      "category": "유머",
+      "one_liner": "외모만 보고 사람을 오해했다가 반전 결말을 맞은 훈훈한 썰",
+      "category": "이슈",
       "source": "bobae",
       "source_label": "보배드림",
       "url": "https://www.bobaedream.co.kr/view?code=best&No=1055796&vdate=",
