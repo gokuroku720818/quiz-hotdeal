@@ -27,10 +27,10 @@ import os
 import re
 import sys
 import tempfile
-from urllib.parse import quote_plus
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import quote_plus
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -280,7 +280,7 @@ def render_community_card(item: dict) -> str:
             f'        </div>\n'
             if url else ""
         )
-        + f'      </article>'
+        + '      </article>'
     )
 
 
