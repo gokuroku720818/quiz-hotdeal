@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate (all + idempotency)
+    name: Validate + Ruff + Actionlint
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -48,6 +48,24 @@ jobs:
       - name: Invariant gate (feed+trends)
         run: python tools/validate_invariants.py --feed feed.json --trends trends.json
 
+      - name: Install ruff
+        run: pip install ruff==0.17.7
+
+      - name: Run ruff check
+        run: ruff check .
+
+      - name: Install and run actionlint (pinned release + SHA256)
+        env:
+          ACTIONLINT_VERSION: "1.7.12"
+          ACTIONLINT_SHA256: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+        run: |
+          set -euo pipefail
+          TARBALL="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL -o "$TARBALL" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${TARBALL}"
+          echo "${ACTIONLINT_SHA256}  ${TARBALL}" | sha256sum -c -
+          tar -xzf "$TARBALL" actionlint
+          ./actionlint -color
+
   test-trends:
     name: Pytest (trends)
     if: github.actor != 'github-actions[bot]'
@@ -71,51 +89,6 @@ jobs:
 
       - name: Run trends unit tests
         run: pytest tests/test_trends_*.py
-
-  ruff:
-    name: Ruff lint
-    if: github.actor != 'github-actions[bot]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 1
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: "3.12"
-
-      - name: Install ruff
-        run: pip install ruff==0.17.7
-
-      - name: Run ruff check
-        run: ruff check .
-
-  actionlint:
-    name: Actionlint (workflow static check)
-    if: github.actor != 'github-actions[bot]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 1
-
-      - name: Install and run actionlint (pinned release + SHA256)
-        env:
-          ACTIONLINT_VERSION: "1.7.12"
-          ACTIONLINT_SHA256: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
-        run: |
-          set -euo pipefail
-          TARBALL="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
-          curl -fsSL -o "$TARBALL" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${TARBALL}"
-          echo "${ACTIONLINT_SHA256}  ${TARBALL}" | sha256sum -c -
-          tar -xzf "$TARBALL" actionlint
-          ./actionlint -color
 
   gitleaks:
     name: Gitleaks secret scan

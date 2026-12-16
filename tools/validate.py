@@ -20,7 +20,6 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 from collections.abc import Sequence
 from datetime import datetime
 from pathlib import Path
@@ -454,18 +453,46 @@ def validate_html_targets(trends: dict | None, report: ValidationReport, *, scop
 
 
 
-def _node_check_file(node_bin: str, js_path: Path) -> str | None:
+_NODE_BATCH_SCRIPT = r"""
+const vm = require('vm');
+let input = '';
+process.stdin.setEncoding('utf8');
+process.stdin.on('data', (c) => { input += c; });
+process.stdin.on('end', () => {
+  const items = JSON.parse(input);
+  const results = items.map((item) => {
+    try {
+      if (item.module && vm.SourceTextModule) {
+        new vm.SourceTextModule(item.code, { identifier: item.label });
+      } else {
+        new vm.Script(item.code, { filename: item.label });
+      }
+      return { label: item.label, error: null };
+    } catch (e) {
+      return { label: item.label, error: String(e && e.message || e).split('\n')[0] };
+    }
+  });
+  process.stdout.write(JSON.stringify(results));
+});
+"""
+
+
+def _node_check_batch(node_bin: str, items: list[dict]) -> dict[str, str | None]:
+    """JS 문법 검사를 node 1프로세스로 일괄 수행 (기존 파일당 subprocess 9회 대체)."""
+    if not items:
+        return {}
     try:
         proc = subprocess.run(
-            [node_bin, "--check", str(js_path)],
-            capture_output=True, text=True, timeout=15,
+            [node_bin, "--experimental-vm-modules", "-e", _NODE_BATCH_SCRIPT],
+            input=json.dumps(items), capture_output=True, text=True, timeout=30,
         )
     except subprocess.TimeoutExpired:
-        return "node --check timed out (15s)"
+        return {it["label"]: "node batch check timed out (30s)" for it in items}
     if proc.returncode != 0:
         err = (proc.stderr or proc.stdout or f"exit {proc.returncode}").strip()
-        return " | ".join(line.strip() for line in err.splitlines()[:3])
-    return None
+        msg = " | ".join(line.strip() for line in err.splitlines()[:3])
+        return {it["label"]: msg for it in items}
+    return {r["label"]: r["error"] for r in json.loads(proc.stdout)}
 
 
 def validate_js_syntax(report: ValidationReport) -> None:
@@ -487,18 +514,18 @@ def validate_js_syntax(report: ValidationReport) -> None:
             ROOM2_PATH.parent / "cards-data.js",
         ])
 
-    files_ok = inline_ok = errors = 0
+    items: list[dict] = []
+    errors = 0
     for js_path in dict.fromkeys(standalone_targets):
         if not js_path.exists():
             report.fail(f"S1 JS syntax check: missing {js_path.relative_to(ROOT)}")
             errors += 1
             continue
-        err = _node_check_file(node_bin, js_path)
-        if err:
-            report.fail(f"S1 JS syntax error in {js_path.relative_to(ROOT)}: {err}")
-            errors += 1
-        else:
-            files_ok += 1
+        items.append({
+            "label": f"file:{js_path.relative_to(ROOT)}",
+            "code": js_path.read_text(encoding="utf-8"),
+            "module": js_path.suffix == ".mjs",
+        })
 
     for label, html_path in (("WebRoot", WEB_ROOT_PATH), ("Room1", ROOM1_PATH), ("Room2", ROOM2_PATH)):
         if not html_path.exists():
@@ -512,24 +539,24 @@ def validate_js_syntax(report: ValidationReport) -> None:
             script_type = t_match.group(1).lower() if t_match else ""
             if script_type not in JS_SCRIPT_TYPES:
                 continue
-            suffix = ".mjs" if script_type == "module" else ".js"
             html_line = text.count("\n", 0, match.start(2)) + 1
-            tmp_path: Path | None = None
-            try:
-                with tempfile.NamedTemporaryFile(
-                    mode="w", encoding="utf-8", suffix=suffix, delete=False
-                ) as fh:
-                    fh.write(body)
-                    tmp_path = Path(fh.name)
-                err = _node_check_file(node_bin, tmp_path)
-            finally:
-                if tmp_path is not None:
-                    tmp_path.unlink(missing_ok=True)
-            if err:
-                report.fail(f"S1 JS syntax error in {label} inline <script>#{idx} (HTML L{html_line}): {err}")
-                errors += 1
-            else:
-                inline_ok += 1
+            items.append({
+                "label": f"inline:{label}#{idx}@L{html_line}",
+                "code": body,
+                "module": script_type == "module",
+            })
+
+    results = _node_check_batch(node_bin, items)
+    files_ok = inline_ok = 0
+    for item in items:
+        err = results.get(item["label"], "node batch check: missing result")
+        if err:
+            report.fail(f"S1 JS syntax error in {item['label']}: {err}")
+            errors += 1
+        elif item["label"].startswith("file:"):
+            files_ok += 1
+        else:
+            inline_ok += 1
 
     if errors == 0:
         report.ok(f"S1 JS syntax valid via node ({files_ok} files, {inline_ok} inline blocks)")
