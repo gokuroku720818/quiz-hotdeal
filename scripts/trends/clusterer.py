@@ -32,6 +32,9 @@ GEMINI_MODELS = (
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 GEMINI_TIMEOUT_SECONDS = 20.0
 MAX_CLUSTERS = 20
+# TOP10 불변조건(TOP10_LENGTH): LLM이 9개 이하만 반환해도(2026-12-16 15:00 pc 실측)
+# 결정론적 폴백으로 최소 10개까지 보충한다. 중복 canonical 병합으로 줄어드는 경우도 포함.
+MIN_CLUSTERS = 10
 
 # 커뮤니티 TOP20 출처 다양성 — 한 커뮤니티가 목록을 독식하지 않도록 코드에서 강제한다.
 # 2026-12-12 사용자 지시("커뮤핫글은 탑20까지하자")로 10건 → 20건으로 확장.
@@ -150,7 +153,7 @@ def build_clustering_prompt(items: Sequence[RawItem]) -> str:
         "4. `summary`는 배경을 모르는 사람도 이해하는 핵심 1줄 요약(25~70자, 존댓말 대신 깔끔한 뉴스체).\n"
         "5. `category`는 반드시 [이슈, 연예, 스포츠, 경제, 생활, IT] 중 하나.\n"
         "6. `item_ids`에는 반드시 목록에 실제로 존재하는 번호만 넣어라. 없는 번호를 지어내지 마라.\n"
-        "7. 화제성이 높은 순으로 최대 18개 이슈 클러스터를 `clusters`에 담아라.\n"
+        "7. 화제성이 높은 순으로 최소 12개, 최대 18개 이슈 클러스터를 `clusters`에 담아라. 10개 미만은 금지다.\n"
         "8. 추가로 목록 중 `(커뮤니티/...)` 항목들에서 게시판 고정 공지(필독/이용안내)·광고·단순 도배를 제외하고, "
         "**정치글은 절대 고르지 마라**: 정치인·정당·선거·국회·정부 정책·정치 논쟁·이념 대립을 다루는 글은 화제성이 높아도 제외한다. "
         "비속어나 직설적 표현이 포함된 글도 그대로 허용해 재밌고 자극적인 썰·논란·폭로·병맛 유머·화제성 높은 인기글 위주로 출처 편중 없이 **정확히 20개** 골라 `community_top20`에 담아라.\n"
@@ -538,6 +541,69 @@ def _finalize_community_top(
     return result
 
 
+def _ensure_min_clusters(
+    candidates: Sequence[ClusterCandidate],
+    items: Sequence[RawItem],
+    minimum: int = MIN_CLUSTERS,
+) -> list[ClusterCandidate]:
+    """후보가 minimum 미만이면 미사용 수집 항목의 폴백 클러스터로 보충한다.
+
+    canonical_key 중복은 먼저 병합해 실제 랭킹 개수를 기준으로 센다. 보충 후보는
+    LLM 클러스터가 쓰지 않은 항목에서만 만들어 같은 원본을 재사용하지 않으며,
+    포털·뉴스·소셜 축을 포함한 후보를 커뮤니티 단독 후보보다 우선한다.
+    수집 자체가 부족하면 있는 만큼만 반환하고, 최종 차단은 파이프라인이 한다.
+    """
+    merged: dict[str, ClusterCandidate] = {}
+    order: list[str] = []
+    for cand in candidates:
+        key = normalize_canonical_key(cand.canonical_key or cand.keyword)
+        if not key:
+            continue
+        if key not in merged:
+            merged[key] = ClusterCandidate(
+                keyword=cand.keyword,
+                canonical_key=key,
+                summary=cand.summary,
+                category=cand.category,
+                item_ids=list(dict.fromkeys(cand.item_ids)),
+            )
+            order.append(key)
+        else:
+            existing = merged[key]
+            existing.item_ids = list(dict.fromkeys([*existing.item_ids, *cand.item_ids]))
+    result = [merged[k] for k in order]
+    if len(result) >= minimum:
+        return result
+
+    used_ids = {iid for cand in result for iid in cand.item_ids}
+    unused = [
+        it
+        for it in items
+        if it.id not in used_ids and not _PROFANITY_RE.search(it.title) and not _is_community_notice(it)
+    ]
+    if not unused:
+        return result
+    items_by_id = {it.id: it for it in items}
+    supplements = fallback_cluster_items(unused, max_clusters=MAX_CLUSTERS)
+
+    def _priority(cand: ClusterCandidate) -> tuple[int, int]:
+        axes = {items_by_id[iid].axis for iid in cand.item_ids if iid in items_by_id}
+        return (0 if axes - {"community"} else 1, -len(cand.item_ids))
+
+    supplements.sort(key=_priority)
+    seen = {cand.canonical_key for cand in result}
+    for cand in supplements:
+        if len(result) >= minimum:
+            break
+        key = normalize_canonical_key(cand.canonical_key or cand.keyword)
+        if not key or key in seen:
+            continue
+        cand.canonical_key = key
+        result.append(cand)
+        seen.add(key)
+    return result
+
+
 def _request_with_retry(
     req: LLMRequester,
     model: str,
@@ -581,13 +647,17 @@ def cluster_and_pick_community(
                 if cands:
                     # 상한(출처당 2개) 적용 뒤에도 LLM의 판단을 최대한 살리려고 후보를 넉넉히 받는다.
                     comm_picks = parse_llm_community_json(raw, items_by_id, limit=MAX_COMMUNITY_PICKS)
-                    return cands, _finalize_community_top(comm_picks, items, limit=COMMUNITY_TOP_LIMIT), "gemini_flash"
+                    return (
+                        _ensure_min_clusters(cands, items),
+                        _finalize_community_top(comm_picks, items, limit=COMMUNITY_TOP_LIMIT),
+                        "gemini_flash",
+                    )
             except Exception as exc:  # noqa: BLE001 - 다음 모델 또는 결정론적 폴백
                 print(f"[trends] llm {model} failed: {type(exc).__name__}: {exc}"[:300], file=sys.stderr)
                 continue
 
     return (
-        fallback_cluster_items(items),
+        _ensure_min_clusters(fallback_cluster_items(items), items),
         _finalize_community_top([], items, limit=COMMUNITY_TOP_LIMIT),
         "fallback_rule",
     )

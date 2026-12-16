@@ -142,11 +142,14 @@ def run_pipeline(
     prev_history = _read_json_optional(history_path)
     top10, next_history = rank_clusters(candidates, items_by_id, prev_history, now_iso, runner)
 
-    if not top10:
+    if len(top10) < 10:
+        # TOP10_LENGTH 불변조건: 10개 미만이면 기존 정상 trends.json을 덮지 않는다.
+        # (2026-12-16 15:00 pc 회차가 9개로 저장돼 CI가 깨진 재발 방지)
         return {
             "ok": False,
             "skipped": False,
-            "reason": "empty_ranking",
+            "reason": "insufficient_top10",
+            "top_count": len(top10),
             "runner": runner,
         }
 

@@ -65,11 +65,10 @@ def test_run_pipeline_writes_v2_trends_and_history_atomically(tmp_path):
     out = tmp_path / "trends.json"
     hist = tmp_path / "trends_history.json"
     fake_items = [
-        RawItem(1, "portal", "google_trends", "실검테스트", "https://ex/1"),
-        RawItem(2, "community", "theqoo", "커뮤 핫글 테스트", "https://theqoo.net/hot/999"),
-    ]
+        RawItem(i, "portal", "google_trends", f"실검테스트{i}", f"https://ex/{i}") for i in range(1, 11)
+    ] + [RawItem(11, "community", "theqoo", "커뮤 핫글 테스트", "https://theqoo.net/hot/999")]
     fake_statuses = [
-        SourceStatus("portal", "google_trends", True, 1),
+        SourceStatus("portal", "google_trends", True, 10),
         SourceStatus("community", "theqoo", True, 1),
     ]
     res = run_pipeline(
@@ -77,16 +76,45 @@ def test_run_pipeline_writes_v2_trends_and_history_atomically(tmp_path):
         output_path=out,
         history_path=hist,
         collector=lambda mode: (fake_items, fake_statuses),
-        clusterer=lambda items, api_key: ([ClusterCandidate("실검 테스트", "실검테스트", "요약", "이슈", [1])], "gemini_flash"),
+        clusterer=lambda items, api_key: (
+            [ClusterCandidate(f"실검 테스트{i}", f"실검테스트{i}", "요약", "이슈", [i]) for i in range(1, 11)],
+            "gemini_flash",
+        ),
     )
     assert res["ok"] is True
     assert res["skipped"] is False
     payload = json.loads(out.read_text(encoding="utf-8"))
     assert payload["version"] == 2
     assert payload["runner"] == "pc_local"
-    assert len(payload["items"]) == 1
+    assert len(payload["items"]) == 10
     assert isinstance(payload.get("community_top10"), list)
     assert len(payload["community_top10"]) == 1
     assert payload["community_top10"][0]["source_label"] == "더쿠"
     assert payload["community_top10"][0]["url"] == "https://theqoo.net/hot/999"
     assert len(json.loads(hist.read_text(encoding="utf-8"))["snapshots"]) == 1
+
+
+def test_run_pipeline_refuses_to_overwrite_with_fewer_than_ten(tmp_path):
+    """TOP10_LENGTH: 후보 9개면 기존 정상 파일을 덮지 않고 실패로 끝난다."""
+    out = tmp_path / "trends.json"
+    hist = tmp_path / "trends_history.json"
+    out.write_text(
+        json.dumps({"version": 2, "updated_at": "2026-12-16T14:00:00+09:00", "items": [{"rank": i} for i in range(1, 11)]}),
+        encoding="utf-8",
+    )
+    fake_items = [RawItem(i, "portal", "google_trends", f"키워드{i}", f"https://ex/{i}") for i in range(1, 10)]
+    res = run_pipeline(
+        mode="pc",
+        output_path=out,
+        history_path=hist,
+        collector=lambda mode: (fake_items, [SourceStatus("portal", "google_trends", True, 9)]),
+        clusterer=lambda items, api_key: (
+            [ClusterCandidate(f"키워드{i}", f"키워드{i}", "요약", "이슈", [i]) for i in range(1, 10)],
+            "gemini_flash",
+        ),
+    )
+    assert res["ok"] is False
+    assert res["reason"] == "insufficient_top10"
+    assert res["top_count"] == 9
+    assert len(json.loads(out.read_text(encoding="utf-8"))["items"]) == 10
+    assert not hist.exists()

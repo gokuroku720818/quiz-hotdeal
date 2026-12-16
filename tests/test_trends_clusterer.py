@@ -41,8 +41,9 @@ def test_cluster_items_uses_gemini_when_available():
 
     cands, mode = cluster_items(_sample_items(), api_key="test-key", requester=fake_requester)
     assert mode == "gemini_flash"
-    assert len(cands) == 1
+    # LLM 후보가 1개뿐이면 미사용 항목(4번)으로 최소 개수까지 보충을 시도한다
     assert cands[0].item_ids == [1, 2, 3]
+    assert len(cands) >= 2
 
 
 def test_cluster_items_falls_back_deterministically_on_api_failure_or_missing_key():
@@ -142,7 +143,8 @@ def test_cluster_and_pick_community_extracts_valid_community_posts_and_blocks_no
 
     cands, comm, mode = cluster_and_pick_community(items, api_key="test-k", requester=fake_requester)
     assert mode == "gemini_flash"
-    assert len(cands) == 1
+    assert cands[0].keyword == "기대수명 84세"
+    assert len(cands) > 1  # 10개 미만이라 미사용 항목으로 보충됨
     # 유효한 커뮤 ID(3, 4)는 LLM 결과 반영 + 남은 커뮤 글(5)은 자동 보충되어 3건, 뉴스(2)·환각(999)은 제외
     assert [c["item_id"] for c in comm[:2]] == [3, 4]
     assert all(c["item_id"] in {3, 4, 5} for c in comm)
@@ -231,3 +233,37 @@ def test_community_top20_fills_20_even_when_only_three_sources_collect():
         counts[row["source"]] = counts.get(row["source"], 0) + 1
     assert set(counts) == {"theqoo", "dcinside", "clien"}
     assert max(counts.values()) - min(counts.values()) <= 1
+
+
+def test_llm_nine_clusters_are_supplemented_to_at_least_ten():
+    """2026-12-16 15:00 pc 회차 재발 방지: LLM 9개 반환 시 폴백 보충으로 10개 보장."""
+    import json
+
+    from scripts.trends.clusterer import cluster_and_pick_community
+
+    items = [
+        RawItem(i, "portal", "google_trends", f"이슈키워드{i} 속보", f"https://ex/{i}")
+        for i in range(1, 31)
+    ]
+    clusters = [
+        {
+            "keyword": f"이슈 {i}",
+            "canonical_key": f"이슈{i}",
+            "summary": f"이슈 {i} 요약",
+            "category": "이슈",
+            "item_ids": [i],
+        }
+        for i in range(1, 10)
+    ]
+
+    def fake_requester(model: str, prompt: str, api_key: str) -> str:
+        assert "최소 12개" in prompt
+        return json.dumps({"clusters": clusters, "community_top20": []}, ensure_ascii=False)
+
+    cands, _, mode = cluster_and_pick_community(items, api_key="test-key", requester=fake_requester)
+    assert mode == "gemini_flash"
+    assert len(cands) >= 10
+    assert len({c.canonical_key for c in cands}) == len(cands)
+    # 보충 후보는 LLM이 쓰지 않은 항목에서만 온다
+    supplemented = cands[9:]
+    assert supplemented and all(all(iid > 9 for iid in c.item_ids) for c in supplemented)
