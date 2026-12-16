@@ -27,6 +27,7 @@ import os
 import re
 import sys
 import tempfile
+from urllib.parse import quote_plus
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -204,8 +205,13 @@ def change_badge(item: dict) -> str:
 
 def render_keyword_card(item: dict) -> str:
     rank = int(item.get("rank") or 0)
-    naver = esc(item.get("naver_url"))
-    google = esc(item.get("google_url"))
+    keyword = str(item.get("keyword") or "")
+    naver = safe_url(item.get("naver_url")) or esc(
+        f"https://search.naver.com/search.naver?query={quote_plus(keyword)}"
+    )
+    google = safe_url(item.get("google_url")) or esc(
+        f"https://www.google.com/search?q={quote_plus(keyword)}"
+    )
     axes = "".join(
         f'\n          <span class="trend-axis-chip">{esc(label)}</span>'
         for label in (item.get("axis_labels") or [])
@@ -215,7 +221,7 @@ def render_keyword_card(item: dict) -> str:
         axes += f'\n          <span class="trend-axis-chip count">{esc(source_count)}곳 교차</span>'
     news = item.get("representative_news") or {}
     news_html = ""
-    if news.get("url") and news.get("title"):
+    if safe_url(news.get("url")) and news.get("title"):
         news_html = (
             f'\n        <a class="trend-news" href="{safe_url(news.get("url"))}" '
             f'target="_blank" rel="noopener noreferrer">'
@@ -247,15 +253,19 @@ def render_keyword_card(item: dict) -> str:
 
 def render_community_card(item: dict) -> str:
     rank = int(item.get("rank") or 0)
-    url = esc(item.get("url"))
+    url = safe_url(item.get("url"))
     source = re.sub(r"[^a-z0-9_-]", "", str(item.get("source") or "").lower())
     return (
         f'      <article class="trend-card" data-set="community" hidden>\n'
         f'        <div class="trend-row">\n'
         f'          <div class="trend-main">\n'
         f'            <span class="{rank_class(rank)}">{rank}</span>\n'
-        f'            <a class="trend-keyword" href="{url}" target="_blank" rel="noopener noreferrer">{esc(item.get("title"))}</a>\n'
-        f'          </div>\n'
+        + (
+            f'            <a class="trend-keyword" href="{url}" target="_blank" rel="noopener noreferrer">{esc(item.get("title"))}</a>\n'
+            if url else
+            f'            <span class="trend-keyword">{esc(item.get("title"))}</span>\n'
+        )
+        + f'          </div>\n'
         f'          <div class="trend-badges">\n'
         f'            <span class="trend-cat">{esc(item.get("category"))}</span>\n'
         f'          </div>\n'
@@ -264,10 +274,13 @@ def render_community_card(item: dict) -> str:
         f'        <div class="trend-axes">\n'
         f'          <span class="comm-src-chip src-{source}">{esc(item.get("source_label"))}</span>\n'
         f'        </div>\n'
-        f'        <div class="trend-actions">\n'
-        f'          <a class="trend-link-btn primary" href="{url}" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>\n'
-        f'        </div>\n'
-        f'      </article>'
+        + (
+            f'        <div class="trend-actions">\n'
+            f'          <a class="trend-link-btn primary" href="{url}" target="_blank" rel="noopener noreferrer">원글 보기 ↗</a>\n'
+            f'        </div>\n'
+            if url else ""
+        )
+        + f'      </article>'
     )
 
 
