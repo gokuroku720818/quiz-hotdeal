@@ -30,7 +30,7 @@ import tempfile
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -415,6 +415,42 @@ def render_deal_card(deal: dict, *, spec: TargetSpec) -> str:
     return "\n".join(lines)
 
 
+def _is_https_url(url: object) -> bool:
+    if not isinstance(url, str) or not url.strip() or re.search(r"\s", url):
+        return False
+    parsed = urlparse(url.strip())
+    return parsed.scheme == "https" and bool(parsed.hostname)
+
+
+def quarantine_invalid_deals(feed: dict) -> tuple[dict, list[str]]:
+    """origin_url이 비었거나 https가 아닌 딜을 렌더/임베드에서 격리한다.
+
+    feed.json 원본은 건드리지 않는다(SSOT 무변경). render_exclude_reason이
+    있는 딜은 의도적 제외라 그대로 둔다. 절반 초과가 깨졌으면 feed 붕괴로
+    보고 빌드를 실패시킨다.
+    """
+    deals = feed.get("hotdeals") or []
+    kept, dropped = [], []
+    for deal in deals:
+        if (
+            isinstance(deal, dict)
+            and not deal.get("render_exclude_reason")
+            and not _is_https_url(deal.get("origin_url"))
+        ):
+            dropped.append(str(deal.get("id") or "<no-id>"))
+        else:
+            kept.append(deal)
+    if dropped and len(dropped) * 2 > len(deals):
+        raise SystemExit(
+            f"feed quarantine collapse: {len(dropped)}/{len(deals)} deals have invalid origin_url"
+        )
+    if not dropped:
+        return feed, []
+    cleaned = dict(feed)
+    cleaned["hotdeals"] = kept
+    return cleaned, dropped
+
+
 def render_deals_block(feed: dict, *, spec: TargetSpec) -> str:
     deals = [
         d for d in (feed.get("hotdeals") or [])
@@ -632,6 +668,9 @@ def run_build(
         feed_data = load_json(feed_path)
         if not feed_data.get("hotdeals"):
             raise SystemExit(f"{feed_path}: no hotdeals; refusing to blank deals")
+        feed_data, dropped = quarantine_invalid_deals(feed_data)
+        for deal_id in dropped:
+            print(f"[WARN] quarantined deal with invalid origin_url: {deal_id}", file=sys.stderr)
     # cards section delegates to tools/build_cards_data.py after HTML targets
     # (mini-apps load slimmed sibling cards-data.js; no inline injection).
 

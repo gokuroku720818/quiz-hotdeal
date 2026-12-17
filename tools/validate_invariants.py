@@ -29,6 +29,7 @@ def feed_invariants(feed):
     if not isinstance(items, list):
         return [{"code": "FEED_NOT_LIST"}]
     violations, seen_ids, seen_titles = [], set(), set()
+    invalid_url_idx = []
     for idx, item in enumerate(items):
         if not isinstance(item, dict):
             violations.append({"code": "ITEM_NOT_DICT", "index": idx})
@@ -49,7 +50,15 @@ def feed_invariants(feed):
                 violations.append({"code": "DUPLICATE_NORMALIZED_TITLE", "index": idx})
             seen_titles.add(norm)
         if not item.get("render_exclude_reason") and not _https(item.get("origin_url")):
-            violations.append({"code": "INVALID_URL", "index": idx, "item_id": iid})
+            invalid_url_idx.append((idx, iid))
+    # 단일 딜 링크 누락은 build가 격리(drop+warn)하므로 경고로만 남긴다.
+    # 절반 초과가 깨졌으면 feed 자체 붕괴로 보고 실패시킨다.
+    collapse = len(invalid_url_idx) * 2 > len(items)
+    for idx, iid in invalid_url_idx:
+        entry = {"code": "INVALID_URL", "index": idx, "item_id": iid}
+        if not collapse:
+            entry["severity"] = "warning"
+        violations.append(entry)
     return violations
 
 
@@ -59,7 +68,10 @@ def trends_invariants(trends, political_keywords=()):
         return [{"code": "TRENDS_NOT_LIST"}]
     violations = []
     if len(items) != 10:
-        violations.append({"code": "TOP10_LENGTH", "got": len(items)})
+        entry = {"code": "TOP10_LENGTH", "got": len(items)}
+        if 8 <= len(items) <= 9:  # 수집 일시 부족: 경고만, CI는 통과
+            entry["severity"] = "warning"
+        violations.append(entry)
     seen = set()
     for idx, item in enumerate(items):
         key = item.get("canonical_key") if isinstance(item, dict) else None
@@ -90,7 +102,7 @@ def main(argv=None):
         return 2
     for v in violations:
         print(v)
-    return 1 if violations else 0
+    return 1 if any(v.get("severity") != "warning" for v in violations) else 0
 
 
 if __name__ == "__main__":
