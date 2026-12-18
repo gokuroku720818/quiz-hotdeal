@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-19T08:00:00+09:00",
+  "updated_at": "2026-12-19T08:30:00+09:00",
   "runner": "github_actions",
   "clustering_mode": "gemini_flash",
   "collected_count": 240,
@@ -26,12 +26,41 @@
   ],
   "items": [
     {
-      "keyword": "한미 정상회담 개최",
-      "canonical_key": "한미정상회담",
-      "summary": "한국 대통령과 미국 트럼프 대통령이 마러라고에서 정상회담을 열고 안보 및 통상 현안을 집중 논의함.",
+      "keyword": "주한미군 철수 시사",
+      "canonical_key": "주한미군철수",
+      "summary": "트럼프 미국 대통령이 무역 적자를 거론하며 주한미군 철수 가능성과 비용 분담을 강력하게 압박했다.",
       "category": "이슈",
-      "score": 69.57,
-      "burst_label": "",
+      "score": 109.12,
+      "burst_label": "급상승",
+      "axes": [
+        "community",
+        "news",
+        "social"
+      ],
+      "axis_labels": [
+        "커뮤니티",
+        "뉴스",
+        "소셜"
+      ],
+      "source_count": 6,
+      "mention_count": 12,
+      "representative_news": {
+        "title": "트럼프 “무역적자 용납 못 해”…주한미군 철수 가능성 시사",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9YQWNQNmdaY0t3YS1WU0t3cDVBMnZDZ09rYzRRc2N4QjJWT0kzZWxxYkhfNlF5RFFKVVVydnEwUG00RGUxMWFuZmJGZDVFYlBNV0hSVjZaaWZVdUE2U3d5bG9oVUJmNUgwcldMM1FFbw?oc=5",
+        "source": "한겨레"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A3%BC%ED%95%9C%EB%AF%B8%EA%B5%B0%20%EC%B2%A0%EC%88%98%20%EC%8B%9C%EC%82%AC",
+      "google_url": "https://www.google.com/search?q=%EC%A3%BC%ED%95%9C%EB%AF%B8%EA%B5%B0%20%EC%B2%A0%EC%88%98%20%EC%8B%9C%EC%82%AC",
+      "rank": 1,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "한국은행 지방 이전 반발",
+      "canonical_key": "한국은행이전",
+      "summary": "정부와 여권의 한국은행 지방 이전 추진에 대해 한은 노조와 직원들이 강력하게 반발하며 장외 집회에 나섰다.",
+      "category": "경제",
+      "score": 74.79,
+      "burst_label": "NEW",
       "axes": [
         "portal",
         "community",
@@ -42,52 +71,77 @@
         "커뮤니티",
         "뉴스"
       ],
-      "source_count": 4,
-      "mention_count": 8,
+      "source_count": 5,
+      "mention_count": 5,
       "representative_news": {
-        "title": "한미정상회담 곧 시작…안보 현안 집중 논의 전망",
-        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE91cEt5NWxwZkhZRXJBaGd6WGdFempGQmk0X2s2TjJneXlqQkM2WGpETThDdWpwSjJBV2JDOXFKN3dDa3JBdWZCc3ktckdhdVNZM1BjOGRUcXdOTklMZFo1MVB1NkhiQQ?oc=5",
-        "source": "연합뉴스TV"
+        "title": "‘한은 지방 이전’ 두고 여권·한은 정면 충돌…재경부·국토부 차관 “한은 과해”, 한은 29년 만의 장외 집회",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9Tb3U1RV9TNDJjRURONC1wbzZPZEhVSE1aZ3ljc1I1LW5VN2FicjlRcVhETG5JWmpPQkNqclNic0FmSTBScmJRQTlSX3ExUGV5bUdDbENQSVY3d9IBX0FVX3lxTFBEa0h1c3RaWHI5RDVpTjZpd0NUM09tWlR0VDluekVEc0cyM25oUkV5S3F1M2duV1FpenZwRU4zZjhPajlVTWMyNk5Sb19nUnRURWFXdHVNYlhPZDE2QmNr?oc=5",
+        "source": "경향신문"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89%20%EC%A7%80%EB%B0%A9%20%EC%9D%B4%EC%A0%84%20%EB%B0%98%EB%B0%9C",
+      "google_url": "https://www.google.com/search?q=%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89%20%EC%A7%80%EB%B0%A9%20%EC%9D%B4%EC%A0%84%20%EB%B0%98%EB%B0%9C",
+      "rank": 2,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "한미 정상회담 개최",
+      "canonical_key": "한미정상회담",
+      "summary": "미국을 방문한 대통령이 트럼프 대통령과 회담을 갖고 핵추진 잠수함 및 경제·안보 협력 방안을 논의했다.",
+      "category": "이슈",
+      "score": 36.74,
+      "burst_label": "",
+      "axes": [
+        "news",
+        "social"
+      ],
+      "axis_labels": [
+        "뉴스",
+        "소셜"
+      ],
+      "source_count": 3,
+      "mention_count": 6,
+      "representative_news": {
+        "title": "李 “美협조에 韓 경제·안보 안정…트럼프는 위대한 리더십”",
+        "url": "https://n.news.naver.com/article/366/0001212705?ntype=RANKING",
+        "source": "네이버 뉴스"
       },
       "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EB%AF%B8%20%EC%A0%95%EC%83%81%ED%9A%8C%EB%8B%B4%20%EA%B0%9C%EC%B5%9C",
       "google_url": "https://www.google.com/search?q=%ED%95%9C%EB%AF%B8%20%EC%A0%95%EC%83%81%ED%9A%8C%EB%8B%B4%20%EA%B0%9C%EC%B5%9C",
-      "rank": 1,
-      "rank_change": 4
+      "rank": 3,
+      "rank_change": -2
     },
     {
-      "keyword": "고려대학교 시국선언",
-      "canonical_key": "고대시국선언",
-      "summary": "고려대 학생들이 시국선언과 함께 학생총회를 소집하며 교내외에서 뜨거운 찬반 논쟁이 벌어짐.",
+      "keyword": "고려대 대자보 논란",
+      "canonical_key": "고려대대자보",
+      "summary": "고려대학교에서 탄핵 규탄 및 시국 관련 대자보와 집회를 둘러싸고 학생들과 정치권의 공방이 이어지고 있다.",
       "category": "이슈",
-      "score": 59.03,
+      "score": 36.52,
       "burst_label": "NEW",
       "axes": [
-        "community",
         "news"
       ],
       "axis_labels": [
-        "커뮤니티",
         "뉴스"
       ],
-      "source_count": 4,
-      "mention_count": 7,
+      "source_count": 2,
+      "mention_count": 4,
       "representative_news": {
-        "title": "서울대도 ‘탄핵 규탄’ 학생총회 소집 연서명…로스쿨 학생들은 시국선언",
-        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBHTW95U29RbFFoQ2VnUUFVV1dPMzVKSWYyWVFKbUstRmotMjQzNW4zeEZlWHBTLWg4RnRqbFJBeUhKcVF1dmhteHRSdzJWNTU1RUhMcFZFWVhjZElFU3VIcjVTdm14ZEJLTDRacDg0dWl4dw?oc=5",
-        "source": "한겨레"
+        "title": "‘조희대 탄핵’ 공론장 연 이화여대, “탄핵소추 규탄” 직행한 고려대",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA5MnpPeUM0NGpuSW1HREd0cTlLYm1tUExIWHUtWnFNQWhReVZDRzFnYzFsVmpEWGlSX1VaR1JpUF92N3FrSWJBY0t0VGVjSXFSUnpGLVhPWXVKQdIBX0FVX3lxTE5rUGhoU1o5cXY2STg0SHJlQ2FpSGJUQUtlaFpWWV9vclhqWkt4RlZHc25OSjlZazAzYXJYWTJIMjY3ZlRsbDhzc1p1cHNfYnJuMzVIM0IwNm5SNTNuOE00?oc=5",
+        "source": "경향신문"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90%20%EC%8B%9C%EA%B5%AD%EC%84%A0%EC%96%B8",
-      "google_url": "https://www.google.com/search?q=%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90%20%EC%8B%9C%EA%B5%AD%EC%84%A0%EC%96%B8",
-      "rank": 2,
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B3%A0%EB%A0%A4%EB%8C%80%20%EB%8C%80%EC%9E%90%EB%B3%B4%20%EB%85%BC%EB%9E%80",
+      "google_url": "https://www.google.com/search?q=%EA%B3%A0%EB%A0%A4%EB%8C%80%20%EB%8C%80%EC%9E%90%EB%B3%B4%20%EB%85%BC%EB%9E%80",
+      "rank": 4,
       "rank_change": "NEW"
     },
     {
       "keyword": "하정우 결혼 소감",
       "canonical_key": "하정우결혼",
-      "summary": "결혼 소식을 전한 배우 하정우가 유부초밥 사진을 올리며 특유의 유쾌한 결혼 소감을 밝혀 화제.",
+      "summary": "배우 하정우가 유부초밥 사진과 함께 센스 있는 위트가 담긴 결혼 소감을 전해 눈길을 끌고 있다.",
       "category": "연예",
-      "score": 41.38,
-      "burst_label": "NEW",
+      "score": 35.75,
+      "burst_label": "",
       "axes": [
         "portal",
         "news"
@@ -96,8 +150,8 @@
         "포털",
         "뉴스"
       ],
-      "source_count": 2,
-      "mention_count": 2,
+      "source_count": 3,
+      "mention_count": 3,
       "representative_news": {
         "title": "“할많하않” 유부초밥 사진 올렸다…‘새신랑’ 하정우다운 결혼 소감",
         "url": "https://n.news.naver.com/article/025/0003573627?ntype=RANKING",
@@ -105,42 +159,13 @@
       },
       "naver_url": "https://search.naver.com/search.naver?query=%ED%95%98%EC%A0%95%EC%9A%B0%20%EA%B2%B0%ED%98%BC%20%EC%86%8C%EA%B0%90",
       "google_url": "https://www.google.com/search?q=%ED%95%98%EC%A0%95%EC%9A%B0%20%EA%B2%B0%ED%98%BC%20%EC%86%8C%EA%B0%90",
-      "rank": 3,
-      "rank_change": "NEW"
+      "rank": 5,
+      "rank_change": -2
     },
     {
-      "keyword": "한국은행 지방 이전 반발",
-      "canonical_key": "한은지방이전",
-      "summary": "정부의 한국은행 지방 이전 계획에 대해 한은 직원들과 노조가 청와대 앞 집회 등 강한 반발을 이어감.",
-      "category": "경제",
-      "score": 40.24,
-      "burst_label": "",
-      "axes": [
-        "portal",
-        "community",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "커뮤니티",
-        "뉴스"
-      ],
-      "source_count": 4,
-      "mention_count": 4,
-      "representative_news": {
-        "title": "'지방 이전 반대' 한은 직원들 청와대 앞 집회‥\"한은 책무를 정부가 방해\"",
-        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8zY2NXVkcxMzV4TXRpSWxUQjBWbUZoalM1dVhCeG42Q3JLaXViOGZNOFU1VnF5M0lKQ1VBdG41V251VmlaX19XbWtfSE5sNzR1a2hQLVl0MGpEaU1NRnRmM1hMSjJiZnloZ19Uam1GTEl5MmhLd3fSAXZBVV95cUxPTDUtMGlGQmdlN0ktTHRYUGRrZHFCY3FyRzE4cjBLNjlYTWpwajlWOTREVnl2R29RaHRqRWxVejF5T1hPSE4xVEMybzF3MG4teU54WFktR3ZqbWR3UURYVXBObU5FNkd6NVNIblVObER6dTVxNW5R?oc=5",
-        "source": "MBC 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89%20%EC%A7%80%EB%B0%A9%20%EC%9D%B4%EC%A0%84%20%EB%B0%98%EB%B0%9C",
-      "google_url": "https://www.google.com/search?q=%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89%20%EC%A7%80%EB%B0%A9%20%EC%9D%B4%EC%A0%84%20%EB%B0%98%EB%B0%9C",
-      "rank": 4,
-      "rank_change": -3
-    },
-    {
-      "keyword": "뉴욕증시 랠리 지속",
-      "canonical_key": "뉴욕증시",
-      "summary": "반도체 주춤세에도 불구하고 뉴욕증시 3대 지수가 사흘째 동반 상승하며 랠리를 이어감.",
+      "keyword": "수도권 토허제 6개월 연장",
+      "canonical_key": "토허제연장",
+      "summary": "서울과 경기 일부 지역의 토지거래허가구역 지정이 초강력 규제 기조 속에서 6개월 더 연장됐다.",
       "category": "경제",
       "score": 29.88,
       "burst_label": "NEW",
@@ -153,121 +178,69 @@
       "source_count": 2,
       "mention_count": 2,
       "representative_news": {
+        "title": "서울·경기 일부 토허구역 재지정…초강력 규제 6개월 더",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE05QUdjeGhjOHJHQ0I5R3hHYUlsTkxKVk11alFDYnNiWVpJd2FqeHRZWWluaTIzQnBfMnpiTnRoUU9UV3FJQ3RDZEpMQnJ2X1NFYjdjZUdGYTZNTkx4ckR3Z3o4NkN4Zw?oc=5",
+        "source": "KBS 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%88%98%EB%8F%84%EA%B6%8C%20%ED%86%A0%ED%97%88%EC%A0%9C%206%EA%B0%9C%EC%9B%94%20%EC%97%B0%EC%9E%A5",
+      "google_url": "https://www.google.com/search?q=%EC%88%98%EB%8F%84%EA%B6%8C%20%ED%86%A0%ED%97%88%EC%A0%9C%206%EA%B0%9C%EC%9B%94%20%EC%97%B0%EC%9E%A5",
+      "rank": 6,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "천소윤 치어리더 미모",
+      "canonical_key": "천소윤치어리더",
+      "summary": "치어리더 천소윤의 상큼하고 사랑스러운 미모가 담긴 근황 사진이 팬들의 큰 호응을 얻고 있다.",
+      "category": "스포츠",
+      "score": 29.88,
+      "burst_label": "NEW",
+      "axes": [
+        "portal"
+      ],
+      "axis_labels": [
+        "포털"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": null,
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%B2%9C%EC%86%8C%EC%9C%A4%20%EC%B9%98%EC%96%B4%EB%A6%AC%EB%8D%94%20%EB%AF%B8%EB%AA%A8",
+      "google_url": "https://www.google.com/search?q=%EC%B2%9C%EC%86%8C%EC%9C%A4%20%EC%B9%98%EC%96%B4%EB%A6%AC%EB%8D%94%20%EB%AF%B8%EB%AA%A8",
+      "rank": 7,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "뉴욕증시 랠리 지속",
+      "canonical_key": "뉴욕증시",
+      "summary": "반도체 종목이 주춤한 가운데서도 뉴욕증시 3대 지수가 사흘째 동반 상승하며 랠리를 이어갔다.",
+      "category": "경제",
+      "score": 19.78,
+      "burst_label": "",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": {
         "title": "[뉴욕증시] 반도체 주춤해도 랠리는 계속…3대 지수 사흘째 동반↑",
         "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Vb0l6YTBZcFRKMU9rZXE2QzlETEttZGpqSThYUHBkZU82bTdkTlNjQWRpZG0zc01GQUNpSmRYXzcwbWVTZUdTV1VsTWtENi00OTNYcG9UVk1ZQmw4ZkhfLXRwc1NIajBReVpWc0pqaV8?oc=5",
         "source": "연합인포맥스"
       },
       "naver_url": "https://search.naver.com/search.naver?query=%EB%89%B4%EC%9A%95%EC%A6%9D%EC%8B%9C%20%EB%9E%A0%EB%A6%AC%20%EC%A7%80%EC%86%8D",
       "google_url": "https://www.google.com/search?q=%EB%89%B4%EC%9A%95%EC%A6%9D%EC%8B%9C%20%EB%9E%A0%EB%A6%AC%20%EC%A7%80%EC%86%8D",
-      "rank": 5,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "바이낸스 해킹 배후",
-      "canonical_key": "바이낸스해킹",
-      "summary": "대규모 암호화폐 거래소 해킹 사건의 배후에 북한 위장회사가 연루된 정황이 포착됨.",
-      "category": "IT",
-      "score": 18.93,
-      "burst_label": "NEW",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 1,
-      "mention_count": 1,
-      "representative_news": {
-        "title": "바이낸스 8.5조원 해킹 뒤엔 北위장회사…가짜 블록체인스타트업",
-        "url": "https://www.yna.co.kr/view/AKR20261219017200091",
-        "source": "연합뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%94%EC%9D%B4%EB%82%B8%EC%8A%A4%20%ED%95%B4%ED%82%B9%20%EB%B0%B0%ED%9B%84",
-      "google_url": "https://www.google.com/search?q=%EB%B0%94%EC%9D%B4%EB%82%B8%EC%8A%A4%20%ED%95%B4%ED%82%B9%20%EB%B0%B0%ED%9B%84",
-      "rank": 6,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "일본 금리 인상",
-      "canonical_key": "일본금리인상",
-      "summary": "일본이 물가 불안에 대응하기 위해 금리를 또다시 인상하며 31년 만에 최고 수준을 기록함.",
-      "category": "경제",
-      "score": 18.93,
-      "burst_label": "NEW",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 1,
-      "mention_count": 1,
-      "representative_news": {
-        "title": "일본, 물가 불안에 금리 또 인상...31년 만에 최고 수준",
-        "url": "https://n.news.naver.com/article/052/0002448984?ntype=RANKING",
-        "source": "네이버 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%BC%EB%B3%B8%20%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81",
-      "google_url": "https://www.google.com/search?q=%EC%9D%BC%EB%B3%B8%20%EA%B8%88%EB%A6%AC%20%EC%9D%B8%EC%83%81",
-      "rank": 7,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "일본 핵잠수함 도입",
-      "canonical_key": "일본핵잠수함",
-      "summary": "일본 정부가 안보 문서 개정을 통해 핵추진잠수함 도입 검토를 공식화하며 주변국 긴장감이 고조됨.",
-      "category": "이슈",
-      "score": 18.93,
-      "burst_label": "NEW",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 1,
-      "mention_count": 1,
-      "representative_news": {
-        "title": "[속보] 日, 핵추진잠수함 도입 검토 공식화…안보 3문서 개정",
-        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1MZFpXcjdTR2stLXJJck56NW5SUjJlOHlkdlNQLXBZLUx3YlVNaTR2Mmw3Wkw1SnFnblBLWE82ME04SUFYM0RyaXE5TXNVT0tkbGVKYzVoOVdTeDjSAWBBVV95cUxNcnVuSm50YnBFV1NoeTFPUEhsaXcyNmk3S3pMUldZbEctenZzQVVTTExMZGthYjV0cm1GTFJ1dk1ld3VGcG9YSkJHSGwyUTBxcS13WWI0TUdHRlRLTTg1X1E?oc=5",
-        "source": "연합뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%BC%EB%B3%B8%20%ED%95%B5%EC%9E%A0%EC%88%98%ED%95%A8%20%EB%8F%84%EC%9E%85",
-      "google_url": "https://www.google.com/search?q=%EC%9D%BC%EB%B3%B8%20%ED%95%B5%EC%9E%A0%EC%88%98%ED%95%A8%20%EB%8F%84%EC%9E%85",
       "rank": 8,
-      "rank_change": "NEW"
+      "rank_change": -3
     },
     {
-      "keyword": "충북 구제역 발생",
-      "canonical_key": "충북구제역",
-      "summary": "충북 지역에서 3년 7개월 만에 구제역이 발생해 방역 당국이 긴급 차단 방역에 주력하고 있음.",
-      "category": "경제",
-      "score": 18.93,
-      "burst_label": "NEW",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 1,
-      "mention_count": 1,
-      "representative_news": {
-        "title": "충북서 3년 7개월 만에 구제역 발생…차단 방역 주력",
-        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE42djJvQktDdEZoRFlRbGttaElnN1BnalE0Mk4yZnNFbnktU29ibHJDaDlGbk5xUEFUakFSdUh5YzBCOUt4czFrdVRvczZIM0FWYXEwSTlvbGVfRW81SG9kTFQzYnJiUQ?oc=5",
-        "source": "KBS 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%B6%A9%EB%B6%81%20%EA%B5%AC%EC%A0%9C%EC%97%AD%20%EB%B0%9C%EC%83%9D",
-      "google_url": "https://www.google.com/search?q=%EC%B6%A9%EB%B6%81%20%EA%B5%AC%EC%A0%9C%EC%97%AD%20%EB%B0%9C%EC%83%9D",
-      "rank": 9,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "모욕죄 폐지 청원",
-      "canonical_key": "모욕죄폐지",
-      "summary": "국민들 사이에서 모욕죄 폐지를 요구하는 국민동의청원이 빠르게 확산되며 2만 명을 돌파함.",
-      "category": "이슈",
-      "score": 14.2,
+      "keyword": "베스티 연말무대 역주행",
+      "canonical_key": "베스티역주행",
+      "summary": "걸그룹 베스티가 데뷔 4900여 일 만에 첫 음악방송 1위를 차지하며 화려하게 역주행 신드롬을 쓰고 있다.",
+      "category": "연예",
+      "score": 19.4,
       "burst_label": "NEW",
       "axes": [
         "community"
@@ -276,215 +249,240 @@
         "커뮤니티"
       ],
       "source_count": 1,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "전현무 베스티 무대때문에 욕바가지로 먹네요",
+        "url": "https://mlbpark.donga.com/mp/b.php?id=202612190120704820&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+        "source": "엠팍"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B2%A0%EC%8A%A4%ED%8B%B0%20%EC%97%B0%EB%A7%90%EB%AC%B4%EB%8C%80%20%EC%97%AD%EC%A3%BC%ED%96%89",
+      "google_url": "https://www.google.com/search?q=%EB%B2%A0%EC%8A%A4%ED%8B%B0%20%EC%97%B0%EB%A7%90%EB%AC%B4%EB%8C%80%20%EC%97%AD%EC%A3%BC%ED%96%89",
+      "rank": 9,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "겨울철 강추위 한파",
+      "canonical_key": "겨울한파",
+      "summary": "이번 겨울 들어 가장 추운 아침 기온을 기록하며 서울 아침 체감온도가 영하권으로 떨어지는 등 매서운 한파가 찾아왔다.",
+      "category": "생활",
+      "score": 18.93,
+      "burst_label": "NEW",
+      "axes": [
+        "news"
+      ],
+      "axis_labels": [
+        "뉴스"
+      ],
+      "source_count": 1,
       "mention_count": 1,
       "representative_news": {
-        "title": "[백갤] 2026.12.19 00:00 모욕죄 폐지 청원 동의 현황(21,060명)",
-        "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491172&_dcbest=1&page=1",
-        "source": "디시인사이드"
+        "title": "이번 겨울 들어 가장 추운 아침...서울 -4℃·체감 -9℃",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5xVExWR3N4bE1BSy1TZkJqdUF5Yy1xV3VyNTlYRUhMLWpWN3l2dVdHSzZ1ZnhPWkdOUVdiSlpRMDZITDJuRmtxNF92WnZ2aWVKUWhHSmgxTjVzejU4OHc?oc=5",
+        "source": "YTN"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%AA%A8%EC%9A%95%EC%A3%84%20%ED%8F%90%EC%A7%80%20%EC%B2%AD%EC%9B%90",
-      "google_url": "https://www.google.com/search?q=%EB%AA%A8%EC%9A%95%EC%A3%84%20%ED%8F%90%EC%A7%80%20%EC%B2%AD%EC%9B%90",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B2%A8%EC%9A%B8%EC%B2%A0%20%EA%B0%95%EC%B6%94%EC%9C%84%20%ED%95%9C%ED%8C%8C",
+      "google_url": "https://www.google.com/search?q=%EA%B2%A8%EC%9A%B8%EC%B2%A0%20%EA%B0%95%EC%B6%94%EC%9C%84%20%ED%95%9C%ED%8C%8C",
       "rank": 10,
       "rank_change": "NEW"
     }
   ],
   "community_top20": [
     {
-      "item_id": 34,
-      "title": "ㄹㅇ 괴담이라는 1월 발령 교육행정직 신규 공무원 현실",
-      "one_liner": "신규 공무원들의 매운맛 발령 현주소",
-      "category": "유머",
+      "item_id": 22,
+      "title": "칼같이 모든걸 1/N로 분담하는 반반결혼 엑셀 부부의 정산표",
+      "one_liner": "모든 비용을 엑셀로 정확히 반반 정산한다는 신개념 부부의 살벌한 정산표 화제.",
+      "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4439276640",
-      "naver_url": "https://search.naver.com/search.naver?query=%E3%84%B9%E3%85%87%20%EA%B4%B4%EB%8B%B4%EC%9D%B4%EB%9D%BC%EB%8A%94%201%EC%9B%94%20%EB%B0%9C%EB%A0%B9%20%EA%B5%90%EC%9C%A1%ED%96%89%EC%A0%95%EC%A7%81%20%EC%8B%A0%EA%B7%9C%20%EA%B3%B5%EB%AC%B4%EC%9B%90%20%ED%98%84%EC%8B%A4",
+      "url": "https://theqoo.net/hot/4439343687",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%B9%BC%EA%B0%99%EC%9D%B4%20%EB%AA%A8%EB%93%A0%EA%B1%B8%201/N%EB%A1%9C%20%EB%B6%84%EB%8B%B4%ED%95%98%EB%8A%94%20%EB%B0%98%EB%B0%98%EA%B2%B0%ED%98%BC%20%EC%97%91%EC%85%80%20%EB%B6%80%EB%B6%80%EC%9D%98%20%EC%A0%95%EC%82%B0%ED%91%9C",
       "rank": 1
     },
     {
-      "item_id": 219,
-      "title": "전설의 22시간 출근녀 ㄷㄷ..jpg",
-      "one_liner": "역대급 하드코어 스케줄 직장인 썰",
-      "category": "이슈",
-      "source": "ppomppu",
-      "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10229741",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%84%EC%84%A4%EC%9D%98%2022%EC%8B%9C%EA%B0%84%20%EC%B6%9C%EA%B7%BC%EB%85%80%20%E3%84%B7%E3%84%B7..jpg",
+      "item_id": 30,
+      "title": "맥플러리 주문했는데 정량을 못 받음",
+      "one_liner": "패스트푸드점에서 주문한 아이스크림 양이 너무 적어 당황한 후기.",
+      "category": "유머",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4439327659",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%A7%A5%ED%94%8C%EB%9F%AC%EB%A6%AC%20%EC%A3%BC%EB%AC%B8%ED%96%88%EB%8A%94%EB%8D%B0%20%EC%A0%95%EB%9F%89%EC%9D%84%20%EB%AA%BB%20%EB%B0%9B%EC%9D%8C",
       "rank": 2
     },
     {
-      "item_id": 118,
-      "title": "속보) 송파구 래미안 26평 13억에 거래",
-      "one_liner": "부동산 커뮤니티를 들썩인 실거래가 소식",
+      "item_id": 42,
+      "title": "ㄹㅇ 괴담 그 자체라는 1월 발령 교육행정직 신규 공무원 현실",
+      "one_liner": "신규 교육행정직 공무원이 마주했다는 매운맛 업무 현장 괴담.",
       "category": "이슈",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491170&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%86%8D%EB%B3%B4%29%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EB%9E%98%EB%AF%B8%EC%95%88%2026%ED%8F%89%2013%EC%96%B5%EC%97%90%20%EA%B1%B0%EB%9E%98",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4439276640",
+      "naver_url": "https://search.naver.com/search.naver?query=%E3%84%B9%E3%85%87%20%EA%B4%B4%EB%8B%B4%20%EA%B7%B8%20%EC%9E%90%EC%B2%B4%EB%9D%BC%EB%8A%94%201%EC%9B%94%20%EB%B0%9C%EB%A0%B9%20%EA%B5%90%EC%9C%A1%ED%96%89%EC%A0%95%EC%A7%81%20%EC%8B%A0%EA%B7%9C%20%EA%B3%B5%EB%AC%B4%EC%9B%90%20%ED%98%84%EC%8B%A4",
       "rank": 3
     },
     {
-      "item_id": 114,
-      "title": "귀여운 애완동물 장수말벌 키우기...jpg",
-      "one_liner": "절대 키우면 안 될 거대한 반려동물 유머",
-      "category": "유머",
+      "item_id": 120,
+      "title": "전여친 대한항공 승무원이였다고 꺼드럭댄다는 계약결혼 출연자",
+      "one_liner": "연애 프로그램 출연자의 허세 가득한 과거 발언으로 터진 폭소.",
+      "category": "이슈",
       "source": "dcinside",
       "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491174&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B7%80%EC%97%AC%EC%9A%B4%20%EC%95%A0%EC%99%84%EB%8F%99%EB%AC%BC%20%EC%9E%A5%EC%88%98%EB%A7%90%EB%B2%8C%20%ED%82%A4%EC%9A%B0%EA%B8%B0...jpg",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491180&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%84%EC%97%AC%EC%B9%9C%20%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5%20%EC%8A%B9%EB%AC%B4%EC%9B%90%EC%9D%B4%EC%98%80%EB%8B%A4%EA%B3%A0%20%EA%BA%BC%EB%93%9C%EB%9F%AD%EB%8C%84%EB%8B%A4%EB%8A%94%20%EA%B3%84%EC%95%BD%EA%B2%B0%ED%98%BC%20%EC%B6%9C%EC%97%B0%EC%9E%90",
       "rank": 4
     },
     {
-      "item_id": 221,
-      "title": "역대급 칼치기 초보 클라스",
-      "one_liner": "운전 초보의 아찔한 도로 위 빌런 기행",
-      "category": "유머",
-      "source": "ppomppu",
-      "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=car&no=985248",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%97%AD%EB%8C%80%EA%B8%89%20%EC%B9%BC%EC%B9%98%EA%B8%B0%20%EC%B4%88%EB%B3%B4%20%ED%81%B4%EB%9D%BC%EC%8A%A4",
+      "item_id": 180,
+      "title": "전소연 퇴사할게요 할머니로 변신하고 노래",
+      "one_liner": "파격적인 분장과 콘셉트로 무대를 뒤집어놓은 독보적인 퍼포먼스.",
+      "category": "연예",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612190120704838&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%84%EC%86%8C%EC%97%B0%20%ED%87%B4%EC%82%AC%ED%95%A0%EA%B2%8C%EC%9A%94%20%ED%95%A0%EB%A8%B8%EB%8B%88%EB%A1%9C%20%EB%B3%80%EC%8B%A0%ED%95%98%EA%B3%A0%20%EB%85%B8%EB%9E%98",
       "rank": 5
     },
     {
-      "item_id": 68,
-      "title": "오프에서 항상 보이던 팬이 입원하자 병문안 간 연예인",
-      "one_liner": "훈훈함을 자아낸 아이돌과 팬의 레전드 일화",
-      "category": "연예",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4439100109",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%98%A4%ED%94%84%EC%97%90%EC%84%9C%20%ED%95%AD%EC%83%81%20%EB%B3%B4%EC%9D%B4%EB%8D%98%20%ED%8C%AC%EC%9D%B4%20%EC%9E%85%EC%9B%90%ED%95%98%EC%9E%90%20%EB%B3%91%EB%AC%B8%EC%95%88%20%EA%B0%84%20%EC%97%B0%EC%98%88%EC%9D%B8",
+      "item_id": 213,
+      "title": "요즘 체육 교사 미모 ㄷㄷ",
+      "one_liner": "아이돌급 비주얼과 분위기를 뽐내는 요즘 학교 체육 선생님 실물.",
+      "category": "유머",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=humor&no=799101",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9A%94%EC%A6%98%20%EC%B2%B4%EC%9C%A1%20%EA%B5%90%EC%82%AC%20%EB%AF%B8%EB%AA%A8%20%E3%84%B7%E3%84%B7",
       "rank": 6
     },
     {
-      "item_id": 229,
-      "title": "폐업 준비 중 들어온 눈물겨운 주문",
-      "one_liner": "자영업자의 심금을 울린 마지막 배달 주문 썰",
-      "category": "생활",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1056398&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%8F%90%EC%97%85%20%EC%A4%80%EB%B9%84%20%EC%A4%91%20%EB%93%A4%EC%96%B4%EC%98%A8%20%EB%88%88%EB%AC%BC%EA%B2%A8%EC%9A%B4%20%EC%A3%BC%EB%AC%B8",
-      "rank": 7
-    },
-    {
-      "item_id": 238,
-      "title": "불금에 술 마시고 왔더니 누가 제사상 차려놨네예",
-      "one_liner": "술 취해 들어와 마주친 황당하고 웃긴 집안 풍경",
-      "category": "유머",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1056386&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%B6%88%EA%B8%88%EC%97%90%20%EC%88%A0%20%EB%A7%88%EC%8B%9C%EA%B3%A0%20%EC%99%94%EB%8D%94%EB%8B%88%20%EB%88%84%EA%B0%80%20%EC%A0%9C%EC%82%AC%EC%83%81%20%EC%B0%A8%EB%A0%A4%EB%86%A8%EB%84%A4%EC%98%88",
-      "rank": 8
-    },
-    {
-      "item_id": 89,
-      "title": "자취 5년차의 피땀눈물 생활비 42만원 방어 백과사전",
-      "one_liner": "극한의 물가 방어를 해낸 자취 고수의 꿀팁",
-      "category": "생활",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4438995640",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9E%90%EC%B7%A8%205%EB%85%84%EC%B0%A8%EC%9D%98%20%ED%94%BC%EB%95%80%EB%88%88%EB%AC%BC%20%EC%83%9D%ED%99%9C%EB%B9%84%2042%EB%A7%8C%EC%9B%90%20%EB%B0%A9%EC%96%B4%20%EB%B0%B1%EA%B3%BC%EC%82%AC%EC%A0%84",
-      "rank": 9
-    },
-    {
-      "item_id": 230,
+      "item_id": 231,
       "title": "저희 아파트에는 주차 빌런이 있습니다 도와주세요",
-      "one_liner": "주민들을 분노하게 만든 아파트 주차장 빌런 등장",
+      "one_liner": "개념 없는 주차 매너로 입주민들을 분통 터지게 만든 빌런 등장.",
       "category": "이슈",
       "source": "bobae",
       "source_label": "보배드림",
       "url": "https://www.bobaedream.co.kr/view?code=best&No=1056403&vdate=",
       "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%80%ED%9D%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8%EC%97%90%EB%8A%94%20%EC%A3%BC%EC%B0%A8%20%EB%B9%8C%EB%9F%B0%EC%9D%B4%20%EC%9E%88%EC%8A%B5%EB%8B%88%EB%8B%A4%20%EB%8F%84%EC%99%80%EC%A3%BC%EC%84%B8%EC%9A%94",
-      "rank": 10
+      "rank": 7
     },
     {
-      "item_id": 144,
-      "title": "와들와들 고작 8km 밖에 안 떨어진 곳..jpg",
-      "one_liner": "순식간에 갈려 나가는 체감 날씨와 거리 유머",
+      "item_id": 132,
+      "title": "방붕이 카레했는데 자랑할데가 없음",
+      "one_liner": "자취방에서 정성껏 만든 카레 비주얼을 소소하게 자랑하는 글.",
       "category": "유머",
       "source": "dcinside",
       "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491144&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%99%80%EB%93%A4%EC%99%80%EB%93%A4%20%EA%B3%A0%EC%9E%91%208km%20%EB%B0%96%EC%97%90%20%EC%95%88%20%EB%96%A8%EC%96%B4%EC%A7%84%20%EA%B3%B3..jpg",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491168&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%A9%EB%B6%95%EC%9D%B4%20%EC%B9%B4%EB%A0%88%ED%96%88%EB%8A%94%EB%8D%B0%20%EC%9E%90%EB%9E%91%ED%95%A0%EB%8D%B0%EA%B0%80%20%EC%97%86%EC%9D%8C",
+      "rank": 8
+    },
+    {
+      "item_id": 176,
+      "title": "돌비시네마 예매권 가격이 2만원 실화인가요?",
+      "one_liner": "치솟는 영화관 관람료 물가에 경악을 금치 못하는 영화팬들의 반응.",
+      "category": "이슈",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612190120704859&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%8F%8C%EB%B9%84%EC%8B%9C%EB%84%A4%EB%A7%88%20%EC%98%88%EB%A7%A4%EA%B6%8C%20%EA%B0%80%EA%B2%A9%EC%9D%B4%202%EB%A7%8C%EC%9B%90%20%EC%8B%A4%ED%99%94%EC%9D%B8%EA%B0%80%EC%9A%94%3F",
+      "rank": 9
+    },
+    {
+      "item_id": 192,
+      "title": "김유정 반일드라마 찍자마자 일본여행 논란",
+      "one_liner": "작품 활동 직후 포착된 일본 여행 목격담으로 이어진 소소한 해프닝.",
+      "category": "연예",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612190120704802&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B9%80%EC%9C%A0%EC%A0%95%20%EB%B0%98%EC%9D%BC%EB%93%9C%EB%9D%BC%EB%A7%88%20%EC%B0%8D%EC%9E%90%EB%A7%88%EC%9E%90%20%EC%9D%BC%EB%B3%B8%EC%97%AC%ED%96%89%20%EB%85%BC%EB%9E%80",
+      "rank": 10
+    },
+    {
+      "item_id": 239,
+      "title": "이거 그린라이트 인가요?",
+      "one_liner": "썸 타는 상대의 애매한 행동을 두고 네티즌들에게 심판받는 연애 썰.",
+      "category": "유머",
+      "source": "bobae",
+      "source_label": "보배드림",
+      "url": "https://www.bobaedream.co.kr/view?code=best&No=1056374&vdate=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EA%B1%B0%20%EA%B7%B8%EB%A6%B0%EB%9D%BC%EC%9D%B4%ED%8A%B8%20%EC%9D%B8%EA%B0%80%EC%9A%94%3F",
       "rank": 11
     },
     {
-      "item_id": 180,
-      "title": "자동화기로 드럼통 조지기 mp4",
-      "one_liner": "화끈한 화력 덕후들의 도파민 폭발 영상",
+      "item_id": 240,
+      "title": "아버지 덕분에 술 안 먹고 어머니 덕분에 도박을 안 하네요",
+      "one_liner": "반면교사 삼아 바르게 살게 되었다는 뼈 있는 유머러스한 고백.",
       "category": "유머",
-      "source": "mlbpark",
-      "source_label": "엠팍",
-      "url": "https://mlbpark.donga.com/mp/b.php?id=202612190120704640&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9E%90%EB%8F%99%ED%99%94%EA%B8%B0%EB%A1%9C%20%EB%93%9C%EB%9F%BC%ED%86%B5%20%EC%A1%B0%EC%A7%80%EA%B8%B0%20mp4",
+      "source": "bobae",
+      "source_label": "보배드림",
+      "url": "https://www.bobaedream.co.kr/view?code=best&No=1056412&vdate=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%95%84%EB%B2%84%EC%A7%80%20%EB%8D%95%EB%B6%84%EC%97%90%20%EC%88%A0%20%EC%95%88%20%EB%A8%B9%EA%B3%A0%20%EC%96%B4%EB%A8%B8%EB%8B%88%20%EB%8D%95%EB%B6%84%EC%97%90%20%EB%8F%84%EB%B0%95%EC%9D%84%20%EC%95%88%20%ED%95%98%EB%84%A4%EC%9A%94",
       "rank": 12
     },
     {
-      "item_id": 186,
-      "title": "얼굴은 치와와, 몸은 시바",
-      "one_liner": "기묘한 비주얼로 네티즌 시선 강탈한 강아지 짤",
-      "category": "유머",
-      "source": "mlbpark",
-      "source_label": "엠팍",
-      "url": "https://mlbpark.donga.com/mp/b.php?id=202612190120704622&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%96%BC%EA%B5%B4%EC%9D%80%20%EC%B9%98%EC%99%80%EC%99%80%2C%20%EB%AA%B8%EC%9D%80%20%EC%8B%9C%EB%B0%94",
+      "item_id": 95,
+      "title": "[특갤] 공식 제미나이 헬륨 벤치 (AA index 기준 5.5오푸스 / 카본과 동급)",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491202&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%ED%8A%B9%EA%B0%A4%5D%20%EA%B3%B5%EC%8B%9D%20%EC%A0%9C%EB%AF%B8%EB%82%98%EC%9D%B4%20%ED%97%AC%EB%A5%A8%20%EB%B2%A4%EC%B9%98%20%28AA%20index%20%EA%B8%B0%EC%A4%80%205.5%EC%98%A4%ED%91%B8%EC%8A%A4%20/%20%EC%B9%B4%EB%B3%B8%EA%B3%BC%20%EB%8F%99%EA%B8%89%29",
       "rank": 13
     },
     {
       "item_id": 154,
-      "title": "특이점이 오고 있네요.",
+      "title": "900억弗 무역적자에 주한미군까지.트럼프의 '동맹 셈법'",
       "one_liner": "",
       "category": "이슈",
       "source": "clien",
       "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19310799?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%8A%B9%EC%9D%B4%EC%A0%90%EC%9D%B4%20%EC%98%A4%EA%B3%A0%20%EC%9E%88%EB%84%A4%EC%9A%94.",
+      "url": "https://www.clien.net/service/board/park/19310811?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=900%EC%96%B5%E5%BC%97%20%EB%AC%B4%EC%97%AD%EC%A0%81%EC%9E%90%EC%97%90%20%EC%A3%BC%ED%95%9C%EB%AF%B8%EA%B5%B0%EA%B9%8C%EC%A7%80.%ED%8A%B8%EB%9F%BC%ED%94%84%EC%9D%98%20%27%EB%8F%99%EB%A7%B9%20%EC%85%88%EB%B2%95%27",
       "rank": 14
     },
     {
-      "item_id": 176,
-      "title": "개막전 롯데 상대는 그해 한국시리즈 우승?",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "mlbpark",
-      "source_label": "엠팍",
-      "url": "https://mlbpark.donga.com/mp/b.php?id=202612190120704649&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%9C%EB%A7%89%EC%A0%84%20%EB%A1%AF%EB%8D%B0%20%EC%83%81%EB%8C%80%EB%8A%94%20%EA%B7%B8%ED%95%B4%20%ED%95%9C%EA%B5%AD%EC%8B%9C%EB%A6%AC%EC%A6%88%20%EC%9A%B0%EC%8A%B9%3F",
-      "rank": 15
-    },
-    {
       "item_id": 211,
-      "title": "컴터로 일하시는 분들 눈 건강 챙기세요 ㅠ 15",
+      "title": "저는 등신 새 키 입니다 11",
       "one_liner": "",
       "category": "이슈",
       "source": "ppomppu",
       "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10229468",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%BB%B4%ED%84%B0%EB%A1%9C%20%EC%9D%BC%ED%95%98%EC%8B%9C%EB%8A%94%20%EB%B6%84%EB%93%A4%20%EB%88%88%20%EA%B1%B4%EA%B0%95%20%EC%B1%99%EA%B8%B0%EC%84%B8%EC%9A%94%20%E3%85%A0%2015",
-      "rank": 16
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=problem&no=239411",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%80%EB%8A%94%20%EB%93%B1%EC%8B%A0%20%EC%83%88%20%ED%82%A4%20%EC%9E%85%EB%8B%88%EB%8B%A4%2011",
+      "rank": 15
     },
     {
       "item_id": 156,
-      "title": "OpenAI, 보고 듣고 말하는 음성모델 GPT-Live-1.2 공개",
+      "title": "중대범죄 탈북민 강제북송법은 또 하나의 갈라치기와 혐오조장일 뿐",
       "one_liner": "",
       "category": "이슈",
       "source": "clien",
       "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19310794?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=OpenAI%2C%20%EB%B3%B4%EA%B3%A0%20%EB%93%A3%EA%B3%A0%20%EB%A7%90%ED%95%98%EB%8A%94%20%EC%9D%8C%EC%84%B1%EB%AA%A8%EB%8D%B8%20GPT-Live-1.2%20%EA%B3%B5%EA%B0%9C",
+      "url": "https://www.clien.net/service/board/park/19310809?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A4%91%EB%8C%80%EB%B2%94%EC%A3%84%20%ED%83%88%EB%B6%81%EB%AF%BC%20%EA%B0%95%EC%A0%9C%EB%B6%81%EC%86%A1%EB%B2%95%EC%9D%80%20%EB%98%90%20%ED%95%98%EB%82%98%EC%9D%98%20%EA%B0%88%EB%9D%BC%EC%B9%98%EA%B8%B0%EC%99%80%20%ED%98%90%EC%98%A4%EC%A1%B0%EC%9E%A5%EC%9D%BC%20%EB%BF%90",
+      "rank": 16
+    },
+    {
+      "item_id": 212,
+      "title": "저는 등신 새 키 입니다",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=problem&no=239411",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%80%EB%8A%94%20%EB%93%B1%EC%8B%A0%20%EC%83%88%20%ED%82%A4%20%EC%9E%85%EB%8B%88%EB%8B%A4",
       "rank": 17
     },
     {
       "item_id": 158,
-      "title": "OpenAI, 윈도우용 스카이다이브 출시…1월 2일까지 무료 체험",
+      "title": "엔트로픽 시가총액 7위 등극",
       "one_liner": "",
       "category": "이슈",
       "source": "clien",
       "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19310792?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=OpenAI%2C%20%EC%9C%88%EB%8F%84%EC%9A%B0%EC%9A%A9%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%8B%A4%EC%9D%B4%EB%B8%8C%20%EC%B6%9C%EC%8B%9C%E2%80%A61%EC%9B%94%202%EC%9D%BC%EA%B9%8C%EC%A7%80%20%EB%AC%B4%EB%A3%8C%20%EC%B2%B4%ED%97%98",
+      "url": "https://www.clien.net/service/board/park/19310808?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%97%94%ED%8A%B8%EB%A1%9C%ED%94%BD%20%EC%8B%9C%EA%B0%80%EC%B4%9D%EC%95%A1%207%EC%9C%84%20%EB%93%B1%EA%B7%B9",
       "rank": 18
     },
     {
@@ -499,126 +497,126 @@
       "rank": 19
     },
     {
-      "item_id": 95,
-      "title": "[라갤] 젠첩들 슼 팬덤은 다 줌마라고 놀리더니",
+      "item_id": 98,
+      "title": "[특갤] NVIDA) 6천만개의 식물 실시간 레이트레이싱 기술",
       "one_liner": "",
       "category": "이슈",
       "source": "dcinside",
       "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491190&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EB%9D%BC%EA%B0%A4%5D%20%EC%A0%A0%EC%B2%A9%EB%93%A4%20%EC%8A%BC%20%ED%8C%AC%EB%8D%A4%EC%9D%80%20%EB%8B%A4%20%EC%A4%8C%EB%A7%88%EB%9D%BC%EA%B3%A0%20%EB%86%80%EB%A6%AC%EB%8D%94%EB%8B%88",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491200&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%ED%8A%B9%EA%B0%A4%5D%20NVIDA%29%206%EC%B2%9C%EB%A7%8C%EA%B0%9C%EC%9D%98%20%EC%8B%9D%EB%AC%BC%20%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EB%A0%88%EC%9D%B4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%8B%B1%20%EA%B8%B0%EC%88%A0",
       "rank": 20
     }
   ],
   "community_top10": [
     {
-      "item_id": 34,
-      "title": "ㄹㅇ 괴담이라는 1월 발령 교육행정직 신규 공무원 현실",
-      "one_liner": "신규 공무원들의 매운맛 발령 현주소",
-      "category": "유머",
+      "item_id": 22,
+      "title": "칼같이 모든걸 1/N로 분담하는 반반결혼 엑셀 부부의 정산표",
+      "one_liner": "모든 비용을 엑셀로 정확히 반반 정산한다는 신개념 부부의 살벌한 정산표 화제.",
+      "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4439276640",
-      "naver_url": "https://search.naver.com/search.naver?query=%E3%84%B9%E3%85%87%20%EA%B4%B4%EB%8B%B4%EC%9D%B4%EB%9D%BC%EB%8A%94%201%EC%9B%94%20%EB%B0%9C%EB%A0%B9%20%EA%B5%90%EC%9C%A1%ED%96%89%EC%A0%95%EC%A7%81%20%EC%8B%A0%EA%B7%9C%20%EA%B3%B5%EB%AC%B4%EC%9B%90%20%ED%98%84%EC%8B%A4",
+      "url": "https://theqoo.net/hot/4439343687",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%B9%BC%EA%B0%99%EC%9D%B4%20%EB%AA%A8%EB%93%A0%EA%B1%B8%201/N%EB%A1%9C%20%EB%B6%84%EB%8B%B4%ED%95%98%EB%8A%94%20%EB%B0%98%EB%B0%98%EA%B2%B0%ED%98%BC%20%EC%97%91%EC%85%80%20%EB%B6%80%EB%B6%80%EC%9D%98%20%EC%A0%95%EC%82%B0%ED%91%9C",
       "rank": 1
     },
     {
-      "item_id": 219,
-      "title": "전설의 22시간 출근녀 ㄷㄷ..jpg",
-      "one_liner": "역대급 하드코어 스케줄 직장인 썰",
-      "category": "이슈",
-      "source": "ppomppu",
-      "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10229741",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%84%EC%84%A4%EC%9D%98%2022%EC%8B%9C%EA%B0%84%20%EC%B6%9C%EA%B7%BC%EB%85%80%20%E3%84%B7%E3%84%B7..jpg",
+      "item_id": 30,
+      "title": "맥플러리 주문했는데 정량을 못 받음",
+      "one_liner": "패스트푸드점에서 주문한 아이스크림 양이 너무 적어 당황한 후기.",
+      "category": "유머",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4439327659",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%A7%A5%ED%94%8C%EB%9F%AC%EB%A6%AC%20%EC%A3%BC%EB%AC%B8%ED%96%88%EB%8A%94%EB%8D%B0%20%EC%A0%95%EB%9F%89%EC%9D%84%20%EB%AA%BB%20%EB%B0%9B%EC%9D%8C",
       "rank": 2
     },
     {
-      "item_id": 118,
-      "title": "속보) 송파구 래미안 26평 13억에 거래",
-      "one_liner": "부동산 커뮤니티를 들썩인 실거래가 소식",
+      "item_id": 42,
+      "title": "ㄹㅇ 괴담 그 자체라는 1월 발령 교육행정직 신규 공무원 현실",
+      "one_liner": "신규 교육행정직 공무원이 마주했다는 매운맛 업무 현장 괴담.",
       "category": "이슈",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491170&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%86%8D%EB%B3%B4%29%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EB%9E%98%EB%AF%B8%EC%95%88%2026%ED%8F%89%2013%EC%96%B5%EC%97%90%20%EA%B1%B0%EB%9E%98",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4439276640",
+      "naver_url": "https://search.naver.com/search.naver?query=%E3%84%B9%E3%85%87%20%EA%B4%B4%EB%8B%B4%20%EA%B7%B8%20%EC%9E%90%EC%B2%B4%EB%9D%BC%EB%8A%94%201%EC%9B%94%20%EB%B0%9C%EB%A0%B9%20%EA%B5%90%EC%9C%A1%ED%96%89%EC%A0%95%EC%A7%81%20%EC%8B%A0%EA%B7%9C%20%EA%B3%B5%EB%AC%B4%EC%9B%90%20%ED%98%84%EC%8B%A4",
       "rank": 3
     },
     {
-      "item_id": 114,
-      "title": "귀여운 애완동물 장수말벌 키우기...jpg",
-      "one_liner": "절대 키우면 안 될 거대한 반려동물 유머",
-      "category": "유머",
+      "item_id": 120,
+      "title": "전여친 대한항공 승무원이였다고 꺼드럭댄다는 계약결혼 출연자",
+      "one_liner": "연애 프로그램 출연자의 허세 가득한 과거 발언으로 터진 폭소.",
+      "category": "이슈",
       "source": "dcinside",
       "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491174&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B7%80%EC%97%AC%EC%9A%B4%20%EC%95%A0%EC%99%84%EB%8F%99%EB%AC%BC%20%EC%9E%A5%EC%88%98%EB%A7%90%EB%B2%8C%20%ED%82%A4%EC%9A%B0%EA%B8%B0...jpg",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491180&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%84%EC%97%AC%EC%B9%9C%20%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5%20%EC%8A%B9%EB%AC%B4%EC%9B%90%EC%9D%B4%EC%98%80%EB%8B%A4%EA%B3%A0%20%EA%BA%BC%EB%93%9C%EB%9F%AD%EB%8C%84%EB%8B%A4%EB%8A%94%20%EA%B3%84%EC%95%BD%EA%B2%B0%ED%98%BC%20%EC%B6%9C%EC%97%B0%EC%9E%90",
       "rank": 4
     },
     {
-      "item_id": 221,
-      "title": "역대급 칼치기 초보 클라스",
-      "one_liner": "운전 초보의 아찔한 도로 위 빌런 기행",
-      "category": "유머",
-      "source": "ppomppu",
-      "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=car&no=985248",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%97%AD%EB%8C%80%EA%B8%89%20%EC%B9%BC%EC%B9%98%EA%B8%B0%20%EC%B4%88%EB%B3%B4%20%ED%81%B4%EB%9D%BC%EC%8A%A4",
+      "item_id": 180,
+      "title": "전소연 퇴사할게요 할머니로 변신하고 노래",
+      "one_liner": "파격적인 분장과 콘셉트로 무대를 뒤집어놓은 독보적인 퍼포먼스.",
+      "category": "연예",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612190120704838&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%84%EC%86%8C%EC%97%B0%20%ED%87%B4%EC%82%AC%ED%95%A0%EA%B2%8C%EC%9A%94%20%ED%95%A0%EB%A8%B8%EB%8B%88%EB%A1%9C%20%EB%B3%80%EC%8B%A0%ED%95%98%EA%B3%A0%20%EB%85%B8%EB%9E%98",
       "rank": 5
     },
     {
-      "item_id": 68,
-      "title": "오프에서 항상 보이던 팬이 입원하자 병문안 간 연예인",
-      "one_liner": "훈훈함을 자아낸 아이돌과 팬의 레전드 일화",
-      "category": "연예",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4439100109",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%98%A4%ED%94%84%EC%97%90%EC%84%9C%20%ED%95%AD%EC%83%81%20%EB%B3%B4%EC%9D%B4%EB%8D%98%20%ED%8C%AC%EC%9D%B4%20%EC%9E%85%EC%9B%90%ED%95%98%EC%9E%90%20%EB%B3%91%EB%AC%B8%EC%95%88%20%EA%B0%84%20%EC%97%B0%EC%98%88%EC%9D%B8",
+      "item_id": 213,
+      "title": "요즘 체육 교사 미모 ㄷㄷ",
+      "one_liner": "아이돌급 비주얼과 분위기를 뽐내는 요즘 학교 체육 선생님 실물.",
+      "category": "유머",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=humor&no=799101",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9A%94%EC%A6%98%20%EC%B2%B4%EC%9C%A1%20%EA%B5%90%EC%82%AC%20%EB%AF%B8%EB%AA%A8%20%E3%84%B7%E3%84%B7",
       "rank": 6
     },
     {
-      "item_id": 229,
-      "title": "폐업 준비 중 들어온 눈물겨운 주문",
-      "one_liner": "자영업자의 심금을 울린 마지막 배달 주문 썰",
-      "category": "생활",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1056398&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%8F%90%EC%97%85%20%EC%A4%80%EB%B9%84%20%EC%A4%91%20%EB%93%A4%EC%96%B4%EC%98%A8%20%EB%88%88%EB%AC%BC%EA%B2%A8%EC%9A%B4%20%EC%A3%BC%EB%AC%B8",
-      "rank": 7
-    },
-    {
-      "item_id": 238,
-      "title": "불금에 술 마시고 왔더니 누가 제사상 차려놨네예",
-      "one_liner": "술 취해 들어와 마주친 황당하고 웃긴 집안 풍경",
-      "category": "유머",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1056386&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%B6%88%EA%B8%88%EC%97%90%20%EC%88%A0%20%EB%A7%88%EC%8B%9C%EA%B3%A0%20%EC%99%94%EB%8D%94%EB%8B%88%20%EB%88%84%EA%B0%80%20%EC%A0%9C%EC%82%AC%EC%83%81%20%EC%B0%A8%EB%A0%A4%EB%86%A8%EB%84%A4%EC%98%88",
-      "rank": 8
-    },
-    {
-      "item_id": 89,
-      "title": "자취 5년차의 피땀눈물 생활비 42만원 방어 백과사전",
-      "one_liner": "극한의 물가 방어를 해낸 자취 고수의 꿀팁",
-      "category": "생활",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4438995640",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9E%90%EC%B7%A8%205%EB%85%84%EC%B0%A8%EC%9D%98%20%ED%94%BC%EB%95%80%EB%88%88%EB%AC%BC%20%EC%83%9D%ED%99%9C%EB%B9%84%2042%EB%A7%8C%EC%9B%90%20%EB%B0%A9%EC%96%B4%20%EB%B0%B1%EA%B3%BC%EC%82%AC%EC%A0%84",
-      "rank": 9
-    },
-    {
-      "item_id": 230,
+      "item_id": 231,
       "title": "저희 아파트에는 주차 빌런이 있습니다 도와주세요",
-      "one_liner": "주민들을 분노하게 만든 아파트 주차장 빌런 등장",
+      "one_liner": "개념 없는 주차 매너로 입주민들을 분통 터지게 만든 빌런 등장.",
       "category": "이슈",
       "source": "bobae",
       "source_label": "보배드림",
       "url": "https://www.bobaedream.co.kr/view?code=best&No=1056403&vdate=",
       "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%80%ED%9D%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8%EC%97%90%EB%8A%94%20%EC%A3%BC%EC%B0%A8%20%EB%B9%8C%EB%9F%B0%EC%9D%B4%20%EC%9E%88%EC%8A%B5%EB%8B%88%EB%8B%A4%20%EB%8F%84%EC%99%80%EC%A3%BC%EC%84%B8%EC%9A%94",
+      "rank": 7
+    },
+    {
+      "item_id": 132,
+      "title": "방붕이 카레했는데 자랑할데가 없음",
+      "one_liner": "자취방에서 정성껏 만든 카레 비주얼을 소소하게 자랑하는 글.",
+      "category": "유머",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491168&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%A9%EB%B6%95%EC%9D%B4%20%EC%B9%B4%EB%A0%88%ED%96%88%EB%8A%94%EB%8D%B0%20%EC%9E%90%EB%9E%91%ED%95%A0%EB%8D%B0%EA%B0%80%20%EC%97%86%EC%9D%8C",
+      "rank": 8
+    },
+    {
+      "item_id": 176,
+      "title": "돌비시네마 예매권 가격이 2만원 실화인가요?",
+      "one_liner": "치솟는 영화관 관람료 물가에 경악을 금치 못하는 영화팬들의 반응.",
+      "category": "이슈",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612190120704859&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%8F%8C%EB%B9%84%EC%8B%9C%EB%84%A4%EB%A7%88%20%EC%98%88%EB%A7%A4%EA%B6%8C%20%EA%B0%80%EA%B2%A9%EC%9D%B4%202%EB%A7%8C%EC%9B%90%20%EC%8B%A4%ED%99%94%EC%9D%B8%EA%B0%80%EC%9A%94%3F",
+      "rank": 9
+    },
+    {
+      "item_id": 192,
+      "title": "김유정 반일드라마 찍자마자 일본여행 논란",
+      "one_liner": "작품 활동 직후 포착된 일본 여행 목격담으로 이어진 소소한 해프닝.",
+      "category": "연예",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612190120704802&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B9%80%EC%9C%A0%EC%A0%95%20%EB%B0%98%EC%9D%BC%EB%93%9C%EB%9D%BC%EB%A7%88%20%EC%B0%8D%EC%9E%90%EB%A7%88%EC%9E%90%20%EC%9D%BC%EB%B3%B8%EC%97%AC%ED%96%89%20%EB%85%BC%EB%9E%80",
       "rank": 10
     }
   ]
