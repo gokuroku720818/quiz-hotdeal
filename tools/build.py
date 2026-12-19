@@ -451,11 +451,64 @@ def quarantine_invalid_deals(feed: dict) -> tuple[dict, list[str]]:
     return cleaned, dropped
 
 
+# --- 핫딜 정렬 (2026-12-19 대표님 지시) -----------------------------------
+# 잘 눌리게: 1) 저렴한 식품류(3만원 이하)를 맨 위 티어로, 2) 그 안과
+# 나머지는 할인율 큰 순. feed.json에 카테고리 필드가 없어 제목 키워드로
+# 식품을 판정하되, 화장품·펫용품 등 식품 단어가 섞인 비식품은 제외한다.
+CHEAP_FOOD_MAX_PRICE = 30000
+FOOD_KEYWORDS = (
+    "과일", "사과", "배즙", "귤", "오렌지", "바나나", "포도", "딸기", "수박",
+    "참외", "복숭아", "망고", "키위", "토마토", "채소", "야채", "감자",
+    "고구마", "양파", "마늘", "김치", "쌀", "잡곡", "현미", "귀리", "보리",
+    "한돈", "소고기", "돼지고기", "닭고기", "삼겹살", "목살", "등뼈",
+    "고등어", "연어", "새우", "오징어", "생선", "커피", "아메리카노",
+    "원두", "음료", "주스", "우유", "요거트", "치즈", "계란", "달걀",
+    "식빵", "떡볶이", "라면", "국수", "파스타", "피자", "치킨", "만두",
+    "간편식", "도시락", "샐러드", "견과", "과자", "쿠키", "초콜릿",
+    "사탕", "젤리", "시리얼", "오트밀", "두부", "된장", "고추장",
+    "식용유", "참기름", "올리브유", "밀가루", "식재료", "반찬", "국물",
+    "찌개", "햄", "소시지", "베이컨", "버터", "잼", "꿀",
+)
+NON_FOOD_KEYWORDS = (
+    "크림", "클렌저", "클렌징", "바디워시", "샴푸", "치약", "티슈",
+    "고양이", "강아지", "모래", "사료", "정리용기", "용기", "세제",
+    "화장품", "스킨", "로션", "향수", "마스크팩", "선크림",
+)
+
+
+def _deal_price(deal: dict) -> int:
+    digits = re.sub(r"[^0-9]", "", str(deal.get("price") or ""))
+    return int(digits) if digits else 0
+
+
+def _deal_discount(deal: dict) -> float:
+    m = re.search(r"([0-9]+(?:\.[0-9]+)?)", str(deal.get("discount") or ""))
+    return float(m.group(1)) if m else 0.0
+
+
+def is_cheap_food(deal: dict) -> bool:
+    title = str(deal.get("title") or "")
+    if any(k in title for k in NON_FOOD_KEYWORDS):
+        return False
+    price = _deal_price(deal)
+    return 0 < price <= CHEAP_FOOD_MAX_PRICE and any(
+        k in title for k in FOOD_KEYWORDS
+    )
+
+
+def sort_deals(deals: list) -> list:
+    """저렴한 식품 티어 우선, 티어 안에서는 할인율 내림차순(동률이면 저가 순)."""
+    return sorted(
+        deals,
+        key=lambda d: (0 if is_cheap_food(d) else 1, -_deal_discount(d), _deal_price(d)),
+    )
+
+
 def render_deals_block(feed: dict, *, spec: TargetSpec) -> str:
-    deals = [
+    deals = sort_deals([
         d for d in (feed.get("hotdeals") or [])
         if d.get("render_static") is True
-    ]
+    ])
     if not deals:
         # 골드박스 교체 등으로 라이브 딜이 전부 종료된 정상 상태.
         # 빈 목록으로 두면 프론트 JS가 localStorage 옛 딜을 되살리므로

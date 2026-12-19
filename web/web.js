@@ -385,17 +385,55 @@
     return long.indexOf(short.slice(0, Math.min(12, short.length))) >= 0;
   }
 
+  /* 핫딜 정렬 (2026-12-19 대표님 지시, tools/build.py sort_deals와 동일 규칙):
+     저렴한 식품류(3만원 이하) 우선 티어, 티어 안에서는 할인율 큰 순. */
+  var FOOD_KEYWORDS = ["과일","사과","배즙","귤","오렌지","바나나","포도","딸기","수박","참외","복숭아","망고","키위","토마토","채소","야채","감자","고구마","양파","마늘","김치","쌀","잡곡","현미","귀리","보리","한돈","소고기","돼지고기","닭고기","삼겹살","목살","등뼈","고등어","연어","새우","오징어","생선","커피","아메리카노","원두","음료","주스","우유","요거트","치즈","계란","달걀","식빵","떡볶이","라면","국수","파스타","피자","치킨","만두","간편식","도시락","샐러드","견과","과자","쿠키","초콜릿","사탕","젤리","시리얼","오트밀","두부","된장","고추장","식용유","참기름","올리브유","밀가루","식재료","반찬","국물","찌개","햄","소시지","베이컨","버터","잼","꿀"];
+  var NON_FOOD_KEYWORDS = ["크림","클렌저","클렌징","바디워시","샴푸","치약","티슈","고양이","강아지","모래","사료","정리용기","용기","세제","화장품","스킨","로션","향수","마스크팩","선크림"];
+
+  function dealPrice(deal) {
+    var n = Number(String(deal.price || "").replace(/[^0-9]/g, ""));
+    return isFinite(n) ? n : 0;
+  }
+
+  function dealDiscount(deal) {
+    var m = String(deal.discount || "").match(/([0-9]+(?:\.[0-9]+)?)/);
+    return m ? Number(m[1]) : 0;
+  }
+
+  function isCheapFood(deal) {
+    var title = String(deal.title || deal.name || "");
+    var price = dealPrice(deal);
+    if (!(price > 0 && price <= 30000)) { return false; }
+    for (var i = 0; i < NON_FOOD_KEYWORDS.length; i += 1) {
+      if (title.indexOf(NON_FOOD_KEYWORDS[i]) >= 0) { return false; }
+    }
+    for (var j = 0; j < FOOD_KEYWORDS.length; j += 1) {
+      if (title.indexOf(FOOD_KEYWORDS[j]) >= 0) { return true; }
+    }
+    return false;
+  }
+
+  function sortDeals(deals) {
+    return deals.slice().sort(function (a, b) {
+      var tier = (isCheapFood(a) ? 0 : 1) - (isCheapFood(b) ? 0 : 1);
+      if (tier) { return tier; }
+      var disc = dealDiscount(b) - dealDiscount(a);
+      if (disc) { return disc; }
+      return dealPrice(a) - dealPrice(b);
+    });
+  }
+
   function feedDeals(feed) {
     var list = feed && feed.hotdeals;
     if (!Array.isArray(list)) { return []; }
-    return list.filter(function (deal) {
+    return sortDeals(list.filter(function (deal) {
       if (!deal || typeof deal !== "object") { return false; }
       var id = String(deal.id || "");
       for (var i = 0; i < SKIP_PREFIXES.length; i += 1) {
         if (id.indexOf(SKIP_PREFIXES[i]) === 0) { return false; }
       }
       return Boolean(deal.title || deal.name);
-    });
+    }));
   }
 
   function dealTags(deal) {
