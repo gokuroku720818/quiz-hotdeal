@@ -17,7 +17,7 @@
 - JS: `/* GEN:<ID>:START */` ~ `/* GEN:<ID>:END */`
 - 생성기는 마커 내부만 치환한다. 마커 밖(테마·필터·title·JS 로직)은 1바이트도 안 건드린다.
 - 마커는 파일당 각 1회. 개수 불일치 시 빌드 즉시 중단.
-- 타임스탬프는 원본 JSON `updated_at`만 쓴다 → 재실행 diff 0 (멱등).
+- 타임스탬프는 원본 JSON `updated_at`만 쓴다 → 재실행 diff 0 (멱등). 단, `feed.json` 내용이 기준본(임베드된 `FALLBACK_FEED`·git HEAD)과 달라졌는데 `updated_at`/`data_updated_at`이 그만큼 새것이 아니면 `tools/build.py --sections feed`가 빌드 시점(KST)으로 자동 갱신한다 (2026-12-19, 시간 필드 감시 누락 방지). 이미 새 스탬프가 있으면 건드리지 않아 멱등성은 유지된다.
 - 파일 기록은 임시 파일 + `os.replace()` 원자 교체 (피클 5분 감시가 반쪽 파일을 읽지 않음).
 
 ### Phase 2 완료 기록 (2026-12-12)

@@ -25,10 +25,12 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote_plus, urlparse
 
@@ -664,6 +666,117 @@ def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+# --- feed 타임스탬프 자동 갱신 (2026-12-19 피클 점검 지적) -----------------
+# feed 내용(핫딜 추가·하차·정렬 등)이 바뀌었는데 updated_at이 옛 값으로
+# 남으면 시간 필드 기반 감시가 변경을 놓친다. 빌드 시점에 기준본(HTML에
+# 임베드된 FALLBACK_FEED, git HEAD의 feed.json)과 내용을 비교해, 내용이
+# 달라졌는데 타임스탬프가 기준본보다 새것이 아니면 지금(KST)으로 찍는다.
+# 이미 새 타임스탬프가 찍혀 있으면 건드리지 않으므로 재실행 diff 0(멱등).
+KST = timezone(timedelta(hours=9))
+FEED_STAMP_KEYS = ("updated_at", "data_updated_at")
+
+
+def _now_kst() -> datetime:
+    return datetime.now(KST)
+
+
+def _parse_iso(value: object) -> datetime | None:
+    try:
+        dt = datetime.fromisoformat(str(value))
+    except (TypeError, ValueError):
+        return None
+    return dt if dt.tzinfo is not None else dt.replace(tzinfo=KST)
+
+
+def _feed_without_stamps(feed: dict) -> dict:
+    return {k: v for k, v in feed.items() if k not in FEED_STAMP_KEYS}
+
+
+def feed_needs_stamp(
+    feed: dict,
+    baselines: Sequence[dict],
+    *,
+    feed_mtime: datetime | None = None,
+) -> bool:
+    """내용이 기준본과 달라졌는데 타임스탬프가 그만큼 새것이 아니면 True.
+
+    스탬프 이후에 파일이 다시 수정됐으면(mtime이 스탬프보다 1초 넘게 뒤)
+    그 수정분은 스탬프에 반영되지 않은 것으로 보고 다시 찍는다. 빌드가
+    스탬프를 쓸 때 mtime도 함께 갱신되므로 재실행은 여전히 멱등하다.
+    """
+    current_stamp = _parse_iso(feed.get("updated_at"))
+    if current_stamp is None:
+        return True
+    edited_after_stamp = (
+        feed_mtime is not None
+        and feed_mtime > current_stamp + timedelta(seconds=1)
+    )
+    content = _feed_without_stamps(feed)
+    for base in baselines:
+        if _feed_without_stamps(base) == content:
+            continue
+        base_stamp = _parse_iso(base.get("updated_at"))
+        if base_stamp is None or current_stamp <= base_stamp or edited_after_stamp:
+            return True
+    return False
+
+
+def _embedded_feed_baselines(targets: Sequence[TargetSpec]) -> list[dict]:
+    """HTML 타깃에 임베드된 FALLBACK_FEED를 기준본으로 읽는다."""
+    start_marker, _ = JS_MARKERS["FALLBACK_FEED"]
+    baselines: list[dict] = []
+    for spec in targets:
+        if not spec.path.exists():
+            continue
+        text = spec.path.read_text(encoding="utf-8")
+        idx = text.find(start_marker)
+        if idx < 0:
+            continue
+        brace = text.find("{", idx)
+        if brace < 0:
+            continue
+        try:
+            data, _ = json.JSONDecoder().raw_decode(text[brace:])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(data, dict):
+            baselines.append(data)
+    return baselines
+
+
+def _git_head_feed_baseline(feed_path: Path) -> dict | None:
+    try:
+        rel = feed_path.resolve().relative_to(ROOT.resolve())
+    except ValueError:
+        return None
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"HEAD:{rel.as_posix()}"],
+            capture_output=True, text=True, timeout=10, check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if out.returncode != 0:
+        return None
+    try:
+        data = json.loads(out.stdout)
+    except json.JSONDecodeError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def stamp_feed_file(feed_path: Path, stamp: str) -> None:
+    """feed.json 원본의 타임스탬프 값만 교체해 나머지 서식을 보존한다."""
+    raw = feed_path.read_text(encoding="utf-8")
+    for key in FEED_STAMP_KEYS:
+        raw, n = re.subn(
+            rf'("{key}"\s*:\s*")[^"]*(")', rf"\g<1>{stamp}\g<2>", raw, count=1,
+        )
+        if n == 0 and key == "updated_at":
+            raise SystemExit(f"{feed_path}: updated_at field not found")
+    atomic_write_text(feed_path, raw)
+
+
 def parse_sections(raw: str) -> set[str]:
     parts = {p.strip().lower() for p in raw.split(",") if p.strip()}
     if "all" in parts:
@@ -712,6 +825,7 @@ def run_build(
 ) -> int:
     trends_data: dict | None = None
     feed_data: dict | None = None
+    changed_files: list[Path] = []
 
     if "trends" in sections:
         trends_data = load_json(trends_path)
@@ -724,10 +838,28 @@ def run_build(
         feed_data, dropped = quarantine_invalid_deals(feed_data)
         for deal_id in dropped:
             print(f"[WARN] quarantined deal with invalid origin_url: {deal_id}", file=sys.stderr)
+        baselines = _embedded_feed_baselines(targets)
+        git_base = _git_head_feed_baseline(feed_path)
+        if git_base is not None:
+            try:
+                git_base, _ = quarantine_invalid_deals(git_base)
+            except SystemExit:
+                git_base = None
+            if git_base is not None:
+                baselines.append(git_base)
+        feed_mtime = datetime.fromtimestamp(feed_path.stat().st_mtime, KST)
+        if baselines and feed_needs_stamp(feed_data, baselines, feed_mtime=feed_mtime):
+            if check_only:
+                changed_files.append(feed_path)
+                print(f"[DRIFT] {display_path(feed_path)} :: updated_at stale for changed feed content")
+            else:
+                stamp = _now_kst().strftime("%Y-%m-%dT%H:%M:%S+09:00")
+                stamp_feed_file(feed_path, stamp)
+                for key in FEED_STAMP_KEYS:
+                    feed_data[key] = stamp
+                print(f"[STAMPED] {display_path(feed_path)} :: updated_at={stamp}")
     # cards section delegates to tools/build_cards_data.py after HTML targets
     # (mini-apps load slimmed sibling cards-data.js; no inline injection).
-
-    changed_files: list[Path] = []
     for spec in targets:
         if not spec.path.exists():
             raise SystemExit(f"target HTML missing: {spec.path}")
