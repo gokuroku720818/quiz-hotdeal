@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "updated_at": "2026-12-22T19:58:50+09:00",
+  "updated_at": "2026-12-22T20:32:50+09:00",
   "runner": "github_actions",
-  "clustering_mode": "gemini_flash",
-  "collected_count": 210,
+  "clustering_mode": "fallback_rule",
+  "collected_count": 240,
   "sources_ok": [
     "google_trends",
     "nate_issue",
@@ -11,6 +11,9 @@
     "bobae",
     "clien",
     "dcinside",
+    "inven",
+    "mlbpark",
+    "ppomppu",
     "theqoo",
     "google_news_kr",
     "korean_rss",
@@ -19,101 +22,69 @@
   ],
   "sources_failed": [
     "fmkorea",
-    "inven",
-    "mlbpark",
-    "ppomppu",
     "youtube_kr"
   ],
   "items": [
     {
-      "keyword": "대학가 시국선언 총회",
-      "canonical_key": "대학가총회",
-      "summary": "전국 대학가에서 시국선언과 학생총회가 이어지는 가운데 찬반 세력 간 대립과 마찰이 빚어지고 있습니다.",
-      "category": "이슈",
-      "score": 56.63,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "community"
-      ],
-      "axis_labels": [
-        "포털",
-        "커뮤니티"
-      ],
-      "source_count": 4,
-      "mention_count": 6,
-      "representative_news": {
-        "title": "이화 여대 학생 총회",
-        "url": "https://www.mk.co.kr/news/society/12240595",
-        "source": "매일경제"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%8C%80%ED%95%99%EA%B0%80%20%EC%8B%9C%EA%B5%AD%EC%84%A0%EC%96%B8%20%EC%B4%9D%ED%9A%8C",
-      "google_url": "https://www.google.com/search?q=%EB%8C%80%ED%95%99%EA%B0%80%20%EC%8B%9C%EA%B5%AD%EC%84%A0%EC%96%B8%20%EC%B4%9D%ED%9A%8C",
-      "rank": 1,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "조희대 대법원장 탄핵",
-      "canonical_key": "조희대탄핵",
-      "summary": "조희대 대법원장 탄핵 소추를 둘러싸고 정치권과 법조계, 대학가에서 찬반 갈등이 극에 달하고 있습니다.",
-      "category": "이슈",
-      "score": 55.65,
-      "burst_label": "",
-      "axes": [
-        "portal",
-        "community",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "커뮤니티",
-        "뉴스"
-      ],
-      "source_count": 6,
-      "mention_count": 10,
-      "representative_news": {
-        "title": "조희대 측, 답변서에 尹 탄핵 결정문 인용…’사법 독립’ 강조",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5RZG9hRXkwU1dsV1lKd0o1VjhiZnk2NFNiX0c1RTNSQklUalpKQTdCYTJDRUhUTjliWTlsTmVmMUpleFY4WkQ3TUxLMi1VX25PYTNsVzJ4b00xdTM4TENFb1VnU21ObWM?oc=5",
-        "source": "연합뉴스TV"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
-      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
-      "rank": 2,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "한준호 국회 본회의 소동",
-      "canonical_key": "한준호소동",
-      "summary": "국회 본회의장에서 한준호 의원을 향한 여당의 고성과 항의가 이어지며 아수라장이 되었습니다.",
+      "keyword": "조희대 탄핵 반대 집회",
+      "canonical_key": "조희대탄핵반대집회",
+      "summary": "‘이 대통령 모교’ 중앙대 학생총회 개의…조희대 탄핵 논의",
       "category": "이슈",
       "score": 50.57,
       "burst_label": "NEW",
       "axes": [
-        "community",
+        "portal",
         "news"
       ],
       "axis_labels": [
-        "커뮤니티",
+        "포털",
         "뉴스"
       ],
       "source_count": 4,
       "mention_count": 4,
       "representative_news": {
-        "title": "한준호 등장하자 “거짓말장관!”…국힘 고성에 본회의 아수라장",
-        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBEOGh3MjNic1RNV3ZBQXBnN0lyU3RYNDlBaUp2SGQwUVFUTVdCM1U5U3E1ZDg5N3BpbEhFNTRhQ3B2LWtzLTVqdDVZQWVjQ3h1eG1XV24yOXpKNlBSZzhkWlBCUkpMeF9TRGRsWmFNcVNYbVZ6?oc=5",
+        "title": "‘이 대통령 모교’ 중앙대 학생총회 개의…조희대 탄핵 논의",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5hZFBCYWZSb3RCZ1VJZG9ncEg3Z0U3YU5CMGt3WnNPYkFEMUNGdEFFYkFmcF9GREFlZlRIY2dsYUFaOU43SERxQ1Z3Y000QWx6TjJkeGFMMnNYVUk5Njg1bHFlVTExT0hvSXR6UzNiTVZHdw?oc=5",
         "source": "한겨레"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%A4%80%ED%98%B8%20%EA%B5%AD%ED%9A%8C%20%EB%B3%B8%ED%9A%8C%EC%9D%98%20%EC%86%8C%EB%8F%99",
-      "google_url": "https://www.google.com/search?q=%ED%95%9C%EC%A4%80%ED%98%B8%20%EA%B5%AD%ED%9A%8C%20%EB%B3%B8%ED%9A%8C%EC%9D%98%20%EC%86%8C%EB%8F%99",
-      "rank": 3,
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EB%B0%98%EB%8C%80%20%EC%A7%91%ED%9A%8C",
+      "google_url": "https://www.google.com/search?q=%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%20%EB%B0%98%EB%8C%80%20%EC%A7%91%ED%9A%8C",
+      "rank": 1,
       "rank_change": "NEW"
     },
     {
-      "keyword": "홍용호 조작기소 특검보",
-      "canonical_key": "홍용호특검보",
-      "summary": "이재명 대통령이 조작기소 특검의 8번째 특검보로 홍용호 변호사를 임명하며 정원을 채웠습니다.",
+      "keyword": "[단독] 국회 측, 조희대 탄핵심판 증인",
+      "canonical_key": "단독국회측조희대탄핵심판증인",
+      "summary": "[단독] 국회 측, 조희대 탄핵심판 증인 신청‥이흥구·오경미 등 전현직 대법관 포함",
       "category": "이슈",
-      "score": 50.57,
+      "score": 46.55,
+      "burst_label": "NEW",
+      "axes": [
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "커뮤니티",
+        "뉴스"
+      ],
+      "source_count": 3,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "[단독] 국회 측, 조희대 탄핵심판 증인 신청‥이흥구·오경미 등 전현직 대법관 포함",
+        "url": "https://n.news.naver.com/article/214/0001543793?ntype=RANKING",
+        "source": "네이버 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EB%8B%A8%EB%8F%85%5D%20%EA%B5%AD%ED%9A%8C%20%EC%B8%A1%2C%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%EC%8B%AC%ED%8C%90%20%EC%A6%9D%EC%9D%B8",
+      "google_url": "https://www.google.com/search?q=%5B%EB%8B%A8%EB%8F%85%5D%20%EA%B5%AD%ED%9A%8C%20%EC%B8%A1%2C%20%EC%A1%B0%ED%9D%AC%EB%8C%80%20%ED%83%84%ED%95%B5%EC%8B%AC%ED%8C%90%20%EC%A6%9D%EC%9D%B8",
+      "rank": 2,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "조작기소 특검보 홍용호 임명",
+      "canonical_key": "조작기소특검보홍용호임명",
+      "summary": "이 대통령, '조작기소 특검보'에 홍용호 임명…정원 8명 채워",
+      "category": "이슈",
+      "score": 46.55,
       "burst_label": "NEW",
       "axes": [
         "portal",
@@ -124,22 +95,49 @@
         "뉴스"
       ],
       "source_count": 3,
-      "mention_count": 4,
+      "mention_count": 3,
       "representative_news": {
-        "title": "[속보] 李대통령, '조작기소 특검' 8번째 특검보로 홍용호 변호사 임명",
-        "url": "https://n.news.naver.com/article/079/0004223022?ntype=RANKING",
+        "title": "이 대통령, '조작기소 특검보'에 홍용호 임명…정원 8명 채워",
+        "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008905407&plink=RSSLINK&cooper=RSSREADER",
+        "source": "SBS"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%EC%9E%91%EA%B8%B0%EC%86%8C%20%ED%8A%B9%EA%B2%80%EB%B3%B4%20%ED%99%8D%EC%9A%A9%ED%98%B8%20%EC%9E%84%EB%AA%85",
+      "google_url": "https://www.google.com/search?q=%EC%A1%B0%EC%9E%91%EA%B8%B0%EC%86%8C%20%ED%8A%B9%EA%B2%80%EB%B3%B4%20%ED%99%8D%EC%9A%A9%ED%98%B8%20%EC%9E%84%EB%AA%85",
+      "rank": 3,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "\"이혼이나 당하고\"…이승환, 윤서인에 손배소",
+      "canonical_key": "이혼이나당하고이승환윤서인에손배소",
+      "summary": "\"이혼이나 당하고\"…이승환, 윤서인에 손배소 냈지만 패소",
+      "category": "이슈",
+      "score": 46.55,
+      "burst_label": "NEW",
+      "axes": [
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "커뮤니티",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "\"이혼이나 당하고\"…이승환, 윤서인에 손배소 냈지만 패소",
+        "url": "https://n.news.naver.com/article/215/0001277108?ntype=RANKING",
         "source": "네이버 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%99%8D%EC%9A%A9%ED%98%B8%20%EC%A1%B0%EC%9E%91%EA%B8%B0%EC%86%8C%20%ED%8A%B9%EA%B2%80%EB%B3%B4",
-      "google_url": "https://www.google.com/search?q=%ED%99%8D%EC%9A%A9%ED%98%B8%20%EC%A1%B0%EC%9E%91%EA%B8%B0%EC%86%8C%20%ED%8A%B9%EA%B2%80%EB%B3%B4",
+      "naver_url": "https://search.naver.com/search.naver?query=%22%EC%9D%B4%ED%98%BC%EC%9D%B4%EB%82%98%20%EB%8B%B9%ED%95%98%EA%B3%A0%22%E2%80%A6%EC%9D%B4%EC%8A%B9%ED%99%98%2C%20%EC%9C%A4%EC%84%9C%EC%9D%B8%EC%97%90%20%EC%86%90%EB%B0%B0%EC%86%8C",
+      "google_url": "https://www.google.com/search?q=%22%EC%9D%B4%ED%98%BC%EC%9D%B4%EB%82%98%20%EB%8B%B9%ED%95%98%EA%B3%A0%22%E2%80%A6%EC%9D%B4%EC%8A%B9%ED%99%98%2C%20%EC%9C%A4%EC%84%9C%EC%9D%B8%EC%97%90%20%EC%86%90%EB%B0%B0%EC%86%8C",
       "rank": 4,
       "rank_change": "NEW"
     },
     {
-      "keyword": "대학 기말고사 AI 부정행위",
-      "canonical_key": "ai부정행위",
-      "summary": "일부 대학 기말고사 시험에서 공유 계정을 악용한 AI 기반 부정행위가 적발되어 논란이 일고 있습니다.",
-      "category": "IT",
+      "keyword": "\"로또 당첨, 은행 안 가도 된다?\"…내년부터",
+      "canonical_key": "로또당첨은행안가도된다내년부터",
+      "summary": "\"로또 당첨, 은행 안 가도 된다?\"…내년부터 달라지는 복권",
+      "category": "이슈",
       "score": 41.38,
       "burst_label": "NEW",
       "axes": [
@@ -153,20 +151,20 @@
       "source_count": 2,
       "mention_count": 2,
       "representative_news": {
-        "title": "[단독] 단국대 기말고사 AI 부정행위…‘공유 계정’에 덜미",
-        "url": "https://n.news.naver.com/article/056/0012318090?ntype=RANKING",
+        "title": "\"로또 당첨, 은행 안 가도 된다?\"…내년부터 달라지는 복권",
+        "url": "https://n.news.naver.com/article/018/0006429248?ntype=RANKING",
         "source": "네이버 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%8C%80%ED%95%99%20%EA%B8%B0%EB%A7%90%EA%B3%A0%EC%82%AC%20AI%20%EB%B6%80%EC%A0%95%ED%96%89%EC%9C%84",
-      "google_url": "https://www.google.com/search?q=%EB%8C%80%ED%95%99%20%EA%B8%B0%EB%A7%90%EA%B3%A0%EC%82%AC%20AI%20%EB%B6%80%EC%A0%95%ED%96%89%EC%9C%84",
+      "naver_url": "https://search.naver.com/search.naver?query=%22%EB%A1%9C%EB%98%90%20%EB%8B%B9%EC%B2%A8%2C%20%EC%9D%80%ED%96%89%20%EC%95%88%20%EA%B0%80%EB%8F%84%20%EB%90%9C%EB%8B%A4%3F%22%E2%80%A6%EB%82%B4%EB%85%84%EB%B6%80%ED%84%B0",
+      "google_url": "https://www.google.com/search?q=%22%EB%A1%9C%EB%98%90%20%EB%8B%B9%EC%B2%A8%2C%20%EC%9D%80%ED%96%89%20%EC%95%88%20%EA%B0%80%EB%8F%84%20%EB%90%9C%EB%8B%A4%3F%22%E2%80%A6%EB%82%B4%EB%85%84%EB%B6%80%ED%84%B0",
       "rank": 5,
       "rank_change": "NEW"
     },
     {
-      "keyword": "에일리 이혼 파경",
-      "canonical_key": "에일리이혼",
-      "summary": "가수 에일리가 최시훈과 결혼 2년 만에 이혼 절차를 마무리하며 각자의 길을 걷기로 했습니다.",
-      "category": "연예",
+      "keyword": "민지, 배우 활동 준비 중",
+      "canonical_key": "민지배우활동준비중",
+      "summary": "어도어 \"뉴진스 민지, 배우 전문 매니지먼트사에 위탁할 것\"",
+      "category": "이슈",
       "score": 41.38,
       "burst_label": "NEW",
       "axes": [
@@ -180,20 +178,99 @@
       "source_count": 2,
       "mention_count": 2,
       "representative_news": {
-        "title": "에일리·최시훈, 2년 만에 파경···“이혼 절차 마무리, 서로 앞날 응원”",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KbkNTSlYySzJFUG9PVHNKUDdJVlhudWxHQW5wUEg1S3RkOW10UGJlMU0wbHRIeFJfNU55bFc0TG9uNzRQdFpRWEpsNDY4bFdValNKZXFZeW1KZ9IBX0FVX3lxTE1HZXNQZVE1a0VmczdPSTU5SUJFQ3BLcVhoei1FNElqZE14aG1CWnY5THhEZ3BqdG9FT0xlaHlrbVZKYUVmYmxld1VLbFVldG1Hd0IzZkQtcTllQ0RfNFJv?oc=5",
-        "source": "경향신문"
+        "title": "어도어 \"뉴진스 민지, 배우 전문 매니지먼트사에 위탁할 것\"",
+        "url": "https://www.yna.co.kr/view/AKR20261222179700005",
+        "source": "연합뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%97%90%EC%9D%BC%EB%A6%AC%20%EC%9D%B4%ED%98%BC%20%ED%8C%8C%EA%B2%BD",
-      "google_url": "https://www.google.com/search?q=%EC%97%90%EC%9D%BC%EB%A6%AC%20%EC%9D%B4%ED%98%BC%20%ED%8C%8C%EA%B2%BD",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%BC%EC%A7%80%2C%20%EB%B0%B0%EC%9A%B0%20%ED%99%9C%EB%8F%99%20%EC%A4%80%EB%B9%84%20%EC%A4%91",
+      "google_url": "https://www.google.com/search?q=%EB%AF%BC%EC%A7%80%2C%20%EB%B0%B0%EC%9A%B0%20%ED%99%9C%EB%8F%99%20%EC%A4%80%EB%B9%84%20%EC%A4%91",
       "rank": 6,
       "rank_change": "NEW"
     },
     {
-      "keyword": "월 소득 신혼부부 공공임대",
-      "canonical_key": "공공임대확대",
-      "summary": "월 소득 1천만 원 수준의 맞벌이 신혼부부도 입주할 수 있도록 문턱을 낮춘 공공임대 정책이 시행됩니다.",
-      "category": "경제",
+      "keyword": "서울대 학생총회 학생들",
+      "canonical_key": "서울대학생총회학생들",
+      "summary": "[속보] 서울대 학생총회 개의…조희대 탄핵소추 규탄 논의",
+      "category": "이슈",
+      "score": 41.38,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": {
+        "title": "[속보] 서울대 학생총회 개의…조희대 탄핵소추 규탄 논의",
+        "url": "https://www.yna.co.kr/view/AKR20261222181300004",
+        "source": "연합뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EB%8C%80%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C%20%ED%95%99%EC%83%9D%EB%93%A4",
+      "google_url": "https://www.google.com/search?q=%EC%84%9C%EC%9A%B8%EB%8C%80%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C%20%ED%95%99%EC%83%9D%EB%93%A4",
+      "rank": 7,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "에일리 이혼 암시 발표",
+      "canonical_key": "에일리이혼암시발표",
+      "summary": "'이혼' 에일리, 최시훈과 공동명의 신혼집 나왔다…\"협의 마쳐\"",
+      "category": "이슈",
+      "score": 41.38,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": {
+        "title": "'이혼' 에일리, 최시훈과 공동명의 신혼집 나왔다…\"협의 마쳐\"",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBYazdRTFNIQnpJazBDVEFIcHRDZnVQYkoyT1hwa0lTTDZLT1h2aG9WLVcxR2g3U213cUhNbThFR1kyRTBVcnVRQnpHb0NWOTdNQXZ4RHVEcjJCUFdzTUk2SHFoVEJTNzlNM3VHYzVSTEtOQWfSAXhBVV95cUxQOTdIUmZ1R2xnUW85bmcwejJLbkpnVWtURGxTbWVIVzZCd1NLX2hacGtLOFNRMXNMajR5Sm05djZLc2Z0RTFuMGJFNnNGZm5UeHVKOW1DYmpJa2x6LW56SmdWUGpnaHIwVVJHa3hOX2xlZW1PUWFuSzY?oc=5",
+        "source": "머니투데이"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%97%90%EC%9D%BC%EB%A6%AC%20%EC%9D%B4%ED%98%BC%20%EC%95%94%EC%8B%9C%20%EB%B0%9C%ED%91%9C",
+      "google_url": "https://www.google.com/search?q=%EC%97%90%EC%9D%BC%EB%A6%AC%20%EC%9D%B4%ED%98%BC%20%EC%95%94%EC%8B%9C%20%EB%B0%9C%ED%91%9C",
+      "rank": 8,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "이언주, 의총서 첫 \"탄핵 철회\"… 與 강경파",
+      "canonical_key": "이언주의총서첫탄핵철회與강경파",
+      "summary": "이언주, 의총서 첫 \"탄핵 철회\"… 與 강경파 \"그만하라\" 제지했다",
+      "category": "이슈",
+      "score": 33.62,
+      "burst_label": "NEW",
+      "axes": [
+        "news"
+      ],
+      "axis_labels": [
+        "뉴스"
+      ],
+      "source_count": 3,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "이언주, 의총서 첫 \"탄핵 철회\"… 與 강경파 \"그만하라\" 제지했다",
+        "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQQkxrUHlYaTVfTjk1NURSRmpRUGlmUDBDTWtFQUhBMmh3MmtweWJXY1NNVE9FTS1Ld2twUzhyUVNZS0lJTmRRRmduS0Njb09hXzhkeDhvM1ZDeS1YcjBhWUJxSWlseEl4X3YzUlh0cVp1YXlkTElOYmd2TnJtMEVRT0ozTjFFdw?oc=5",
+        "source": "조선일보"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%96%B8%EC%A3%BC%2C%20%EC%9D%98%EC%B4%9D%EC%84%9C%20%EC%B2%AB%20%22%ED%83%84%ED%95%B5%20%EC%B2%A0%ED%9A%8C%22%E2%80%A6%20%E8%88%87%20%EA%B0%95%EA%B2%BD%ED%8C%8C",
+      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%96%B8%EC%A3%BC%2C%20%EC%9D%98%EC%B4%9D%EC%84%9C%20%EC%B2%AB%20%22%ED%83%84%ED%95%B5%20%EC%B2%A0%ED%9A%8C%22%E2%80%A6%20%E8%88%87%20%EA%B0%95%EA%B2%BD%ED%8C%8C",
+      "rank": 9,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "국회, 대법원장 탄핵소추 후 첫 본회의…국힘",
+      "canonical_key": "국회대법원장탄핵소추후첫본회의국힘",
+      "summary": "국회, 대법원장 탄핵소추 후 첫 본회의…국힘, 필리버스터 예고",
+      "category": "이슈",
       "score": 33.62,
       "burst_label": "NEW",
       "axes": [
@@ -205,268 +282,151 @@
       "source_count": 2,
       "mention_count": 3,
       "representative_news": {
-        "title": "‘일자리·서민금융·주거’에 50조 투입…3.9% 성장 전망에도 양극화 심화",
-        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1sbzcyWVRNNDE3ZXBqRlZGaVhyekFZRVI4LTNBR1czLXczYnFCVEFfcmhjNXgwZXFRVWlrSnU4aVpxTDI4VENSNXk5RkppRFkwUkxhR0pSSEhVd3BRVEFFOGR5aVdmczFtN2E0Z19ySUZYZw?oc=5",
-        "source": "한겨레"
+        "title": "국회, 대법원장 탄핵소추 후 첫 본회의…국힘, 필리버스터 예고",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBzck5uMlFORlhoN2x5U3JwR0VRSWV6NUFxcVpJQ0U5R0NrVV9CWUloRTVvRlQ2Tm96aEI4eVFKSXdCSHRfMU13SzlYVUpkTkZGbk1NRjVoUG1HWUHSAWBBVV95cUxNWWZDaXRiN0p3MTdLYWlHSkRBRGVBcU04OS1YeHFUN0RvbVA4RTdZZGtHcjBqYURiNGRYa256Rlc4bWloajd6OFFKa1BTMzNPUVMzN05DQnVvTU1NcHYzT00?oc=5",
+        "source": "연합뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9B%94%20%EC%86%8C%EB%93%9D%20%EC%8B%A0%ED%98%BC%EB%B6%80%EB%B6%80%20%EA%B3%B5%EA%B3%B5%EC%9E%84%EB%8C%80",
-      "google_url": "https://www.google.com/search?q=%EC%9B%94%20%EC%86%8C%EB%93%9D%20%EC%8B%A0%ED%98%BC%EB%B6%80%EB%B6%80%20%EA%B3%B5%EA%B3%B5%EC%9E%84%EB%8C%80",
-      "rank": 7,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "코르티스 성현 부상",
-      "canonical_key": "코르티스성현",
-      "summary": "그룹 코르티스의 멤버 성현이 무릎 부상을 입어 당분간 안무 스케줄에서 제외됩니다.",
-      "category": "연예",
-      "score": 29.88,
-      "burst_label": "NEW",
-      "axes": [
-        "portal"
-      ],
-      "axis_labels": [
-        "포털"
-      ],
-      "source_count": 2,
-      "mention_count": 2,
-      "representative_news": null,
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%BD%94%EB%A5%B4%ED%8B%B0%EC%8A%A4%20%EC%84%B1%ED%98%84%20%EB%B6%80%EC%83%81",
-      "google_url": "https://www.google.com/search?q=%EC%BD%94%EB%A5%B4%ED%8B%B0%EC%8A%A4%20%EC%84%B1%ED%98%84%20%EB%B6%80%EC%83%81",
-      "rank": 8,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "이승환 윤서인 손배소 패소",
-      "canonical_key": "이승환윤서인",
-      "summary": "가수 이승환이 자신을 저격한 만화가 윤서인을 상대로 제기한 손해배상 청구 소송 1심에서 패소했습니다.",
-      "category": "연예",
-      "score": 23.57,
-      "burst_label": "",
-      "axes": [
-        "community",
-        "news"
-      ],
-      "axis_labels": [
-        "커뮤니티",
-        "뉴스"
-      ],
-      "source_count": 3,
-      "mention_count": 4,
-      "representative_news": {
-        "title": "가수 이승환, “이혼이나 당하고” 글 올린 윤서인 상대 손배소 1심 패소",
-        "url": "https://n.news.naver.com/article/023/0004016914?ntype=RANKING",
-        "source": "네이버 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%8A%B9%ED%99%98%20%EC%9C%A4%EC%84%9C%EC%9D%B8%20%EC%86%90%EB%B0%B0%EC%86%8C%20%ED%8C%A8%EC%86%8C",
-      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%8A%B9%ED%99%98%20%EC%9C%A4%EC%84%9C%EC%9D%B8%20%EC%86%90%EB%B0%B0%EC%86%8C%20%ED%8C%A8%EC%86%8C",
-      "rank": 9,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "와우 포에버 업데이트",
-      "canonical_key": "와우포에버",
-      "summary": "블리자드가 월드 오브 워크래프트 포에버에 토큰 및 레벨 부스트 도입 계획이 없다고 선을 그었습니다.",
-      "category": "IT",
-      "score": 22.99,
-      "burst_label": "NEW",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 1,
-      "mention_count": 2,
-      "representative_news": {
-        "title": "블리자드, WoW 포에버에 ‘WoW 토큰·레벨 부스트’ 도입 계획 없다",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAxT2tlM3dWX0VUYVIwa0IycmVEVzBzUjZ2QjU0a2stNU1IRS1ZcWh5TnI4TEpJcGpSajIzSG1GY0tmdlZOeE44YjduXzhwX3ByaTk5c2JZbTRpN2JqbW1wdFlDalhNWlExVWRpYw?oc=5",
-        "source": "뉴스투온"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%99%80%EC%9A%B0%20%ED%8F%AC%EC%97%90%EB%B2%84%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8",
-      "google_url": "https://www.google.com/search?q=%EC%99%80%EC%9A%B0%20%ED%8F%AC%EC%97%90%EB%B2%84%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B5%AD%ED%9A%8C%2C%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%EC%86%8C%EC%B6%94%20%ED%9B%84%20%EC%B2%AB%20%EB%B3%B8%ED%9A%8C%EC%9D%98%E2%80%A6%EA%B5%AD%ED%9E%98",
+      "google_url": "https://www.google.com/search?q=%EA%B5%AD%ED%9A%8C%2C%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5%EC%86%8C%EC%B6%94%20%ED%9B%84%20%EC%B2%AB%20%EB%B3%B8%ED%9A%8C%EC%9D%98%E2%80%A6%EA%B5%AD%ED%9E%98",
       "rank": 10,
       "rank_change": "NEW"
     }
   ],
   "community_top20": [
     {
-      "item_id": 34,
-      "title": "나 방금 헤어지고 옴.....와",
-      "one_liner": "방금 이별하고 충격받아 남긴 글",
-      "category": "유머",
+      "item_id": 2,
+      "title": "[💚한율X더쿠💚] 피지 흡착으로 트러블* 고민 종결! 트러블*엔 한율 #쑥떡팩폼 체험단 (100인)",
+      "one_liner": "",
+      "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4441566806",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%82%98%20%EB%B0%A9%EA%B8%88%20%ED%97%A4%EC%96%B4%EC%A7%80%EA%B3%A0%20%EC%98%B4.....%EC%99%80",
+      "url": "https://theqoo.net/event/4440432570",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%F0%9F%92%9A%ED%95%9C%EC%9C%A8X%EB%8D%94%EC%BF%A0%F0%9F%92%9A%5D%20%ED%94%BC%EC%A7%80%20%ED%9D%A1%EC%B0%A9%EC%9C%BC%EB%A1%9C%20%ED%8A%B8%EB%9F%AC%EB%B8%94%2A%20%EA%B3%A0%EB%AF%BC%20%EC%A2%85%EA%B2%B0%21%20%ED%8A%B8%EB%9F%AC%EB%B8%94%2A%EC%97%94%20%ED%95%9C%EC%9C%A8%20%23%EC%91%A5%EB%96%A1%ED%8C%A9%ED%8F%BC%20%EC%B2%B4%ED%97%98%EB%8B%A8%20%28100%EC%9D%B8%29",
       "rank": 1
     },
     {
-      "item_id": 38,
-      "title": "지금 일본 트위터 난리난 유자 사건",
-      "one_liner": "일본 트위터 실시간을 뜨겁게 달군 유자 밈",
+      "item_id": 95,
+      "title": "[걸갤] 배우 안은진 아일릿 샤라웃 ㄷㄷ",
+      "one_liner": "",
       "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4441524983",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%80%EA%B8%88%20%EC%9D%BC%EB%B3%B8%20%ED%8A%B8%EC%9C%84%ED%84%B0%20%EB%82%9C%EB%A6%AC%EB%82%9C%20%EC%9C%A0%EC%9E%90%20%EC%82%AC%EA%B1%B4",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=493312&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EA%B1%B8%EA%B0%A4%5D%20%EB%B0%B0%EC%9A%B0%20%EC%95%88%EC%9D%80%EC%A7%84%20%EC%95%84%EC%9D%BC%EB%A6%BF%20%EC%83%A4%EB%9D%BC%EC%9B%83%20%E3%84%B7%E3%84%B7",
       "rank": 2
     },
     {
-      "item_id": 46,
-      "title": "핫게간 최애에게 손편지 쓴 글씨체가 구린 팬 후기",
-      "one_liner": "아이돌 최애에게 쓴 악필 편지 본 후기",
-      "category": "연예",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4441498289",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%AB%EA%B2%8C%EA%B0%84%20%EC%B5%9C%EC%95%A0%EC%97%90%EA%B2%8C%20%EC%86%90%ED%8E%B8%EC%A7%80%20%EC%93%B4%20%EA%B8%80%EC%94%A8%EC%B2%B4%EA%B0%80%20%EA%B5%AC%EB%A6%B0%20%ED%8C%AC%20%ED%9B%84%EA%B8%B0",
+      "item_id": 154,
+      "title": "총회에 열렬히 참여한 20대 후반 남학생의 진솔한 말을 들었는데.. 어이가 없네요...",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19313047?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%B4%9D%ED%9A%8C%EC%97%90%20%EC%97%B4%EB%A0%AC%ED%9E%88%20%EC%B0%B8%EC%97%AC%ED%95%9C%2020%EB%8C%80%20%ED%9B%84%EB%B0%98%20%EB%82%A8%ED%95%99%EC%83%9D%EC%9D%98%20%EC%A7%84%EC%86%94%ED%95%9C%20%EB%A7%90%EC%9D%84%20%EB%93%A4%EC%97%88%EB%8A%94%EB%8D%B0..%20%EC%96%B4%EC%9D%B4%EA%B0%80%20%EC%97%86%EB%84%A4%EC%9A%94...",
       "rank": 3
     },
     {
-      "item_id": 130,
-      "title": "박동원 곽빈공 밀어서 홈런쳤었네 미친ㅋㅋㅋㅋ",
-      "one_liner": "야구 경기 중 포착된 레전드 명장면",
-      "category": "스포츠",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=493296&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%95%EB%8F%99%EC%9B%90%20%EA%B3%BD%EB%B9%88%EA%B3%B5%20%EB%B0%80%EC%96%B4%EC%84%9C%20%ED%99%88%EB%9F%B0%EC%B3%A4%EC%97%88%EB%84%A4%20%EB%AF%B8%EC%B9%9C%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B",
+      "item_id": 176,
+      "title": "맨유 역대급 조롱짤 등장.swf",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612220120761844&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%A7%A8%EC%9C%A0%20%EC%97%AD%EB%8C%80%EA%B8%89%20%EC%A1%B0%EB%A1%B1%EC%A7%A4%20%EB%93%B1%EC%9E%A5.swf",
       "rank": 4
     },
     {
-      "item_id": 132,
-      "title": "진지하게 인천이 진짜 망한이유 ㄷㄷ...",
-      "one_liner": "인천 특유의 바이브를 다룬 유머글",
-      "category": "유머",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=493294&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%84%EC%A7%80%ED%95%98%EA%B2%8C%20%EC%9D%B8%EC%B2%9C%EC%9D%B4%20%EC%A7%84%EC%A7%9C%20%EB%A7%9D%ED%95%9C%EC%9D%B4%EC%9C%A0%20%E3%84%B7%E3%84%B7...",
+      "item_id": 211,
+      "title": "현재 아이유 인스타 댓글 근황 20",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10234247",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%98%84%EC%9E%AC%20%EC%95%84%EC%9D%B4%EC%9C%A0%20%EC%9D%B8%EC%8A%A4%ED%83%80%20%EB%8C%93%EA%B8%80%20%EA%B7%BC%ED%99%A9%2020",
       "rank": 5
     },
     {
-      "item_id": 140,
-      "title": "쌈나미 보는 이무진 표정ㅋㅋㅋㅋㅋㅋㅋ",
-      "one_liner": "방송 중 포착된 이무진의 리얼한 표정",
-      "category": "연예",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=493286&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%8C%88%EB%82%98%EB%AF%B8%20%EB%B3%B4%EB%8A%94%20%EC%9D%B4%EB%AC%B4%EC%A7%84%20%ED%91%9C%EC%A0%95%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B",
+      "item_id": 226,
+      "title": "조희대를 지킵시다",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "bobae",
+      "source_label": "보배드림",
+      "url": "https://www.bobaedream.co.kr/view?code=best&No=1057353&vdate=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%EB%A5%BC%20%EC%A7%80%ED%82%B5%EC%8B%9C%EB%8B%A4",
       "rank": 6
     },
     {
-      "item_id": 104,
-      "title": "장동혁 퇴진에 의원직 내건...마지막 승부수",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19313032?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9E%A5%EB%8F%99%ED%98%81%20%ED%87%B4%EC%A7%84%EC%97%90%20%EC%9D%98%EC%9B%90%EC%A7%81%20%EB%82%B4%EA%B1%B4...%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%8A%B9%EB%B6%80%EC%88%98",
-      "rank": 7
-    },
-    {
-      "item_id": 176,
-      "title": "이게 대법원장이다",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1057347&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EA%B2%8C%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%EC%9D%B4%EB%8B%A4",
-      "rank": 8
-    },
-    {
-      "item_id": 108,
-      "title": "[단독]시험 속 'AI 함정'에 65명 딱 걸렸다...동국대 '부정행위 의심' 적발",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19313029?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EB%8B%A8%EB%8F%85%5D%EC%8B%9C%ED%97%98%20%EC%86%8D%20%27AI%20%ED%95%A8%EC%A0%95%27%EC%97%90%2065%EB%AA%85%20%EB%94%B1%20%EA%B1%B8%EB%A0%B8%EB%8B%A4...%EB%8F%99%EA%B5%AD%EB%8C%80%20%27%EB%B6%80%EC%A0%95%ED%96%89%EC%9C%84%20%EC%9D%98%EC%8B%AC%27%20%EC%A0%81%EB%B0%9C",
-      "rank": 9
-    },
-    {
-      "item_id": 180,
-      "title": "조희대요시 헌재 긁네ㅋㅋ",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1057345&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%EC%9A%94%EC%8B%9C%20%ED%97%8C%EC%9E%AC%20%EA%B8%81%EB%84%A4%E3%85%8B%E3%85%8B",
-      "rank": 10
-    },
-    {
-      "item_id": 118,
-      "title": "소수의 학생들이 대학총회를 방해하는 방법",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19313024?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%86%8C%EC%88%98%EC%9D%98%20%ED%95%99%EC%83%9D%EB%93%A4%EC%9D%B4%20%EB%8C%80%ED%95%99%EC%B4%9D%ED%9A%8C%EB%A5%BC%20%EB%B0%A9%ED%95%B4%ED%95%98%EB%8A%94%20%EB%B0%A9%EB%B2%95",
-      "rank": 11
-    },
-    {
-      "item_id": 182,
-      "title": "사법부 독립이 없었니?",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1057346&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%82%AC%EB%B2%95%EB%B6%80%20%EB%8F%85%EB%A6%BD%EC%9D%B4%20%EC%97%86%EC%97%88%EB%8B%88%3F",
-      "rank": 12
-    },
-    {
-      "item_id": 2,
-      "title": "[🩵라네즈 X 더쿠🩵] 2027년 새해 첫 보습은 크림 스킨! 겨울철 속건조를 꽉 채워주는 #밀크보습토너 체",
+      "item_id": 22,
+      "title": "인터넷 로또 1등 당첨금, 내년 1월부터 은행 방문 없이 계좌로 받는다",
       "one_liner": "",
       "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/event/4440432553",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%F0%9F%A9%B5%EB%9D%BC%EB%84%A4%EC%A6%88%20X%20%EB%8D%94%EC%BF%A0%F0%9F%A9%B5%5D%202027%EB%85%84%20%EC%83%88%ED%95%B4%20%EC%B2%AB%20%EB%B3%B4%EC%8A%B5%EC%9D%80%20%ED%81%AC%EB%A6%BC%20%EC%8A%A4%ED%82%A8%21%20%EA%B2%A8%EC%9A%B8%EC%B2%A0%20%EC%86%8D%EA%B1%B4%EC%A1%B0%EB%A5%BC%20%EA%BD%89%20%EC%B1%84%EC%9B%8C%EC%A3%BC%EB%8A%94%20%23%EB%B0%80%ED%81%AC%EB%B3%B4%EC%8A%B5%ED%86%A0%EB%84%88%20%EC%B2%B4",
-      "rank": 13
+      "url": "https://theqoo.net/hot/4441630170",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B8%ED%84%B0%EB%84%B7%20%EB%A1%9C%EB%98%90%201%EB%93%B1%20%EB%8B%B9%EC%B2%A8%EA%B8%88%2C%20%EB%82%B4%EB%85%84%201%EC%9B%94%EB%B6%80%ED%84%B0%20%EC%9D%80%ED%96%89%20%EB%B0%A9%EB%AC%B8%20%EC%97%86%EC%9D%B4%20%EA%B3%84%EC%A2%8C%EB%A1%9C%20%EB%B0%9B%EB%8A%94%EB%8B%A4",
+      "rank": 7
     },
     {
-      "item_id": 120,
-      "title": "학생총회 진행 방해?!",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19313023?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C%20%EC%A7%84%ED%96%89%20%EB%B0%A9%ED%95%B4%3F%21",
-      "rank": 14
-    },
-    {
-      "item_id": 136,
-      "title": "[싱갤] 싱글벙글 오늘자 윤서인한테 처발린 이승환 ㅋㅋㅋ",
+      "item_id": 98,
+      "title": "[국갤] 실시간 주요 대학 일제히 학생총회 라이브중",
       "one_liner": "",
       "category": "이슈",
       "source": "dcinside",
       "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=493290&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%8B%B1%EA%B0%A4%5D%20%EC%8B%B1%EA%B8%80%EB%B2%99%EA%B8%80%20%EC%98%A4%EB%8A%98%EC%9E%90%20%EC%9C%A4%EC%84%9C%EC%9D%B8%ED%95%9C%ED%85%8C%20%EC%B2%98%EB%B0%9C%EB%A6%B0%20%EC%9D%B4%EC%8A%B9%ED%99%98%20%E3%85%8B%E3%85%8B%E3%85%8B",
-      "rank": 15
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=493310&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EA%B5%AD%EA%B0%A4%5D%20%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EC%A3%BC%EC%9A%94%20%EB%8C%80%ED%95%99%20%EC%9D%BC%EC%A0%9C%ED%9E%88%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%EC%A4%91",
+      "rank": 8
     },
     {
-      "item_id": 184,
-      "title": "크기 비교.jpg",
+      "item_id": 156,
+      "title": "주변에 극우가 너무 많네요",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19313045?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A3%BC%EB%B3%80%EC%97%90%20%EA%B7%B9%EC%9A%B0%EA%B0%80%20%EB%84%88%EB%AC%B4%20%EB%A7%8E%EB%84%A4%EC%9A%94",
+      "rank": 9
+    },
+    {
+      "item_id": 178,
+      "title": "나는솔로 10기영수 커플매니져하는군요",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612220120761838&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%82%98%EB%8A%94%EC%86%94%EB%A1%9C%2010%EA%B8%B0%EC%98%81%EC%88%98%20%EC%BB%A4%ED%94%8C%EB%A7%A4%EB%8B%88%EC%A0%B8%ED%95%98%EB%8A%94%EA%B5%B0%EC%9A%94",
+      "rank": 10
+    },
+    {
+      "item_id": 212,
+      "title": "현재 아이유 인스타 댓글 근황",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10234247",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%98%84%EC%9E%AC%20%EC%95%84%EC%9D%B4%EC%9C%A0%20%EC%9D%B8%EC%8A%A4%ED%83%80%20%EB%8C%93%EA%B8%80%20%EA%B7%BC%ED%99%A9",
+      "rank": 11
+    },
+    {
+      "item_id": 227,
+      "title": "아이유 인스타 댓글 근황",
       "one_liner": "",
       "category": "이슈",
       "source": "bobae",
       "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1057349&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%81%AC%EA%B8%B0%20%EB%B9%84%EA%B5%90.jpg",
-      "rank": 16
+      "url": "https://www.bobaedream.co.kr/view?code=best&No=1057355&vdate=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%95%84%EC%9D%B4%EC%9C%A0%20%EC%9D%B8%EC%8A%A4%ED%83%80%20%EB%8C%93%EA%B8%80%20%EA%B7%BC%ED%99%A9",
+      "rank": 12
     },
     {
-      "item_id": 22,
+      "item_id": 26,
       "title": "대학가 시국선언 개처웃기다",
       "one_liner": "",
       "category": "이슈",
@@ -474,122 +434,54 @@
       "source_label": "더쿠",
       "url": "https://theqoo.net/hot/4441611311",
       "naver_url": "https://search.naver.com/search.naver?query=%EB%8C%80%ED%95%99%EA%B0%80%20%EC%8B%9C%EA%B5%AD%EC%84%A0%EC%96%B8%20%EA%B0%9C%EC%B2%98%EC%9B%83%EA%B8%B0%EB%8B%A4",
-      "rank": 17
+      "rank": 13
     },
     {
-      "item_id": 138,
-      "title": "[모갤] 옆동네 근황",
+      "item_id": 101,
+      "title": "[시갤] 이대가 진짜 개레전드 도파민이네",
       "one_liner": "",
       "category": "이슈",
       "source": "dcinside",
       "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=493288&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EB%AA%A8%EA%B0%A4%5D%20%EC%98%86%EB%8F%99%EB%84%A4%20%EA%B7%BC%ED%99%A9",
-      "rank": 18
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=493308&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%8B%9C%EA%B0%A4%5D%20%EC%9D%B4%EB%8C%80%EA%B0%80%20%EC%A7%84%EC%A7%9C%20%EA%B0%9C%EB%A0%88%EC%A0%84%EB%93%9C%20%EB%8F%84%ED%8C%8C%EB%AF%BC%EC%9D%B4%EB%84%A4",
+      "rank": 14
     },
     {
-      "item_id": 186,
-      "title": "한은 : 청년들의 수도권 집중을 막아야한다",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1057348&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EC%9D%80%20%3A%20%EC%B2%AD%EB%85%84%EB%93%A4%EC%9D%98%20%EC%88%98%EB%8F%84%EA%B6%8C%20%EC%A7%91%EC%A4%91%EC%9D%84%20%EB%A7%89%EC%95%84%EC%95%BC%ED%95%9C%EB%8B%A4",
-      "rank": 19
-    },
-    {
-      "item_id": 26,
-      "title": "진짜 음악취향이 섞이는 세대 40대.jpg",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4441589818",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%84%EC%A7%9C%20%EC%9D%8C%EC%95%85%EC%B7%A8%ED%96%A5%EC%9D%B4%20%EC%84%9E%EC%9D%B4%EB%8A%94%20%EC%84%B8%EB%8C%80%2040%EB%8C%80.jpg",
-      "rank": 20
-    }
-  ],
-  "community_top10": [
-    {
-      "item_id": 34,
-      "title": "나 방금 헤어지고 옴.....와",
-      "one_liner": "방금 이별하고 충격받아 남긴 글",
-      "category": "유머",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4441566806",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%82%98%20%EB%B0%A9%EA%B8%88%20%ED%97%A4%EC%96%B4%EC%A7%80%EA%B3%A0%20%EC%98%B4.....%EC%99%80",
-      "rank": 1
-    },
-    {
-      "item_id": 38,
-      "title": "지금 일본 트위터 난리난 유자 사건",
-      "one_liner": "일본 트위터 실시간을 뜨겁게 달군 유자 밈",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4441524983",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%80%EA%B8%88%20%EC%9D%BC%EB%B3%B8%20%ED%8A%B8%EC%9C%84%ED%84%B0%20%EB%82%9C%EB%A6%AC%EB%82%9C%20%EC%9C%A0%EC%9E%90%20%EC%82%AC%EA%B1%B4",
-      "rank": 2
-    },
-    {
-      "item_id": 46,
-      "title": "핫게간 최애에게 손편지 쓴 글씨체가 구린 팬 후기",
-      "one_liner": "아이돌 최애에게 쓴 악필 편지 본 후기",
-      "category": "연예",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4441498289",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%AB%EA%B2%8C%EA%B0%84%20%EC%B5%9C%EC%95%A0%EC%97%90%EA%B2%8C%20%EC%86%90%ED%8E%B8%EC%A7%80%20%EC%93%B4%20%EA%B8%80%EC%94%A8%EC%B2%B4%EA%B0%80%20%EA%B5%AC%EB%A6%B0%20%ED%8C%AC%20%ED%9B%84%EA%B8%B0",
-      "rank": 3
-    },
-    {
-      "item_id": 130,
-      "title": "박동원 곽빈공 밀어서 홈런쳤었네 미친ㅋㅋㅋㅋ",
-      "one_liner": "야구 경기 중 포착된 레전드 명장면",
-      "category": "스포츠",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=493296&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%95%EB%8F%99%EC%9B%90%20%EA%B3%BD%EB%B9%88%EA%B3%B5%20%EB%B0%80%EC%96%B4%EC%84%9C%20%ED%99%88%EB%9F%B0%EC%B3%A4%EC%97%88%EB%84%A4%20%EB%AF%B8%EC%B9%9C%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B",
-      "rank": 4
-    },
-    {
-      "item_id": 132,
-      "title": "진지하게 인천이 진짜 망한이유 ㄷㄷ...",
-      "one_liner": "인천 특유의 바이브를 다룬 유머글",
-      "category": "유머",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=493294&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%84%EC%A7%80%ED%95%98%EA%B2%8C%20%EC%9D%B8%EC%B2%9C%EC%9D%B4%20%EC%A7%84%EC%A7%9C%20%EB%A7%9D%ED%95%9C%EC%9D%B4%EC%9C%A0%20%E3%84%B7%E3%84%B7...",
-      "rank": 5
-    },
-    {
-      "item_id": 140,
-      "title": "쌈나미 보는 이무진 표정ㅋㅋㅋㅋㅋㅋㅋ",
-      "one_liner": "방송 중 포착된 이무진의 리얼한 표정",
-      "category": "연예",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=493286&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%8C%88%EB%82%98%EB%AF%B8%20%EB%B3%B4%EB%8A%94%20%EC%9D%B4%EB%AC%B4%EC%A7%84%20%ED%91%9C%EC%A0%95%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B%E3%85%8B",
-      "rank": 6
-    },
-    {
-      "item_id": 104,
-      "title": "장동혁 퇴진에 의원직 내건...마지막 승부수",
+      "item_id": 162,
+      "title": "“불법 음란사이트 감소세…6천여 곳 차단”",
       "one_liner": "",
       "category": "이슈",
       "source": "clien",
       "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19313032?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9E%A5%EB%8F%99%ED%98%81%20%ED%87%B4%EC%A7%84%EC%97%90%20%EC%9D%98%EC%9B%90%EC%A7%81%20%EB%82%B4%EA%B1%B4...%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%8A%B9%EB%B6%80%EC%88%98",
-      "rank": 7
+      "url": "https://www.clien.net/service/board/park/19313042?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%E2%80%9C%EB%B6%88%EB%B2%95%20%EC%9D%8C%EB%9E%80%EC%82%AC%EC%9D%B4%ED%8A%B8%20%EA%B0%90%EC%86%8C%EC%84%B8%E2%80%A66%EC%B2%9C%EC%97%AC%20%EA%B3%B3%20%EC%B0%A8%EB%8B%A8%E2%80%9D",
+      "rank": 15
     },
     {
-      "item_id": 176,
+      "item_id": 180,
+      "title": "성격차이 이혼이 실제로 있나요??",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612220120761835&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%84%B1%EA%B2%A9%EC%B0%A8%EC%9D%B4%20%EC%9D%B4%ED%98%BC%EC%9D%B4%20%EC%8B%A4%EC%A0%9C%EB%A1%9C%20%EC%9E%88%EB%82%98%EC%9A%94%3F%3F",
+      "rank": 16
+    },
+    {
+      "item_id": 213,
+      "title": "연세대 극우 커밍아웃남 저격하는 연세대 동문 3",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10233833",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%97%B0%EC%84%B8%EB%8C%80%20%EA%B7%B9%EC%9A%B0%20%EC%BB%A4%EB%B0%8D%EC%95%84%EC%9B%83%EB%82%A8%20%EC%A0%80%EA%B2%A9%ED%95%98%EB%8A%94%20%EC%97%B0%EC%84%B8%EB%8C%80%20%EB%8F%99%EB%AC%B8%203",
+      "rank": 17
+    },
+    {
+      "item_id": 228,
       "title": "이게 대법원장이다",
       "one_liner": "",
       "category": "이슈",
@@ -597,28 +489,140 @@
       "source_label": "보배드림",
       "url": "https://www.bobaedream.co.kr/view?code=best&No=1057347&vdate=",
       "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EA%B2%8C%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%EC%9D%B4%EB%8B%A4",
-      "rank": 8
+      "rank": 18
     },
     {
-      "item_id": 108,
-      "title": "[단독]시험 속 'AI 함정'에 65명 딱 걸렸다...동국대 '부정행위 의심' 적발",
+      "item_id": 30,
+      "title": "한국 인구밀도 높아서 답답하다는 말에 공감못하는 사람이 있는 이유",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4441610499",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EA%B5%AD%20%EC%9D%B8%EA%B5%AC%EB%B0%80%EB%8F%84%20%EB%86%92%EC%95%84%EC%84%9C%20%EB%8B%B5%EB%8B%B5%ED%95%98%EB%8B%A4%EB%8A%94%20%EB%A7%90%EC%97%90%20%EA%B3%B5%EA%B0%90%EB%AA%BB%ED%95%98%EB%8A%94%20%EC%82%AC%EB%9E%8C%EC%9D%B4%20%EC%9E%88%EB%8A%94%20%EC%9D%B4%EC%9C%A0",
+      "rank": 19
+    },
+    {
+      "item_id": 104,
+      "title": "[상갤] 전부 스티브 짓이야",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=493306&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%83%81%EA%B0%A4%5D%20%EC%A0%84%EB%B6%80%20%EC%8A%A4%ED%8B%B0%EB%B8%8C%20%EC%A7%93%EC%9D%B4%EC%95%BC",
+      "rank": 20
+    }
+  ],
+  "community_top10": [
+    {
+      "item_id": 2,
+      "title": "[💚한율X더쿠💚] 피지 흡착으로 트러블* 고민 종결! 트러블*엔 한율 #쑥떡팩폼 체험단 (100인)",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/event/4440432570",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%F0%9F%92%9A%ED%95%9C%EC%9C%A8X%EB%8D%94%EC%BF%A0%F0%9F%92%9A%5D%20%ED%94%BC%EC%A7%80%20%ED%9D%A1%EC%B0%A9%EC%9C%BC%EB%A1%9C%20%ED%8A%B8%EB%9F%AC%EB%B8%94%2A%20%EA%B3%A0%EB%AF%BC%20%EC%A2%85%EA%B2%B0%21%20%ED%8A%B8%EB%9F%AC%EB%B8%94%2A%EC%97%94%20%ED%95%9C%EC%9C%A8%20%23%EC%91%A5%EB%96%A1%ED%8C%A9%ED%8F%BC%20%EC%B2%B4%ED%97%98%EB%8B%A8%20%28100%EC%9D%B8%29",
+      "rank": 1
+    },
+    {
+      "item_id": 95,
+      "title": "[걸갤] 배우 안은진 아일릿 샤라웃 ㄷㄷ",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=493312&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EA%B1%B8%EA%B0%A4%5D%20%EB%B0%B0%EC%9A%B0%20%EC%95%88%EC%9D%80%EC%A7%84%20%EC%95%84%EC%9D%BC%EB%A6%BF%20%EC%83%A4%EB%9D%BC%EC%9B%83%20%E3%84%B7%E3%84%B7",
+      "rank": 2
+    },
+    {
+      "item_id": 154,
+      "title": "총회에 열렬히 참여한 20대 후반 남학생의 진솔한 말을 들었는데.. 어이가 없네요...",
       "one_liner": "",
       "category": "이슈",
       "source": "clien",
       "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19313029?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EB%8B%A8%EB%8F%85%5D%EC%8B%9C%ED%97%98%20%EC%86%8D%20%27AI%20%ED%95%A8%EC%A0%95%27%EC%97%90%2065%EB%AA%85%20%EB%94%B1%20%EA%B1%B8%EB%A0%B8%EB%8B%A4...%EB%8F%99%EA%B5%AD%EB%8C%80%20%27%EB%B6%80%EC%A0%95%ED%96%89%EC%9C%84%20%EC%9D%98%EC%8B%AC%27%20%EC%A0%81%EB%B0%9C",
-      "rank": 9
+      "url": "https://www.clien.net/service/board/park/19313047?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%B4%9D%ED%9A%8C%EC%97%90%20%EC%97%B4%EB%A0%AC%ED%9E%88%20%EC%B0%B8%EC%97%AC%ED%95%9C%2020%EB%8C%80%20%ED%9B%84%EB%B0%98%20%EB%82%A8%ED%95%99%EC%83%9D%EC%9D%98%20%EC%A7%84%EC%86%94%ED%95%9C%20%EB%A7%90%EC%9D%84%20%EB%93%A4%EC%97%88%EB%8A%94%EB%8D%B0..%20%EC%96%B4%EC%9D%B4%EA%B0%80%20%EC%97%86%EB%84%A4%EC%9A%94...",
+      "rank": 3
     },
     {
-      "item_id": 180,
-      "title": "조희대요시 헌재 긁네ㅋㅋ",
+      "item_id": 176,
+      "title": "맨유 역대급 조롱짤 등장.swf",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612220120761844&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%A7%A8%EC%9C%A0%20%EC%97%AD%EB%8C%80%EA%B8%89%20%EC%A1%B0%EB%A1%B1%EC%A7%A4%20%EB%93%B1%EC%9E%A5.swf",
+      "rank": 4
+    },
+    {
+      "item_id": 211,
+      "title": "현재 아이유 인스타 댓글 근황 20",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10234247",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%98%84%EC%9E%AC%20%EC%95%84%EC%9D%B4%EC%9C%A0%20%EC%9D%B8%EC%8A%A4%ED%83%80%20%EB%8C%93%EA%B8%80%20%EA%B7%BC%ED%99%A9%2020",
+      "rank": 5
+    },
+    {
+      "item_id": 226,
+      "title": "조희대를 지킵시다",
       "one_liner": "",
       "category": "이슈",
       "source": "bobae",
       "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1057345&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%EC%9A%94%EC%8B%9C%20%ED%97%8C%EC%9E%AC%20%EA%B8%81%EB%84%A4%E3%85%8B%E3%85%8B",
+      "url": "https://www.bobaedream.co.kr/view?code=best&No=1057353&vdate=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A1%B0%ED%9D%AC%EB%8C%80%EB%A5%BC%20%EC%A7%80%ED%82%B5%EC%8B%9C%EB%8B%A4",
+      "rank": 6
+    },
+    {
+      "item_id": 22,
+      "title": "인터넷 로또 1등 당첨금, 내년 1월부터 은행 방문 없이 계좌로 받는다",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4441630170",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B8%ED%84%B0%EB%84%B7%20%EB%A1%9C%EB%98%90%201%EB%93%B1%20%EB%8B%B9%EC%B2%A8%EA%B8%88%2C%20%EB%82%B4%EB%85%84%201%EC%9B%94%EB%B6%80%ED%84%B0%20%EC%9D%80%ED%96%89%20%EB%B0%A9%EB%AC%B8%20%EC%97%86%EC%9D%B4%20%EA%B3%84%EC%A2%8C%EB%A1%9C%20%EB%B0%9B%EB%8A%94%EB%8B%A4",
+      "rank": 7
+    },
+    {
+      "item_id": 98,
+      "title": "[국갤] 실시간 주요 대학 일제히 학생총회 라이브중",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=493310&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%EA%B5%AD%EA%B0%A4%5D%20%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EC%A3%BC%EC%9A%94%20%EB%8C%80%ED%95%99%20%EC%9D%BC%EC%A0%9C%ED%9E%88%20%ED%95%99%EC%83%9D%EC%B4%9D%ED%9A%8C%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%EC%A4%91",
+      "rank": 8
+    },
+    {
+      "item_id": 156,
+      "title": "주변에 극우가 너무 많네요",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19313045?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A3%BC%EB%B3%80%EC%97%90%20%EA%B7%B9%EC%9A%B0%EA%B0%80%20%EB%84%88%EB%AC%B4%20%EB%A7%8E%EB%84%A4%EC%9A%94",
+      "rank": 9
+    },
+    {
+      "item_id": 178,
+      "title": "나는솔로 10기영수 커플매니져하는군요",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612220120761838&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%82%98%EB%8A%94%EC%86%94%EB%A1%9C%2010%EA%B8%B0%EC%98%81%EC%88%98%20%EC%BB%A4%ED%94%8C%EB%A7%A4%EB%8B%88%EC%A0%B8%ED%95%98%EB%8A%94%EA%B5%B0%EC%9A%94",
       "rank": 10
     }
   ]
