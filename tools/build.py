@@ -607,6 +607,27 @@ def apply_trends_to_text(
     return text, notes
 
 
+DEAL_NOTICE_RE = re.compile(r"(<strong>)오늘 검증을 통과한 \d+건(</strong>)")
+
+
+def live_deal_count(feed: dict) -> int:
+    """상단 안내문 건수 = web.js feedDeals()와 동일 기준의 라이브 딜 수.
+
+    card-/notice- 접두 항목은 딜이 아니므로 제외하고, 제목 있는 항목만 센다.
+    정적 HTML 안내문이 이 값으로 렌더돼 JS 동적 렌더 전에도 feed.json과 일치한다.
+    """
+    count = 0
+    for deal in feed.get("hotdeals") or []:
+        if not isinstance(deal, dict):
+            continue
+        deal_id = str(deal.get("id") or "")
+        if deal_id.startswith(("card-", "notice-")):
+            continue
+        if deal.get("title") or deal.get("name"):
+            count += 1
+    return count
+
+
 LEGACY_DEALS_RE = re.compile(
     r'(<div class="grid two-col" id="dealList">)\n'
     r"(      <article class=\"card\".*?</article>)"
@@ -650,6 +671,18 @@ def apply_feed_to_text(
         notes.append("DEALS_LIST(bootstrap)")
     else:
         notes.append("SKIP:DEALS_LIST(no_marker)")
+
+    # 상단 안내문 건수를 feed.json 라이브 건수로 동기화 (웹·미니앱 동일).
+    # JS 동적 렌더(web.js renderDealList)가 같은 값으로 덮으므로 정적/동적 일치.
+    notice_count = live_deal_count(feed)
+    text, n_notice = DEAL_NOTICE_RE.subn(
+        lambda m: f"{m.group(1)}오늘 검증을 통과한 {notice_count}건{m.group(2)}",
+        text,
+        count=1,
+    )
+    notes.append(
+        f"DEAL_NOTICE({notice_count}건)" if n_notice == 1 else "SKIP:DEAL_NOTICE(not_found)"
+    )
 
     if strict_markers and not (ok_deals or ok_js):
         raise SystemExit(f"{path}: strict-markers enabled but no feed markers found")

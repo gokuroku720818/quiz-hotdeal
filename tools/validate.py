@@ -240,6 +240,69 @@ def validate_feed_json(report: ValidationReport) -> dict | None:
     return data
 
 
+def _live_deal_count(feed: dict) -> int:
+    """web.js feedDeals()·build.py live_deal_count()와 동일 기준."""
+    count = 0
+    for deal in feed.get("hotdeals") or []:
+        if not isinstance(deal, dict):
+            continue
+        if str(deal.get("id") or "").startswith(("card-", "notice-")):
+            continue
+        if deal.get("title") or deal.get("name"):
+            count += 1
+    return count
+
+
+def _git_feed_baseline(ref: str) -> int | None:
+    try:
+        out = subprocess.run(
+            ["git", "show", f"{ref}:feed.json"],
+            cwd=ROOT, capture_output=True, text=True, timeout=15,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if out.returncode != 0:
+        return None
+    try:
+        return _live_deal_count(json.loads(out.stdout))
+    except (json.JSONDecodeError, AttributeError):
+        return None
+
+
+def validate_feed_drop_gate(feed: dict | None, report: ValidationReport) -> None:
+    """feed.json 이상치(급감) 덮어쓰기 차단 게이트.
+
+    0건 차단은 validate_feed_json에 이미 있다. 여기서는 수집 실패·부분
+    덮어쓰기로 라이브 딜이 한 번에 반토막 나는 경우를 막는다.
+    기준선은 HEAD와 origin/main 중 큰 쪽(커밋 전·푸시 전 양쪽에서 동작).
+    의도된 대량 하차는 FEED_DROP_ALLOW=1 로만 통과시킨다.
+    """
+    if not feed:
+        return
+    import os
+
+    current = _live_deal_count(feed)
+    baselines = [b for b in (_git_feed_baseline("HEAD"), _git_feed_baseline("origin/main")) if b]
+    if not baselines:
+        report.warn("feed drop gate: no git baseline; skipped")
+        return
+    baseline = max(baselines)
+    if current * 2 < baseline and baseline - current >= 5:
+        if os.environ.get("FEED_DROP_ALLOW") == "1":
+            report.warn(
+                f"feed drop gate: live deals {baseline} -> {current} "
+                "(>50% drop) allowed via FEED_DROP_ALLOW=1"
+            )
+        else:
+            report.fail(
+                f"feed.json: live deals 급감 {baseline} -> {current} (>50%, -{baseline - current}건). "
+                "수집 실패·부분 덮어쓰기 의심 — 기존 데이터 유지하고 원인 확인할 것. "
+                "의도된 대량 하차면 FEED_DROP_ALLOW=1 로 재실행"
+            )
+    else:
+        report.ok(f"feed drop gate (live={current}, baseline={baseline})")
+
+
 def validate_static_deals(feed: dict | None, report: ValidationReport) -> None:
     """Phase 2: GEN:DEALS_LIST static cards must match feed render_static set."""
     if not feed:
@@ -258,6 +321,12 @@ def validate_static_deals(feed: dict | None, report: ValidationReport) -> None:
         seg_cards = seg[:banner] if banner >= 0 else seg
         n_cards = len(re.findall(r'<article class="card"', seg_cards))
         hrefs = re.findall(r'class="deal-link" href="([^"]+)"', seg_cards)
+        notice = re.search(r"오늘 검증을 통과한 (\d+)건", text)
+        live = _live_deal_count(feed)
+        if not notice:
+            report.fail(f"{label}: deal notice count not found (expected {live}건)")
+        elif int(notice.group(1)) != live:
+            report.fail(f"{label}: deal notice {notice.group(1)}건 != feed live deals {live}건")
         if n_cards != len(static):
             report.fail(f"{label}: static deal cards={n_cards} != feed render_static={len(static)}")
         elif hrefs != expected_urls:
@@ -662,6 +731,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.scope in ("all", "feed"):
         feed_data = validate_feed_json(report)
         validate_static_deals(feed_data, report)
+        validate_feed_drop_gate(feed_data, report)
     if args.scope in ("all", "cards"):
         validate_cards_json(report)
 
