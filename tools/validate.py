@@ -343,6 +343,25 @@ def check_markers_balanced(path: Path, text: str, report: ValidationReport) -> N
         report.ok(f"{path.relative_to(ROOT)}: markers balanced ({', '.join(sorted(stack))})")
 
 
+def github_top5_counts(text: str) -> dict[str, int]:
+    """#sec-github 섹션별 gh-card 수. 블록이 없으면 0으로 센다(G1 가드용)."""
+    counts: dict[str, int] = {}
+    starts = [
+        (m.group(1), m.start())
+        for m in re.finditer(r'id="gh-sec-(trending|rising|legend)"', text)
+    ]
+    for i, (name, start) in enumerate(starts):
+        end = starts[i + 1][1] if i + 1 < len(starts) else len(text)
+        # 마지막 블록 뒤 다른 섹션 카드가 섞이지 않게 다음 sec- 경계에서 자른다.
+        nxt = text.find('id="sec-', start + 10)
+        if nxt >= 0:
+            end = min(end, nxt)
+        counts[name] = text[start:end].count('<article class="gh-card"')
+    for name in ("trending", "rising", "legend"):
+        counts.setdefault(name, 0)
+    return counts
+
+
 def validate_html_targets(trends: dict | None, report: ValidationReport, *, scope: str) -> None:
     # C4: Canonical paths exist
     for p in (WEB_ROOT_PATH, ROOM1_PATH, ROOM2_PATH):
@@ -394,6 +413,20 @@ def validate_html_targets(trends: dict | None, report: ValidationReport, *, scop
         report.ok(f"P1 web/app parity (tabs/sections/gauges/cards identical: {parity['WebRoot']})")
     else:
         report.fail(f"P1 web/app parity broken (웹=앱 동일 세팅 위반): {parity}")
+
+    # G1: GitHub TOP5 0건/부분 수집 가드 (2026-12-23 대표님 승인).
+    # Trending은 공식 API가 없어 DOM 변경 시 스크래핑이 0건이 될 수 있다.
+    # 섹션별 정확히 5장(총 15장)이 아니면 기존 데이터를 덮어쓴 것으로 보고
+    # 푸시/CI를 차단한다. 수집 결과가 비정상이면 반영하지 말고 기존 유지+알림.
+    for label, text in (("WebRoot", web_text), ("Room1", r1_text), ("Room2", r2_text)):
+        counts = github_top5_counts(text)
+        if counts == {"trending": 5, "rising": 5, "legend": 5}:
+            report.ok(f"G1 {label} GitHub TOP5 cards complete (5/5/5)")
+        else:
+            report.fail(
+                f"G1 {label} GitHub TOP5 card counts abnormal: {counts} "
+                "(expected 5/5/5; 0건·부분 수집이면 기존 데이터 유지하고 알릴 것)"
+            )
 
     # Marker balance across all 3 HTML files
     for p, txt in ((WEB_ROOT_PATH, web_text), (ROOM1_PATH, r1_text), (ROOM2_PATH, r2_text)):

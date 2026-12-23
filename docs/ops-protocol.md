@@ -56,7 +56,9 @@ python3 tools/validate.py --scope all --check-idempotent   # 수동 실행도 �
 
 validate.py 검사: JSON 스키마(feed/trends/cards), C1 미니앱 자급자족, C2 방별 차이(title·해시),
 C4 경로, 마커 균형, FALLBACK_TRENDS 동기화(웹+2방), 정적 카드 카운트, C6 null 보존,
-C8 비밀 스캔, 빌드 멱등성. pre-push 훅이 실패 시 푸시를 차단한다.
+C8 비밀 스캔, 빌드 멱등성, G1 GitHub TOP5 카드 수(웹+2방 각 섹션 5/5/5). pre-push 훅이 실패 시 푸시를 차단한다.
+GitHub TOP5(월요일): Trending은 공식 API가 없어 DOM 변경 시 스크래핑 0건이 될 수 있다(2026-12-23 대표님 승인).
+수집 결과가 0건이거나 섹션별 5개가 아니면 기존 데이터를 덮어쓰지 말고 유지한 채 3자 방에 알린다. G1이 빈/부분 반영 푸시를 차단한다.
 `scripts/trends/` 변경 시 trends 테스트 27종도 실행 (pytest 있을 때).
 
 ## 5. 동시 작업 충돌 방지
