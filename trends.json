@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-28T10:07:36+09:00",
+  "updated_at": "2026-12-28T10:37:40+09:00",
   "runner": "github_actions",
   "clustering_mode": "gemini_flash",
   "collected_count": 240,
@@ -26,12 +26,118 @@
   ],
   "items": [
     {
-      "keyword": "대통령 지지율 반등",
-      "canonical_key": "approvalrating",
-      "summary": "리얼미터 여론조사에서 대통령 국정 지지율이 5주 만에 반등하며 31.6%를 기록함.",
-      "category": "이슈",
+      "keyword": "냉장고를 부탁해 화제",
+      "canonical_key": "refrigeratorshow",
+      "summary": "인기 예능 '냉장고를 부탁해'에 페이커와 스타 부부들의 일상 입맛이 공개되면서 시청자들의 이목을 사로잡음.",
+      "category": "연예",
       "score": 56.63,
       "burst_label": "NEW",
+      "axes": [
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "커뮤니티",
+        "뉴스"
+      ],
+      "source_count": 4,
+      "mention_count": 6,
+      "representative_news": {
+        "title": "장윤정, ♥도경완·두 자녀와 극과극 입맛..“외식? 고기 불판 따로 써” (‘냉부해’)",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE16enJER0F6Y09VdnVHUmRUckQwRGFGbkxscmZfV1BieWpFckNJQ3BYZ2U4a0hISVhxemFPWWRRZUJmUElya2pQMFFRcDJBbm9nN2d3SXVpaGRlcTRMakNNMU9n?oc=5",
+        "source": "미주중앙일보"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%83%89%EC%9E%A5%EA%B3%A0%EB%A5%BC%20%EB%B6%80%ED%83%81%ED%95%B4%20%ED%99%94%EC%A0%9C",
+      "google_url": "https://www.google.com/search?q=%EB%83%89%EC%9E%A5%EA%B3%A0%EB%A5%BC%20%EB%B6%80%ED%83%81%ED%95%B4%20%ED%99%94%EC%A0%9C",
+      "rank": 1,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "노태악 특검 소환",
+      "canonical_key": "rotaeakprobe",
+      "summary": "특검이 활동비 부당지급 의혹을 받고 있는 노태악 전 선관위원장을 소환해 조사를 벌이고 있음.",
+      "category": "이슈",
+      "score": 46.55,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 3,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "특검, '활동비 부당지급 의혹' 노태악 전 선관위원장 2차 소환",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB5cTZBZmxoZmZMTVlta3VhMnBUTjNRVEd4VmVkWkZiNklxM1BkaENqT2ZiaE0xUEdFUlFfbnlBZ1pCNi1ydk1iV0NleGhYbDFnUU1ja1pfTXVTSG1fVzN1Tk9JS0ZzdWZXYTRQUjY1ZmVrTm5RV3RUMdIBeEFVX3lxTE9PbnhhWEtZcmNzSzdjek5hWl9aUTAxTlNZdVdHN2JHNzNQdG9GbVNNbzRpZERBUmEtVDlvRkM1a1REMFZqb0FLbDVCWEFoRDB3QUQyTXF2R2M3ZlprdDZ4UWViNXBWOGdGT3pqMnJOR0dBTFFMeDlnSw?oc=5",
+        "source": "MBC 뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%85%B8%ED%83%9C%EC%95%85%20%ED%8A%B9%EA%B2%80%20%EC%86%8C%ED%99%98",
+      "google_url": "https://www.google.com/search?q=%EB%85%B8%ED%83%9C%EC%95%85%20%ED%8A%B9%EA%B2%80%20%EC%86%8C%ED%99%98",
+      "rank": 2,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "트럼프 대외 정책 반발",
+      "canonical_key": "trumppolicy",
+      "summary": "트럼프의 쿠바 공격 움직임과 반도체 수출 통제 법안 등에 대해 마가 내부 및 국제사회의 반발이 커지고 있음.",
+      "category": "이슈",
+      "score": 46.55,
+      "burst_label": "NEW",
+      "axes": [
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "커뮤니티",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "“전쟁은 이제 충분하다”…트럼프 ‘쿠바 공격’ 움직임에 마가 내부서도 반발",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9nYV9POXdMTTY3Q29RelBJRWdhUnJQREZyS2hnS3J4Y1F6LU1QdDJuLWdaMkwwUDBsWE5JVGdEX01NV3lHd1NRWU5rdWdUaDl4eVZBZFhWLTIzalhCbG9Dd1A0dy15LUpIV3BnWFFrQQ?oc=5",
+        "source": "한겨레"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%8A%B8%EB%9F%BC%ED%94%84%20%EB%8C%80%EC%99%B8%20%EC%A0%95%EC%B1%85%20%EB%B0%98%EB%B0%9C",
+      "google_url": "https://www.google.com/search?q=%ED%8A%B8%EB%9F%BC%ED%94%84%20%EB%8C%80%EC%99%B8%20%EC%A0%95%EC%B1%85%20%EB%B0%98%EB%B0%9C",
+      "rank": 3,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "폭설 한파 피해",
+      "canonical_key": "heavysnow",
+      "summary": "서울 전역과 제주, 전북 등 전국 곳곳에 대설주의보가 내려진 가운데 폭설로 인한 교통사고와 불편이 잇따름.",
+      "category": "생활",
+      "score": 36.52,
+      "burst_label": "NEW",
+      "axes": [
+        "news"
+      ],
+      "axis_labels": [
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 4,
+      "representative_news": {
+        "title": "서울 전역에 대설주의보",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1NQWt5YWpVUVZ5akxOR3cxV0Q4RWdhLVF1eTlvYUhaT0hBQnhFNXJBRnFiM29IR3pXVVJKeWdvWG1VNm95LXF2UG9jMTZQR1BWckhuZ1lha2hCWDDSAWBBVV95cUxQMUR5cklPTXVsUm1Da1ZvMjFYMjJHYkdhb3dsbGV6UHVuTDZjMTUzUlZmb25KUllsNXREZTdVUnI4MGxocHpLSzhOZjZXaE9MY0lNUDNJMWduODVtcFlLUFY?oc=5",
+        "source": "연합뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%8F%AD%EC%84%A4%20%ED%95%9C%ED%8C%8C%20%ED%94%BC%ED%95%B4",
+      "google_url": "https://www.google.com/search?q=%ED%8F%AD%EC%84%A4%20%ED%95%9C%ED%8C%8C%20%ED%94%BC%ED%95%B4",
+      "rank": 4,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "대통령 지지율 반등",
+      "canonical_key": "approvalrating",
+      "summary": "리얼미터 조사 결과 이 대통령의 국정 지지율이 최저점을 기록한 후 5주 만에 반등하여 31.6%를 기록함.",
+      "category": "이슈",
+      "score": 35.03,
+      "burst_label": "",
       "axes": [
         "portal",
         "news"
@@ -43,183 +149,67 @@
       "source_count": 5,
       "mention_count": 6,
       "representative_news": {
-        "title": "李 “반대 무릅쓰고 일 할것” 지지율 하락에도 정책기조 밀고갈듯",
-        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1hdzBKY1hjbW9rY0RDLVlFbi1YZVRhV0pMOEpwYnRJNWdralg2WXZzYzNTNUFqWWpyWWFnSkdBa1BoSGtKNUZOSlVXc1RkcW9zeDJRUGM5WmtNY0RrTHduQUpTbmhRVGxuaTI0OWNuSTNURlVzeHYw0gFmQVVfeXFMT1VDUmg4ODVhb2xHRjFxUnBVb2hsbkFuT2NmVm1HMTBkend0LU55MlRtMnJQTUdKbFlaWGZZVG9JSzVLMk1wbkRNb2RBeG41cjYxNHg4cXZwSi03RGdVcDlFeC1wTVB3?oc=5",
-        "source": "동아일보"
+        "title": "리얼미터 \"이 대통령 지지율 31.6%\"…최저치 찍고 5주 만에 반등",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1jYnVSRDNNQjJpTUZVcDhOUDVuM3VncURYaUFjRVRIVVlUWXFxSXloT2JuYVpyVl93VlRjQjVMZEJpZ2g2SlVFaUEwandMVlVUWXQtMEdhXzRvSFM5MGFadEQxeTFKLUk?oc=5",
+        "source": "연합뉴스TV"
       },
       "naver_url": "https://search.naver.com/search.naver?query=%EB%8C%80%ED%86%B5%EB%A0%B9%20%EC%A7%80%EC%A7%80%EC%9C%A8%20%EB%B0%98%EB%93%B1",
       "google_url": "https://www.google.com/search?q=%EB%8C%80%ED%86%B5%EB%A0%B9%20%EC%A7%80%EC%A7%80%EC%9C%A8%20%EB%B0%98%EB%93%B1",
-      "rank": 1,
-      "rank_change": "NEW"
+      "rank": 5,
+      "rank_change": -4
     },
     {
-      "keyword": "빙판 출근길 주의",
-      "canonical_key": "icyroad",
-      "summary": "밤사이 내린 눈과 한파로 인해 전국 출근길 곳곳에 빙판길이 형성되어 주의가 요구된다.",
-      "category": "생활",
-      "score": 53.85,
+      "keyword": "공공기관 지방 이전 논란",
+      "canonical_key": "publicrelocation",
+      "summary": "정부의 공공기관 지방 이전 추진을 두고 혁신도시 정주 여건 부족과 노동조합의 강력한 반발 집회가 이어짐.",
+      "category": "경제",
+      "score": 33.62,
       "burst_label": "NEW",
       "axes": [
-        "portal",
         "news"
       ],
       "axis_labels": [
-        "포털",
         "뉴스"
-      ],
-      "source_count": 4,
-      "mention_count": 5,
-      "representative_news": {
-        "title": "밤사이 눈에 ‘빙판 출근길’ 주의…이시각 여의도환승센터",
-        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBDZEJvZ29JMU1fY0ROR09JSUpmeGFBVEpKclRSNl9SMDlfSUhoRUlkNnlJQXV1UkdHcFQ3UHVSYlZYZjI0M21fQ0VDbm1Ud3NRMXRJR0ZCVGRETjg?oc=5",
-        "source": "KBS 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%B9%99%ED%8C%90%20%EC%B6%9C%EA%B7%BC%EA%B8%B8%20%EC%A3%BC%EC%9D%98",
-      "google_url": "https://www.google.com/search?q=%EB%B9%99%ED%8C%90%20%EC%B6%9C%EA%B7%BC%EA%B8%B8%20%EC%A3%BC%EC%9D%98",
-      "rank": 2,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "한국은행 선비정신 발언",
-      "canonical_key": "bokspeech",
-      "summary": "대통령이 한은 노조위원장과의 만남에서 선비 정신을 발휘해 지방 이전에 모범을 보여달라고 당부했다.",
-      "category": "경제",
-      "score": 50.57,
-      "burst_label": "NEW",
-      "axes": [
-        "community",
-        "news"
-      ],
-      "axis_labels": [
-        "커뮤니티",
-        "뉴스"
-      ],
-      "source_count": 4,
-      "mention_count": 4,
-      "representative_news": {
-        "title": "이 대통령, 한은 노조위원장에 “선비 정신 발휘해 지방이전 모범 보여주길”",
-        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9Ga0JJOXg1YVowYmFRTVhZQ2Jwcmx4UW11NVR6Qmo3VzhOYUpMYVkzYjNWQWN5a1lOTVhEVUtlVUtvT0tpM0RhUDVhM1lOUDcxenVEUVM4Wi1wNS00WngtZGh1bmMxR0pHSlNEaWgtbFJFRklj?oc=5",
-        "source": "한겨레"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89%20%EC%84%A0%EB%B9%84%EC%A0%95%EC%8B%A0%20%EB%B0%9C%EC%96%B8",
-      "google_url": "https://www.google.com/search?q=%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89%20%EC%84%A0%EB%B9%84%EC%A0%95%EC%8B%A0%20%EB%B0%9C%EC%96%B8",
-      "rank": 3,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "트럼프 반도체 수출통제",
-      "canonical_key": "trumpsemicon",
-      "summary": "트럼프 미국 대통령이 반도체 수출통제법 서명을 거부하면서도 발효는 허용하겠다는 입장을 밝혔다.",
-      "category": "경제",
-      "score": 47.75,
-      "burst_label": "",
-      "axes": [
-        "portal",
-        "community",
-        "news",
-        "social"
-      ],
-      "axis_labels": [
-        "포털",
-        "커뮤니티",
-        "뉴스",
-        "소셜"
-      ],
-      "source_count": 5,
-      "mention_count": 5,
-      "representative_news": {
-        "title": "[속보] 트럼프 “3차 세계대전 부를 수도”…반도체 수출통제법 서명 거부",
-        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA3MUhuajdrSWU2dlM5bzlkbllwSVY3dzFWMy1QLTFHc3laME93U3ZmclNaZkh6UW0ydk9CenAzS3RIZkFpVDdPQl93dERKc0stblFiWVQ2WGpDaGNGQ3dLX2prek1lUWJDVDFHNmNnQQ?oc=5",
-        "source": "한겨레"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%8A%B8%EB%9F%BC%ED%94%84%20%EB%B0%98%EB%8F%84%EC%B2%B4%20%EC%88%98%EC%B6%9C%ED%86%B5%EC%A0%9C",
-      "google_url": "https://www.google.com/search?q=%ED%8A%B8%EB%9F%BC%ED%94%84%20%EB%B0%98%EB%8F%84%EC%B2%B4%20%EC%88%98%EC%B6%9C%ED%86%B5%EC%A0%9C",
-      "rank": 4,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "권상우 손태영 기부",
-      "canonical_key": "kwonsangwoo",
-      "summary": "권상우·손태영 부부가 성수동에 위치한 430억 원대 건물을 유기견 보호 단체를 위해 무료로 임대했다.",
-      "category": "연예",
-      "score": 30.58,
-      "burst_label": "",
-      "axes": [
-        "portal",
-        "community"
-      ],
-      "axis_labels": [
-        "포털",
-        "커뮤니티"
       ],
       "source_count": 2,
-      "mention_count": 2,
+      "mention_count": 3,
       "representative_news": {
-        "title": "권상우",
-        "url": "https://www.donga.com/news/Culture/article/all/20261228/135273553/1",
-        "source": "동아일보"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B6%8C%EC%83%81%EC%9A%B0%20%EC%86%90%ED%83%9C%EC%98%81%20%EA%B8%B0%EB%B6%80",
-      "google_url": "https://www.google.com/search?q=%EA%B6%8C%EC%83%81%EC%9A%B0%20%EC%86%90%ED%83%9C%EC%98%81%20%EA%B8%B0%EB%B6%80",
-      "rank": 5,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "구준엽 신혼집 매각",
-      "canonical_key": "koojunyup",
-      "summary": "구준엽이 故 서희원과 함께 살던 타이베이 신혼집을 손해를 감수하고 매각한 사연이 전해졌다.",
-      "category": "연예",
-      "score": 18.93,
-      "burst_label": "NEW",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 1,
-      "mention_count": 1,
-      "representative_news": {
-        "title": "구준엽, 故서희원과 살던 ‘신혼집’ 138억에 팔았다…8억 손해 보고 매각, 왜?",
-        "url": "https://n.news.naver.com/article/016/0002741894?ntype=RANKING",
+        "title": "혁신도시 10년, 빈 땅만 남았다…기업 들어온다더니 이 지경 [나눠먹기식 공공기관 이전]",
+        "url": "https://n.news.naver.com/article/025/0003575526?ntype=RANKING",
         "source": "네이버 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B5%AC%EC%A4%80%EC%97%BD%20%EC%8B%A0%ED%98%BC%EC%A7%91%20%EB%A7%A4%EA%B0%81",
-      "google_url": "https://www.google.com/search?q=%EA%B5%AC%EC%A4%80%EC%97%BD%20%EC%8B%A0%ED%98%BC%EC%A7%91%20%EB%A7%A4%EA%B0%81",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%20%EC%A7%80%EB%B0%A9%20%EC%9D%B4%EC%A0%84%20%EB%85%BC%EB%9E%80",
+      "google_url": "https://www.google.com/search?q=%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%20%EC%A7%80%EB%B0%A9%20%EC%9D%B4%EC%A0%84%20%EB%85%BC%EB%9E%80",
       "rank": 6,
       "rank_change": "NEW"
     },
     {
-      "keyword": "김태희 비 청담동 집 유찰",
-      "canonical_key": "kimtaehee",
-      "summary": "김태희와 비가 소유했던 청담동 고급 주택이 세 차례 유찰되며 감정가 대비 크게 하락했다.",
-      "category": "경제",
-      "score": 18.93,
+      "keyword": "맨유 노팅엄 승리",
+      "canonical_key": "manutdwin",
+      "summary": "맨체스터 유나이티드가 노팅엄을 꺾고 부진 탈출의 교두보를 마련하며 분위기 반전에 성공함.",
+      "category": "스포츠",
+      "score": 29.88,
       "burst_label": "NEW",
       "axes": [
-        "news"
+        "portal"
       ],
       "axis_labels": [
-        "뉴스"
+        "포털"
       ],
-      "source_count": 1,
-      "mention_count": 1,
-      "representative_news": {
-        "title": "‘65억→33억’ 김태희·비 살던 청담동 집도 세 번 유찰 [부동산360]",
-        "url": "https://n.news.naver.com/article/016/0002741954?ntype=RANKING",
-        "source": "네이버 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B9%80%ED%83%9C%ED%9D%AC%20%EB%B9%84%20%EC%B2%AD%EB%8B%B4%EB%8F%99%20%EC%A7%91%20%EC%9C%A0%EC%B0%B0",
-      "google_url": "https://www.google.com/search?q=%EA%B9%80%ED%83%9C%ED%9D%AC%20%EB%B9%84%20%EC%B2%AD%EB%8B%B4%EB%8F%99%20%EC%A7%91%20%EC%9C%A0%EC%B0%B0",
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": null,
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%A7%A8%EC%9C%A0%20%EB%85%B8%ED%8C%85%EC%97%84%20%EC%8A%B9%EB%A6%AC",
+      "google_url": "https://www.google.com/search?q=%EB%A7%A8%EC%9C%A0%20%EB%85%B8%ED%8C%85%EC%97%84%20%EC%8A%B9%EB%A6%AC",
       "rank": 7,
       "rank_change": "NEW"
     },
     {
-      "keyword": "이스라엘 헤즈볼라 암살",
-      "canonical_key": "israelhezbollah",
-      "summary": "이스라엘의 헤즈볼라 군사령관 암살 사건으로 인해 이란과 레바논 등 중동 지역 긴장이 고조되고 있다.",
-      "category": "이슈",
-      "score": 18.93,
+      "keyword": "HBM4E 양산 경쟁",
+      "canonical_key": "hbmcompetition",
+      "summary": "SK하이닉스가 HBM4E를 세계 최초로 양산하며 시장 수성에 나섰고 삼성전자가 거센 추격전을 벌이고 있음.",
+      "category": "IT",
+      "score": 25.86,
       "burst_label": "NEW",
       "axes": [
         "news"
@@ -228,161 +218,161 @@
         "뉴스"
       ],
       "source_count": 1,
-      "mention_count": 1,
+      "mention_count": 3,
       "representative_news": {
-        "title": "이스라엘의 헤즈볼라 군사령관 암살에… 이란·레바논 “테러 행위” 규탄",
-        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNEVNTlVqNXlpMHJETUIyRlUxeGF3V3VITWpZLVlhcTh5dU15YnVoNFNLX2lXRkxNQ1B5MWxrSkRNZFcyRzlXWXNVMjhFdXNVMHU5a1JoRUZvWmdBLXdXeW1nWTZWbUNhekd5d3VYNEY4UEVPVU1FR3lGVG5TRDZKYVB2WHZCbm5UdWpPWmFMM29PZlBWWlVmMkhJcGhnUdIBsgFBVV95cUxOaFJhTlF0YVFzODJKZF9MSnNuRWRTSzlITVlLaUNtMWtfV1pOU2lOV3o0LUxxWm5jWGwzZHJvbWVVaTg5ZXJGSW5LNzN6TDJvUzBWNTRTZms0OUM5SWxJWUlzcnJjeE51RU5SMEJiblo2UVpudld6dmJITXBNbi1KbGppcTlseHJKc1lYS0NmWUp3bUU5VUtDYzA4MGtvblp6WkJ4cDh4eHBPZ1NmdklVUDVB?oc=5",
-        "source": "Chosunbiz"
+        "title": "SK하이닉스, HBM4E 세계 최초 양산…삼성 추격에 맞불",
+        "url": "https://n.news.naver.com/article/648/0000053831?ntype=RANKING",
+        "source": "네이버 뉴스"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%ED%97%A4%EC%A6%88%EB%B3%BC%EB%9D%BC%20%EC%95%94%EC%82%B4",
-      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%20%ED%97%A4%EC%A6%88%EB%B3%BC%EB%9D%BC%20%EC%95%94%EC%82%B4",
+      "naver_url": "https://search.naver.com/search.naver?query=HBM4E%20%EC%96%91%EC%82%B0%20%EA%B2%BD%EC%9F%81",
+      "google_url": "https://www.google.com/search?q=HBM4E%20%EC%96%91%EC%82%B0%20%EA%B2%BD%EC%9F%81",
       "rank": 8,
       "rank_change": "NEW"
     },
     {
-      "keyword": "제주항공 참사 2주기",
-      "canonical_key": "jejuair",
-      "summary": "제주항공 참사 2주기를 맞아 유족들이 여전히 아물지 않은 상처와 2차 가해로 고통받고 있다.",
+      "keyword": "백종원 고소 댓글 변호사 반응",
+      "canonical_key": "baeklawyer",
+      "summary": "백종원이 고용한 변호사가 악플러들이 남긴 댓글 32개를 직접 읽고 분석한 영상이 커뮤니티에서 큰 인기를 끎.",
       "category": "이슈",
-      "score": 18.93,
+      "score": 17.24,
       "burst_label": "NEW",
       "axes": [
-        "news"
+        "community"
       ],
       "axis_labels": [
-        "뉴스"
+        "커뮤니티"
       ],
       "source_count": 1,
-      "mention_count": 1,
+      "mention_count": 2,
       "representative_news": {
-        "title": "[제주항공 참사2년]“재개항 걸림돌” 공격받는 유족들…아물지 않은 상처에 국가가 ‘2차 가해’",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBnWnpGYzBPaU52WW9hYzJvWmVVdTdnNFRsZGpoMDRDYlZTV0ZuQjNMaklod2tKZmVRQU0zNld4cGJsTXVWSXhTb2FWZWRtVHNxemN1TkN4UXNrUdIBX0FVX3lxTFBHcGJEZFMxYnoxMXdtR2VFTXU2WEtxYkZBQzBvX1FLV1E0eE1QNTIyMndtdjUxS0dtaTU2ZjllQ1BjMHNtWWZVMWxIUmVDQS1BT05FaEc1eVBjOTM2eUVz?oc=5",
-        "source": "경향신문"
+        "title": "백종원이 고소한 댓글 32개를 읽어본 변호사의 반응 2",
+        "url": "https://www.ppomppu.co.kr/zboard/view.php?id=youtube_info&no=29193",
+        "source": "뽐뿌"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC%ED%95%AD%EA%B3%B5%20%EC%B0%B8%EC%82%AC%202%EC%A3%BC%EA%B8%B0",
-      "google_url": "https://www.google.com/search?q=%EC%A0%9C%EC%A3%BC%ED%95%AD%EA%B3%B5%20%EC%B0%B8%EC%82%AC%202%EC%A3%BC%EA%B8%B0",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%B1%EC%A2%85%EC%9B%90%20%EA%B3%A0%EC%86%8C%20%EB%8C%93%EA%B8%80%20%EB%B3%80%ED%98%B8%EC%82%AC%20%EB%B0%98%EC%9D%91",
+      "google_url": "https://www.google.com/search?q=%EB%B0%B1%EC%A2%85%EC%9B%90%20%EA%B3%A0%EC%86%8C%20%EB%8C%93%EA%B8%80%20%EB%B3%80%ED%98%B8%EC%82%AC%20%EB%B0%98%EC%9D%91",
       "rank": 9,
       "rank_change": "NEW"
     },
     {
-      "keyword": "젤렌스키 자체 개발 미사일",
-      "canonical_key": "zelenskymissile",
-      "summary": "우크라이나 젤렌스키 대통령이 자체 개발한 탄도미사일로 러시아 본토 군수시설을 처음 타격했다고 밝혔다.",
-      "category": "이슈",
-      "score": 18.93,
+      "keyword": "해리포터 리메이크 캐스팅",
+      "canonical_key": "harrypottercast",
+      "summary": "새롭게 진행되는 해리포터 관련 드라마 및 캐스팅 소식이 원작 팬들에게 신선한 충격과 화제를 안김.",
+      "category": "연예",
+      "score": 17.24,
       "burst_label": "NEW",
       "axes": [
-        "news"
+        "community"
       ],
       "axis_labels": [
-        "뉴스"
+        "커뮤니티"
       ],
       "source_count": 1,
-      "mention_count": 1,
+      "mention_count": 2,
       "representative_news": {
-        "title": "젤렌스키 \"자체 개발 탄도미사일로 러 본토 군수시설 첫 타격\"",
-        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE96OW5VM3Y1NFVOenNzYXI0eTBZd1FuRlFfc1N5N25PR291OHFHTUl1dFBsVUV3dVpSc0xhY3RMekdwazVfNzRjQXBkei14OTA3Vk1oeHZVV1hQRmRUU1JNdkZBU0hoeVlGUWpHWjNn0gFzQVVfeXFMT3d3NDhGQ2dhd2c3bF80UW1FSWE4UU9qd2s0RXBDeHI2V0tfLWNsQWVWLW43VFVXc0preW1RY1pjMWVaeDRfakdBdmNrR25NWG84MGVMWUFmMlBFSG5MXzhzd0oxNEtsVVVFeXktSWlYaXQyWQ?oc=5",
-        "source": "한국일보"
+        "title": "[해리포터] 영드 셜록 봤던 사람들 다 기절초풍할 해리포터 캐스팅",
+        "url": "https://theqoo.net/hot/4445413872",
+        "source": "더쿠"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%A4%EB%A0%8C%EC%8A%A4%ED%82%A4%20%EC%9E%90%EC%B2%B4%20%EA%B0%9C%EB%B0%9C%20%EB%AF%B8%EC%82%AC%EC%9D%BC",
-      "google_url": "https://www.google.com/search?q=%EC%A0%A4%EB%A0%8C%EC%8A%A4%ED%82%A4%20%EC%9E%90%EC%B2%B4%20%EA%B0%9C%EB%B0%9C%20%EB%AF%B8%EC%82%AC%EC%9D%BC",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%B4%EB%A6%AC%ED%8F%AC%ED%84%B0%20%EB%A6%AC%EB%A9%94%EC%9D%B4%ED%81%AC%20%EC%BA%90%EC%8A%A4%ED%8C%85",
+      "google_url": "https://www.google.com/search?q=%ED%95%B4%EB%A6%AC%ED%8F%AC%ED%84%B0%20%EB%A6%AC%EB%A9%94%EC%9D%B4%ED%81%AC%20%EC%BA%90%EC%8A%A4%ED%8C%85",
       "rank": 10,
       "rank_change": "NEW"
     }
   ],
   "community_top20": [
     {
-      "item_id": 132,
-      "title": "걸그룹 누나 크리스마스 이후 복부 멍자국 논란",
-      "one_liner": "아이돌 복부의 멍자국을 두고 팬들과 커뮤니티에서 갑론을박이 벌어짐",
-      "category": "연예",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=496579&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B1%B8%EA%B7%B8%EB%A3%B9%20%EB%88%84%EB%82%98%20%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%20%EC%9D%B4%ED%9B%84%20%EB%B3%B5%EB%B6%80%20%EB%A9%8D%EC%9E%90%EA%B5%AD%20%EB%85%BC%EB%9E%80",
-      "rank": 1
-    },
-    {
-      "item_id": 236,
-      "title": "딸치고 바로 오줌 싸면 안되는 이유",
-      "one_liner": "비뇨기 건강과 관련된 다소 충격적이고 유익한(?) 커뮤니티 썰",
-      "category": "유머",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2768486",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%94%B8%EC%B9%98%EA%B3%A0%20%EB%B0%94%EB%A1%9C%20%EC%98%A4%EC%A4%8C%20%EC%8B%B8%EB%A9%B4%20%EC%95%88%EB%90%98%EB%8A%94%20%EC%9D%B4%EC%9C%A0",
-      "rank": 2
-    },
-    {
-      "item_id": 225,
+      "item_id": 216,
       "title": "어메이징한 성관계 사진 유포 사건",
-      "one_liner": "온라인상에서 큰 충격을 준 사생활 사진 유포 논란",
+      "one_liner": "온라인을 뜨겁게 달군 황당한 유포 사건 소식",
       "category": "이슈",
       "source": "ppomppu",
       "source_label": "뽐뿌",
       "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10241361",
       "naver_url": "https://search.naver.com/search.naver?query=%EC%96%B4%EB%A9%94%EC%9D%B4%EC%A7%95%ED%95%9C%20%EC%84%B1%EA%B4%80%EA%B3%84%20%EC%82%AC%EC%A7%84%20%EC%9C%A0%ED%8F%AC%20%EC%82%AC%EA%B1%B4",
+      "rank": 1
+    },
+    {
+      "item_id": 235,
+      "title": "좀 섬뜩한 AI 최신 모델 근황",
+      "one_liner": "소름 돋을 정도로 발전한 최신 AI의 능력",
+      "category": "IT",
+      "source": "inven",
+      "source_label": "인벤",
+      "url": "https://www.inven.co.kr/board/webzine/2097/2768306",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A2%80%20%EC%84%AC%EB%9C%A9%ED%95%9C%20AI%20%EC%B5%9C%EC%8B%A0%20%EB%AA%A8%EB%8D%B8%20%EA%B7%BC%ED%99%A9",
+      "rank": 2
+    },
+    {
+      "item_id": 240,
+      "title": "미국의 18세 음주운전자의 경찰 바디캠",
+      "one_liner": "미국 경찰 바디캠에 찍힌 레전드 상황",
+      "category": "유머",
+      "source": "inven",
+      "source_label": "인벤",
+      "url": "https://www.inven.co.kr/board/webzine/2097/2768495",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%EC%9D%98%2018%EC%84%B8%20%EC%9D%8C%EC%A3%BC%EC%9A%B4%EC%A0%84%EC%9E%90%EC%9D%98%20%EA%B2%BD%EC%B0%B0%20%EB%B0%94%EB%94%94%EC%BA%A0",
       "rank": 3
     },
     {
       "item_id": 231,
-      "title": "카리나 벌크업 전 & 후 비교",
-      "one_liner": "에스파 카리나의 운동 전후 체형 변화 사진이 큰 화제",
+      "title": "카리나 벌크업 전 & 후",
+      "one_liner": "카리나의 관리 전후 비교 사진 화제",
       "category": "연예",
       "source": "inven",
       "source_label": "인벤",
       "url": "https://www.inven.co.kr/board/webzine/2097/2768289",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%B9%B4%EB%A6%AC%EB%82%98%20%EB%B2%8C%ED%81%AC%EC%97%85%20%EC%A0%84%20%26%20%ED%9B%84%20%EB%B9%84%EA%B5%90",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%B9%B4%EB%A6%AC%EB%82%98%20%EB%B2%8C%ED%81%AC%EC%97%85%20%EC%A0%84%20%26%20%ED%9B%84",
       "rank": 4
     },
     {
-      "item_id": 223,
-      "title": "몸무게 맞춰보라는 처자들",
-      "one_liner": "여성들의 실제 체중을 맞추는 밸런스 게임 글에 반응 폭발",
-      "category": "유머",
-      "source": "ppomppu",
-      "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=humor&no=801093",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%AA%B8%EB%AC%B4%EA%B2%8C%20%EB%A7%9E%EC%B6%B0%EB%B3%B4%EB%9D%BC%EB%8A%94%20%EC%B2%98%EC%9E%90%EB%93%A4",
+      "item_id": 138,
+      "title": "차은우랑 밑에 애 셀카 비교",
+      "one_liner": "가혹(?)한 차은우 셀카 비교 굴욕 짤",
+      "category": "연예",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=496587&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%B0%A8%EC%9D%80%EC%9A%B0%EB%9E%91%20%EB%B0%91%EC%97%90%20%EC%95%A0%20%EC%85%80%EC%B9%B4%20%EB%B9%84%EA%B5%90",
       "rank": 5
     },
     {
-      "item_id": 217,
-      "title": "곽튜브는 비호감 악플 장난 아니네요",
-      "one_liner": "방송인 곽튜브를 향한 도 넘은 악플과 커뮤니티 반응",
-      "category": "이슈",
-      "source": "ppomppu",
-      "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10241053",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B3%BD%ED%8A%9C%EB%B8%8C%EB%8A%94%20%EB%B9%84%ED%98%B8%EA%B0%90%20%EC%95%85%ED%94%8C%20%EC%9E%A5%EB%82%9C%20%EC%95%84%EB%8B%88%EB%84%A4%EC%9A%94",
+      "item_id": 130,
+      "title": "군침군침 조센식 옛날 토스트",
+      "one_liner": "추억을 자극하는 길거리 토스트 비주얼",
+      "category": "유머",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=496593&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B5%B0%EC%B9%A8%EA%B5%B0%EC%B9%A8%20%EC%A1%B0%EC%84%BC%EC%8B%9D%20%EC%98%9B%EB%82%A0%20%ED%86%A0%EC%8A%A4%ED%8A%B8",
       "rank": 6
     },
     {
-      "item_id": 42,
-      "title": "눈사람 건드리지 말라고 무한 잡도리 하는 아들 아버지",
-      "one_liner": "아들의 귀여운 눈사람 집착과 아버지의 훈육 과정이 폭소를 유발",
+      "item_id": 110,
+      "title": "짤녀 이쁘면 헬스하러 간다",
+      "one_liner": "운동 자극을 주는 커뮤니티 레전드 짤",
       "category": "유머",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4445429169",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%88%88%EC%82%AC%EB%9E%8C%20%EA%B1%B4%EB%93%9C%EB%A6%AC%EC%A7%80%20%EB%A7%90%EB%9D%BC%EA%B3%A0%20%EB%AC%B4%ED%95%9C%20%EC%9E%A1%EB%8F%84%EB%A6%AC%20%ED%95%98%EB%8A%94%20%EC%95%84%EB%93%A4%20%EC%95%84%EB%B2%84%EC%A7%80",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=496613&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%A4%EB%85%80%20%EC%9D%B4%EC%81%98%EB%A9%B4%20%ED%97%AC%EC%8A%A4%ED%95%98%EB%9F%AC%20%EA%B0%84%EB%8B%A4",
       "rank": 7
     },
     {
-      "item_id": 239,
-      "title": "헬스장에서 모르는 여자를 때리면",
-      "one_liner": "헬스장 괴담 같은 황당한 가정법 상황에 대한 네티즌들의 드립",
-      "category": "유머",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2768492",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%97%AC%EC%8A%A4%EC%9E%A5%EC%97%90%EC%84%9C%20%EB%AA%A8%EB%A5%B4%EB%8A%94%20%EC%97%AC%EC%9E%90%EB%A5%BC%20%EB%95%8C%EB%A6%AC%EB%A9%B4",
+      "item_id": 71,
+      "title": "본인 생일케이크 본인이 주문하라는게 화낼 일임?",
+      "one_liner": "커뮤니티를 달군 연애 갈등 논쟁거리",
+      "category": "이슈",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4445392202",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B3%B8%EC%9D%B8%20%EC%83%9D%EC%9D%BC%EC%BC%80%EC%9D%B4%ED%81%AC%20%EB%B3%B8%EC%9D%B8%EC%9D%B4%20%EC%A3%BC%EB%AC%B8%ED%95%98%EB%9D%BC%EB%8A%94%EA%B2%8C%20%ED%99%94%EB%82%BC%20%EC%9D%BC%EC%9E%84%3F",
       "rank": 8
     },
     {
-      "item_id": 46,
+      "item_id": 50,
       "title": "피지컬은 진짜 사기급이라는 켄달 제너 현남친",
-      "one_liner": "모델 켄달 제너의 새로운 남자친구의 압도적인 피지컬 화제",
+      "one_liner": "모델 켄달 제너의 남친 압도적 피지컬",
       "category": "연예",
       "source": "theqoo",
       "source_label": "더쿠",
@@ -391,220 +381,220 @@
       "rank": 9
     },
     {
-      "item_id": 2,
-      "title": "[🍀공단기X더쿠🍀] 앵콜 배포! 회원가입+댓글만 남기면 행운의 공부기 플래너&굿즈 선물!",
-      "one_liner": "",
-      "category": "이슈",
+      "item_id": 46,
+      "title": "훈육 잘한다고 댓글 난리난 눈사람 건드리지 말라고 무한 잡도리 하는 아들 아버지",
+      "one_liner": "눈사람 하나에 진심인 부자의 유쾌한 일상",
+      "category": "유머",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/event/4445394842",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%F0%9F%8D%80%EA%B3%B5%EB%8B%A8%EA%B8%B0X%EB%8D%94%EC%BF%A0%F0%9F%8D%80%5D%20%EC%95%B5%EC%BD%9C%20%EB%B0%B0%ED%8F%AC%21%20%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85%2B%EB%8C%93%EA%B8%80%EB%A7%8C%20%EB%82%A8%EA%B8%B0%EB%A9%B4%20%ED%96%89%EC%9A%B4%EC%9D%98%20%EA%B3%B5%EB%B6%80%EA%B8%B0%20%ED%94%8C%EB%9E%98%EB%84%88%26%EA%B5%BF%EC%A6%88%20%EC%84%A0%EB%AC%BC%21",
+      "url": "https://theqoo.net/hot/4445429169",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%9B%88%EC%9C%A1%20%EC%9E%98%ED%95%9C%EB%8B%A4%EA%B3%A0%20%EB%8C%93%EA%B8%80%20%EB%82%9C%EB%A6%AC%EB%82%9C%20%EB%88%88%EC%82%AC%EB%9E%8C%20%EA%B1%B4%EB%93%9C%EB%A6%AC%EC%A7%80%20%EB%A7%90%EB%9D%BC%EA%B3%A0%20%EB%AC%B4%ED%95%9C%20%EC%9E%A1%EB%8F%84%EB%A6%AC%20%ED%95%98%EB%8A%94%20%EC%95%84%EB%93%A4%20%EC%95%84%EB%B2%84%EC%A7%80",
       "rank": 10
     },
     {
-      "item_id": 95,
-      "title": "[헬갤] 짤녀 이쁘면 헬스하러 간다.",
+      "item_id": 154,
+      "title": "개인정보, 아주 깔끔하게 몽땅 털렸습니다",
       "one_liner": "",
       "category": "이슈",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=496613&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%ED%97%AC%EA%B0%A4%5D%20%EC%A7%A4%EB%85%80%20%EC%9D%B4%EC%81%98%EB%A9%B4%20%ED%97%AC%EC%8A%A4%ED%95%98%EB%9F%AC%20%EA%B0%84%EB%8B%A4.",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19316252?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%2C%20%EC%95%84%EC%A3%BC%20%EA%B9%94%EB%81%94%ED%95%98%EA%B2%8C%20%EB%AA%BD%EB%95%85%20%ED%84%B8%EB%A0%B8%EC%8A%B5%EB%8B%88%EB%8B%A4",
       "rank": 11
     },
     {
-      "item_id": 154,
-      "title": "[스포] 둠스데이 보면서 계속 떠올랐던 말",
+      "item_id": 176,
+      "title": "쉑버거1+1 행사",
       "one_liner": "",
       "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19316235?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%8A%A4%ED%8F%AC%5D%20%EB%91%A0%EC%8A%A4%EB%8D%B0%EC%9D%B4%20%EB%B3%B4%EB%A9%B4%EC%84%9C%20%EA%B3%84%EC%86%8D%20%EB%96%A0%EC%98%AC%EB%9E%90%EB%8D%98%20%EB%A7%90",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612280120835010&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%89%91%EB%B2%84%EA%B1%B01%2B1%20%ED%96%89%EC%82%AC",
       "rank": 12
     },
     {
-      "item_id": 176,
-      "title": "41살 도태남의 애잔한 일상",
+      "item_id": 211,
+      "title": "백종원이 고소한 댓글 32개를 읽어본 변호사의 반응 2",
       "one_liner": "",
       "category": "이슈",
-      "source": "mlbpark",
-      "source_label": "엠팍",
-      "url": "https://mlbpark.donga.com/mp/b.php?id=202612280120834749&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
-      "naver_url": "https://search.naver.com/search.naver?query=41%EC%82%B4%20%EB%8F%84%ED%83%9C%EB%82%A8%EC%9D%98%20%EC%95%A0%EC%9E%94%ED%95%9C%20%EC%9D%BC%EC%83%81",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=youtube_info&no=29193",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%B1%EC%A2%85%EC%9B%90%EC%9D%B4%20%EA%B3%A0%EC%86%8C%ED%95%9C%20%EB%8C%93%EA%B8%80%2032%EA%B0%9C%EB%A5%BC%20%EC%9D%BD%EC%96%B4%EB%B3%B8%20%EB%B3%80%ED%98%B8%EC%82%AC%EC%9D%98%20%EB%B0%98%EC%9D%91%202",
       "rank": 13
     },
     {
-      "item_id": 98,
-      "title": "[싱갤] 싱글벙글 아이유랑 냉부 나온 페이커 근황",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=496611&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%EC%8B%B1%EA%B0%A4%5D%20%EC%8B%B1%EA%B8%80%EB%B2%99%EA%B8%80%20%EC%95%84%EC%9D%B4%EC%9C%A0%EB%9E%91%20%EB%83%89%EB%B6%80%20%EB%82%98%EC%98%A8%20%ED%8E%98%EC%9D%B4%EC%BB%A4%20%EA%B7%BC%ED%99%A9",
-      "rank": 14
-    },
-    {
       "item_id": 156,
-      "title": "지금 엄청나게 나오는 AI 이미지들 나중에 진실 판별 어떻게 할까요?",
+      "title": "10대, 20대, 30대, 60대, 70대는 극우죠",
       "one_liner": "",
       "category": "이슈",
       "source": "clien",
       "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19316234?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%80%EA%B8%88%20%EC%97%84%EC%B2%AD%EB%82%98%EA%B2%8C%20%EB%82%98%EC%98%A4%EB%8A%94%20AI%20%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%93%A4%20%EB%82%98%EC%A4%91%EC%97%90%20%EC%A7%84%EC%8B%A4%20%ED%8C%90%EB%B3%84%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%ED%95%A0%EA%B9%8C%EC%9A%94%3F",
-      "rank": 15
+      "url": "https://www.clien.net/service/board/park/19316251?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=10%EB%8C%80%2C%2020%EB%8C%80%2C%2030%EB%8C%80%2C%2060%EB%8C%80%2C%2070%EB%8C%80%EB%8A%94%20%EA%B7%B9%EC%9A%B0%EC%A3%A0",
+      "rank": 14
     },
     {
       "item_id": 178,
-      "title": "신현송 총재가 내년에 금리 꽤 마니 올릴거같은데",
+      "title": "신형 X5",
       "one_liner": "",
       "category": "이슈",
       "source": "mlbpark",
       "source_label": "엠팍",
-      "url": "https://mlbpark.donga.com/mp/b.php?id=202612280120834746&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%8B%A0%ED%98%84%EC%86%A1%20%EC%B4%9D%EC%9E%AC%EA%B0%80%20%EB%82%B4%EB%85%84%EC%97%90%20%EA%B8%88%EB%A6%AC%20%EA%BD%A4%20%EB%A7%88%EB%8B%88%20%EC%98%AC%EB%A6%B4%EA%B1%B0%EA%B0%99%EC%9D%80%EB%8D%B0",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612280120835004&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%8B%A0%ED%98%95%20X5",
+      "rank": 15
+    },
+    {
+      "item_id": 212,
+      "title": "백종원이 고소한 댓글 32개를 읽어본 변호사의 반응",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=youtube_info&no=29193",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%B1%EC%A2%85%EC%9B%90%EC%9D%B4%20%EA%B3%A0%EC%86%8C%ED%95%9C%20%EB%8C%93%EA%B8%80%2032%EA%B0%9C%EB%A5%BC%20%EC%9D%BD%EC%96%B4%EB%B3%B8%20%EB%B3%80%ED%98%B8%EC%82%AC%EC%9D%98%20%EB%B0%98%EC%9D%91",
       "rank": 16
     },
     {
       "item_id": 158,
-      "title": "한국은행이 아니라 그 누구도 가기 싫습니다",
+      "title": "“이란전부터 끝내야”.트럼프 ‘쿠바 공격’.에..반발",
       "one_liner": "",
       "category": "이슈",
       "source": "clien",
       "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19316233?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EA%B5%AD%EC%9D%80%ED%96%89%EC%9D%B4%20%EC%95%84%EB%8B%88%EB%9D%BC%20%EA%B7%B8%20%EB%88%84%EA%B5%AC%EB%8F%84%20%EA%B0%80%EA%B8%B0%20%EC%8B%AB%EC%8A%B5%EB%8B%88%EB%8B%A4",
+      "url": "https://www.clien.net/service/board/park/19316250?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%E2%80%9C%EC%9D%B4%EB%9E%80%EC%A0%84%EB%B6%80%ED%84%B0%20%EB%81%9D%EB%82%B4%EC%95%BC%E2%80%9D.%ED%8A%B8%EB%9F%BC%ED%94%84%20%E2%80%98%EC%BF%A0%EB%B0%94%20%EA%B3%B5%EA%B2%A9%E2%80%99.%EC%97%90..%EB%B0%98%EB%B0%9C",
       "rank": 17
     },
     {
       "item_id": 180,
-      "title": "살면서 대학 동창생 한번도 못보신분 있나요 ???",
+      "title": "불곰을 이긴 퓨마",
       "one_liner": "",
       "category": "이슈",
       "source": "mlbpark",
       "source_label": "엠팍",
-      "url": "https://mlbpark.donga.com/mp/b.php?id=202612280120834740&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%82%B4%EB%A9%B4%EC%84%9C%20%EB%8C%80%ED%95%99%20%EB%8F%99%EC%B0%BD%EC%83%9D%20%ED%95%9C%EB%B2%88%EB%8F%84%20%EB%AA%BB%EB%B3%B4%EC%8B%A0%EB%B6%84%20%EC%9E%88%EB%82%98%EC%9A%94%20%3F%3F%3F",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202612280120835001&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B6%88%EA%B3%B0%EC%9D%84%20%EC%9D%B4%EA%B8%B4%20%ED%93%A8%EB%A7%88",
       "rank": 18
     },
     {
-      "item_id": 26,
-      "title": "한국에 스타벅스가 있어...?",
+      "item_id": 2,
+      "title": "[💜LG생활건강X더쿠💜] 매일 밤 한 포, 새로운 이너뷰티 루틴! 3세대 ‘플라셀 나이트 콜라겐’ 체험 이벤",
       "one_liner": "",
       "category": "이슈",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4445492102",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%9C%EA%B5%AD%EC%97%90%20%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%EA%B0%80%20%EC%9E%88%EC%96%B4...%3F",
+      "url": "https://theqoo.net/event/4445394829",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%F0%9F%92%9CLG%EC%83%9D%ED%99%9C%EA%B1%B4%EA%B0%95X%EB%8D%94%EC%BF%A0%F0%9F%92%9C%5D%20%EB%A7%A4%EC%9D%BC%20%EB%B0%A4%20%ED%95%9C%20%ED%8F%AC%2C%20%EC%83%88%EB%A1%9C%EC%9A%B4%20%EC%9D%B4%EB%84%88%EB%B7%B0%ED%8B%B0%20%EB%A3%A8%ED%8B%B4%21%203%EC%84%B8%EB%8C%80%20%E2%80%98%ED%94%8C%EB%9D%BC%EC%85%80%20%EB%82%98%EC%9D%B4%ED%8A%B8%20%EC%BD%9C%EB%9D%BC%EA%B2%90%E2%80%99%20%EC%B2%B4%ED%97%98%20%EC%9D%B4%EB%B2%A4",
       "rank": 19
     },
     {
-      "item_id": 101,
-      "title": "[특갤] 6.3 아스트라가 MazeBench(3D 공간 추론)에서 인간을 이김",
+      "item_id": 95,
+      "title": "[한갤] 강고 화보 공개",
       "one_liner": "",
       "category": "이슈",
       "source": "dcinside",
       "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=496609&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%ED%8A%B9%EA%B0%A4%5D%206.3%20%EC%95%84%EC%8A%A4%ED%8A%B8%EB%9D%BC%EA%B0%80%20MazeBench%283D%20%EA%B3%B5%EA%B0%84%20%EC%B6%94%EB%A1%A0%29%EC%97%90%EC%84%9C%20%EC%9D%B8%EA%B0%84%EC%9D%84%20%EC%9D%B4%EA%B9%80",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=496627&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%ED%95%9C%EA%B0%A4%5D%20%EA%B0%95%EA%B3%A0%20%ED%99%94%EB%B3%B4%20%EA%B3%B5%EA%B0%9C",
       "rank": 20
     }
   ],
   "community_top10": [
     {
-      "item_id": 132,
-      "title": "걸그룹 누나 크리스마스 이후 복부 멍자국 논란",
-      "one_liner": "아이돌 복부의 멍자국을 두고 팬들과 커뮤니티에서 갑론을박이 벌어짐",
-      "category": "연예",
-      "source": "dcinside",
-      "source_label": "디시인사이드",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=496579&_dcbest=1&page=1",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B1%B8%EA%B7%B8%EB%A3%B9%20%EB%88%84%EB%82%98%20%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%20%EC%9D%B4%ED%9B%84%20%EB%B3%B5%EB%B6%80%20%EB%A9%8D%EC%9E%90%EA%B5%AD%20%EB%85%BC%EB%9E%80",
-      "rank": 1
-    },
-    {
-      "item_id": 236,
-      "title": "딸치고 바로 오줌 싸면 안되는 이유",
-      "one_liner": "비뇨기 건강과 관련된 다소 충격적이고 유익한(?) 커뮤니티 썰",
-      "category": "유머",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2768486",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%94%B8%EC%B9%98%EA%B3%A0%20%EB%B0%94%EB%A1%9C%20%EC%98%A4%EC%A4%8C%20%EC%8B%B8%EB%A9%B4%20%EC%95%88%EB%90%98%EB%8A%94%20%EC%9D%B4%EC%9C%A0",
-      "rank": 2
-    },
-    {
-      "item_id": 225,
+      "item_id": 216,
       "title": "어메이징한 성관계 사진 유포 사건",
-      "one_liner": "온라인상에서 큰 충격을 준 사생활 사진 유포 논란",
+      "one_liner": "온라인을 뜨겁게 달군 황당한 유포 사건 소식",
       "category": "이슈",
       "source": "ppomppu",
       "source_label": "뽐뿌",
       "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10241361",
       "naver_url": "https://search.naver.com/search.naver?query=%EC%96%B4%EB%A9%94%EC%9D%B4%EC%A7%95%ED%95%9C%20%EC%84%B1%EA%B4%80%EA%B3%84%20%EC%82%AC%EC%A7%84%20%EC%9C%A0%ED%8F%AC%20%EC%82%AC%EA%B1%B4",
+      "rank": 1
+    },
+    {
+      "item_id": 235,
+      "title": "좀 섬뜩한 AI 최신 모델 근황",
+      "one_liner": "소름 돋을 정도로 발전한 최신 AI의 능력",
+      "category": "IT",
+      "source": "inven",
+      "source_label": "인벤",
+      "url": "https://www.inven.co.kr/board/webzine/2097/2768306",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A2%80%20%EC%84%AC%EB%9C%A9%ED%95%9C%20AI%20%EC%B5%9C%EC%8B%A0%20%EB%AA%A8%EB%8D%B8%20%EA%B7%BC%ED%99%A9",
+      "rank": 2
+    },
+    {
+      "item_id": 240,
+      "title": "미국의 18세 음주운전자의 경찰 바디캠",
+      "one_liner": "미국 경찰 바디캠에 찍힌 레전드 상황",
+      "category": "유머",
+      "source": "inven",
+      "source_label": "인벤",
+      "url": "https://www.inven.co.kr/board/webzine/2097/2768495",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EA%B5%AD%EC%9D%98%2018%EC%84%B8%20%EC%9D%8C%EC%A3%BC%EC%9A%B4%EC%A0%84%EC%9E%90%EC%9D%98%20%EA%B2%BD%EC%B0%B0%20%EB%B0%94%EB%94%94%EC%BA%A0",
       "rank": 3
     },
     {
       "item_id": 231,
-      "title": "카리나 벌크업 전 & 후 비교",
-      "one_liner": "에스파 카리나의 운동 전후 체형 변화 사진이 큰 화제",
+      "title": "카리나 벌크업 전 & 후",
+      "one_liner": "카리나의 관리 전후 비교 사진 화제",
       "category": "연예",
       "source": "inven",
       "source_label": "인벤",
       "url": "https://www.inven.co.kr/board/webzine/2097/2768289",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%B9%B4%EB%A6%AC%EB%82%98%20%EB%B2%8C%ED%81%AC%EC%97%85%20%EC%A0%84%20%26%20%ED%9B%84%20%EB%B9%84%EA%B5%90",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%B9%B4%EB%A6%AC%EB%82%98%20%EB%B2%8C%ED%81%AC%EC%97%85%20%EC%A0%84%20%26%20%ED%9B%84",
       "rank": 4
     },
     {
-      "item_id": 223,
-      "title": "몸무게 맞춰보라는 처자들",
-      "one_liner": "여성들의 실제 체중을 맞추는 밸런스 게임 글에 반응 폭발",
-      "category": "유머",
-      "source": "ppomppu",
-      "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=humor&no=801093",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%AA%B8%EB%AC%B4%EA%B2%8C%20%EB%A7%9E%EC%B6%B0%EB%B3%B4%EB%9D%BC%EB%8A%94%20%EC%B2%98%EC%9E%90%EB%93%A4",
+      "item_id": 138,
+      "title": "차은우랑 밑에 애 셀카 비교",
+      "one_liner": "가혹(?)한 차은우 셀카 비교 굴욕 짤",
+      "category": "연예",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=496587&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%B0%A8%EC%9D%80%EC%9A%B0%EB%9E%91%20%EB%B0%91%EC%97%90%20%EC%95%A0%20%EC%85%80%EC%B9%B4%20%EB%B9%84%EA%B5%90",
       "rank": 5
     },
     {
-      "item_id": 217,
-      "title": "곽튜브는 비호감 악플 장난 아니네요",
-      "one_liner": "방송인 곽튜브를 향한 도 넘은 악플과 커뮤니티 반응",
-      "category": "이슈",
-      "source": "ppomppu",
-      "source_label": "뽐뿌",
-      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10241053",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B3%BD%ED%8A%9C%EB%B8%8C%EB%8A%94%20%EB%B9%84%ED%98%B8%EA%B0%90%20%EC%95%85%ED%94%8C%20%EC%9E%A5%EB%82%9C%20%EC%95%84%EB%8B%88%EB%84%A4%EC%9A%94",
+      "item_id": 130,
+      "title": "군침군침 조센식 옛날 토스트",
+      "one_liner": "추억을 자극하는 길거리 토스트 비주얼",
+      "category": "유머",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=496593&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B5%B0%EC%B9%A8%EA%B5%B0%EC%B9%A8%20%EC%A1%B0%EC%84%BC%EC%8B%9D%20%EC%98%9B%EB%82%A0%20%ED%86%A0%EC%8A%A4%ED%8A%B8",
       "rank": 6
     },
     {
-      "item_id": 42,
-      "title": "눈사람 건드리지 말라고 무한 잡도리 하는 아들 아버지",
-      "one_liner": "아들의 귀여운 눈사람 집착과 아버지의 훈육 과정이 폭소를 유발",
+      "item_id": 110,
+      "title": "짤녀 이쁘면 헬스하러 간다",
+      "one_liner": "운동 자극을 주는 커뮤니티 레전드 짤",
       "category": "유머",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4445429169",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%88%88%EC%82%AC%EB%9E%8C%20%EA%B1%B4%EB%93%9C%EB%A6%AC%EC%A7%80%20%EB%A7%90%EB%9D%BC%EA%B3%A0%20%EB%AC%B4%ED%95%9C%20%EC%9E%A1%EB%8F%84%EB%A6%AC%20%ED%95%98%EB%8A%94%20%EC%95%84%EB%93%A4%20%EC%95%84%EB%B2%84%EC%A7%80",
+      "source": "dcinside",
+      "source_label": "디시인사이드",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=496613&_dcbest=1&page=1",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A7%A4%EB%85%80%20%EC%9D%B4%EC%81%98%EB%A9%B4%20%ED%97%AC%EC%8A%A4%ED%95%98%EB%9F%AC%20%EA%B0%84%EB%8B%A4",
       "rank": 7
     },
     {
-      "item_id": 239,
-      "title": "헬스장에서 모르는 여자를 때리면",
-      "one_liner": "헬스장 괴담 같은 황당한 가정법 상황에 대한 네티즌들의 드립",
-      "category": "유머",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2768492",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%97%AC%EC%8A%A4%EC%9E%A5%EC%97%90%EC%84%9C%20%EB%AA%A8%EB%A5%B4%EB%8A%94%20%EC%97%AC%EC%9E%90%EB%A5%BC%20%EB%95%8C%EB%A6%AC%EB%A9%B4",
+      "item_id": 71,
+      "title": "본인 생일케이크 본인이 주문하라는게 화낼 일임?",
+      "one_liner": "커뮤니티를 달군 연애 갈등 논쟁거리",
+      "category": "이슈",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4445392202",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B3%B8%EC%9D%B8%20%EC%83%9D%EC%9D%BC%EC%BC%80%EC%9D%B4%ED%81%AC%20%EB%B3%B8%EC%9D%B8%EC%9D%B4%20%EC%A3%BC%EB%AC%B8%ED%95%98%EB%9D%BC%EB%8A%94%EA%B2%8C%20%ED%99%94%EB%82%BC%20%EC%9D%BC%EC%9E%84%3F",
       "rank": 8
     },
     {
-      "item_id": 46,
+      "item_id": 50,
       "title": "피지컬은 진짜 사기급이라는 켄달 제너 현남친",
-      "one_liner": "모델 켄달 제너의 새로운 남자친구의 압도적인 피지컬 화제",
+      "one_liner": "모델 켄달 제너의 남친 압도적 피지컬",
       "category": "연예",
       "source": "theqoo",
       "source_label": "더쿠",
@@ -613,14 +603,14 @@
       "rank": 9
     },
     {
-      "item_id": 2,
-      "title": "[🍀공단기X더쿠🍀] 앵콜 배포! 회원가입+댓글만 남기면 행운의 공부기 플래너&굿즈 선물!",
-      "one_liner": "",
-      "category": "이슈",
+      "item_id": 46,
+      "title": "훈육 잘한다고 댓글 난리난 눈사람 건드리지 말라고 무한 잡도리 하는 아들 아버지",
+      "one_liner": "눈사람 하나에 진심인 부자의 유쾌한 일상",
+      "category": "유머",
       "source": "theqoo",
       "source_label": "더쿠",
-      "url": "https://theqoo.net/event/4445394842",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%F0%9F%8D%80%EA%B3%B5%EB%8B%A8%EA%B8%B0X%EB%8D%94%EC%BF%A0%F0%9F%8D%80%5D%20%EC%95%B5%EC%BD%9C%20%EB%B0%B0%ED%8F%AC%21%20%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85%2B%EB%8C%93%EA%B8%80%EB%A7%8C%20%EB%82%A8%EA%B8%B0%EB%A9%B4%20%ED%96%89%EC%9A%B4%EC%9D%98%20%EA%B3%B5%EB%B6%80%EA%B8%B0%20%ED%94%8C%EB%9E%98%EB%84%88%26%EA%B5%BF%EC%A6%88%20%EC%84%A0%EB%AC%BC%21",
+      "url": "https://theqoo.net/hot/4445429169",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%9B%88%EC%9C%A1%20%EC%9E%98%ED%95%9C%EB%8B%A4%EA%B3%A0%20%EB%8C%93%EA%B8%80%20%EB%82%9C%EB%A6%AC%EB%82%9C%20%EB%88%88%EC%82%AC%EB%9E%8C%20%EA%B1%B4%EB%93%9C%EB%A6%AC%EC%A7%80%20%EB%A7%90%EB%9D%BC%EA%B3%A0%20%EB%AC%B4%ED%95%9C%20%EC%9E%A1%EB%8F%84%EB%A6%AC%20%ED%95%98%EB%8A%94%20%EC%95%84%EB%93%A4%20%EC%95%84%EB%B2%84%EC%A7%80",
       "rank": 10
     }
   ]
