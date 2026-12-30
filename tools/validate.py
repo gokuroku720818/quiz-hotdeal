@@ -14,6 +14,7 @@ live repo (root index parity + import path fixes).
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import re
@@ -664,6 +665,48 @@ def validate_js_syntax(report: ValidationReport) -> None:
         report.ok(f"S1 JS syntax valid via node ({files_ok} files, {inline_ok} inline blocks)")
 
 
+CSP_META_RE = re.compile(
+    r'<meta http-equiv="Content-Security-Policy" content="([^"]*)" />'
+)
+
+
+def validate_csp_hashes(report: ValidationReport) -> None:
+    """S2: CSP script-src 해시가 인라인 스크립트와 일치하는지 검사.
+
+    해시가 어긋나면 브라우저가 메인 스크립트 전체를 차단해 탭 전환 등
+    모든 JS가 죽는다(2026-12-30 개편 커밋 1e68915 사고). HTML을 손으로
+    고쳤으면 tools/build.py 로 해시를 재생성해야 한다.
+    """
+    errors = 0
+    checked = 0
+    for label, html_path in (("WebRoot", WEB_ROOT_PATH), ("Room1", ROOM1_PATH), ("Room2", ROOM2_PATH)):
+        if not html_path.exists():
+            continue
+        text = html_path.read_text(encoding="utf-8")
+        meta = CSP_META_RE.search(text)
+        if not meta:
+            report.fail(f"S2 CSP meta missing in {label}")
+            errors += 1
+            continue
+        policy = meta.group(1)
+        for idx, match in enumerate(INLINE_SCRIPT_RE.finditer(text), 1):
+            attrs, body = match.group(1), match.group(2)
+            if SCRIPT_SRC_ATTR_RE.search(attrs) or not body.strip():
+                continue
+            digest = base64.b64encode(
+                hashlib.sha256(body.encode("utf-8")).digest()
+            ).decode()
+            checked += 1
+            if f"'sha256-{digest}'" not in policy:
+                report.fail(
+                    f"S2 CSP hash mismatch in {label} inline script #{idx}: "
+                    "browser would block it; regenerate via tools/build.py"
+                )
+                errors += 1
+    if errors == 0:
+        report.ok(f"S2 CSP inline-script hashes match ({checked} blocks, 3 files)")
+
+
 def validate_no_secrets(report: ValidationReport) -> None:
     scan_targets = [
         ROOT / "feed.json",
@@ -737,6 +780,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     validate_html_targets(trends_data, report, scope=args.scope)
     validate_js_syntax(report)
+    validate_csp_hashes(report)
     validate_no_secrets(report)
 
     if args.check_idempotent:
