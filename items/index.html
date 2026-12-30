@@ -71,7 +71,17 @@
       localStorage.setItem("quiz_web_sid_v1", sid);
     }
   } catch (e) { sid = "anon"; }
-  send("ping", { sid: sid, page: "quiz-hotdeal", ev: "view" });
+  // 유입 경로 — 출처 도메인만(utm_source 우선, 없으면 리퍼러 호스트, 비면 direct).
+  var ref = "direct";
+  try {
+    var utm = new URLSearchParams(location.search).get("utm_source") || "";
+    if (utm) { ref = utm.toLowerCase().slice(0, 60); }
+    else if (document.referrer) {
+      var host = new URL(document.referrer).hostname.toLowerCase();
+      ref = host === location.hostname ? "direct" : host;
+    }
+  } catch (e) { ref = "direct"; }
+  send("ping", { sid: sid, page: "quiz-hotdeal", ev: "view", ref: ref });
   document.addEventListener("click", function (event) {
     try {
       var link = event.target && event.target.closest ? event.target.closest('a[href*="link.coupang.com"]') : null;

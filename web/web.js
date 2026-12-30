@@ -278,8 +278,20 @@
       fn();
     }
 
+    // 유입 경로 — 출처 도메인만 보낸다(전체 URL·경로·쿼리는 보내지 않는다).
+    // utm_source 가 있으면 우선(유튜브 설명란 등 리퍼러가 비는 경로 대비), 없으면 document.referrer 호스트.
+    function refSource() {
+      try {
+        var utm = new URLSearchParams(location.search).get("utm_source") || "";
+        if (utm) { return utm.toLowerCase().slice(0, 60); }
+        if (!document.referrer) { return "direct"; }
+        var host = new URL(document.referrer).hostname.toLowerCase();
+        return host === location.hostname ? "direct" : host;
+      } catch (e) { return "direct"; }
+    }
+
     function ping(event) {
-      var body = JSON.stringify({ sid: readSid(), page: "quiz-hotdeal", ev: event });
+      var body = JSON.stringify({ sid: readSid(), page: "quiz-hotdeal", ev: event, ref: refSource() });
       fetch(ANALYTICS_PING, {
         method: "POST",
         mode: "cors",
