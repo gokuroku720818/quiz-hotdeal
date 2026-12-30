@@ -1694,7 +1694,7 @@
   }
 
   /* ── 💳 카드 혜택 검색기 ───────────────────────────────────────────── */
-  /* 2026-12-12: 탭 6칸(핫딜·실검·커뮤·알짜·카드·깃허브) — 라벨을 짧게 두고 좁은 화면에서는 글자를 더 줄인다. */
+  /* 2026-12-30: 탭 5칸(제품모음·핫딜·실검·커뮤·깃허브) — 라벨을 짧게 두고 좁은 화면에서는 글자를 더 줄인다. */
   .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   @media (max-width: 420px) {
     .tab-btn { font-size: 11px; padding: 6px 2px; }
@@ -2081,24 +2081,43 @@
 <div class="wrap">
   <header class="hero">
     <div class="hero-top">
-      <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>실시간 핫딜 &amp; 알짜</span>
+      <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>영상 속 제품 &amp; 실시간 핫딜</span>
       <span class="updated-at" id="updatedAt">2026-12-28 09:08 KST</span>
     </div>
     <div class="hero-quick-bar" role="toolbar" aria-label="빠른 메뉴">
       <button type="button" id="tab-pickle" class="hero-quick-btn" role="tab" aria-selected="false" aria-controls="sec-pickle" tabindex="0" data-tab="pickle" aria-label="피클 알림설정"><span class="hq-ico" aria-hidden="true">🤖</span><span class="hq-lbl">알림설정</span></button>
     </div>
     <h1>🔥 오늘의 실시간검색어 &amp; 커뮤니티베스트탑20</h1>
-    <p class="hero-desc">역대급 쿠팡 핫딜 · 실시간 검색어 · 직접 챙기는 알짜를 한 화면에.</p>
+    <p class="hero-desc">유튜브 영상 속 제품(#1번~) · 역대급 쿠팡 핫딜 · 실시간 검색어를 한 화면에.</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="콘텐츠 탭">
-    <button type="button" id="tab-deal" class="tab-btn active" role="tab" aria-selected="true" aria-controls="sec-deal" tabindex="0" data-tab="deal"><span class="tab-ico" aria-hidden="true">🔥</span><span class="tab-txt">핫딜</span></button>
+    <button type="button" id="tab-ytitems" class="tab-btn active" role="tab" aria-selected="true" aria-controls="sec-ytitems" tabindex="0" data-tab="ytitems"><span class="tab-ico" aria-hidden="true">🛍️</span><span class="tab-txt">제품모음</span></button>
+    <button type="button" id="tab-deal" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-deal" tabindex="-1" data-tab="deal"><span class="tab-ico" aria-hidden="true">🔥</span><span class="tab-txt">핫딜</span></button>
     <button type="button" id="tab-trends" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-trends" tabindex="-1" data-tab="trends"><span class="tab-ico" aria-hidden="true">📈</span><span class="tab-txt">실검</span></button>
     <button type="button" id="tab-comm" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-trends" tabindex="-1" data-tab="comm"><span class="tab-ico" aria-hidden="true">💬</span><span class="tab-txt">커뮤</span></button>
-    <button type="button" id="tab-alzza" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-alzza" tabindex="-1" data-tab="alzza"><span class="tab-ico" aria-hidden="true">💎</span><span class="tab-txt">알짜</span></button>
-    <button type="button" id="tab-cards" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-cards" tabindex="-1" data-tab="cards"><span class="tab-ico" aria-hidden="true">💳</span><span class="tab-txt">카드</span></button>
     <button type="button" id="tab-github" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-github" tabindex="-1" data-tab="github"><span class="tab-ico" aria-hidden="true">⭐</span><span class="tab-txt">깃허브</span></button>
   </nav>
+
+  <section class="section active" id="sec-ytitems" role="tabpanel" aria-labelledby="tab-ytitems">
+    <div class="affiliate-banner" role="note" aria-label="쿠팡 파트너스 대가성 문구">
+      <span class="affiliate-banner-badge" aria-hidden="true">📢</span>
+      <p class="affiliate-banner-text">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+    <div class="notice-box">
+      🎬 <strong>유튜브 영상 속 제품 모음 (#1번~)</strong>이에요. 영상에서 본 번호 순서대로 제품을 모아 뒀으니, 번호를 확인하고 눌러 보세요. 가격과 구성은 링크에서 확인하세요.
+    </div>
+    <div class="grid two-col" id="ytItemList">
+      <article class="card yt-item" data-subid="yt01">
+        <div class="card-head"><div><span class="badge badge-deal">#1</span></div></div>
+        <div class="q-title">크리오 덴티메이트 올클린 스테인레스 혀클리너 2p + 휴대용 케이스</div>
+        <div class="q-hint">U자형 통스텐 혀클리너 2개와 휴대용 케이스 구성. 본체는 열탕 소독이 가능하고(케이스 제외), 처음 사용할 때는 살짝 이물감이 있을 수 있어 가볍게 사용하는 것이 좋습니다. 가격과 구성은 링크에서 확인하세요.</div>
+        <div class="deal-actions">
+          <a class="deal-link" href="https://link.coupang.com/a/jTRWsckXUi" rel="nofollow sponsored noopener" target="_blank">🛒 쿠팡에서 보기</a>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <section class="section" id="sec-trends" role="tabpanel" aria-labelledby="tab-trends">
     <div class="trends-subtabs" role="tablist" aria-label="실시간 트렌드 보기 전환">
@@ -2708,7 +2727,7 @@
     </div>
   </section>
 
-  <section class="section active" id="sec-deal" role="tabpanel" aria-labelledby="tab-deal">
+  <section class="section" id="sec-deal" role="tabpanel" aria-labelledby="tab-deal">
     <div class="affiliate-banner" role="note" aria-label="쿠팡 파트너스 대가성 문구">
       <span class="affiliate-banner-badge" aria-hidden="true">📢</span>
       <p class="affiliate-banner-text">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -3094,156 +3113,7 @@
     </div>
   </section>
 
-  <section class="section" id="sec-alzza" role="tabpanel" aria-labelledby="tab-alzza">
-    <div class="notice-box">
-      💎 <strong>2026년 12월 11일 기준 진행 중</strong>인 카드·페이 알짜 <strong>총 12건</strong>만 골랐어요. 10원짜리 퀴즈는 빼고, <strong>수백 원~수십만 원</strong>이 들어오는 것만 담았습니다. 위에서부터 <strong>마감 임박·혜택 큰 순서</strong>로 놓았어요. 모두 <strong>본인 인증·발급이 필요해 피클이 대신 못 해주는</strong> 것들이라, 앱에 직접 들어가 응모해야 혜택이 들어와요. 놓치면 0원이니 결제 전에 마감과 조건을 한 번 더 확인하세요.
-      <span class="notice-tip">🔗 여기 링크는 <strong>추천인(레퍼럴) 링크가 아니라 카드사·페이 공식 직링크</strong>예요. 이 링크로 발급받는다고 누가 추천인으로 가입되는 게 절대 아니고, 저는 추천인 수당을 한 푼도 받지 않습니다. 그냥 매달 새로 나온 카드테크 중 제일 좋은 것만 직접 발굴해서 올려요.</span>
-      <div class="notice-points">
-        <div class="notice-point"><span class="notice-key" aria-hidden="true">⚠️</span><span><strong>다른 사람 추천인 코드는 넣지 마세요.</strong> 발급하면서 타인 추천인을 입력하면 <strong>카드테크 혜택이 오히려 줄어듭니다</strong>. 카드테크 리워드가 추천인 몫으로 갈아치워지거나 중복 적용이 막히거든요. 위 링크로 코드 없이 그냥 발급하는 게 제일 이득이에요.</span></div>
-        <div class="notice-point"><span class="notice-key" aria-hidden="true">💡</span><span><strong>카드테크는 6개월 주기 풍차돌리기가 정답이에요.</strong> 기간이 끝나면 해지하고 다음 카드로 갈아타야 리워드를 계속 받는데, 해지 시기를 까먹으면 그대로 손해입니다. 내 피클한테 「이거 참여할 건데 쓸 만큼만 쓰고 해지 일정 잡아줘」 해두면 <strong>해지 알람</strong>이 와서 까먹지 않고 <strong>효율 100%</strong>로 카드테크를 돌릴 수 있어요. 귀찮은 풍차돌리기가 알람 하나로 해결되니 한 번은 꼭 해볼 만합니다.</span></div>
-      </div>
-    </div>
-    <div class="grid two-col" id="alzzaList">
-      <article class="card cb-card">
-        <div class="card-head"><div><span class="badge badge-cb">네이버페이</span><span class="badge badge-host">KB국민카드 신용</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">KB국민 신용카드, 20만원 쓰고 16만원 + 마케팅 동의 3만원</div>
-        <div class="cb-amount"><span class="cb-kind">카드 발급</span>최대 103만원 (기본 19만원)</div>
-        <div class="q-hint">응모하고 2027-01-15까지 20만원 결제(<strong>KB Pay 1만원 이상 포함</strong>)하면 16만원, 마케팅 동의하면 3만원 더. 구간별 최대 30만원·해외 최대 50만원·생활요금 자동납부 4만원이 추가로 붙어요.</div>
-        <div class="deal-actions">
-          <a class="deal-link" href="https://card.pay.naver.com/home/promotion?promotionId=20261124003002404238&amp;cardCompanyId=CCKM&amp;cardIssuerCode=100&amp;from=payment_event" target="_blank" rel="noopener noreferrer">💳 혜택 보러가기</a>
-          <button type="button" class="deal-copy-btn" data-url="https://card.pay.naver.com/home/promotion?promotionId=20261124003002404238&amp;cardCompanyId=CCKM&amp;cardIssuerCode=100&amp;from=payment_event">🔗 복사</button>
-        </div>
-        <div class="cb-note">응모 12/31까지, 결제 2027-01-15까지. 직전 6개월(6/1~11/30) KB국민 신용카드 결제 이력이 없는 온라인 발급 고객만. 포인트는 2027-02-28 이내, 자동납부 몫은 2027-03-05 이내 지급.</div>
-      </article>
-      <article class="card cb-card">
-        <div class="card-head"><div><span class="badge badge-cb">네이버페이</span><span class="badge badge-host">롯데카드 신용</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">롯데카드, 30만원 쓰고 최대 24만원 받기</div>
-        <div class="cb-amount"><span class="cb-kind">카드 발급</span>최대 97만원 (기본 23만원)</div>
-        <div class="q-hint">응모하고 2027-01-10까지 30만원 결제하면 <strong>AMEX는 23만원</strong>(그 외 브랜드는 15만원) 네이버페이 포인트 쿠폰. 리볼빙 신청 1만원, 해외 최대 60만원, 멤버십 3만원, 롯데백화점몰 10만원 쿠폰까지.</div>
-        <div class="deal-actions">
-          <a class="deal-link" href="https://card.pay.naver.com/home/promotion?promotionId=20261110002906704835&amp;cardCompanyId=CCLO&amp;cardIssuerCode=CCLO&amp;from=payment_event" target="_blank" rel="noopener noreferrer">💳 혜택 보러가기</a>
-          <button type="button" class="deal-copy-btn" data-url="https://card.pay.naver.com/home/promotion?promotionId=20261110002906704835&amp;cardCompanyId=CCLO&amp;cardIssuerCode=CCLO&amp;from=payment_event">🔗 복사</button>
-        </div>
-        <div class="cb-note">응모 12/31, 결제 2027-01-10까지. 직전 6개월 롯데 개인 신용카드 결제 이력이 없어야 하고, 같은 달 다른 롯데 이벤트에 응모하면 이 이벤트에서는 빠져요. 포인트는 2027-01-31 LMS 쿠폰.</div>
-      </article>
-      <article class="card cb-card">
-        <div class="card-head"><div><span class="badge badge-cb">카카오페이</span><span class="badge badge-host">신한카드 KaPick</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">신한카드 KaPick, 33만원 쓰고 25만원 카드값 차감</div>
-        <div class="cb-amount"><span class="cb-kind">카드 발급</span>최대 79만원 (기본 25만원)</div>
-        <div class="q-hint">카카오페이 카드연구소에서 응모 → <strong>마케팅 전체 동의</strong> → 2027-01-31까지 33만원 결제하면 25만원이 2월 말 이후 카드대금에서 자동 차감돼요. 생활요금 정기결제 4만원, 해외 최대 50만원(VISA)이 더 붙어요.</div>
-        <div class="deal-actions">
-          <a class="deal-link" href="https://card-hub.kakaopay.com/events/6b0d145a32d124015c898baa" target="_blank" rel="noopener noreferrer">💳 혜택 보러가기</a>
-          <button type="button" class="deal-copy-btn" data-url="https://card-hub.kakaopay.com/events/6b0d145a32d124015c898baa">🔗 복사</button>
-        </div>
-        <div class="cb-note">응모 12/31, 이용 2027-01-31까지. 직전 6개월(6/1~11/30) 신한 개인신용카드 이용·탈회 이력이 없고, 2022년 이후 신한 이벤트 수혜 이력이 없는 분만. 연회비 국내 1.9만·해외겸용 2.2만원.</div>
-      </article>
-      <article class="card cb-card">
-        <div class="card-head"><div><span class="badge badge-cb">네이버페이</span><span class="badge badge-host">현대카드 ZERO Edition3</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">현대카드 ZERO Edition3, 20만원 쓰고 20만원</div>
-        <div class="cb-amount"><span class="cb-kind">카드 발급</span>최대 71.5만원 (기본 20만원)</div>
-        <div class="q-hint">응모하고 2027-01-31까지 20만원 결제하면 네이버페이 포인트 20만원. 해외 결제 최대 50만원, 생활요금 정기결제 최대 1.5만원이 더 붙어요. <strong>Visa 브랜드 카드만</strong> 대상이에요.</div>
-        <div class="deal-actions">
-          <a class="deal-link" href="https://card.pay.naver.com/home/promotion?promotionId=20261124003002404175&amp;cardCompanyId=CCDI&amp;cardIssuerCode=CCDI&amp;from=payment_event" target="_blank" rel="noopener noreferrer">💳 혜택 보러가기</a>
-          <button type="button" class="deal-copy-btn" data-url="https://card.pay.naver.com/home/promotion?promotionId=20261124003002404175&amp;cardCompanyId=CCDI&amp;cardIssuerCode=CCDI&amp;from=payment_event">🔗 복사</button>
-        </div>
-        <div class="cb-note">응모 12/31, 결제 2027-01-31까지. 직전 6개월(6/1~11/30) 현대카드 결제 이력이 없고, 홈페이지·앱에서 Visa 대상 카드를 보유해야 해요. 연회비 1.5만원, 포인트는 2027년 2월 중순 LMS 쿠폰.</div>
-      </article>
-      <article class="card cb-card">
-        <div class="card-head"><div><span class="badge badge-cb">카카오페이</span><span class="badge badge-host">삼성카드 제휴</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">카카오페이신용카드, 25만원 쓰고 19만원 캐시백</div>
-        <div class="cb-amount"><span class="cb-kind">카드 발급</span>최대 53만원 (기본 19만원)</div>
-        <div class="q-hint">카카오페이 메인 → 카드발급 → '이번달 캐시백받기'에서 <strong>응모</strong>하고 1/31까지 25만원 결제. 여기에 해외 30만원 캐시백·생활요금 2만원·휴대폰알림 1만원 상품권이 더 붙어요.</div>
-        <div class="deal-actions">
-          <a class="deal-link" href="https://card-hub.kakaopay.com/events/6b0d057532d124015c898ba5" target="_blank" rel="noopener noreferrer">💳 혜택 보러가기</a>
-          <button type="button" class="deal-copy-btn" data-url="https://card-hub.kakaopay.com/events/6b0d057532d124015c898ba5">🔗 복사</button>
-        </div>
-        <div class="cb-note">최근 6개월(6/1~11/30) 삼성카드 결제·탈회 이력이 없어야 대상, 마케팅 전체 동의 필수. 캐시백은 2027-02-17 이후 카드대금 차감.</div>
-      </article>
-      <article class="card cb-card">
-        <div class="card-head"><div><span class="badge badge-cb">카카오페이</span><span class="badge badge-host">하나카드 MOVING</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">하나카드, 간편결제 '할부' 35만원 쓰고 20만원 상당</div>
-        <div class="cb-amount"><span class="cb-kind">카드 발급</span>최대 24만원 (기본 20만원 상당)</div>
-        <div class="q-hint">응모하고 2027-01-31까지 <strong>간편결제로 '할부' 35만원</strong> 결제하면 15만원 캐시백 + 카카오페이 5만원 쿠폰. <strong>일시불은 조건 미충족</strong>이에요. 생활요금 2만·정기구독 1만·리볼빙 1만원 추가.</div>
-        <div class="deal-actions">
-          <a class="deal-link" href="https://card-hub.kakaopay.com/events/6b04faf9a76ddd4bfe55c71d" target="_blank" rel="noopener noreferrer">💳 혜택 보러가기</a>
-          <button type="button" class="deal-copy-btn" data-url="https://card-hub.kakaopay.com/events/6b04faf9a76ddd4bfe55c71d">🔗 복사</button>
-        </div>
-        <div class="cb-note">응모 12/31, 이용 2027-01-31, 지급 2027-03-31 이내. 직전 6개월(6/1~11/30) 하나 신용카드 결제 이력이 없고 2024-01-01 이후 이용유도 프로모션 수혜가 없어야 해요. 카드론·현금서비스 동의 유지 필수.</div>
-      </article>
-      <article class="card cb-card">
-        <div class="card-head"><div><span class="badge badge-cb">우리카드</span><span class="badge badge-host">카드의정석2 PAY</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">MERRY PAY-MAS! 12월 한정 최대 17만원 캐시백</div>
-        <div class="cb-amount"><span class="cb-kind">앱 응모</span>최대 17만원 캐시백</div>
-        <div class="q-hint">카드의정석2 PAY가 있으면 <strong>우리카드 앱에서 응모만</strong> 하면 끝. 우리WON페이 200만원 → 4만원, 간편결제(네이버·카카오·토스페이) → 4만원, 크리스마스 고액결제(12/17~27) → 4만원, 해외결제 → 5만원.</div>
-        <div class="deal-actions">
-          <a class="deal-link" href="https://m.wooricard.com/dcmw/yh1/bnf/bnf02/prgevnt/M1BNF202S20.do?evntSrno=30006477" target="_blank" rel="noopener noreferrer">💳 혜택 보러가기</a>
-          <button type="button" class="deal-copy-btn" data-url="https://m.wooricard.com/dcmw/yh1/bnf/bnf02/prgevnt/M1BNF202S20.do?evntSrno=30006477">🔗 복사</button>
-        </div>
-        <div class="cb-note">응모 필수, 4개 이벤트 중복 가능. 지급은 2027년 2월, 혜택 정보 전체 수신 동의 유지 필요.</div>
-      </article>
-      <article class="card cb-card">
-        <div class="card-head"><div><span class="badge badge-cb">네이버페이</span><span class="badge badge-host">IBK기업은행 신용</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">IBK기업은행, 간편결제 섞어 20만원 쓰고 9만원</div>
-        <div class="cb-amount"><span class="cb-kind">카드 발급</span>최대 12.5만원 (기본 9만원)</div>
-        <div class="q-hint">응모하고 2027-01-31까지 20만원 결제(<strong>간편결제 1만원 이상 포함</strong>)하면 9만원 네이버페이 포인트. 생활요금 자동납부를 신청하면 항목당 5천원씩 최대 3.5만원 더 붙어요.</div>
-        <div class="deal-actions">
-          <a class="deal-link" href="https://card.pay.naver.com/home/promotion?promotionId=20261124003002404251&amp;cardCompanyId=CCBC&amp;cardIssuerCode=0003&amp;from=payment_event" target="_blank" rel="noopener noreferrer">💳 혜택 보러가기</a>
-          <button type="button" class="deal-copy-btn" data-url="https://card.pay.naver.com/home/promotion?promotionId=20261124003002404251&amp;cardCompanyId=CCBC&amp;cardIssuerCode=0003&amp;from=payment_event">🔗 복사</button>
-        </div>
-        <div class="cb-note">응모 12/31까지, 포인트는 2027-02-28경 LMS 쿠폰. 마케팅 동의와 IBK카드앱 가입·로그인을 지급일까지 유지해야 하고, 직전 6개월 IBK 신용카드 결제 이력이 없어야 대상.</div>
-      </article>
-      <article class="card cb-card">
-        <div class="card-head"><div><span class="badge badge-cb">토스</span><span class="badge badge-host">페이스페이</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">페이스페이 얼굴결제하면 결제액 20% 적립</div>
-        <div class="cb-amount"><span class="cb-kind">얼굴 등록</span>하루 2,000원 · 30일 최대 6만원</div>
-        <div class="q-hint">토스 앱 → 전체 → <strong>Pay → 페이스페이 → 얼굴 등록</strong> 후, 앱의 '페이스페이 혜택' 화면에서 대상인지 확인하고 참여하기를 누르세요. 참여일부터 30일간 편의점·카페 등 토스 프론트 매장 결제액의 20%가 적립돼요.</div>
-        <div class="deal-actions">
-          <a class="deal-link" href="https://toss.im/tossfeed/article/facepay-qna" target="_blank" rel="noopener noreferrer">💳 혜택 보러가기</a>
-          <button type="button" class="deal-copy-btn" data-url="https://toss.im/tossfeed/article/facepay-qna">🔗 복사</button>
-        </div>
-        <div class="cb-note">신규 이용자와 일부 기존 이용자만 대상(토스 앱에서 확인). GS25 30%·CU 40% 등 매장 혜택과는 중복되지 않고 유리한 쪽만 적용.</div>
-      </article>
-      <article class="card cb-card">
-        <div class="card-head"><div><span class="badge badge-cb">네이버페이</span><span class="badge badge-host">DB손해보험</span></div><span class="cb-dday" data-deadline="2026-12-14T23:59:00+09:00" data-label="~12/14">~12/14</span></div>
-        <div class="q-title">자동차보험 갱신하고 네이버페이 최대 3만원 적립</div>
-        <div class="cb-amount"><span class="cb-kind">본인 갱신</span>최대 3만원 적립</div>
-        <div class="q-hint">DB손해보험 다이렉트에서 <strong>갱신 가입</strong>하고 결제수단을 네이버페이로 골라 30만원 이상 결제하면 1% 적립(최대 2만원) 포함 최대 3만원이 쌓여요. 12월 갱신 시즌이면 그냥 지나치기 아까운 혜택.</div>
-        <div class="deal-actions">
-          <a class="deal-link" href="https://pay.naver.com/member/notice/200022356?headerType=back" target="_blank" rel="noopener noreferrer">💳 혜택 보러가기</a>
-          <button type="button" class="deal-copy-btn" data-url="https://pay.naver.com/member/notice/200022356?headerType=back">🔗 복사</button>
-        </div>
-        <div class="cb-note">12/8~12/14, 실명인증 기준 1인 1회. 포인트는 2027-02-15 지급, 보험사 자체 결제 혜택과 중복 불가.</div>
-      </article>
-      <article class="card cb-card">
-        <div class="card-head"><div><span class="badge badge-cb">KB국민카드</span><span class="badge badge-host">체크카드</span></div><span class="cb-dday" data-deadline="2026-12-31T23:59:00+09:00" data-label="~12/31">~12/31</span></div>
-        <div class="q-title">KB국민 체크카드 발급하고 3만원 쓰면 3만원 캐시백</div>
-        <div class="cb-amount"><span class="cb-kind">카드 발급</span>3만원 캐시백 (연회비 0원)</div>
-        <div class="q-hint">12월 안에 이벤트 페이지에서 <strong>체크카드 신규 발급</strong> → 1/10까지 3만원만 쓰면 3만원을 1/29에 출금계좌로 돌려줘요. 사실상 100% 환급이라 이번 달 조건이 가장 단순한 카드 이벤트예요.</div>
-        <div class="deal-actions">
-          <a class="deal-link" href="https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?eventNum=1001765&amp;mainCC=a" target="_blank" rel="noopener noreferrer">💳 혜택 보러가기</a>
-          <button type="button" class="deal-copy-btn" data-url="https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?eventNum=1001765&amp;mainCC=a">🔗 복사</button>
-        </div>
-        <div class="cb-note">이벤트 페이지를 통해 발급해야만 인정. 상품권·선불카드 충전·카카오톡 선물하기·현금IC·후불교통은 3만원 실적에서 제외.</div>
-      </article>
-      <article class="card cb-card">
-        <div class="card-head"><div><span class="badge badge-cb">네이버페이</span><span class="badge badge-host">LG U+</span></div><span class="cb-dday" data-deadline="2027-01-27T23:59:00+09:00" data-label="~1/27">~1/27</span></div>
-        <div class="q-title">LG U+ 통신비 첫 자동납부하면 3,000원 적립</div>
-        <div class="cb-amount"><span class="cb-kind">자동납부 등록</span>3,000원 적립</div>
-        <div class="q-hint">네이버페이 '통신요금 납부하기'에서 <strong>LG U+ 자동납부를 등록</strong>하고, 1/27까지 5만원 이상 첫 자동결제가 성공하면 1/29에 3,000원이 들어와요. 한 번 등록해두면 매달 자동으로 빠져나가 편해요.</div>
-        <div class="deal-actions">
-          <a class="deal-link" href="https://pay.naver.com/member/notice/200022353?headerType=back" target="_blank" rel="noopener noreferrer">💳 혜택 보러가기</a>
-          <button type="button" class="deal-copy-btn" data-url="https://pay.naver.com/member/notice/200022353?headerType=back">🔗 복사</button>
-        </div>
-        <div class="cb-note">LG U+ 통신요금을 네이버페이로 자동납부한 이력이 없는 회원만 대상. 단건(즉시)납부는 제외, 머니·포인트로만 납부 가능.</div>
-      </article>
-      <button type="button" class="feed-banner" data-goto="pickle">
-        <span class="fb-emoji">🤖</span>
-        <span class="fb-body">알짜는 여기서 직접 챙기고, 50%↑ 역대급 쿠팡 핫딜은 피클이 1시간마다 자동 알림!<span class="fb-cta">10초 자동알림 세팅하기 →</span></span>
-      </button>
-    </div>
-  </section>
-
-  <section class="section" id="sec-pickle" role="tabpanel" aria-labelledby="tab-pickle">
+    <section class="section" id="sec-pickle" role="tabpanel" aria-labelledby="tab-pickle">
     <!-- ── 미니앱 사용요청 방 안내: 1번방 정원 마감 → 2번방으로 ── -->
     <section class="room-switch" aria-label="미니앱 사용요청 방 안내">
       <p class="room-switch-guide">🚫 1번방 정원이 마감되었습니다! 혹시 내 미니앱 추가하고 싶으시면 아래 2번방으로 들어와서 신청해 주세요</p>
@@ -3280,80 +3150,7 @@
     </div>
   </section>
 
-  <section class="section" id="sec-cards" role="tabpanel" aria-labelledby="tab-cards">
-    <div class="cd-head">
-      <h2 class="cd-title">💳 내 카드 혜택 검색기</h2>
-      <p class="cd-banner">전체 <strong id="cdTotal">2,135종</strong> (<span id="cdSplit">신용 1,533 · 체크 597 · 선불 4 · 미확인 1</span>) 반영 완료</p>
-    </div>
-    <div class="cd-search-wrap">
-      <span class="cd-search-ico" aria-hidden="true">🔍</span>
-      <input id="cdSearch" class="cd-search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="카드명·카드사·혜택 검색 (예: 탭오, 미스터라이프, 주유, K-패스)" aria-label="카드 이름·카드사·혜택으로 검색 (한글 발음·줄임말 가능)">
-      <button type="button" class="cd-clear" id="cdClear" hidden aria-label="검색어 지우기">✕</button>
-    </div>
-    <div class="filter-row" id="cdCatChips" role="group" aria-label="혜택 카테고리 필터">
-      <button type="button" class="chip on" data-cd-cat="all" aria-pressed="true">전체</button>
-      <button type="button" class="chip" data-cd-cat="oil" aria-pressed="false">⛽ 주유</button>
-      <button type="button" class="chip" data-cd-cat="transit" aria-pressed="false">🚌 대중교통·K-패스</button>
-      <button type="button" class="chip" data-cd-cat="cafe" aria-pressed="false">☕ 카페</button>
-      <button type="button" class="chip" data-cd-cat="shop" aria-pressed="false">🛍️ 쇼핑</button>
-      <button type="button" class="chip" data-cd-cat="premium" aria-pressed="false">✈️ 마일리지·프리미엄</button>
-      <button type="button" class="chip" data-cd-cat="check" aria-pressed="false">💳 체크카드</button>
-    </div>
-    <div class="filter-row cd-issuer-row" id="cdIssuerChips" role="group" aria-label="카드사 필터">
-      <!-- CARDS_ISSUERS_START -->
-      <button type="button" class="chip cd-chip-sm on" data-cd-issuer="all" aria-pressed="true">전체 카드사</button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="신한카드" aria-pressed="false">신한카드 <span class="cd-chip-n">408</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="KB국민카드" aria-pressed="false">KB국민카드 <span class="cd-chip-n">243</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="삼성카드" aria-pressed="false">삼성카드 <span class="cd-chip-n">193</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="롯데카드" aria-pressed="false">롯데카드 <span class="cd-chip-n">178</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="NH농협카드" aria-pressed="false">NH농협카드 <span class="cd-chip-n">177</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="현대카드" aria-pressed="false">현대카드 <span class="cd-chip-n">177</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="하나카드" aria-pressed="false">하나카드 <span class="cd-chip-n">159</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="우리카드" aria-pressed="false">우리카드 <span class="cd-chip-n">124</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="IBK기업은행" aria-pressed="false">IBK기업은행 <span class="cd-chip-n">116</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="BC카드" aria-pressed="false">BC카드 <span class="cd-chip-n">48</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="전북은행" aria-pressed="false">전북은행 <span class="cd-chip-n">41</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="iM뱅크" aria-pressed="false">iM뱅크 <span class="cd-chip-n">38</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="BNK경남은행" aria-pressed="false">BNK경남은행 <span class="cd-chip-n">37</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="광주은행" aria-pressed="false">광주은행 <span class="cd-chip-n">29</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="BNK부산은행" aria-pressed="false">BNK부산은행 <span class="cd-chip-n">25</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="새마을금고" aria-pressed="false">새마을금고 <span class="cd-chip-n">23</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="제주은행" aria-pressed="false">제주은행 <span class="cd-chip-n">23</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="우체국" aria-pressed="false">우체국 <span class="cd-chip-n">20</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="신협" aria-pressed="false">신협 <span class="cd-chip-n">18</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="Sh수협은행" aria-pressed="false">Sh수협은행 <span class="cd-chip-n">14</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="SC제일은행" aria-pressed="false">SC제일은행 <span class="cd-chip-n">10</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="저축은행중앙회" aria-pressed="false">저축은행중앙회 <span class="cd-chip-n">6</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="카카오뱅크" aria-pressed="false">카카오뱅크 <span class="cd-chip-n">5</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="케이뱅크" aria-pressed="false">케이뱅크 <span class="cd-chip-n">5</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="토스뱅크" aria-pressed="false">토스뱅크 <span class="cd-chip-n">5</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="KDB산업은행" aria-pressed="false">KDB산업은행 <span class="cd-chip-n">4</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="현대백화점" aria-pressed="false">현대백화점 <span class="cd-chip-n">4</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="네이버페이" aria-pressed="false">네이버페이 <span class="cd-chip-n">2</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="우리금융저축은행" aria-pressed="false">우리금융저축은행 <span class="cd-chip-n">2</span></button>
-      <button type="button" class="chip cd-chip-sm" data-cd-issuer="산림조합" aria-pressed="false">산림조합 <span class="cd-chip-n">1</span></button>
-      <!-- CARDS_ISSUERS_END -->
-    </div>
-    <div class="cd-count-row">
-      <p class="cd-count" id="cdCount" aria-live="polite">2,135종</p>
-      <button type="button" class="cd-reset" id="cdReset" hidden>필터 초기화</button>
-    </div>
-    <p class="cd-note">카드는 한 번에 15장씩 보여 주고, 아래 <strong>더 보기</strong>를 누르면 15장씩 이어서 나와요. 혜택·연회비·전월실적은 카드 안에 그대로 적어 뒀고, <strong>발급종료</strong>는 신규 발급이 끝난 카드(보유자용), <strong>발급확인필요·미확인</strong>은 지금 발급되는지 공식 신청 페이지로 확인하지 못한 카드예요. 발급 조건 등 자세한 내용은 카드사 앱·홈페이지에서 카드명으로 확인하세요.</p>
-    <p class="cd-loading" id="cdLoading">💳 카드 2,135종 자료를 불러오는 중이에요…</p>
-    <div class="grid" id="cdList">
-      <!-- 카드 목록은 비워 두고, cards-data.js 의 CARD_DATA 에서 15장씩 그린다(더 보기 버튼으로 15장씩 추가). -->
-      <!-- CARDS_DATA_START -->
-      <!-- 카드 2,135종은 cards-data.js 의 CARD_DATA 에 담아 두고, 이 목록은 필요할 때 15장씩 그린다(2026-12-12 경량화). -->
-      <!-- CARDS_DATA_END -->
-    </div>
-    <div class="cd-empty" id="cdEmpty" hidden>
-      <div class="cd-empty-ico" aria-hidden="true">🔍</div>
-      <p class="cd-empty-title">조건에 맞는 카드가 없어요</p>
-      <p class="cd-empty-desc">검색어를 줄이거나 <strong>필터 초기화</strong>를 눌러 다시 찾아보세요.<br>찾는 카드가 아직 없으면 다음 확대 때 추가됩니다.</p>
-    </div>
-    <p class="cd-disclaimer">연회비·전월실적·혜택은 발급 시점과 카드사 정책에 따라 달라질 수 있어요. 실제 조건은 '상세 보기'의 카드사·카드고릴라 안내로 확인해 주세요.</p>
-  </section>
-  <section class="section" id="sec-github" role="tabpanel" aria-labelledby="tab-github">
+    <section class="section" id="sec-github" role="tabpanel" aria-labelledby="tab-github">
     <div class="gh-top5-section" role="region" aria-label="2026년 12월 5주차 깃허브 인기 프로젝트 3개 섹션">
       <div class="gh-top5-header">
         <h2 class="gh-top5-title">⭐ 2026년 12월 5주차 깃허브 인기 프로젝트</h2>
@@ -4682,7 +4479,7 @@
   }
 
   function switchTab(name) {
-    // 상단 탭(2026-12-12): 핫딜 → 실검 → 커뮤. '커뮤'는 실검과 같은 패널(#sec-trends)의 다른 보기다.
+    // 상단 탭(2026-12-30 개편): 제품모음 → 핫딜 → 실검 → 커뮤 → 깃허브. '커뮤'는 실검과 같은 패널(#sec-trends)의 다른 보기다.
     var sectionName = name === "comm" ? "trends" : name;
     var on = document.querySelector('button[data-tab="' + name + '"]');
     if (!on) { return; }
@@ -4697,9 +4494,6 @@
     document.querySelectorAll(".section").forEach(function (sec) {
       sec.classList.toggle("active", sec.id === "sec-" + sectionName);
     });
-    if (name === "cards") {
-      initCardsTab();
-    }
     if (name === "trends" || name === "comm") {
       switchTrendsSubtab(name === "comm" ? "community" : "keywords");
       if (!trendsLoadedOnce) { loadTrends(false); }
@@ -4716,9 +4510,9 @@
     }
   }
 
-  // 기본 활성 탭은 쿠팡 핫딜(deal)이다(2026-12-12 운영 지시: 핫딜 → 실검 → 커뮤).
-  // 탭 상태를 저장하지 않으므로 새로고침·재실행해도 첫 화면에는 항상 핫딜이 뜬다.
-  var DEFAULT_TAB = "deal";
+  // 기본 활성 탭은 영상 속 제품 모음(ytitems)이다(2026-12-30 개편: 제품모음 → 핫딜 → 실검 → 커뮤 → 깃허브).
+  // 유튜브 프로필 링크로 들어온 방문자가 #1번~ 제품을 바로 보도록 첫 화면에 제품모음을 띄운다.
+  var DEFAULT_TAB = "ytitems";
   function initDefaultTab() {
     var current = document.querySelector(".tabs .tab-btn.active");
     if (current && current.getAttribute("data-tab") === DEFAULT_TAB) { return; }
@@ -4868,503 +4662,6 @@
     });
   });
 
-  /* ── 💳 카드 혜택 검색기 ─────────────────────────────────────────────
-     카드 2,135종 자료는 같은 폴더의 cards-data.js(CARD_DATA)에 있고, #cdList 에는 한 번에 15장만 그린다.
-     검색·필터는 2,135종 전체를 훑어 앞에서 15장씩 보여 준다(더 보기 버튼으로 15장씩 추가).
-     2026-12-12: 이 자료는 첫 화면에 필요 없으므로 💳 탭을 처음 열 때 동적으로 불러온다(아래 initCardsTab).
-     cards-data.js 는 tools/build_cards_data.py 가 cards.json 에서 다시 만든다 — 손으로 고치지 말 것. */
-  /* CARDS_DATA_START */
-  /* 카드 자료(CARDS_META·CARD_DATA)는 같은 폴더 cards-data.js 에 있다 — tools/build_cards_data.py 가 cards.json 에서 만든다. 손으로 고치지 말 것. */
-  /* CARDS_DATA_END */
-
-  /* CARDS_SEARCH_START */
-  // 칩 하나가 찾는 data-tags 값. 카드 쪽 값은 데이터 스크립트가 카테고리에서 만들어 넣는다.
-  var CD_FILTER_TAGS = { oil: "주유", transit: "대중교통", cafe: "카페", shop: "쇼핑", premium: "premium", check: "체크" };
-
-  /* ── 검색 정규화 · 한글음차/줄임말 별칭 ─────────────────────────────────
-     영어 카드명을 한글 발음·줄임말로 쳐도 잡히게 한다.
-       탭오 / 탭탭오 → taptap O,  미스터라이프 → Mr.Life,  딥오일 → Deep Oil,
-       케이패스 → K-패스,  베브3 / 베브쓰리 → BeV Ⅲ,  제트패밀리 → Z family,  클럽sk → CLUB SK,
-       더원 → THE 1,  더레드 → the Red,  엠투 → M2,  노리투 → 노리2,
-       국민 ↔ KB, 농협 ↔ NH, 기업 ↔ IBK, 비씨 ↔ BC …
-     숫자(0~10)는 영어 발음·한글 숫자로, 영문+숫자가 붙은 토큰(M2·THE1·Edition2)은 떼어서 조합한다.
-     별칭은 카드 문구에서 자동으로 만들어 붙이므로, 카드가 늘면 새 영문 이름만 사전에 넣으면 된다. */
-
-  // 비교용 정규화: 소문자로 만들고 구분자(공백·가운뎃점·하이픈·점·괄호·+ 등)를 지운다.
-  // "k패스"로도 "K-패스"가, "mrlife"로도 "Mr.Life"가 걸린다.
-  function cdNorm(s) {
-    return String(s || "").toLowerCase().replace(/[\s\u00B7\u30FB\-_.,+/'"()\[\]{}<>·・「」『』]/g, "");
-  }
-
-  // 로마숫자를 검색에 쓰는 숫자로 바꾼다(BeV Ⅲ → bev 3).
-  var CD_ROMAN = { "\u2160": "1", "\u2161": "2", "\u2162": "3", "\u2163": "4", "\u2164": "5" };
-  function cdRoman(s) {
-    return String(s || "").toLowerCase().replace(/[\u2160-\u2164\u2170-\u2174]/g, function (ch) {
-      return CD_ROMAN[ch] || CD_ROMAN[ch.toUpperCase()] || "";
-    });
-  }
-
-  // 영문 낱말 → 한글 발음/줄임말. 값이 여럿이면 모두 별칭으로 붙는다.
-  var CD_ALIAS = {
-    taptap: ["탭탭", "탭"], tap: ["탭"],
-    mr: ["미스터"], life: ["라이프", "미라"],
-    deep: ["딥"], oil: ["오일", "주유"], deepoil: ["딥오일"],
-    loca: ["로카"], k: ["케이"], pass: ["패스"],
-    club: ["클럽"], sk: ["에스케이"],
-    id: ["아이디"], energy: ["에너지"], auto: ["오토"],
-    simple: ["심플"], flex: ["플렉스"], zero: ["제로"], z: ["제트"],
-    family: ["패밀리"], m: ["엠"], boost: ["부스트"], edition: ["에디션"],
-    jade: ["제이드"], prime: ["프라임"], bev: ["베브"], macao: ["마카오"],
-    navy: ["네이비"], drive: ["드라이브"], mypick: ["마이픽"], rpm: ["알피엠"],
-    platinum: ["플래티넘"], mileage: ["마일리지"], gold: ["골드"], the: ["더"],
-    first: ["퍼스트"], one: ["원"], tag: ["태그"], nori: ["노리"], youth: ["유스"],
-    travel: ["트래블"], travelers: ["트래블러스"], sol: ["솔"], tmoney: ["티머니"],
-    pay: ["페이"], go: ["고"], dadam: ["다담"], goodday: ["굿데이"], olym: ["올림"],
-    mumin: ["무민"], baro: ["바로"], reward: ["리워드"], plus: ["플러스"],
-    narasarang: ["나라사랑"], american: ["아메리칸"], express: ["익스프레스"], amex: ["아멕스"],
-    check: ["체크"],
-    // 숫자 0~10 → 영어 발음·한글 숫자 (THE 1 → 더원, BeV 3 → 베브쓰리, M2 → 엠투, 10 → 텐)
-    "0": ["제로"], "1": ["원", "일"], "2": ["투", "이"], "3": ["쓰리", "삼"],
-    "4": ["포", "사"], "5": ["파이브", "오"], "6": ["식스", "육"],
-    "7": ["세븐", "칠"], "8": ["에이트", "팔"], "9": ["나인", "구"], "10": ["텐"],
-    // 컬러·등급 낱말 (the Red → 더레드, VIP → 브이아이피, Air/Pro/Max/Lite → 에어/프로/맥스/라이트)
-    red: ["레드"], green: ["그린"], pink: ["핑크"], purple: ["퍼플"], black: ["블랙"],
-    white: ["화이트"], blue: ["블루"], silver: ["실버"], vip: ["브이아이피"], air: ["에어"],
-    pro: ["프로"], max: ["맥스"], mini: ["미니"], lite: ["라이트"],
-    x: ["엑스"], s: ["에스"], o: ["오"],
-    // 카드사 한글↔영문
-    kb: ["국민"], nh: ["농협"], ibk: ["기업"], bc: ["비씨"], shinhan: ["신한"],
-    samsung: ["삼성"], hyundai: ["현대"], lotte: ["롯데"], hana: ["하나"], woori: ["우리"],
-    kakao: ["카카오"], toss: ["토스"], naver: ["네이버"], post: ["우체국"]
-  };
-
-  // 이름 전체 모양으로 만드는 별칭 — 낱말 사전으로는 안 잡히는 줄임말.
-  var CD_ALIAS_PHRASES = [
-    [/mr\.?\s*life/, "미스터라이프 미라"],
-    [/taptap\s+o\b/, "탭오 탭탭오"],
-    [/bev\s*(?:3|iii)/, "베브3 베브쓰리"],
-    [/club\s*sk/, "클럽sk 클럽에스케이"],
-    [/id\s*energy/, "아이디에너지"],
-    [/id\s*auto/, "아이디오토"],
-    [/k[-\s]?패스/, "케이패스"],
-    [/z\s*family/, "제트패밀리"],
-    [/deep\s*oil/, "딥오일"]
-  ];
-
-  // 카드 한 장의 별칭 문자열을 만든다(붙일 낱말을 조합: 탭탭+오=탭탭오, 베브+3=베브3, 케이+패스=케이패스).
-  function cdAliasText(raw) {
-    var low = cdRoman(String(raw || "").toLowerCase());
-    var out = [];
-    var i, j, k;
-    for (i = 0; i < CD_ALIAS_PHRASES.length; i++) {
-      if (CD_ALIAS_PHRASES[i][0].test(low)) { out.push(CD_ALIAS_PHRASES[i][1]); }
-    }
-    // 영문·숫자가 붙은 토큰을 떼어 둔다(M2 → m 2, Edition2 → edition 2, THE1 → the 1).
-    var spaced = low.replace(/([a-z])([0-9])/g, "$1 $2").replace(/([0-9])([a-z])/g, "$1 $2")
-      .replace(/([가-힣])([0-9])/g, "$1 $2");
-    var tokens = spaced.replace(/[^0-9a-z가-힣]+/g, " ").trim().split(" ");
-    for (i = 0; i < tokens.length; i++) {
-      var t = tokens[i];
-      if (!t) { continue; }
-      var al = CD_ALIAS[t];
-      var nxt = tokens[i + 1] || "";
-      var nal = CD_ALIAS[nxt];
-      // 사전에 없는 한글 이름 + 숫자도 붙여 본다(노리2 → 노리투, 톡톡2 → 톡톡투).
-      if (!al && nal && /^[0-9]+$/.test(nxt) && /[\uAC00-\uD7A3]/.test(t)) { al = [t]; }
-      if (al) {
-        for (j = 0; j < al.length; j++) { out.push(al[j]); }
-      }
-      if (!al || !nxt) { continue; }
-      for (j = 0; j < al.length; j++) {
-        out.push(al[j] + nxt);
-        if (nal) {
-          for (k = 0; k < nal.length; k++) { out.push(al[j] + nal[k]); }
-        }
-      }
-    }
-    return cdNorm(out.join(" "));
-  }
-
-  // 검색어를 공백 단위로 쪼개 정규화한다("삼성 탭오" → ["삼성", "탭오"]).
-  function cdQueryParts(q) {
-    return String(q || "").split(/\s+/).map(cdNorm).filter(function (t) { return !!t; });
-  }
-
-  // 쪼갠 말이 모두 들어 있거나(AND), 붙여 쓴 검색어가 통째로 들어 있으면 통과.
-  function cdMatch(hay, parts, whole) {
-    if (!parts || !parts.length) { return true; }
-    var all = true;
-    for (var i = 0; i < parts.length; i++) {
-      if (hay.indexOf(parts[i]) === -1) { all = false; break; }
-    }
-    if (all) { return true; }
-    return !!whole && hay.indexOf(whole) !== -1;
-  }
-
-  /* ── 💳 카드 혜택 검색기 (경량 렌더링) ────────────────────────────────
-     2,124종 자료는 cards-data.js 의 CARD_DATA 배열에 담아 두고, 화면에는 한 번에 15장만 그린다.
-     검색·카드사·카테고리 필터는 2,135종 전체에서 찾아 앞에서 15장만 보여 주고, 아래 '더 보기'로 15장씩 이어 붙인다.
-     (2026-12-12: 정적 697장을 모두 DOM에 넣어 폰이 버벅이던 것을 20장 렌더링으로 바꿈) */
-  var CD_PAGE = 15;
-  var CD_ISSUER_MARK = {
-    "신한카드": "신", "KB국민카드": "KB", "삼성카드": "삼", "NH농협카드": "NH", "하나카드": "하",
-    "현대카드": "현", "IBK기업은행": "IBK", "BC카드": "BC", "카카오뱅크": "카", "케이뱅크": "케",
-    "토스뱅크": "토", "네이버페이": "N", "우체국": "우", "우리카드": "우", "롯데카드": "롯", "현대백화점": "현"
-  };
-
-  function cdMetaRow(label, value, note, tbd) {
-    var row = document.createElement("div");
-    var dt = document.createElement("dt");
-    dt.textContent = label;
-    var dd = document.createElement("dd");
-    if (tbd) {
-      dd.className = "tbd";
-      dd.textContent = "상세 페이지 확인";
-    } else {
-      dd.textContent = value || "";
-      if (note) {
-        dd.appendChild(document.createTextNode(" "));
-        var span = document.createElement("span");
-        span.className = "cd-fee-note";
-        span.textContent = note;
-        dd.appendChild(span);
-      }
-    }
-    row.appendChild(dt);
-    row.appendChild(dd);
-    return row;
-  }
-
-  /* CARDS_CARDNODE_START — 카드 한 장 그리기(status 배지 포함) */
-  var CD_STATUS = { d: "발급종료", u: "발급확인필요", x: "발급 미확인" };
-  var CD_STATUS_CLS = { d: "off", u: "check", x: "unknown" };
-
-  function cdCardNode(rec) {
-    var issuer = rec[1], type = rec[2], name = rec[3];
-    var tags = String(rec[9] || ""), bens = rec[10] || [], benMore = rec[11] || "";
-    var status = String(rec[12] || ""), statusNote = String(rec[13] || "");
-    var card = document.createElement("article");
-    card.className = "cd-card";
-    card.setAttribute("data-card-id", String(rec[0] || ""));
-    card.setAttribute("data-issuer", issuer);
-    card.setAttribute("data-type", type);
-    card.setAttribute("data-tags", tags);
-    if (status) { card.setAttribute("data-status", status); }
-
-    var top = document.createElement("div");
-    top.className = "cd-top";
-    var mark = document.createElement("span");
-    var markText = CD_ISSUER_MARK[issuer] || String(issuer).slice(0, 1);
-    mark.className = "cd-mark" + (markText.length > 1 ? " sm" : "");
-    mark.setAttribute("aria-hidden", "true");
-    mark.textContent = markText;
-    var issuerEl = document.createElement("span");
-    issuerEl.className = "cd-issuer";
-    issuerEl.textContent = issuer;
-    var typeEl = document.createElement("span");
-    typeEl.className = "cd-type " + (type === "체크" ? "check" : type === "선불" ? "prepaid" : type === "미확인" ? "unknown" : "credit");
-    typeEl.textContent = type;
-    top.appendChild(mark);
-    top.appendChild(issuerEl);
-    top.appendChild(typeEl);
-
-    var nameEl = document.createElement("h3");
-    nameEl.className = "cd-name";
-    nameEl.textContent = name;
-
-    card.appendChild(top);
-    card.appendChild(nameEl);
-
-    if (status && CD_STATUS[status]) {
-      var badge = document.createElement("span");
-      badge.className = "cd-status " + (CD_STATUS_CLS[status] || "unknown");
-      badge.textContent = CD_STATUS[status];
-      card.appendChild(badge);
-      if (statusNote) {
-        var noteEl = document.createElement("span");
-        noteEl.className = "cd-status-note";
-        noteEl.textContent = statusNote;
-        card.appendChild(noteEl);
-      }
-    }
-
-    var body = document.createElement("div");
-    body.className = "cd-body";
-    var meta = document.createElement("dl");
-    meta.className = "cd-meta";
-    meta.appendChild(cdMetaRow("연회비", rec[4], rec[5], rec[6] ? 1 : 0));
-    meta.appendChild(cdMetaRow("전월실적", rec[7], rec[14] || "", rec[8] ? 1 : 0));
-    body.appendChild(meta);
-
-    var ul = document.createElement("ul");
-    ul.className = "cd-benefits";
-    for (var i = 0; i < bens.length; i++) {
-      var li = document.createElement("li");
-      li.textContent = bens[i];
-      ul.appendChild(li);
-    }
-    body.appendChild(ul);
-    if (benMore) {
-      var more = document.createElement("span");
-      more.className = "cd-more";
-      more.textContent = benMore;
-      body.appendChild(more);
-    }
-
-    card.appendChild(body);
-    return card;
-  }
-  /* CARDS_CARDNODE_END */
-
-
-
-
-  function initCards() {
-    var sec = document.getElementById("sec-cards");
-    if (!sec) { return; }
-    var list = document.getElementById("cdList");
-    var input = document.getElementById("cdSearch");
-    var clearBtn = document.getElementById("cdClear");
-    var countEl = document.getElementById("cdCount");
-    var emptyEl = document.getElementById("cdEmpty");
-    var resetBtn = document.getElementById("cdReset");
-    var catRow = document.getElementById("cdCatChips");
-    var issuerRow = document.getElementById("cdIssuerChips");
-    var raw = (typeof CARD_DATA !== "undefined" && CARD_DATA) ? CARD_DATA : [];
-    if (!raw.length) { return; }
-    /* 카드마다 검색용 문자열(_q)을 담는 래퍼만 먼저 만든다(가벼움).
-       한글음차·줄임말 별칭(cdAliasText)을 만드는 무거운 작업은 첫 검색·필터 때 한 번만 한다.
-       그래서 탭을 열면 목록이 바로 뜨고, 타이핑할 때는 만들어진 문자열만 비교한다. */
-    var entries = raw.map(function (rec) {
-      return { rec: rec, _q: "", tags: "|" + String(rec[9] || "") + "|" };
-    });
-    var total = entries.length;
-    var indexReady = false;
-    function buildIndex() {
-      if (indexReady) { return; }
-      for (var i = 0; i < entries.length; i++) {
-        var rec = entries[i].rec;
-        /* CARDS_INDEX_START — 검색 문자열: 카드명·카드사·종류·연회비·전월실적·혜택·태그 + 구명칭(rec[15]) */
-        var base = [
-          rec[3], rec[1], rec[2], rec[4], rec[5], rec[7],
-          (rec[10] || []).join(" "), rec[11] || "",
-          String(rec[9] || "").replace(/\|/g, " "),
-          Array.isArray(rec[15]) ? rec[15].join(" ") : String(rec[15] || "")
-        ].join(" ");
-        /* CARDS_INDEX_END */
-        entries[i]._q = cdNorm(base) + " " + cdAliasText(base);
-      }
-      indexReady = true;
-    }
-    var state = { q: "", parts: [], whole: "", cat: "all", issuer: "all" };
-    var searchTimer = null;
-    var matched = [];
-    var shown = 0;
-
-    var moreWrap = document.createElement("div");
-    moreWrap.className = "cd-more-wrap";
-    moreWrap.hidden = true;
-    var moreBtn = document.createElement("button");
-    moreBtn.type = "button";
-    moreBtn.className = "cd-more-btn";
-    moreWrap.appendChild(moreBtn);
-    if (list && list.parentNode) { list.parentNode.insertBefore(moreWrap, list.nextSibling); }
-
-    if (!list) { return; }
-
-    function ok(item) {
-      if (state.issuer !== "all" && item.rec[1] !== state.issuer) { return false; }
-      if (state.cat !== "all") {
-        var tag = CD_FILTER_TAGS[state.cat];
-        if (tag && item.tags.indexOf("|" + tag + "|") === -1) { return false; }
-      }
-      return cdMatch(item._q, state.parts, state.whole);
-    }
-
-    function paintCount(shownCount) {
-      if (!countEl) { return; }
-      countEl.textContent = (shownCount === total)
-        ? (total.toLocaleString("ko-KR") + "종")
-        : (shownCount.toLocaleString("ko-KR") + "종 / 전체 " + total.toLocaleString("ko-KR") + "종");
-    }
-
-    function paintMore() {
-      var rest = matched.length - shown;
-      moreWrap.hidden = !(rest > 0);
-      if (rest > 0) {
-        moreBtn.textContent = "카드 더 보기 (+" + Math.min(CD_PAGE, rest) + "장) · 남은 " + rest + "장";
-      }
-    }
-
-    function paint() {
-      paintCount(matched.length);
-      paintMore();
-      if (emptyEl) { emptyEl.hidden = matched.length !== 0; }
-      var filtering = state.q !== "" || state.cat !== "all" || state.issuer !== "all";
-      if (resetBtn) { resetBtn.hidden = !filtering; }
-      if (clearBtn) { clearBtn.hidden = state.q === ""; }
-    }
-
-    function appendPage() {
-      var end = Math.min(shown + CD_PAGE, matched.length);
-      var frag = document.createDocumentFragment();
-      for (var i = shown; i < end; i++) { frag.appendChild(cdCardNode(matched[i].rec)); }
-      list.appendChild(frag);
-      shown = end;
-    }
-
-    // 조건이 바뀌면 2,135종 전체에서 다시 찾고, 화면은 처음 15장만 새로 그린다.
-    function apply() {
-      var filtering = state.q !== "" || state.cat !== "all" || state.issuer !== "all";
-      if (filtering) { buildIndex(); }
-      matched = filtering ? entries.filter(ok) : entries;
-      shown = 0;
-      list.textContent = "";
-      appendPage();
-      paint();
-    }
-
-    moreBtn.addEventListener("click", function () {
-      appendPage();
-      paintMore();
-    });
-
-    function setQuery(value) {
-      state.q = String(value || "").trim();
-      state.parts = cdQueryParts(state.q);
-      state.whole = cdNorm(state.q);
-      apply();
-    }
-
-    function setChips(row, attr, value) {
-      if (!row) { return; }
-      Array.prototype.slice.call(row.querySelectorAll(".chip")).forEach(function (chip) {
-        var active = (chip.getAttribute(attr) || "all") === value;
-        chip.classList.toggle("on", active);
-        chip.setAttribute("aria-pressed", active ? "true" : "false");
-      });
-    }
-
-    function resetAll() {
-      state.q = "";
-      state.parts = [];
-      state.whole = "";
-      state.cat = "all";
-      state.issuer = "all";
-      if (input) { input.value = ""; }
-      setChips(catRow, "data-cd-cat", "all");
-      setChips(issuerRow, "data-cd-issuer", "all");
-      apply();
-    }
-
-    if (input) {
-      input.addEventListener("input", function () {
-        var value = input.value;
-        if (searchTimer) { clearTimeout(searchTimer); }
-        // 120ms 디바운스: 글자를 칠 때마다 2,135종을 다시 훑지 않는다.
-        searchTimer = setTimeout(function () { setQuery(value); }, 120);
-      });
-      input.addEventListener("search", function () { setQuery(input.value); });
-    }
-    if (clearBtn) {
-      clearBtn.addEventListener("click", function () {
-        state.q = "";
-        state.parts = [];
-        state.whole = "";
-        if (input) { input.value = ""; input.focus(); }
-        apply();
-      });
-    }
-    if (resetBtn) { resetBtn.addEventListener("click", resetAll); }
-
-    if (catRow) {
-      catRow.addEventListener("click", function (ev) {
-        var chip = ev.target.closest ? ev.target.closest(".chip") : null;
-        if (!chip || !catRow.contains(chip)) { return; }
-        state.cat = chip.getAttribute("data-cd-cat") || "all";
-        setChips(catRow, "data-cd-cat", state.cat);
-        apply();
-      });
-    }
-    if (issuerRow) {
-      issuerRow.addEventListener("click", function (ev) {
-        var chip = ev.target.closest ? ev.target.closest(".chip") : null;
-        if (!chip || !issuerRow.contains(chip)) { return; }
-        state.issuer = chip.getAttribute("data-cd-issuer") || "all";
-        setChips(issuerRow, "data-cd-issuer", state.issuer);
-        apply();
-      });
-    }
-
-    /* CARDS_SPLIT_START — 안내 숫자(총계·신용/체크/선불/미확인)는 자료에서 실측해 넣는다 */
-    var creditCount = 0, checkCount = 0, prepaidCount = 0, unknownTypeCount = 0;
-    for (var ci = 0; ci < raw.length; ci++) {
-      var ct = raw[ci][2];
-      if (ct === "체크") { checkCount++; }
-      else if (ct === "선불") { prepaidCount++; }
-      else if (ct === "미확인") { unknownTypeCount++; }
-      else { creditCount++; }
-    }
-    var totalEl = document.getElementById("cdTotal");
-    if (totalEl && total) { totalEl.textContent = total.toLocaleString("ko-KR") + "종"; }
-    var splitEl = document.getElementById("cdSplit");
-    if (splitEl && total) {
-      var splitTxt = "신용 " + creditCount.toLocaleString("ko-KR") + " · 체크 " + checkCount.toLocaleString("ko-KR");
-      if (prepaidCount) { splitTxt += " · 선불 " + prepaidCount.toLocaleString("ko-KR"); }
-      if (unknownTypeCount) { splitTxt += " · 미확인 " + unknownTypeCount.toLocaleString("ko-KR"); }
-      splitEl.textContent = splitTxt;
-    }
-    /* CARDS_SPLIT_END */
-
-
-
-    apply();
-    // 목록을 먼저 보여 주고, 놀고 있을 때 2,135종 검색 색인을 만들어 둔다(첫 타이핑이 바로 반응).
-    if (window.requestIdleCallback) {
-      requestIdleCallback(buildIndex, { timeout: 1500 });
-    } else {
-      setTimeout(buildIndex, 600);
-    }
-  }
-
-  /* ── 💳 카드 자료 지연 로딩(lazy) ──────────────────────────────────────
-     cards-data.js(약 0.8MB, 카드 2,135종)는 첫 화면에 쓰이지 않는다.
-     예전에는 페이지를 열 때마다 이 파일을 받아 파싱하고 697종 색인까지 만들어
-     첫 화면(지금은 🔥 핫딜)이 늦고 스크롤이 끊겼다.
-     이제 💳 카드 검색기 탭을 처음 열 때 한 번만 불러오고, 그동안에는 안내 문구를 보여 준다. */
-  var cardsLoader = { state: "idle", tries: 0 };
-  function cardsLoadFailed() {
-    cardsLoader.state = "idle";
-    cardsLoader.tries += 1;
-    if (cardsLoader.tries <= 2) {
-      setTimeout(initCardsTab, 350);
-      return;
-    }
-    cardsLoader.tries = 0;
-    var loadingEl = document.getElementById("cdLoading");
-    if (loadingEl) { loadingEl.textContent = "😥 카드 자료를 불러오지 못했어요. 탭을 다시 눌러 주세요."; }
-  }
-  function initCardsTab() {
-    if (cardsLoader.state === "loading" || cardsLoader.state === "ready") { return; }
-    cardsLoader.state = "loading";
-    var script = document.createElement("script");
-    script.src = "cards-data.js";
-    script.async = true;
-    script.onload = function () {
-      if (typeof CARD_DATA === "undefined" || !CARD_DATA || !CARD_DATA.length) { cardsLoadFailed(); return; }
-      cardsLoader.state = "ready";
-      // 안내 문구를 한 프레임 먼저 그리고 나서 목록을 그린다(탭이 멈춘 것처럼 보이지 않게).
-      requestAnimationFrame(function () {
-        var loadingEl = document.getElementById("cdLoading");
-        if (loadingEl) { loadingEl.hidden = true; }
-        initCards();
-      });
-    };
-    script.onerror = cardsLoadFailed;
-    document.head.appendChild(script);
-  }
-  /* CARDS_SEARCH_END */
-
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tabs .tab-btn"));
   tabBtns.forEach(function (btn, idx) {
     btn.addEventListener("keydown", function (ev) {
@@ -5390,10 +4687,6 @@
   initBanners();
   initToTop();
   initAlzzaCopy();
-  // initCards() 는 💳 카드 검색기 탭을 처음 열 때 initCardsTab() 이 부른다(2026-12-12 지연 로딩).
-  if (document.getElementById("sec-cards") && document.getElementById("sec-cards").classList.contains("active")) {
-    initCardsTab();
-  }
 })();
 </script>
 <script>
