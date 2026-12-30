@@ -320,7 +320,7 @@ def validate_static_deals(feed: dict | None, report: ValidationReport) -> None:
         # dealList ends at feed-banner; count only cards before it
         banner = seg.find('class="feed-banner"')
         seg_cards = seg[:banner] if banner >= 0 else seg
-        n_cards = len(re.findall(r'<article class="card"', seg_cards))
+        n_cards = len(re.findall(r'<article class="card[ "]', seg_cards))
         hrefs = re.findall(r'class="deal-link" href="([^"]+)"', seg_cards)
         notice = re.search(r"오늘 검증을 통과한 (\d+)건", text)
         live = _live_deal_count(feed)
@@ -477,7 +477,7 @@ def validate_html_targets(trends: dict | None, report: ValidationReport, *, scop
             tuple(sorted(re.findall(r'id="(tab-[^"]+)"', text))),
             tuple(sorted(re.findall(r'id="(sec-[^"]+)"', text))),
             text.count('class="price-gauge"'),
-            len(re.findall(r'<article class="card"', text)),
+            len(re.findall(r'<article class="card[ "]', text)),
         )
     if len(set(parity.values())) == 1:
         report.ok(f"P1 web/app parity (tabs/sections/gauges/cards identical: {parity['WebRoot']})")

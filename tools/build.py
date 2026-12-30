@@ -379,8 +379,9 @@ def render_deal_card(deal: dict, *, spec: TargetSpec) -> str:
         price_parts.append(f'<span class="lowest-flame">{esc(lowest_flame)}</span>')
     price_row_html = "".join(price_parts)
 
+    fire_cls = " card-fire" if deal.get("pin_top") is True else ""
     lines = [
-        f'      <article class="card" data-tags="{data_tags}"{deal_id_attr}>',
+        f'      <article class="card{fire_cls}" data-tags="{data_tags}"{deal_id_attr}>',
         f'        <div class="card-head"><div><span class="badge badge-tier {tier_cls}">{tier_txt}</span><span class="badge badge-deal">{deal_badge}</span></div></div>',
         f'        <{title_tag} class="q-title">{title}</{title_tag}>',
         f'        <div class="deal-price-row">{price_row_html}</div>',

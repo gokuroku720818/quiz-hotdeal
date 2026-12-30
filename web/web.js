@@ -556,7 +556,7 @@
   function buildDealCard(deal) {
     var note = String(deal.note || deal.summary || "");
     var title = String(deal.title || deal.name || "");
-    var card = el("article", "card");
+    var card = el("article", deal.pin_top ? "card card-fire" : "card");
     card.setAttribute("data-tags", dealTags(deal));
     card.setAttribute("data-deal-id", String(deal.id || ""));
 

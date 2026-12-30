@@ -456,6 +456,45 @@
     padding: 5px 9px;
     white-space: nowrap;
   }
+  /* 개꿀 핫딜(pin_top) 카드: 불타는 테두리 + 글로우 */
+  .card.card-fire {
+    grid-column: 1 / -1;
+    padding: 22px 18px;
+    position: relative;
+    border: 2px solid transparent;
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      linear-gradient(120deg, #ff3d00, #ff9100, #ffd600, #ff3d00, #d50000) border-box;
+    background-size: 100% 100%, 300% 300%;
+    animation: card-fire-border 2.2s linear infinite, card-fire-glow 1.4s ease-in-out infinite alternate;
+  }
+  .card.card-fire .q-title { font-size: 21px; line-height: 1.35; }
+  .card.card-fire .deal-price { font-size: 24px; }
+  .card.card-fire::before {
+    content: "🔥";
+    position: absolute;
+    top: -14px;
+    right: 10px;
+    font-size: 26px;
+    filter: drop-shadow(0 0 6px rgba(255, 109, 0, 0.9));
+    animation: card-fire-flicker 0.55s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes card-fire-border {
+    0% { background-position: 0 0, 0% 50%; }
+    100% { background-position: 0 0, 300% 50%; }
+  }
+  @keyframes card-fire-glow {
+    from { box-shadow: 0 0 10px 2px rgba(255, 87, 34, 0.55), 0 0 26px 6px rgba(255, 145, 0, 0.35); }
+    to { box-shadow: 0 0 18px 5px rgba(255, 61, 0, 0.85), 0 0 44px 12px rgba(255, 193, 7, 0.55); }
+  }
+  @keyframes card-fire-flicker {
+    from { transform: scale(1) rotate(-4deg); }
+    to { transform: scale(1.22) rotate(4deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card.card-fire, .card.card-fire::before { animation: none; }
+  }
   .deal-discount {
     font-size: 18px;
     font-weight: 800;
@@ -2762,7 +2801,7 @@
     </div>
     <div class="grid two-col" id="dealList">
     <!-- GEN:DEALS_LIST:START -->
-      <article class="card" data-tags="hot">
+      <article class="card card-fire" data-tags="hot">
         <div class="card-head"><div><span class="badge badge-tier t1">⭐ 진짜 개꿀 핫딜 · 🔥 74.3%↓ · 와우 회원가 · 최저가</span><span class="badge badge-deal">⭐ 진짜 개꿀 핫딜 · 핫딜 · 휘슬러 인덕션 카타니아 프라이팬, 24cm, 1개</span></div></div>
         <div class="q-title">⭐ [진짜 개꿀 핫딜] 휘슬러 인덕션 카타니아 프라이팬, 24cm, 1개</div>
         <div class="deal-price-row"><span class="deal-discount">74.3%</span><span class="deal-price-label">와우 회원가</span><span class="deal-price">49,900원</span><span class="deal-origin">194,000원</span><span class="deal-price-label">49,900원/1개당</span><span class="lowest-flame">🔥 와우 49,900원 · 최저가</span></div>
