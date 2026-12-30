@@ -415,6 +415,8 @@
 
   function sortDeals(deals) {
     return deals.slice().sort(function (a, b) {
+      var pin = (a.pin_top ? 0 : 1) - (b.pin_top ? 0 : 1);
+      if (pin) { return pin; }
       var tier = (isCheapFood(a) ? 0 : 1) - (isCheapFood(b) ? 0 : 1);
       if (tier) { return tier; }
       var disc = dealDiscount(b) - dealDiscount(a);

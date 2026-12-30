@@ -499,10 +499,15 @@ def is_cheap_food(deal: dict) -> bool:
 
 
 def sort_deals(deals: list) -> list:
-    """저렴한 식품 티어 우선, 티어 안에서는 할인율 내림차순(동률이면 저가 순)."""
+    """pin_top(개꿀 핫딜) 최상단, 그다음 저렴한 식품 티어, 할인율 내림차순."""
     return sorted(
         deals,
-        key=lambda d: (0 if is_cheap_food(d) else 1, -_deal_discount(d), _deal_price(d)),
+        key=lambda d: (
+            0 if d.get("pin_top") is True else 1,
+            0 if is_cheap_food(d) else 1,
+            -_deal_discount(d),
+            _deal_price(d),
+        ),
     )
 
 
