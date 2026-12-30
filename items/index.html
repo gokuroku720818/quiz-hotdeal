@@ -47,5 +47,46 @@
     <div class="cta">쿠팡에서 보기 →</div>
   </a>
 </div>
+<script>
+/* 제품모음(/items/) 방문·클릭 집계 — 메인 웹(web/web.js)과 같은 Render 집계 서버를 쓴다.
+   제품 클릭은 data-subid(yt01 등)로 잡아 핫딜관리에서 제품모음별로 볼 수 있게 한다.
+   ?real=1(운영자 실측 확인)에서는 세지 않는다. 집계 실패는 이동을 막지 않는다. */
+(function () {
+  "use strict";
+  if (/[?&]real=1(?:&|$)/.test(location.search)) { return; }
+  var BASE = "https://ai-debate-room-sub.onrender.com/api/quiz-analytics/";
+  function send(path, payload) {
+    try {
+      var body = JSON.stringify(payload);
+      if (navigator.sendBeacon && navigator.sendBeacon(BASE + path, new Blob([body], { type: "text/plain" }))) { return; }
+      fetch(BASE + path, { method: "POST", mode: "cors", cache: "no-store", credentials: "omit",
+        keepalive: true, headers: { "Content-Type": "text/plain" }, body: body }).catch(function () {});
+    } catch (e) { /* 집계는 절대 이동을 막지 않는다 */ }
+  }
+  var sid = "";
+  try {
+    sid = localStorage.getItem("quiz_web_sid_v1") || "";
+    if (!sid) {
+      sid = "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem("quiz_web_sid_v1", sid);
+    }
+  } catch (e) { sid = "anon"; }
+  send("ping", { sid: sid, page: "quiz-hotdeal", ev: "view" });
+  document.addEventListener("click", function (event) {
+    try {
+      var link = event.target && event.target.closest ? event.target.closest('a[href*="link.coupang.com"]') : null;
+      if (!link) { return; }
+      var url = String(link.href || "");
+      if (url.indexOf("https://link.coupang.com/a/") !== 0) { return; }
+      var nameNode = link.querySelector(".name");
+      send("click", {
+        item_id: String(link.getAttribute("data-subid") || url.split("/").pop() || ""),
+        title: nameNode ? String(nameNode.textContent || "").trim().slice(0, 120) : "",
+        url: url
+      });
+    } catch (e) { /* 무시 */ }
+  });
+})();
+</script>
 </body>
 </html>

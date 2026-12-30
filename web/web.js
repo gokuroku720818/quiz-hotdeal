@@ -349,10 +349,12 @@
         if (!link) { return; }
         var url = String(link.href || "");
         if (url.indexOf("https://link.coupang.com/a/") !== 0) { return; }
-        var card = link.closest ? link.closest("article.card") : null;
-        var itemId = card ? String(card.getAttribute("data-deal-id") || "") : "";
+        var card = link.closest ? link.closest("article.card, a.card") : null;
+        // 핫딜은 data-deal-id, 제품모음(유튜브 아이템)은 data-subid(yt01 등)로 집계한다.
+        var itemId = card ? String(card.getAttribute("data-deal-id") || card.getAttribute("data-subid") || "") : "";
+        if (!itemId) { itemId = String(link.getAttribute("data-subid") || ""); }
         if (!itemId) { itemId = url.split("/").pop() || ""; }
-        var titleNode = card ? card.querySelector(".q-title") : null;
+        var titleNode = card ? card.querySelector(".q-title, .name") : null;
         var title = titleNode ? String(titleNode.textContent || "").trim().slice(0, 120) : "";
         var body = JSON.stringify({ item_id: itemId, title: title, url: url });
         var sent = false;
