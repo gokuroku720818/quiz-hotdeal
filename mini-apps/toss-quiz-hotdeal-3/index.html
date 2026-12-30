@@ -430,8 +430,8 @@
 
   .yt-item-img {
     display: block;
-    width: min(200px, 55%);
-    aspect-ratio: 9 / 16;
+    width: min(120px, 35%);
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 12px;
     margin: 0 auto 12px;
@@ -2288,15 +2288,6 @@
   }
   .cd-disclaimer a { color: var(--text-sub); }
 
-/* 핫딜관리 칸 */
-.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 2px}
-.admin-card{background:var(--card-bg,#fff);border:1px solid var(--border,#e5e8eb);border-radius:14px;padding:14px}
-.admin-card .admin-label{font-size:12px;color:var(--text-muted,#6B7684)}
-.admin-card .admin-value{font-size:26px;font-weight:800;margin-top:4px}
-.admin-top{grid-column:1/-1}
-.admin-top ol{margin:8px 0 0;padding-left:20px}
-.admin-top li{margin:6px 0;font-size:14px}
-.admin-note{font-size:13px;color:var(--text-muted,#6B7684)}
 </style>
 </head>
 <body>
@@ -2319,7 +2310,6 @@
     <button type="button" id="tab-trends" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-trends" tabindex="-1" data-tab="trends"><span class="tab-ico" aria-hidden="true">📈</span><span class="tab-txt">실검</span></button>
     <button type="button" id="tab-comm" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-trends" tabindex="-1" data-tab="comm"><span class="tab-ico" aria-hidden="true">💬</span><span class="tab-txt">커뮤</span></button>
     <button type="button" id="tab-github" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-github" tabindex="-1" data-tab="github"><span class="tab-ico" aria-hidden="true">⭐</span><span class="tab-txt">깃허브</span></button>
-    <button type="button" id="tab-admin" class="tab-btn" role="tab" aria-selected="false" aria-controls="sec-admin" tabindex="-1" data-tab="admin"><span class="tab-ico" aria-hidden="true">🛠️</span><span class="tab-txt">핫딜관리</span></button>
   </nav>
 
   <main>
@@ -2333,7 +2323,7 @@
     </div>
     <div class="grid two-col" id="ytItemList">
       <article class="card yt-item" data-subid="yt01">
-        <img class="yt-item-img" src="https://gokuroku720818.github.io/quiz-hotdeal/assets/yt01-cover.jpg" alt="트와이스 나연 자기관리 필수템 쇼츠 커버" loading="lazy" width="540" height="960">
+        <img class="yt-item-img" src="https://gokuroku720818.github.io/quiz-hotdeal/assets/yt01-product.jpg" alt="크리오 덴티메이트 올클린 스테인레스 혀클리너 상품 사진" loading="lazy" width="400" height="400">
         <div class="card-head"><div><span class="badge badge-deal">#1</span></div></div>
         <div class="q-title">크리오 덴티메이트 올클린 스테인레스 혀클리너 2p + 휴대용 케이스</div>
         <div class="q-hint">U자형 통스텐 혀클리너 2개와 휴대용 케이스 구성. 본체는 열탕 소독이 가능하고(케이스 제외), 처음 사용할 때는 살짝 이물감이 있을 수 있어 가볍게 사용하는 것이 좋습니다. 가격과 구성은 링크에서 확인하세요.</div>
@@ -2342,7 +2332,7 @@
         </div>
       </article>
       <article class="card yt-item" data-subid="yt03">
-        <img class="yt-item-img" src="https://gokuroku720818.github.io/quiz-hotdeal/assets/yt03-cover.jpg" alt="백지영 발크림 쇼츠 커버" loading="lazy" width="540" height="960">
+        <img class="yt-item-img" src="https://gokuroku720818.github.io/quiz-hotdeal/assets/yt03-product.jpg" alt="웰빙헬스 명품 고운발 크림 상품 사진" loading="lazy" width="400" height="400">
         <div class="card-head"><div><span class="badge badge-deal">#3</span></div></div>
         <div class="q-title">웰빙헬스 명품 고운발 크림 110g</div>
         <div class="q-hint">로켓배송 · 1개 약 5,000원 · 노란 뚜껑과 파란 라벨 제품입니다. 가격과 구성은 링크에서 확인하세요.</div>
@@ -2351,7 +2341,7 @@
         </div>
       </article>
       <article class="card yt-item" data-subid="yt04">
-        <img class="yt-item-img" src="https://gokuroku720818.github.io/quiz-hotdeal/assets/yt04-cover.jpg" alt="최지우 매직 립밤 쇼츠 커버" loading="lazy" width="540" height="960">
+        <img class="yt-item-img" src="https://gokuroku720818.github.io/quiz-hotdeal/assets/yt04-product.jpg" alt="멘소래담 립아이스 매직컬러 스트로베리 상품 사진" loading="lazy" width="400" height="400">
         <div class="card-head"><div><span class="badge badge-deal">#4</span></div></div>
         <div class="q-title">멘소래담 립아이스 매직컬러 스트로베리</div>
         <div class="q-hint">로켓배송 · 1개 5,820원 / 4개 묶음 개당 2,660원입니다. 가격과 구성은 링크에서 확인하세요.</div>
@@ -3670,10 +3660,6 @@
     </div>
   </section>
 
-  <section class="section" id="sec-admin" role="tabpanel" aria-labelledby="tab-admin">
-    <div class="notice-box">🛠️ <strong>핫딜관리</strong> · 조회수·클릭수 지표 확인 칸입니다. 숫자는 집계 서버 실측값만 표시합니다.</div>
-    <div id="adminStats" class="admin-stats"><p class="admin-note">불러오는 중… (웹 버전에서 실시간 조회됩니다)</p></div>
-  </section>
 
   </main>
 </div>

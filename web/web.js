@@ -370,52 +370,6 @@
   }
 
 
-  /* ── 1-2) 핫딜관리 칸 지표 ──────────────────────────────────────── */
-  function renderAdminStats(data) {
-    var box = $("adminStats");
-    if (!box) { return; }
-    box.textContent = "";
-    function card(label, value) {
-      var c = el("div", "admin-card");
-      c.appendChild(el("div", "admin-label", label));
-      c.appendChild(el("div", "admin-value", value));
-      return c;
-    }
-    box.appendChild(card("지금 접속 중", data.active_now));
-    box.appendChild(card("오늘 방문자(UV)", data.today_uv));
-    box.appendChild(card("오늘 조회수(PV)", data.today_pv));
-    box.appendChild(card("누적 조회수", data.total_pv));
-    box.appendChild(card("오늘 파트너스 클릭", data.clicks_today));
-    box.appendChild(card("누적 파트너스 클릭", data.clicks_total));
-    var top = el("div", "admin-card admin-top");
-    top.appendChild(el("div", "admin-label", "클릭 많은 상품 (누적)"));
-    var list = el("ol");
-    (data.top_clicked || []).forEach(function (it) {
-      list.appendChild(el("li", "", (it.title || it.item_id) + " — " + it.clicks + "회 (오늘 " + (it.clicks_today || 0) + "회)"));
-    });
-    if (!list.children.length) { list.appendChild(el("li", "", "아직 클릭 기록 없음")); }
-    top.appendChild(list);
-    top.appendChild(el("p", "admin-note", "집계 기준일 " + (data.date || "-") + " · 서버 시각 " + (data.server_time || "-")));
-    box.appendChild(top);
-  }
-  function initAdminStats() {
-    if (!$("adminStats")) { return; }
-    function load() {
-      fetchJson(ANALYTICS_STATS, { timeoutMs: 20000, cache: "no-store", bust: true }).then(function (data) {
-        if (!data || data.ok === false) { throw new Error("bad payload"); }
-        renderAdminStats(data);
-      }).catch(function () {
-        var box = $("adminStats");
-        if (box) { box.innerHTML = '<p class="admin-note">지표를 불러오지 못했습니다. 잠시 뒤 핫딜관리 탭을 다시 눌러 주세요.</p>'; }
-      });
-    }
-    load();
-    document.addEventListener("click", function (e) {
-      var b = e.target && e.target.closest ? e.target.closest('button[data-tab="admin"]') : null;
-      if (b) { load(); }
-    });
-  }
-
   /* ── 2-1) 핫딜(feed.json) 동기화 ───────────────────────────────────── */
   function normTitle(value) {
     return String(value || "")
@@ -1115,7 +1069,6 @@
 
     initLiveCounter();
     initPartnerClickTracking();
-    initAdminStats();
     initInstall();
     registerServiceWorker();
     syncFeed();
