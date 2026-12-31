@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "updated_at": "2027-01-01T07:07:19+09:00",
+  "updated_at": "2027-01-01T07:46:35+09:00",
   "runner": "github_actions",
   "clustering_mode": "gemini_flash",
-  "collected_count": 205,
+  "collected_count": 240,
   "sources_ok": [
     "google_trends",
     "nate_issue",
@@ -11,6 +11,8 @@
     "bobae",
     "clien",
     "inven",
+    "mlbpark",
+    "ppomppu",
     "theqoo",
     "google_news_kr",
     "korean_rss",
@@ -20,17 +22,15 @@
   "sources_failed": [
     "dcinside",
     "fmkorea",
-    "mlbpark",
-    "ppomppu",
     "youtube_kr"
   ],
   "items": [
     {
-      "keyword": "이재명 대통령 신년사",
-      "canonical_key": "leenewyear",
-      "summary": "이재명 대통령이 신년사를 통해 정치 갈등 극복과 민생 경제 회복을 위한 실용 국정을 강조했다.",
+      "keyword": "원자력 잠수함 도입",
+      "canonical_key": "원자력잠수함",
+      "summary": "미국이 중국의 산둥반도 전략핵잠 기지 구축을 견제하는 가운데 한국 내 원자력 잠수함 도입 필요성이 포털 실검 상위에 올랐다.",
       "category": "이슈",
-      "score": 53.85,
+      "score": 46.55,
       "burst_label": "NEW",
       "axes": [
         "portal",
@@ -40,25 +40,204 @@
         "포털",
         "뉴스"
       ],
-      "source_count": 4,
-      "mention_count": 5,
+      "source_count": 3,
+      "mention_count": 3,
       "representative_news": {
-        "title": "[속보] 李대통령 “정치갈등에 국가미래 망쳐선 안돼”…일몰법 처리 촉구",
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBydTJHcV80M2Vlc3RobmhGb3J4ekhHem0xSjJnSzl0aGJjM2l2enRsc1UyTkJEZUNZMFZIcmtmOFJ0bmtaVGphQ05xNU03OXd5UENfdkdB?oc=5",
-        "source": "매일경제"
+        "title": "美 “中, 산둥반도에 두번째 전략핵잠 기지 구축”",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5IZkZOOTM1ZmE3UVppc050ZnJlaklMS1hELW5KNEhVbEQxUENIdUs3VEo5OG9RUW9vNUszQVh3LUlZWFpIRzBvSzMzTjJEUHZmUi1DWVZNYlRGVEREV1J2Mi1iSXRZWmVSQ0djdHlxNDJiY1HSAWZBVV95cUxQR05PS0k1RlRSYlJqbms2YndQV2d5M0ZwTjlSamhTNTBuMlk5eFA3WFlRcGE4aW5UVkYtVkZlZ2xKTk0tUVp2ZXk0MGtzOWN0X1ZMTXd0OFB3UW92VXBocTFpem1ERGc?oc=5",
+        "source": "동아일보"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%9E%AC%EB%AA%85%20%EB%8C%80%ED%86%B5%EB%A0%B9%20%EC%8B%A0%EB%85%84%EC%82%AC",
-      "google_url": "https://www.google.com/search?q=%EC%9D%B4%EC%9E%AC%EB%AA%85%20%EB%8C%80%ED%86%B5%EB%A0%B9%20%EC%8B%A0%EB%85%84%EC%82%AC",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9B%90%EC%9E%90%EB%A0%A5%20%EC%9E%A0%EC%88%98%ED%95%A8%20%EB%8F%84%EC%9E%85",
+      "google_url": "https://www.google.com/search?q=%EC%9B%90%EC%9E%90%EB%A0%A5%20%EC%9E%A0%EC%88%98%ED%95%A8%20%EB%8F%84%EC%9E%85",
       "rank": 1,
       "rank_change": "NEW"
     },
     {
-      "keyword": "소지섭 연기대상",
-      "canonical_key": "sojisubaward",
-      "summary": "배우 소지섭이 2026 SBS 연기대상에서 생애 첫 대상을 수상하며 감격을 누렸다.",
-      "category": "연예",
+      "keyword": "테슬라 옵티머스 3세대",
+      "canonical_key": "옵티머스3세대",
+      "summary": "테슬라가 원격 조종 없이 스스로 축구를 하는 등 한층 진화한 휴머노이드 로봇 옵티머스 3세대 영상을 공개했다.",
+      "category": "IT",
       "score": 46.55,
       "burst_label": "NEW",
+      "axes": [
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "커뮤니티",
+        "뉴스"
+      ],
+      "source_count": 3,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "원격조종 없이 축구하는 로봇…테슬라, 옵티머스 3세대 공개",
+        "url": "https://www.yna.co.kr/view/AKR20270101015600075",
+        "source": "연합뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%85%8C%EC%8A%AC%EB%9D%BC%20%EC%98%B5%ED%8B%B0%EB%A8%B8%EC%8A%A4%203%EC%84%B8%EB%8C%80",
+      "google_url": "https://www.google.com/search?q=%ED%85%8C%EC%8A%AC%EB%9D%BC%20%EC%98%B5%ED%8B%B0%EB%A8%B8%EC%8A%A4%203%EC%84%B8%EB%8C%80",
+      "rank": 2,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "휘발유 가격 상한제",
+      "canonical_key": "휘발유상한제",
+      "summary": "휘발유값 최고가격제가 해제되면서 정부 보전금 지급 및 물가 안정 대책에 대한 관심이 집중되고 있다.",
+      "category": "경제",
+      "score": 41.38,
+      "burst_label": "NEW",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": {
+        "title": "휘발유값 상한제 끝… 작년 기름 싸게 넣었지만 보전금 2조원 썼다",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNNWdOUjFOUnVkd3VrblN5RWpmcUtUb0RxckFKNlZ6NU05N1FOTVM1blZmY0h3TkFSMzd0bXZtRTZDV084enBKai1ycVBadzY3ckRjNWlhTzlYYzhzMWxEemF2dFFGV2tFSElrRmIxaGNzS093Q2dOYlVIMm9UdTRxV2pkVEJUZ3d2SEVPUFdVYw?oc=5",
+        "source": "조선일보"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%9C%98%EB%B0%9C%EC%9C%A0%20%EA%B0%80%EA%B2%A9%20%EC%83%81%ED%95%9C%EC%A0%9C",
+      "google_url": "https://www.google.com/search?q=%ED%9C%98%EB%B0%9C%EC%9C%A0%20%EA%B0%80%EA%B2%A9%20%EC%83%81%ED%95%9C%EC%A0%9C",
+      "rank": 3,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "코스피 증권사 전망",
+      "canonical_key": "코스피전망",
+      "summary": "다사다난했던 증시를 뒤로하고 증권가에서 새해 코스피 지수 전망과 자산운용 전략을 새롭게 내놓았다.",
+      "category": "경제",
+      "score": 33.62,
+      "burst_label": "NEW",
+      "axes": [
+        "news"
+      ],
+      "axis_labels": [
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "2026년 망신당한 증권사들 “새해 코스피 4000~9300 사이”",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1lQl9iTnFwS0tSbUZfTml1bkZlN2hibHp1ZEZjRzF5RlVFaGFBTmYzeGxtYVZtczJtWnNZeXVpano0N3ZrN3FfTVRtc1pCTnhBWlJRdURwS0Z1VXk4RUxYODZR?oc=5",
+        "source": "미주중앙일보"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%BD%94%EC%8A%A4%ED%94%BC%20%EC%A6%9D%EA%B6%8C%EC%82%AC%20%EC%A0%84%EB%A7%9D",
+      "google_url": "https://www.google.com/search?q=%EC%BD%94%EC%8A%A4%ED%94%BC%20%EC%A6%9D%EA%B6%8C%EC%82%AC%20%EC%A0%84%EB%A7%9D",
+      "rank": 4,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "미스터트롯4 방영",
+      "canonical_key": "미스터트롯4",
+      "summary": "대한민국 트로트 열풍을 이끈 오디션 프로그램 미스터트롯4가 방영을 앞두고 기대감을 높이고 있다.",
+      "category": "연예",
+      "score": 29.88,
+      "burst_label": "NEW",
+      "axes": [
+        "portal"
+      ],
+      "axis_labels": [
+        "포털"
+      ],
+      "source_count": 2,
+      "mention_count": 2,
+      "representative_news": null,
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EC%8A%A4%ED%84%B0%ED%8A%B8%EB%A1%AF4%20%EB%B0%A9%EC%98%81",
+      "google_url": "https://www.google.com/search?q=%EB%AF%B8%EC%8A%A4%ED%84%B0%ED%8A%B8%EB%A1%AF4%20%EB%B0%A9%EC%98%81",
+      "rank": 5,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "캄보디아 구금 석방",
+      "canonical_key": "캄보디아석방",
+      "summary": "캄보디아에 18일간 구금되었던 경주시 공무원 등 한국인 2명이 마침내 극적으로 석방되어 귀환길에 올랐다.",
+      "category": "이슈",
+      "score": 28.97,
+      "burst_label": "",
+      "axes": [
+        "portal",
+        "news"
+      ],
+      "axis_labels": [
+        "포털",
+        "뉴스"
+      ],
+      "source_count": 4,
+      "mention_count": 4,
+      "representative_news": {
+        "title": "캄보디아 구금 경주시 공무원 등 2명, 18일 만에 석방",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSmRYSDJGZ0owQk5FekpxSC13VEI0MTFaX1RmZjB0Zmdjem5iY3M1UmlCWXU4Vkx0WERUaGFSbVJlaER1RHVCRDl4OHVBb2dicUJUblV6Y2pWR0hoZ3VLT0pXS3JvWkh6cXk5WnVEUTJtNGdiaEhVSjRzQkl1LTVLSjlfMV9CaGRqSXBySVk4UVA?oc=5",
+        "source": "조선일보"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%BA%84%EB%B3%B4%EB%94%94%EC%95%84%20%EA%B5%AC%EA%B8%88%20%EC%84%9D%EB%B0%A9",
+      "google_url": "https://www.google.com/search?q=%EC%BA%84%EB%B3%B4%EB%94%94%EC%95%84%20%EA%B5%AC%EA%B8%88%20%EC%84%9D%EB%B0%A9",
+      "rank": 6,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "새해 첫날 한파",
+      "canonical_key": "새해한파",
+      "summary": "새해 첫날 서울 낮 기온이 영하 8도를 기록하는 등 전국적으로 최강 한파와 함께 매서운 추위가 이어졌다.",
+      "category": "생활",
+      "score": 28.72,
+      "burst_label": "",
+      "axes": [
+        "news"
+      ],
+      "axis_labels": [
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 4,
+      "representative_news": {
+        "title": "\"3,2,1 새해 소원 이루리!\" 영하 15도 뚫고 광화문에 1만명",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNZ2FoSERFNmZrVzBzdlhyenlYb0hjNzZfS2FPdWV2bUNBN3h6VHcxb2hpZ01yUHlkRkxQZXZMc0xBeGJSQXpBNm9PRzdBWnl3WEdjNTBDY3hQRElZWmJGd3gzOTByYlEtQUdOUXdoeURxUTlPbXl2OWZLT19WeTl1QUx3bElxWURXamZDQUx3SFM?oc=5",
+        "source": "조선일보"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%83%88%ED%95%B4%20%EC%B2%AB%EB%82%A0%20%ED%95%9C%ED%8C%8C",
+      "google_url": "https://www.google.com/search?q=%EC%83%88%ED%95%B4%20%EC%B2%AB%EB%82%A0%20%ED%95%9C%ED%8C%8C",
+      "rank": 7,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "KBS 연기대상 남궁민 장혁",
+      "canonical_key": "kbs연기대상",
+      "summary": "2026 KBS 연기대상에서 남궁민과 장혁이 공동 대상을 수상하며 명품 배우의 저력을 입증했다.",
+      "category": "연예",
+      "score": 24.95,
+      "burst_label": "",
+      "axes": [
+        "community",
+        "news"
+      ],
+      "axis_labels": [
+        "커뮤니티",
+        "뉴스"
+      ],
+      "source_count": 2,
+      "mention_count": 3,
+      "representative_news": {
+        "title": "KBS 연기대상에 남궁민·장혁…\"연기 특별하고 절실해\"",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9xdVdmRkVxQXhvRGtGZVF4bUpzRzVVZ0RfNzE5bHZQd1lHOU9QNmY5b3lWa09pVVhZQ19MSDZUWkhFeERnQVlpUUMzeDJlSWhhWnVnTFJzd2NmWTDSAWBBVV95cUxNMnNPVWlTWXZYWXNPdDc1dlZ6M20yYmQzOFlJenpkWjBnOU1HT1U4Nmx1T0tOVVNjUXMxZmJLVktkdWRxcHdGQldiWExJblMtTXVyUF9kUmE1dFdnU1lWYVc?oc=5",
+        "source": "연합뉴스"
+      },
+      "naver_url": "https://search.naver.com/search.naver?query=KBS%20%EC%97%B0%EA%B8%B0%EB%8C%80%EC%83%81%20%EB%82%A8%EA%B6%81%EB%AF%BC%20%EC%9E%A5%ED%98%81",
+      "google_url": "https://www.google.com/search?q=KBS%20%EC%97%B0%EA%B8%B0%EB%8C%80%EC%83%81%20%EB%82%A8%EA%B6%81%EB%AF%BC%20%EC%9E%A5%ED%98%81",
+      "rank": 8,
+      "rank_change": "NEW"
+    },
+    {
+      "keyword": "SBS 연기대상 소지섭",
+      "canonical_key": "소지섭대상",
+      "summary": "배우 소지섭이 2026 SBS 연기에서 데뷔 첫 대상을 거머쥐며 최고의 영예를 안았다.",
+      "category": "연예",
+      "score": 19.55,
+      "burst_label": "",
       "axes": [
         "portal",
         "community"
@@ -74,123 +253,15 @@
         "url": "https://theqoo.net/hot/4447745420",
         "source": "더쿠"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%86%8C%EC%A7%80%EC%84%AD%20%EC%97%B0%EA%B8%B0%EB%8C%80%EC%83%81",
-      "google_url": "https://www.google.com/search?q=%EC%86%8C%EC%A7%80%EC%84%AD%20%EC%97%B0%EA%B8%B0%EB%8C%80%EC%83%81",
-      "rank": 2,
+      "naver_url": "https://search.naver.com/search.naver?query=SBS%20%EC%97%B0%EA%B8%B0%EB%8C%80%EC%83%81%20%EC%86%8C%EC%A7%80%EC%84%AD",
+      "google_url": "https://www.google.com/search?q=SBS%20%EC%97%B0%EA%B8%B0%EB%8C%80%EC%83%81%20%EC%86%8C%EC%A7%80%EC%84%AD",
+      "rank": 9,
       "rank_change": "NEW"
     },
     {
-      "keyword": "선관위 직원 구속",
-      "canonical_key": "necarrest",
-      "summary": "보안 부실 은폐 의혹을 받는 선관위 직원 2명에 대한 구속 전 피의자 심문이 진행됐다.",
-      "category": "이슈",
-      "score": 41.38,
-      "burst_label": "NEW",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 2,
-      "mention_count": 2,
-      "representative_news": {
-        "title": "‘보안 부실 은폐’ 선관위 직원 2명, 오늘 구속기로",
-        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB0c3Z4TXMzdnk4OFNzSk16VFpvVnVDVW5meWphUGFVbmpic0Rrd3g5Wm52NVFLVFFsSFpVX3UzczdGOGVPRFUzVjdBbU40Skk3ZnhacFVWQ2N4MFk?oc=5",
-        "source": "KBS 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%84%A0%EA%B4%80%EC%9C%84%20%EC%A7%81%EC%9B%90%20%EA%B5%AC%EC%86%8D",
-      "google_url": "https://www.google.com/search?q=%EC%84%A0%EA%B4%80%EC%9C%84%20%EC%A7%81%EC%9B%90%20%EA%B5%AC%EC%86%8D",
-      "rank": 3,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "일몰법안 극적 처리",
-      "canonical_key": "sunsetlaw",
-      "summary": "여야가 시한을 몇 시간 남기고 지방세기본법 등 5개 주요 일몰법안 처리에 합의했다.",
-      "category": "경제",
-      "score": 36.52,
-      "burst_label": "NEW",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 2,
-      "mention_count": 4,
-      "representative_news": {
-        "title": "‘치킨게임’ 여야, 4시간 남기고…5개 법안 일몰 면해",
-        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5SQ3VXM3lIRU1wN3Y1dlpFMTVLS3ZSV2hZUWVjN3ZxbWxUNXBCRHB6cXFmT3daRVVuci1pcWNuOHZSUVExSmNCR1cyYm41MEstWllZLWJMU1RRUVdDRFZ4c01JWHVSeERsYVh3WldHbFVxM25JbEpr0gFmQVVfeXFMTmMxYmd2QS1sQ05tbHB3bG5wUDdWREYtaDJJM3BycTIzVDYtZFBNRkFxLVEzQnJnTlc1T2dGUmxnMHJUMzRYcHh3Vm1HdlE2QnpwdW94VUd4MU5nSWhZWXVqTUZTbnNn?oc=5",
-        "source": "동아일보"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%BC%EB%AA%B0%EB%B2%95%EC%95%88%20%EA%B7%B9%EC%A0%81%20%EC%B2%98%EB%A6%AC",
-      "google_url": "https://www.google.com/search?q=%EC%9D%BC%EB%AA%B0%EB%B2%95%EC%95%88%20%EA%B7%B9%EC%A0%81%20%EC%B2%98%EB%A6%AC",
-      "rank": 4,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "새해 첫날 한파",
-      "canonical_key": "newyearcold",
-      "summary": "새해 첫날 전국적으로 영하권의 매서운 한파가 이어지며 광화문 등 해맞이 장소에 인파가 몰렸다.",
-      "category": "생활",
-      "score": 32.74,
-      "burst_label": "",
-      "axes": [
-        "portal",
-        "news",
-        "social"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스",
-        "소셜"
-      ],
-      "source_count": 3,
-      "mention_count": 4,
-      "representative_news": {
-        "title": "\"3,2,1 새해 소원 이루리!\" 영하 15도 뚫고 광화문에 1만명",
-        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNZ2FoSERFNmZrVzBzdlhyenlYb0hjNzZfS2FPdWV2bUNBN3h6VHcxb2hpZ01yUHlkRkxQZXZMc0xBeGJSQXpBNm9PRzdBWnl3WEdjNTBDY3hQRElZWmJGd3gzOTByYlEtQUdOUXdoeURxUTlPbXl2OWZLT19WeTl1QUx3bElxWURXamZDQUx3SFM?oc=5",
-        "source": "조선일보"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%83%88%ED%95%B4%20%EC%B2%AB%EB%82%A0%20%ED%95%9C%ED%8C%8C",
-      "google_url": "https://www.google.com/search?q=%EC%83%88%ED%95%B4%20%EC%B2%AB%EB%82%A0%20%ED%95%9C%ED%8C%8C",
-      "rank": 5,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "가수 비 미얀마",
-      "canonical_key": "rainmyanmar",
-      "summary": "가수 비가 여러 논란에도 불구하고 미얀마에 도착해 예정대로 현지 공연을 소화한다.",
-      "category": "연예",
-      "score": 25.18,
-      "burst_label": "",
-      "axes": [
-        "community",
-        "news"
-      ],
-      "axis_labels": [
-        "커뮤니티",
-        "뉴스"
-      ],
-      "source_count": 2,
-      "mention_count": 2,
-      "representative_news": {
-        "title": "가수 비, 논란 속 미얀마 도착…주최 측 \"공연 예정대로 진행\"",
-        "url": "https://n.news.naver.com/article/469/0000974874?ntype=RANKING",
-        "source": "네이버 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%80%EC%88%98%20%EB%B9%84%20%EB%AF%B8%EC%96%80%EB%A7%88",
-      "google_url": "https://www.google.com/search?q=%EA%B0%80%EC%88%98%20%EB%B9%84%20%EB%AF%B8%EC%96%80%EB%A7%88",
-      "rank": 6,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "유재석 연예대상",
-      "canonical_key": "youjaeseokgrandprize",
-      "summary": "방송인 유재석이 통산 9번째 SBS 연예대상을 수상하며 대상 트로피만 22개를 기록했다.",
+      "keyword": "유재석 SBS 연예대상",
+      "canonical_key": "유재석대상",
+      "summary": "방송인 유재석이 통산 9번째 SBS 연예대상을 수상하며 개인 대상 트로피만 22개를 기록했다.",
       "category": "연예",
       "score": 18.93,
       "burst_label": "NEW",
@@ -207,248 +278,169 @@
         "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1makdHeWJHNmh1WlRmeHdBQXlkTGV2MTlwTTJYWDA0aFcwaWFFN1VBRVp0bUc4U0dMWFlGdzV0dk9WTENrVHFGdWZ4WVpkNjI4QURSQXVSSm0xd9IBX0FVX3lxTE81V0lXQkdZZjc1S3U5azI0ekFwY3YyVlhmbG9vaXpyQmxvRzZUZGFGTkdybGxVX0xlWmxrdDBVMzlQY2hKaXd5aUlDaGNMUHFuWEc5dnRwaWdiRGJ2RkFr?oc=5",
         "source": "경향신문"
       },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9C%A0%EC%9E%AC%EC%84%9D%20%EC%97%B0%EC%98%88%EB%8C%80%EC%83%81",
-      "google_url": "https://www.google.com/search?q=%EC%9C%A0%EC%9E%AC%EC%84%9D%20%EC%97%B0%EC%98%88%EB%8C%80%EC%83%81",
-      "rank": 7,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "인천공항 흡연 목격담",
-      "canonical_key": "airportsmoking",
-      "summary": "인천공항 캐리어 위에 앉아 버젓이 흡연을 하는 등 눈살을 찌푸리게 하는 목격담이 잇따랐다.",
-      "category": "생활",
-      "score": 18.93,
-      "burst_label": "NEW",
-      "axes": [
-        "news"
-      ],
-      "axis_labels": [
-        "뉴스"
-      ],
-      "source_count": 1,
-      "mention_count": 1,
-      "representative_news": {
-        "title": "“인천공항 맞아?” 걸리면 최대 10만원인데…캐리어에 앉아 담배 ‘뻑뻑’, 잇단 목격담에 결국",
-        "url": "https://n.news.naver.com/article/011/0004698579?ntype=RANKING",
-        "source": "네이버 뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD%20%ED%9D%A1%EC%97%B0%20%EB%AA%A9%EA%B2%A9%EB%8B%B4",
-      "google_url": "https://www.google.com/search?q=%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD%20%ED%9D%A1%EC%97%B0%20%EB%AA%A9%EA%B2%A9%EB%8B%B4",
-      "rank": 8,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "KBS 연기대상",
-      "canonical_key": "kbsdramaaward",
-      "summary": "2026년 KBS 연기대상에서 배우 남궁민과 장혁이 공동 대상을 수상하는 영예를 안았다.",
-      "category": "연예",
-      "score": 14.38,
-      "burst_label": "",
-      "axes": [
-        "community",
-        "news"
-      ],
-      "axis_labels": [
-        "커뮤니티",
-        "뉴스"
-      ],
-      "source_count": 2,
-      "mention_count": 2,
-      "representative_news": {
-        "title": "KBS 연기대상에 남궁민·장혁…\"연기 특별하고 절실해\"",
-        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9xdVdmRkVxQXhvRGtGZVF4bUpzRzVVZ0RfNzE5bHZQd1lHOU9QNmY5b3lWa09pVVhZQ19MSDZUWkhFeERnQVlpUUMzeDJlSWhhWnVnTFJzd2NmWTDSAWBBVV95cUxNMnNPVWlTWXZYWXNPdDc1dlZ6M20yYmQzOFlJenpkWjBnOU1HT1U4Nmx1T0tOVVNjUXMxZmJLVktkdWRxcHdGQldiWExJblMtTXVyUF9kUmE1dFdnU1lWYVc?oc=5",
-        "source": "연합뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=KBS%20%EC%97%B0%EA%B8%B0%EB%8C%80%EC%83%81",
-      "google_url": "https://www.google.com/search?q=KBS%20%EC%97%B0%EA%B8%B0%EB%8C%80%EC%83%81",
-      "rank": 9,
-      "rank_change": "NEW"
-    },
-    {
-      "keyword": "트럼프 이란 공습",
-      "canonical_key": "trumpiran",
-      "summary": "미국 트럼프 정부가 이란에 대한 대규모 공격 재개를 검토 중이며 각료회의를 열었다.",
-      "category": "이슈",
-      "score": 14.38,
-      "burst_label": "",
-      "axes": [
-        "portal",
-        "news"
-      ],
-      "axis_labels": [
-        "포털",
-        "뉴스"
-      ],
-      "source_count": 2,
-      "mention_count": 2,
-      "representative_news": {
-        "title": "\"트럼프, 이란 대규모 공격재개 검토…각료회의 열어\"(종합2보)",
-        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8wZHlnMjhLS2RnMUh6cnd2RWY1NXJFNXBtREkwQkdGNmk1ZU96Z2lTeVYtUklFdHFicE9GY05qcVJNNzI1dHNVLUtFeUtDazRrZklQcHdFNTc5R1nSAWBBVV95cUxQd3JidklkVm01Z1llaGxoT0FHTmRURTMwa1BDOGRVdmt1Nl9LcWFNQzFsMlJub0NWOFBrVTlvMG5vM2pheE1QOWdSUExVM0pZS0x2TUJWVEc1STUtZ3RuQUo?oc=5",
-        "source": "연합뉴스"
-      },
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%8A%B8%EB%9F%BC%ED%94%84%20%EC%9D%B4%EB%9E%80%20%EA%B3%B5%EC%8A%B5",
-      "google_url": "https://www.google.com/search?q=%ED%8A%B8%EB%9F%BC%ED%94%84%20%EC%9D%B4%EB%9E%80%20%EA%B3%B5%EC%8A%B5",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%9C%A0%EC%9E%AC%EC%84%9D%20SBS%20%EC%97%B0%EC%98%88%EB%8C%80%EC%83%81",
+      "google_url": "https://www.google.com/search?q=%EC%9C%A0%EC%9E%AC%EC%84%9D%20SBS%20%EC%97%B0%EC%98%88%EB%8C%80%EC%83%81",
       "rank": 10,
       "rank_change": "NEW"
     }
   ],
   "community_top20": [
     {
+      "item_id": 26,
+      "title": "가요대제전 광고 리스트 보고 당황한 에스파 윈터",
+      "one_liner": "가요대제전 중간 광고를 보고 윈터가 보인 귀여운 당황 반응",
+      "category": "연예",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4447775367",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%80%EC%9A%94%EB%8C%80%EC%A0%9C%EC%A0%84%20%EA%B4%91%EA%B3%A0%20%EB%A6%AC%EC%8A%A4%ED%8A%B8%20%EB%B3%B4%EA%B3%A0%20%EB%8B%B9%ED%99%A9%ED%95%9C%20%EC%97%90%EC%8A%A4%ED%8C%8C%20%EC%9C%88%ED%84%B0",
+      "rank": 1
+    },
+    {
       "item_id": 30,
       "title": "2027년에 모든 게 대박 날 운명을 가진 사람 발표 뜸",
-      "one_liner": "새해를 맞아 대박 운명을 타고났다는 사람들의 반응이 폭발한 유머 글",
+      "one_liner": "내년 대박 운명이라는 결과에 다들 놀라워하는 커뮤니티 밈",
       "category": "유머",
       "source": "theqoo",
       "source_label": "더쿠",
       "url": "https://theqoo.net/hot/4447748579",
       "naver_url": "https://search.naver.com/search.naver?query=2027%EB%85%84%EC%97%90%20%EB%AA%A8%EB%93%A0%20%EA%B2%8C%20%EB%8C%80%EB%B0%95%20%EB%82%A0%20%EC%9A%B4%EB%AA%85%EC%9D%84%20%EA%B0%80%EC%A7%84%20%EC%82%AC%EB%9E%8C%20%EB%B0%9C%ED%91%9C%20%EB%9C%B8",
-      "rank": 1
-    },
-    {
-      "item_id": 65,
-      "title": "어느 순간 유명한 관광 코스급 음식이 된 물건",
-      "one_liner": "한국인들도 어리둥절하게 만든 의외의 관광지 필수 코스 음식 정체",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4447683938",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%96%B4%EB%8A%90%20%EC%88%9C%EA%B0%84%20%EC%9C%A0%EB%AA%85%ED%95%9C%20%EA%B4%80%EA%B4%91%20%EC%BD%94%EC%8A%A4%EA%B8%89%20%EC%9D%8C%EC%8B%9D%EC%9D%B4%20%EB%90%9C%20%EB%AC%BC%EA%B1%B4",
       "rank": 2
     },
     {
-      "item_id": 168,
-      "title": "아내가 안 무섭다고 해서 계속 고친 조선 배경 공포게임",
-      "one_liner": "개발자 남편이 아내 피드백을 받아가며 완성해 가는 조선 배경 공포게임 근황",
-      "category": "IT",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2769826",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%95%84%EB%82%B4%EA%B0%80%20%EC%95%88%20%EB%AC%B4%EC%84%AD%EB%8B%A4%EA%B3%A0%20%ED%95%B4%EC%84%9C%20%EA%B3%84%EC%86%8D%20%EA%B3%A0%EC%B9%9C%20%EC%A1%B0%EC%84%A0%20%EB%B0%B0%EA%B2%BD%20%EA%B3%B5%ED%8F%AC%EA%B2%8C%EC%9E%84",
+      "item_id": 38,
+      "title": "방금 공개된 9인조 SM 신인 보이그룹 익스틴스 데뷔 트레일러",
+      "one_liner": "SM엔터테인먼트의 신예 9인조 보이그룹 비주얼 트레일러 공개",
+      "category": "연예",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4447725208",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%A9%EA%B8%88%20%EA%B3%B5%EA%B0%9C%EB%90%9C%209%EC%9D%B8%EC%A1%B0%20SM%20%EC%8B%A0%EC%9D%B8%20%EB%B3%B4%EC%9D%B4%EA%B7%B8%EB%A3%B9%20%EC%9D%B5%EC%8A%A4%ED%8B%B4%EC%8A%A4%20%EB%8D%B0%EB%B7%94%20%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%9F%AC",
       "rank": 3
     },
     {
-      "item_id": 54,
-      "title": "2027 새해첫곡 뭐 들었는지 말해보기",
-      "one_liner": "누리꾼들이 새해 첫 카운트다운과 함께 재생한 의미 있는 첫 곡 공유 타임",
-      "category": "유머",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4447698170",
-      "naver_url": "https://search.naver.com/search.naver?query=2027%20%EC%83%88%ED%95%B4%EC%B2%AB%EA%B3%A1%20%EB%AD%90%20%EB%93%A4%EC%97%88%EB%8A%94%EC%A7%80%20%EB%A7%90%ED%95%B4%EB%B3%B4%EA%B8%B0",
+      "item_id": 104,
+      "title": "iOS 26 트롤스토어 시연 영상 공개",
+      "one_liner": "최신 iOS 버전의 트롤스토어 탈옥 및 우회 시연 영상",
+      "category": "IT",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19318282?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=iOS%2026%20%ED%8A%B8%EB%A1%A4%EC%8A%A4%ED%86%A0%EC%96%B4%20%EC%8B%9C%EC%97%B0%20%EC%98%81%EC%83%81%20%EA%B3%B5%EA%B0%9C",
       "rank": 4
     },
     {
-      "item_id": 130,
-      "title": "미성년자 주식 부자 1위 구건모 형님",
-      "one_liner": "주식 판에서 전설로 통하는 미성년자 주식 부자의 압도적인 클래스",
-      "category": "이슈",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1059555&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EC%84%B1%EB%85%84%EC%9E%90%20%EC%A3%BC%EC%8B%9D%20%EB%B6%80%EC%9E%90%201%EC%9C%84%20%EA%B5%AC%EA%B1%B4%EB%AA%A8%20%ED%98%95%EB%8B%98",
+      "item_id": 110,
+      "title": "새해 첫 꿈 AI 영상으로 만들었습니다",
+      "one_liner": "생생한 꿈 내용을 최신 AI 툴로 구현해 공유한 능력자",
+      "category": "유머",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19318277?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%83%88%ED%95%B4%20%EC%B2%AB%20%EA%BF%88%20AI%20%EC%98%81%EC%83%81%EC%9C%BC%EB%A1%9C%20%EB%A7%8C%EB%93%A4%EC%97%88%EC%8A%B5%EB%8B%88%EB%8B%A4",
       "rank": 5
     },
     {
-      "item_id": 176,
-      "title": "퇴근 직전 팀장님이 노트북을 덮으셨다",
-      "one_liner": "직장인이라면 누구나 공감할 퇴근 직전 아찔했던 순간의 유머",
-      "category": "유머",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2769630",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%87%B4%EA%B7%BC%20%EC%A7%81%EC%A0%84%20%ED%8C%80%EC%9E%A5%EB%8B%98%EC%9D%B4%20%EB%85%B8%ED%8A%B8%EB%B6%81%EC%9D%84%20%EB%8D%AE%EC%9C%BC%EC%85%A8%EB%8B%A4",
+      "item_id": 124,
+      "title": "눈 내리는 날 개를 밖에 뒀다고 동물학대로 신고당함",
+      "one_liner": "실외견 키우다가 억울하게 동물학대 신고를 당한 사연",
+      "category": "이슈",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19318266?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%88%88%20%EB%82%B4%EB%A6%AC%EB%8A%94%20%EB%82%A0%20%EA%B0%9C%EB%A5%BC%20%EB%B0%96%EC%97%90%20%EB%92%80%EB%8B%A4%EA%B3%A0%20%EB%8F%99%EB%AC%BC%ED%95%99%EB%8C%80%EB%A1%9C%20%EC%8B%A0%EA%B3%A0%EB%8B%B9%ED%95%A8",
       "rank": 6
     },
     {
-      "item_id": 132,
+      "item_id": 130,
+      "title": "하이키 여름이었다 Unbelievable 케이팝콘",
+      "one_liner": "그룹 하이키의 청량함 넘치는 라이브 무대 영상 클립",
+      "category": "연예",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202701010120881939&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%98%EC%9D%B4%ED%82%A4%20%EC%97%AC%EB%A6%84%EC%9D%B4%EC%97%88%EB%8B%A4%20Unbelievable%20%EC%BC%80%EC%9D%B4%ED%8C%9D%EC%BD%98",
+      "rank": 7
+    },
+    {
+      "item_id": 134,
+      "title": "술 한잔 중 친구가 새벽에 대방어 사왔네요",
+      "one_liner": "새벽에 깜짝으로 대방어를 사 들고 온 훈훈한 친구 인증",
+      "category": "생활",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202701010120881933&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%88%A0%20%ED%95%9C%EC%9E%94%20%EC%A4%91%20%EC%B9%9C%EA%B5%AC%EA%B0%80%20%EC%83%88%EB%B2%BD%EC%97%90%20%EB%8C%80%EB%B0%A9%EC%96%B4%20%EC%82%AC%EC%99%94%EB%84%A4%EC%9A%94",
+      "rank": 8
+    },
+    {
+      "item_id": 136,
+      "title": "키스오브라이프 하늘 인스타",
+      "one_liner": "청순하면서도 힙한 매력을 뽐낸 키스오브라이프 하늘의 근황",
+      "category": "연예",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202701010120881930&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%82%A4%EC%8A%A4%EC%98%A4%EB%B8%8C%EB%9D%BC%EC%9D%B4%ED%94%84%20%ED%95%98%EB%8A%98%20%EC%9D%B8%EC%8A%A4%ED%83%80",
+      "rank": 9
+    },
+    {
+      "item_id": 178,
+      "title": "폭력적인 공기업 본사 위치 ㄷㄷ",
+      "one_liner": "출퇴근러들을 경악하게 만든 악랄한 공기업 본사 위치",
+      "category": "유머",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10245680",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%8F%AD%EB%A0%A5%EC%A0%81%EC%9D%B8%20%EA%B3%B5%EA%B8%B0%EC%97%85%20%EB%B3%B8%EC%82%AC%20%EC%9C%84%EC%B9%98%20%E3%84%B7%E3%84%B7",
+      "rank": 10
+    },
+    {
+      "item_id": 182,
+      "title": "전세의 월세화 ㄷㄷ",
+      "one_liner": "급격하게 변화하는 주택 임대시장 지형도를 보여주는 현상",
+      "category": "이슈",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10244950",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%A0%84%EC%84%B8%EC%9D%98%20%EC%9B%94%EC%84%B8%ED%99%94%20%E3%84%B7%E3%84%B7",
+      "rank": 11
+    },
+    {
+      "item_id": 194,
+      "title": "친구가 남친 부친상으로 유럽여행을 파토냈습니다",
+      "one_liner": "상황의 심각성을 인지하지 못한 친구 때문에 터진 갈등",
+      "category": "이슈",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=tour&no=116638",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%B9%9C%EA%B5%AC%EA%B0%80%20%EB%82%A8%EC%B9%9C%20%EB%B6%80%EC%B9%9C%EC%83%81%EC%9C%BC%EB%A1%9C%20%EC%9C%A0%EB%9F%BD%EC%97%AC%ED%96%89%EC%9D%84%20%ED%8C%8C%ED%86%A0%EB%83%88%EC%8A%B5%EB%8B%88%EB%8B%A4",
+      "rank": 12
+    },
+    {
+      "item_id": 202,
       "title": "MC몽 결혼 근황",
-      "one_liner": "온라인 커뮤니티를 뜨겁게 달군 MC몽의 깜짝 결혼 관련 근황 소식",
+      "one_liner": "온라인을 뜨겁게 달군 MC몽의 깜짝 결혼 관련 근황 소식",
       "category": "연예",
       "source": "bobae",
       "source_label": "보배드림",
       "url": "https://www.bobaedream.co.kr/view?code=best&No=1059558&vdate=",
       "naver_url": "https://search.naver.com/search.naver?query=MC%EB%AA%BD%20%EA%B2%B0%ED%98%BC%20%EA%B7%BC%ED%99%A9",
-      "rank": 7
-    },
-    {
-      "item_id": 182,
-      "title": "쇼트트랙 몸매 GOAT 노아름 근황",
-      "one_liner": "여전히 완벽한 비율과 근황으로 화제를 모으고 있는 쇼트트랙 선수 출신",
-      "category": "스포츠",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2769796",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%87%BC%ED%8A%B8%ED%8A%B8%EB%9E%99%20%EB%AA%B8%EB%A7%A4%20GOAT%20%EB%85%B8%EC%95%84%EB%A6%84%20%EA%B7%BC%ED%99%A9",
-      "rank": 8
-    },
-    {
-      "item_id": 150,
-      "title": "쉽지 않다는 나는솔로 삼전누나 이성 조건",
-      "one_liner": "화제의 출연자 '나는솔로 삼전누나'가 밝힌 까다롭고 솔직한 이상형 조건",
-      "category": "이슈",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1059552&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%89%BD%EC%A7%80%20%EC%95%8A%EB%8B%A4%EB%8A%94%20%EB%82%98%EB%8A%94%EC%86%94%EB%A1%9C%20%EC%82%BC%EC%A0%84%EB%88%84%EB%82%98%20%EC%9D%B4%EC%84%B1%20%EC%A1%B0%EA%B1%B4",
-      "rank": 9
-    },
-    {
-      "item_id": 104,
-      "title": "새해 첫 꿈 AI로 영상으로 만들었습니다",
-      "one_liner": "최신 생성형 AI 기술을 활용해 자신이 꾼 기괴하고 신비로운 새해 첫 꿈을 시각화한 사연",
-      "category": "IT",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19318277?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%83%88%ED%95%B4%20%EC%B2%AB%20%EA%BF%88%20AI%EB%A1%9C%20%EC%98%81%EC%83%81%EC%9C%BC%EB%A1%9C%20%EB%A7%8C%EB%93%A4%EC%97%88%EC%8A%B5%EB%8B%88%EB%8B%A4",
-      "rank": 10
-    },
-    {
-      "item_id": 110,
-      "title": "새로운 테슬라 옵티머스 3세대 영상",
-      "one_liner": "더욱 자연스러운 움직임과 성능으로 업그레이드되어 공개된 테슬라 휴머노이드 로봇",
-      "category": "IT",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19318274?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%83%88%EB%A1%9C%EC%9A%B4%20%ED%85%8C%EC%8A%AC%EB%9D%BC%20%EC%98%B5%ED%8B%B0%EB%A8%B8%EC%8A%A4%203%EC%84%B8%EB%8C%80%20%EC%98%81%EC%83%81",
-      "rank": 11
-    },
-    {
-      "item_id": 124,
-      "title": "2026년 마지막날 걸그룹들 공연 모음집",
-      "one_liner": "연말 가요대축제 무대를 빛낸 역대급 걸그룹들의 퍼포먼스 직캠 모음",
-      "category": "연예",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19318263?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=2026%EB%85%84%20%EB%A7%88%EC%A7%80%EB%A7%89%EB%82%A0%20%EA%B1%B8%EA%B7%B8%EB%A3%B9%EB%93%A4%20%EA%B3%B5%EC%97%B0%20%EB%AA%A8%EC%9D%8C%EC%A7%91",
-      "rank": 12
-    },
-    {
-      "item_id": 2,
-      "title": "[💜LG생활건강X더쿠💜] 매일 밤 한 포, 새로운 이너뷰티 루틴! 3세대 ‘플라셀 나이트 콜라겐’ 체험 이벤",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/event/4445394829",
-      "naver_url": "https://search.naver.com/search.naver?query=%5B%F0%9F%92%9CLG%EC%83%9D%ED%99%9C%EA%B1%B4%EA%B0%95X%EB%8D%94%EC%BF%A0%F0%9F%92%9C%5D%20%EB%A7%A4%EC%9D%BC%20%EB%B0%A4%20%ED%95%9C%20%ED%8F%AC%2C%20%EC%83%88%EB%A1%9C%EC%9A%B4%20%EC%9D%B4%EB%84%88%EB%B7%B0%ED%8B%B0%20%EB%A3%A8%ED%8B%B4%21%203%EC%84%B8%EB%8C%80%20%E2%80%98%ED%94%8C%EB%9D%BC%EC%85%80%20%EB%82%98%EC%9D%B4%ED%8A%B8%20%EC%BD%9C%EB%9D%BC%EA%B2%90%E2%80%99%20%EC%B2%B4%ED%97%98%20%EC%9D%B4%EB%B2%A4",
       "rank": 13
     },
     {
-      "item_id": 108,
-      "title": "피클, 모두의 a.i 이용 다들 해보셨나요",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19318275?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%94%BC%ED%81%B4%2C%20%EB%AA%A8%EB%91%90%EC%9D%98%20a.i%20%EC%9D%B4%EC%9A%A9%20%EB%8B%A4%EB%93%A4%20%ED%95%B4%EB%B3%B4%EC%85%A8%EB%82%98%EC%9A%94",
+      "item_id": 221,
+      "title": "아내가 안 무섭다고 해서 계속 고친 조선 배경 공포게임",
+      "one_liner": "개발자의 피땀 눈물이 서린 조선풍 공포 게임 제작기",
+      "category": "IT",
+      "source": "inven",
+      "source_label": "인벤",
+      "url": "https://www.inven.co.kr/board/webzine/2097/2769826",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%95%84%EB%82%B4%EA%B0%80%20%EC%95%88%20%EB%AC%B4%EC%84%AD%EB%8B%A4%EA%B3%A0%20%ED%95%B4%EC%84%9C%20%EA%B3%84%EC%86%8D%20%EA%B3%A0%EC%B9%9C%20%EC%A1%B0%EC%84%A0%20%EB%B0%B0%EA%B2%BD%20%EA%B3%B5%ED%8F%AC%EA%B2%8C%EC%9E%84",
       "rank": 14
     },
     {
-      "item_id": 126,
+      "item_id": 196,
       "title": "불법촬영물 보려고 접속했더니…변기에 앉아 있는 '핑크 파워레..",
       "one_liner": "",
       "category": "이슈",
@@ -459,51 +451,7 @@
       "rank": 15
     },
     {
-      "item_id": 166,
-      "title": "롯데 몽쉘통통 근황",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2769575",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%A1%AF%EB%8D%B0%20%EB%AA%BD%EC%89%98%ED%86%B5%ED%86%B5%20%EA%B7%BC%ED%99%A9",
-      "rank": 16
-    },
-    {
-      "item_id": 26,
-      "title": "가요대제전 광고 리스트 보고 당황한 에스파 윈터",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4447775367",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%80%EC%9A%94%EB%8C%80%EC%A0%9C%EC%A0%84%20%EA%B4%91%EA%B3%A0%20%EB%A6%AC%EC%8A%A4%ED%8A%B8%20%EB%B3%B4%EA%B3%A0%20%EB%8B%B9%ED%99%A9%ED%95%9C%20%EC%97%90%EC%8A%A4%ED%8C%8C%20%EC%9C%88%ED%84%B0",
-      "rank": 17
-    },
-    {
-      "item_id": 112,
-      "title": "개인적으로 지방 소멸론자 입니다.",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "clien",
-      "source_label": "클리앙",
-      "url": "https://www.clien.net/service/board/park/19318272?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%9C%EC%9D%B8%EC%A0%81%EC%9C%BC%EB%A1%9C%20%EC%A7%80%EB%B0%A9%20%EC%86%8C%EB%A9%B8%EB%A1%A0%EC%9E%90%20%EC%9E%85%EB%8B%88%EB%8B%A4.",
-      "rank": 18
-    },
-    {
-      "item_id": 134,
-      "title": "문재인 병신의 공약 달성율",
-      "one_liner": "",
-      "category": "이슈",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1059575&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EB%AC%B8%EC%9E%AC%EC%9D%B8%20%EB%B3%91%EC%8B%A0%EC%9D%98%20%EA%B3%B5%EC%95%BD%20%EB%8B%AC%EC%84%B1%EC%9C%A8",
-      "rank": 19
-    },
-    {
-      "item_id": 170,
+      "item_id": 222,
       "title": "로보캅 코스프레 제작 근황",
       "one_liner": "",
       "category": "이슈",
@@ -511,118 +459,162 @@
       "source_label": "인벤",
       "url": "https://www.inven.co.kr/board/webzine/2097/2769832",
       "naver_url": "https://search.naver.com/search.naver?query=%EB%A1%9C%EB%B3%B4%EC%BA%85%20%EC%BD%94%EC%8A%A4%ED%94%84%EB%A0%88%20%EC%A0%9C%EC%9E%91%20%EA%B7%BC%ED%99%A9",
-      "rank": 20
-    }
-  ],
-  "community_top10": [
-    {
-      "item_id": 30,
-      "title": "2027년에 모든 게 대박 날 운명을 가진 사람 발표 뜸",
-      "one_liner": "새해를 맞아 대박 운명을 타고났다는 사람들의 반응이 폭발한 유머 글",
-      "category": "유머",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4447748579",
-      "naver_url": "https://search.naver.com/search.naver?query=2027%EB%85%84%EC%97%90%20%EB%AA%A8%EB%93%A0%20%EA%B2%8C%20%EB%8C%80%EB%B0%95%20%EB%82%A0%20%EC%9A%B4%EB%AA%85%EC%9D%84%20%EA%B0%80%EC%A7%84%20%EC%82%AC%EB%9E%8C%20%EB%B0%9C%ED%91%9C%20%EB%9C%B8",
-      "rank": 1
+      "rank": 16
     },
     {
-      "item_id": 65,
-      "title": "어느 순간 유명한 관광 코스급 음식이 된 물건",
-      "one_liner": "한국인들도 어리둥절하게 만든 의외의 관광지 필수 코스 음식 정체",
-      "category": "이슈",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4447683938",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%96%B4%EB%8A%90%20%EC%88%9C%EA%B0%84%20%EC%9C%A0%EB%AA%85%ED%95%9C%20%EA%B4%80%EA%B4%91%20%EC%BD%94%EC%8A%A4%EA%B8%89%20%EC%9D%8C%EC%8B%9D%EC%9D%B4%20%EB%90%9C%20%EB%AC%BC%EA%B1%B4",
-      "rank": 2
-    },
-    {
-      "item_id": 168,
-      "title": "아내가 안 무섭다고 해서 계속 고친 조선 배경 공포게임",
-      "one_liner": "개발자 남편이 아내 피드백을 받아가며 완성해 가는 조선 배경 공포게임 근황",
-      "category": "IT",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2769826",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%95%84%EB%82%B4%EA%B0%80%20%EC%95%88%20%EB%AC%B4%EC%84%AD%EB%8B%A4%EA%B3%A0%20%ED%95%B4%EC%84%9C%20%EA%B3%84%EC%86%8D%20%EA%B3%A0%EC%B9%9C%20%EC%A1%B0%EC%84%A0%20%EB%B0%B0%EA%B2%BD%20%EA%B3%B5%ED%8F%AC%EA%B2%8C%EC%9E%84",
-      "rank": 3
-    },
-    {
-      "item_id": 54,
-      "title": "2027 새해첫곡 뭐 들었는지 말해보기",
-      "one_liner": "누리꾼들이 새해 첫 카운트다운과 함께 재생한 의미 있는 첫 곡 공유 타임",
-      "category": "유머",
-      "source": "theqoo",
-      "source_label": "더쿠",
-      "url": "https://theqoo.net/hot/4447698170",
-      "naver_url": "https://search.naver.com/search.naver?query=2027%20%EC%83%88%ED%95%B4%EC%B2%AB%EA%B3%A1%20%EB%AD%90%20%EB%93%A4%EC%97%88%EB%8A%94%EC%A7%80%20%EB%A7%90%ED%95%B4%EB%B3%B4%EA%B8%B0",
-      "rank": 4
-    },
-    {
-      "item_id": 130,
+      "item_id": 200,
       "title": "미성년자 주식 부자 1위 구건모 형님",
-      "one_liner": "주식 판에서 전설로 통하는 미성년자 주식 부자의 압도적인 클래스",
+      "one_liner": "",
       "category": "이슈",
       "source": "bobae",
       "source_label": "보배드림",
       "url": "https://www.bobaedream.co.kr/view?code=best&No=1059555&vdate=",
       "naver_url": "https://search.naver.com/search.naver?query=%EB%AF%B8%EC%84%B1%EB%85%84%EC%9E%90%20%EC%A3%BC%EC%8B%9D%20%EB%B6%80%EC%9E%90%201%EC%9C%84%20%EA%B5%AC%EA%B1%B4%EB%AA%A8%20%ED%98%95%EB%8B%98",
-      "rank": 5
+      "rank": 17
     },
     {
-      "item_id": 176,
-      "title": "퇴근 직전 팀장님이 노트북을 덮으셨다",
-      "one_liner": "직장인이라면 누구나 공감할 퇴근 직전 아찔했던 순간의 유머",
-      "category": "유머",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2769630",
-      "naver_url": "https://search.naver.com/search.naver?query=%ED%87%B4%EA%B7%BC%20%EC%A7%81%EC%A0%84%20%ED%8C%80%EC%9E%A5%EB%8B%98%EC%9D%B4%20%EB%85%B8%ED%8A%B8%EB%B6%81%EC%9D%84%20%EB%8D%AE%EC%9C%BC%EC%85%A8%EB%8B%A4",
-      "rank": 6
-    },
-    {
-      "item_id": 132,
-      "title": "MC몽 결혼 근황",
-      "one_liner": "온라인 커뮤니티를 뜨겁게 달군 MC몽의 깜짝 결혼 관련 근황 소식",
-      "category": "연예",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1059558&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=MC%EB%AA%BD%20%EA%B2%B0%ED%98%BC%20%EA%B7%BC%ED%99%A9",
-      "rank": 7
-    },
-    {
-      "item_id": 182,
-      "title": "쇼트트랙 몸매 GOAT 노아름 근황",
-      "one_liner": "여전히 완벽한 비율과 근황으로 화제를 모으고 있는 쇼트트랙 선수 출신",
-      "category": "스포츠",
-      "source": "inven",
-      "source_label": "인벤",
-      "url": "https://www.inven.co.kr/board/webzine/2097/2769796",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%87%BC%ED%8A%B8%ED%8A%B8%EB%9E%99%20%EB%AA%B8%EB%A7%A4%20GOAT%20%EB%85%B8%EC%95%84%EB%A6%84%20%EA%B7%BC%ED%99%A9",
-      "rank": 8
-    },
-    {
-      "item_id": 150,
-      "title": "쉽지 않다는 나는솔로 삼전누나 이성 조건",
-      "one_liner": "화제의 출연자 '나는솔로 삼전누나'가 밝힌 까다롭고 솔직한 이상형 조건",
+      "item_id": 223,
+      "title": "(ㅇㅎ?) 짤 한 장으로 보는 2026년",
+      "one_liner": "",
       "category": "이슈",
-      "source": "bobae",
-      "source_label": "보배드림",
-      "url": "https://www.bobaedream.co.kr/view?code=best&No=1059552&vdate=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%89%BD%EC%A7%80%20%EC%95%8A%EB%8B%A4%EB%8A%94%20%EB%82%98%EB%8A%94%EC%86%94%EB%A1%9C%20%EC%82%BC%EC%A0%84%EB%88%84%EB%82%98%20%EC%9D%B4%EC%84%B1%20%EC%A1%B0%EA%B1%B4",
-      "rank": 9
+      "source": "inven",
+      "source_label": "인벤",
+      "url": "https://www.inven.co.kr/board/webzine/2097/2769737",
+      "naver_url": "https://search.naver.com/search.naver?query=%28%E3%85%87%E3%85%8E%3F%29%20%EC%A7%A4%20%ED%95%9C%20%EC%9E%A5%EC%9C%BC%EB%A1%9C%20%EB%B3%B4%EB%8A%94%202026%EB%85%84",
+      "rank": 18
+    },
+    {
+      "item_id": 2,
+      "title": "[💜LG생활건강X더쿠💜] 매일 밤 한 포, 새로운 이너뷰티 루틴! 3세대 ‘플라셀 나이트 콜라겐’ 체험 이벤",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/event/4445394829",
+      "naver_url": "https://search.naver.com/search.naver?query=%5B%F0%9F%92%9CLG%EC%83%9D%ED%99%9C%EA%B1%B4%EA%B0%95X%EB%8D%94%EC%BF%A0%F0%9F%92%9C%5D%20%EB%A7%A4%EC%9D%BC%20%EB%B0%A4%20%ED%95%9C%20%ED%8F%AC%2C%20%EC%83%88%EB%A1%9C%EC%9A%B4%20%EC%9D%B4%EB%84%88%EB%B7%B0%ED%8B%B0%20%EB%A3%A8%ED%8B%B4%21%203%EC%84%B8%EB%8C%80%20%E2%80%98%ED%94%8C%EB%9D%BC%EC%85%80%20%EB%82%98%EC%9D%B4%ED%8A%B8%20%EC%BD%9C%EB%9D%BC%EA%B2%90%E2%80%99%20%EC%B2%B4%ED%97%98%20%EC%9D%B4%EB%B2%A4",
+      "rank": 19
+    },
+    {
+      "item_id": 106,
+      "title": "2027년 목표는 살아남기입니다",
+      "one_liner": "",
+      "category": "이슈",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19318281?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=2027%EB%85%84%20%EB%AA%A9%ED%91%9C%EB%8A%94%20%EC%82%B4%EC%95%84%EB%82%A8%EA%B8%B0%EC%9E%85%EB%8B%88%EB%8B%A4",
+      "rank": 20
+    }
+  ],
+  "community_top10": [
+    {
+      "item_id": 26,
+      "title": "가요대제전 광고 리스트 보고 당황한 에스파 윈터",
+      "one_liner": "가요대제전 중간 광고를 보고 윈터가 보인 귀여운 당황 반응",
+      "category": "연예",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4447775367",
+      "naver_url": "https://search.naver.com/search.naver?query=%EA%B0%80%EC%9A%94%EB%8C%80%EC%A0%9C%EC%A0%84%20%EA%B4%91%EA%B3%A0%20%EB%A6%AC%EC%8A%A4%ED%8A%B8%20%EB%B3%B4%EA%B3%A0%20%EB%8B%B9%ED%99%A9%ED%95%9C%20%EC%97%90%EC%8A%A4%ED%8C%8C%20%EC%9C%88%ED%84%B0",
+      "rank": 1
+    },
+    {
+      "item_id": 30,
+      "title": "2027년에 모든 게 대박 날 운명을 가진 사람 발표 뜸",
+      "one_liner": "내년 대박 운명이라는 결과에 다들 놀라워하는 커뮤니티 밈",
+      "category": "유머",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4447748579",
+      "naver_url": "https://search.naver.com/search.naver?query=2027%EB%85%84%EC%97%90%20%EB%AA%A8%EB%93%A0%20%EA%B2%8C%20%EB%8C%80%EB%B0%95%20%EB%82%A0%20%EC%9A%B4%EB%AA%85%EC%9D%84%20%EA%B0%80%EC%A7%84%20%EC%82%AC%EB%9E%8C%20%EB%B0%9C%ED%91%9C%20%EB%9C%B8",
+      "rank": 2
+    },
+    {
+      "item_id": 38,
+      "title": "방금 공개된 9인조 SM 신인 보이그룹 익스틴스 데뷔 트레일러",
+      "one_liner": "SM엔터테인먼트의 신예 9인조 보이그룹 비주얼 트레일러 공개",
+      "category": "연예",
+      "source": "theqoo",
+      "source_label": "더쿠",
+      "url": "https://theqoo.net/hot/4447725208",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%B0%A9%EA%B8%88%20%EA%B3%B5%EA%B0%9C%EB%90%9C%209%EC%9D%B8%EC%A1%B0%20SM%20%EC%8B%A0%EC%9D%B8%20%EB%B3%B4%EC%9D%B4%EA%B7%B8%EB%A3%B9%20%EC%9D%B5%EC%8A%A4%ED%8B%B4%EC%8A%A4%20%EB%8D%B0%EB%B7%94%20%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%9F%AC",
+      "rank": 3
     },
     {
       "item_id": 104,
-      "title": "새해 첫 꿈 AI로 영상으로 만들었습니다",
-      "one_liner": "최신 생성형 AI 기술을 활용해 자신이 꾼 기괴하고 신비로운 새해 첫 꿈을 시각화한 사연",
+      "title": "iOS 26 트롤스토어 시연 영상 공개",
+      "one_liner": "최신 iOS 버전의 트롤스토어 탈옥 및 우회 시연 영상",
       "category": "IT",
       "source": "clien",
       "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19318282?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=iOS%2026%20%ED%8A%B8%EB%A1%A4%EC%8A%A4%ED%86%A0%EC%96%B4%20%EC%8B%9C%EC%97%B0%20%EC%98%81%EC%83%81%20%EA%B3%B5%EA%B0%9C",
+      "rank": 4
+    },
+    {
+      "item_id": 110,
+      "title": "새해 첫 꿈 AI 영상으로 만들었습니다",
+      "one_liner": "생생한 꿈 내용을 최신 AI 툴로 구현해 공유한 능력자",
+      "category": "유머",
+      "source": "clien",
+      "source_label": "클리앙",
       "url": "https://www.clien.net/service/board/park/19318277?od=T31&po=0&category=0&groupCd=",
-      "naver_url": "https://search.naver.com/search.naver?query=%EC%83%88%ED%95%B4%20%EC%B2%AB%20%EA%BF%88%20AI%EB%A1%9C%20%EC%98%81%EC%83%81%EC%9C%BC%EB%A1%9C%20%EB%A7%8C%EB%93%A4%EC%97%88%EC%8A%B5%EB%8B%88%EB%8B%A4",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%83%88%ED%95%B4%20%EC%B2%AB%20%EA%BF%88%20AI%20%EC%98%81%EC%83%81%EC%9C%BC%EB%A1%9C%20%EB%A7%8C%EB%93%A4%EC%97%88%EC%8A%B5%EB%8B%88%EB%8B%A4",
+      "rank": 5
+    },
+    {
+      "item_id": 124,
+      "title": "눈 내리는 날 개를 밖에 뒀다고 동물학대로 신고당함",
+      "one_liner": "실외견 키우다가 억울하게 동물학대 신고를 당한 사연",
+      "category": "이슈",
+      "source": "clien",
+      "source_label": "클리앙",
+      "url": "https://www.clien.net/service/board/park/19318266?od=T31&po=0&category=0&groupCd=",
+      "naver_url": "https://search.naver.com/search.naver?query=%EB%88%88%20%EB%82%B4%EB%A6%AC%EB%8A%94%20%EB%82%A0%20%EA%B0%9C%EB%A5%BC%20%EB%B0%96%EC%97%90%20%EB%92%80%EB%8B%A4%EA%B3%A0%20%EB%8F%99%EB%AC%BC%ED%95%99%EB%8C%80%EB%A1%9C%20%EC%8B%A0%EA%B3%A0%EB%8B%B9%ED%95%A8",
+      "rank": 6
+    },
+    {
+      "item_id": 130,
+      "title": "하이키 여름이었다 Unbelievable 케이팝콘",
+      "one_liner": "그룹 하이키의 청량함 넘치는 라이브 무대 영상 클립",
+      "category": "연예",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202701010120881939&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%95%98%EC%9D%B4%ED%82%A4%20%EC%97%AC%EB%A6%84%EC%9D%B4%EC%97%88%EB%8B%A4%20Unbelievable%20%EC%BC%80%EC%9D%B4%ED%8C%9D%EC%BD%98",
+      "rank": 7
+    },
+    {
+      "item_id": 134,
+      "title": "술 한잔 중 친구가 새벽에 대방어 사왔네요",
+      "one_liner": "새벽에 깜짝으로 대방어를 사 들고 온 훈훈한 친구 인증",
+      "category": "생활",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202701010120881933&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%EC%88%A0%20%ED%95%9C%EC%9E%94%20%EC%A4%91%20%EC%B9%9C%EA%B5%AC%EA%B0%80%20%EC%83%88%EB%B2%BD%EC%97%90%20%EB%8C%80%EB%B0%A9%EC%96%B4%20%EC%82%AC%EC%99%94%EB%84%A4%EC%9A%94",
+      "rank": 8
+    },
+    {
+      "item_id": 136,
+      "title": "키스오브라이프 하늘 인스타",
+      "one_liner": "청순하면서도 힙한 매력을 뽐낸 키스오브라이프 하늘의 근황",
+      "category": "연예",
+      "source": "mlbpark",
+      "source_label": "엠팍",
+      "url": "https://mlbpark.donga.com/mp/b.php?id=202701010120881930&p=1&b=bullpen&m=view&select=&query=&subselect=&subquery=&user=&site=donga.com",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%82%A4%EC%8A%A4%EC%98%A4%EB%B8%8C%EB%9D%BC%EC%9D%B4%ED%94%84%20%ED%95%98%EB%8A%98%20%EC%9D%B8%EC%8A%A4%ED%83%80",
+      "rank": 9
+    },
+    {
+      "item_id": 178,
+      "title": "폭력적인 공기업 본사 위치 ㄷㄷ",
+      "one_liner": "출퇴근러들을 경악하게 만든 악랄한 공기업 본사 위치",
+      "category": "유머",
+      "source": "ppomppu",
+      "source_label": "뽐뿌",
+      "url": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&no=10245680",
+      "naver_url": "https://search.naver.com/search.naver?query=%ED%8F%AD%EB%A0%A5%EC%A0%81%EC%9D%B8%20%EA%B3%B5%EA%B8%B0%EC%97%85%20%EB%B3%B8%EC%82%AC%20%EC%9C%84%EC%B9%98%20%E3%84%B7%E3%84%B7",
       "rank": 10
     }
   ]
